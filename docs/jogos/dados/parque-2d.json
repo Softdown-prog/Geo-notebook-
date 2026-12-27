@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "ticksPerSecond": 10,
+  "scenarios": [
+    {
+      "count": 24,
+      "intervene": false,
+      "peakWaiting": 10,
+      "closure": null,
+      "tick": 252,
+      "counts": {
+        "pending": 0,
+        "node": 0,
+        "walking": 0,
+        "queued": 0,
+        "service": 0,
+        "done": 24
+      },
+      "stats": {
+        "decisions": 120,
+        "verified": 120,
+        "inconclusive": 0,
+        "reroutes": 8,
+        "destinationChanges": 3,
+        "served": 24,
+        "maxQueue": 4,
+        "comparisons": 2906,
+        "momentCertificates": 0,
+        "spent": "90"
+      },
+      "facilities": [
+        {
+          "id": "bistro",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 4,
+          "revenue": "20",
+          "maxQueue": 2,
+          "waitTicks": 0
+        },
+        {
+          "id": "snack",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 8,
+          "revenue": "16",
+          "maxQueue": 4,
+          "waitTicks": 0
+        },
+        {
+          "id": "water",
+          "open": true,
+          "capacity": 1,
+          "queue": [],
+          "serving": [],
+          "served": 6,
+          "revenue": "12",
+          "maxQueue": 4,
+          "waitTicks": 0
+        },
+        {
+          "id": "ride",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 6,
+          "revenue": "42",
+          "maxQueue": 4,
+          "waitTicks": 0
+        }
+      ],
+      "recentReroutes": [
+        {
+          "tick": 65,
+          "type": "reroute",
+          "text": "NPC-024 recalculou o caminho",
+          "npc": "NPC-024",
+          "at": "south",
+          "oldTarget": "snack",
+          "target": "snack",
+          "oldNext": "cross",
+          "next": "le"
+        },
+        {
+          "tick": 74,
+          "type": "reroute",
+          "text": "NPC-020 recalculou o caminho",
+          "npc": "NPC-020",
+          "at": "cross",
+          "oldTarget": "snack",
+          "target": "snack",
+          "oldNext": "east",
+          "next": "top"
+        },
+        {
+          "tick": 76,
+          "type": "reroute",
+          "text": "NPC-021 recalculou o caminho",
+          "npc": "NPC-021",
+          "at": "cross",
+          "oldTarget": "bistro",
+          "target": "snack",
+          "oldNext": "west",
+          "next": "east"
+        }
+      ]
+    },
+    {
+      "count": 48,
+      "intervene": false,
+      "peakWaiting": 25,
+      "closure": null,
+      "tick": 432,
+      "counts": {
+        "pending": 0,
+        "node": 0,
+        "walking": 0,
+        "queued": 0,
+        "service": 0,
+        "done": 48
+      },
+      "stats": {
+        "decisions": 240,
+        "verified": 240,
+        "inconclusive": 0,
+        "reroutes": 19,
+        "destinationChanges": 4,
+        "served": 48,
+        "maxQueue": 9,
+        "comparisons": 5850,
+        "momentCertificates": 0,
+        "spent": "183"
+      },
+      "facilities": [
+        {
+          "id": "bistro",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 9,
+          "revenue": "45",
+          "maxQueue": 4,
+          "waitTicks": 0
+        },
+        {
+          "id": "snack",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 15,
+          "revenue": "30",
+          "maxQueue": 9,
+          "waitTicks": 0
+        },
+        {
+          "id": "water",
+          "open": true,
+          "capacity": 1,
+          "queue": [],
+          "serving": [],
+          "served": 12,
+          "revenue": "24",
+          "maxQueue": 9,
+          "waitTicks": 0
+        },
+        {
+          "id": "ride",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 12,
+          "revenue": "84",
+          "maxQueue": 8,
+          "waitTicks": 0
+        }
+      ],
+      "recentReroutes": [
+        {
+          "tick": 116,
+          "type": "reroute",
+          "text": "NPC-041 recalculou o caminho",
+          "npc": "NPC-041",
+          "at": "cross",
+          "oldTarget": "bistro",
+          "target": "bistro",
+          "oldNext": "top",
+          "next": "west"
+        },
+        {
+          "tick": 124,
+          "type": "reroute",
+          "text": "NPC-045 recalculou o caminho",
+          "npc": "NPC-045",
+          "at": "cross",
+          "oldTarget": "bistro",
+          "target": "snack",
+          "oldNext": "top",
+          "next": "top"
+        },
+        {
+          "tick": 130,
+          "type": "reroute",
+          "text": "NPC-048 recalculou o caminho",
+          "npc": "NPC-048",
+          "at": "cross",
+          "oldTarget": "snack",
+          "target": "snack",
+          "oldNext": "top",
+          "next": "east"
+        }
+      ]
+    },
+    {
+      "count": 128,
+      "intervene": false,
+      "peakWaiting": 74,
+      "closure": null,
+      "tick": 1032,
+      "counts": {
+        "pending": 0,
+        "node": 0,
+        "walking": 0,
+        "queued": 0,
+        "service": 0,
+        "done": 128
+      },
+      "stats": {
+        "decisions": 640,
+        "verified": 640,
+        "inconclusive": 0,
+        "reroutes": 52,
+        "destinationChanges": 8,
+        "served": 128,
+        "maxQueue": 23,
+        "comparisons": 15671,
+        "momentCertificates": 0,
+        "spent": "500"
+      },
+      "facilities": [
+        {
+          "id": "bistro",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 28,
+          "revenue": "140",
+          "maxQueue": 14,
+          "waitTicks": 0
+        },
+        {
+          "id": "snack",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 36,
+          "revenue": "72",
+          "maxQueue": 18,
+          "waitTicks": 0
+        },
+        {
+          "id": "water",
+          "open": true,
+          "capacity": 1,
+          "queue": [],
+          "serving": [],
+          "served": 32,
+          "revenue": "64",
+          "maxQueue": 23,
+          "waitTicks": 0
+        },
+        {
+          "id": "ride",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 32,
+          "revenue": "224",
+          "maxQueue": 22,
+          "waitTicks": 0
+        }
+      ],
+      "recentReroutes": []
+    },
+    {
+      "count": 48,
+      "intervene": true,
+      "peakWaiting": 23,
+      "closure": {
+        "tick": 135,
+        "waitingReleased": [
+          "NPC-013"
+        ],
+        "active": [
+          "NPC-001",
+          "NPC-005"
+        ]
+      },
+      "tick": 455,
+      "counts": {
+        "pending": 0,
+        "node": 0,
+        "walking": 0,
+        "queued": 0,
+        "service": 0,
+        "done": 48
+      },
+      "stats": {
+        "decisions": 257,
+        "verified": 257,
+        "inconclusive": 0,
+        "reroutes": 30,
+        "destinationChanges": 19,
+        "served": 48,
+        "maxQueue": 12,
+        "comparisons": 5688,
+        "momentCertificates": 0,
+        "spent": "162"
+      },
+      "facilities": [
+        {
+          "id": "bistro",
+          "open": false,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 2,
+          "revenue": "10",
+          "maxQueue": 1,
+          "waitTicks": 0
+        },
+        {
+          "id": "snack",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 22,
+          "revenue": "44",
+          "maxQueue": 12,
+          "waitTicks": 0
+        },
+        {
+          "id": "water",
+          "open": true,
+          "capacity": 1,
+          "queue": [],
+          "serving": [],
+          "served": 12,
+          "revenue": "24",
+          "maxQueue": 9,
+          "waitTicks": 0
+        },
+        {
+          "id": "ride",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 12,
+          "revenue": "84",
+          "maxQueue": 8,
+          "waitTicks": 0
+        }
+      ],
+      "recentReroutes": [
+        {
+          "tick": 143,
+          "type": "reroute",
+          "text": "NPC-017 recalculou o caminho",
+          "npc": "NPC-017",
+          "at": "bistro",
+          "oldTarget": "bistro",
+          "target": "snack",
+          "oldNext": null,
+          "next": "nw"
+        },
+        {
+          "tick": 146,
+          "type": "reroute",
+          "text": "NPC-029 recalculou o caminho",
+          "npc": "NPC-029",
+          "at": "nw",
+          "oldTarget": "bistro",
+          "target": "snack",
+          "oldNext": "bistro",
+          "next": "top"
+        },
+        {
+          "tick": 154,
+          "type": "reroute",
+          "text": "NPC-033 recalculou o caminho",
+          "npc": "NPC-033",
+          "at": "nw",
+          "oldTarget": "bistro",
+          "target": "snack",
+          "oldNext": "bistro",
+          "next": "top"
+        }
+      ]
+    }
+  ]
+}

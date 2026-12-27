@@ -1,0 +1,1335 @@
+<!doctype html>
+<!--
+# Termos de uso e licenciamento — Geo Notebook
+
+**Versão inicial:** 1.0 — 27 de dezembro de 2026  
+**Titular:** Rodrigo Lopes (Softdown / Softload)  
+**Copyright © 2026 Rodrigo Lopes. Todos os direitos reservados.**
+
+## 1. Escopo
+
+Estes termos regulam o código-fonte, a documentação, as implementações, os exemplos, os dados e os demais materiais originais do Geo Notebook disponibilizados neste repositório, na medida em que sejam protegidos por direitos de propriedade intelectual e estejam sob a titularidade de Rodrigo Lopes.
+
+Conceitos matemáticos, axiomas, teoremas clássicos, fórmulas e conhecimentos de domínio público não são apropriados exclusivamente por esta licença.
+
+## 2. Permissão de avaliação
+
+É permitida a leitura pública do repositório e a obtenção de uma cópia para estudo, testes pessoais e avaliação não comercial, com preservação dos créditos e destes termos. A visibilidade pública não equivale a uma licença de código aberto para qualquer finalidade.
+
+As funcionalidades normais de visualização e fork da plataforma GitHub permanecem sujeitas aos termos aplicáveis dessa plataforma. Isso não concede autorização adicional de exploração comercial.
+
+## 3. Licenciamento comercial
+
+O uso em produtos, serviços, sistemas de terceiros, atividades empresariais, distribuição comercial, oferta de acesso, sublicenciamento ou integração comercial depende de autorização expressa e escrita do titular, por contrato específico.
+
+A redistribuição externa dos materiais, a comercialização de cópias e a utilização do código ou dos materiais protegidos para composição de datasets ou treinamento de modelos de IA fora da avaliação pessoal exigem autorização específica, ressalvadas as permissões legais e os direitos concedidos pela plataforma.
+
+## 4. Autoria e alterações
+
+Os avisos de autoria, os créditos e os termos devem ser preservados nas cópias autorizadas. Nenhuma autorização para usar a marca Softdown, Softload ou Geo Notebook é concedida por estes termos.
+
+## 5. Estado do projeto
+
+Trata-se de projeto em pesquisa e desenvolvimento. Os materiais são disponibilizados para avaliação no estado em que se encontram, sem garantia de funcionamento, correção matemática universal ou adequação a uma aplicação específica, respeitados os direitos legais aplicáveis.
+
+## 6. Contato
+
+Solicitações de licenciamento e permissões adicionais: **softloady@gmail.com**.
+
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Parque Geo • Softdown</title>
+  <style>
+:root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#263a32;background:#edf1e9;font-size:14px;--ink:#243b30;--muted:#65776c;--line:#dbe4d8;--green:#205d43;--panel:#fffdf8}
+*{box-sizing:border-box}body{margin:0}button,select{font:inherit}button,select{border:1px solid #cad7ca;color:var(--ink);border-radius:9px;background:#fff;min-height:39px;padding:7px 12px}button{cursor:pointer;font-weight:650;white-space:nowrap}button:hover{background:#f2f6ef}button:disabled{opacity:.45;cursor:default}.primary{background:var(--green);color:#fff;border-color:var(--green)}.primary:hover{background:#174b35}
+.shell{max-width:1500px;margin:auto;padding:22px 24px}.hero,.brand,.live-status,.map-heading,.map-footer,.row,.controls,.legend{display:flex;align-items:center}.hero{justify-content:space-between;margin-bottom:17px;gap:15px}.brand{gap:12px}.logo{display:grid;place-items:center;width:48px;height:48px;background:#245d42;color:#fff;border-radius:14px;font-weight:900;font-size:30px;box-shadow:inset 0 0 0 2px #ffffff26}.eyebrow{font-size:10px;letter-spacing:1.9px;font-weight:800;color:#748479}h1{font-size:29px;line-height:1.1;margin:3px 0 0;letter-spacing:-.9px}h2{font-size:15px;margin:0 0 6px;letter-spacing:-.2px}p{color:var(--muted);margin:0;line-height:1.5;font-size:12px}.live-status{gap:9px;color:#557262;font-size:12px}.status-dot{height:9px;width:9px;border-radius:50%;background:#4d9b68;box-shadow:0 0 0 4px #65b17d22}.status-dot.paused{background:#b38538;box-shadow:none}.live-status b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;border-left:1px solid #bac9ba;padding-left:12px}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:15px}.metric,.map-card,.side-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:0 5px 16px #294b2b06}.metric{display:flex;flex-direction:column;padding:12px 15px;gap:3px}.metric span{font-size:11px;color:#65776c;font-weight:650}.metric strong{font-size:28px;line-height:1.12;letter-spacing:-1px;color:#275d44;font-variant-numeric:tabular-nums}.metric small{font-size:10px;color:var(--muted);white-space:normal}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;align-items:start;gap:15px}.map-card{overflow:hidden}.map-heading{padding:14px 16px;justify-content:space-between;gap:10px}.tag{font-size:11px;background:#e8efdf;color:#426440;border-radius:20px;padding:6px 11px;font-weight:700;white-space:nowrap}.stage{background:#cbdcaa;overflow:hidden;touch-action:manipulation}canvas{width:100%;height:auto;display:block;aspect-ratio:8/5}.map-footer{justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 15px;border-bottom:1px solid var(--line)}.map-footer small{color:var(--muted);font-size:10px}.legend{gap:13px;flex-wrap:wrap;font-size:11px;color:#4d6254}.legend span{display:flex;align-items:center;gap:5px}.legend i{background:var(--c);width:9px;height:9px;border-radius:50%;display:inline-block}
+.controls{padding:12px;gap:8px;flex-wrap:wrap}.controls label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#576b5e}.sidebar{display:grid;gap:10px}.side-card{padding:13px}.side-card p{margin-bottom:9px}.side-card label{display:block;font-size:10px;font-weight:750;color:#5e7465;margin-top:10px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}.row{gap:6px}.row select{min-width:0;flex:1;display:block}.row button{padding:7px 9px;font-size:12px}.facility-list{display:grid;gap:7px;margin-top:9px}.facility-item{padding:9px;border:1px solid #e4e9dd;border-radius:8px;display:grid;gap:5px;background:#fafbf5}.facility-top{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:12px}.facility-top b{font-size:12px}.facility-details{display:flex;justify-content:space-between;font-size:10px;color:#667a68}.queue-meter{width:100%;height:4px;border-radius:5px;background:#e3e8d8;overflow:hidden}.queue-meter div{height:100%;background:#d99c46;border-radius:5px}.closed{color:#b34c36}.open{color:#39784e}.inspector{font-size:12px;display:grid;gap:7px;color:#536b5c}.inspect-line{display:flex;justify-content:space-between;gap:8px}.inspect-line b{color:var(--ink);text-align:right;overflow-wrap:anywhere}.events{height:162px;overflow:auto;font-size:11px;margin-top:9px}.event{display:flex;align-items:baseline;gap:6px;padding:6px 0;border-top:1px solid #e9eee4;line-height:1.3}.event time{font-variant-numeric:tabular-nums;color:#6f8875;min-width:39px}.event.reroute{color:#8c5920}.event.road,.event.facility{color:#a64d38}footer{margin:13px 1px;font-size:11px;color:#748479}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 280px}.metrics{gap:7px}.metric{padding:10px}.legend{gap:7px}.controls{gap:6px}.controls button{font-size:12px}}
+@media(max-width:850px){.shell{padding:12px}.layout{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.map-footer small{display:none}.metric strong{font-size:24px}.hero{margin-bottom:12px}.live-status{font-size:0;gap:5px}.live-status b{font-size:15px}.logo{width:40px;height:40px;font-size:25px}h1{font-size:23px}}
+@media(max-width:460px){.shell{padding:8px}.sidebar{grid-template-columns:1fr}.metrics{gap:5px}.metric{padding:8px}.metric span{font-size:10px}.metric small{font-size:9px}.map-heading{padding:11px}.map-heading p{font-size:10px}.tag{font-size:10px;padding:5px 7px}.controls label{flex:1}.controls select{flex:1}.controls button{flex:1}.legend{font-size:10px}.map-footer{padding:9px}.hero{gap:6px}.eyebrow{font-size:8px}.brand{gap:8px}}
+
+</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="brand"><span class="logo" aria-hidden="true">G</span><div><div class="eyebrow">GEO NOTEBOOK / SOFTDOWN</div><h1>Parque Geo</h1></div></div>
+      <div class="live-status"><span class="status-dot" id="status-dot"></span><span id="status-text">Simulação em andamento</span><b id="clock">00:00</b></div>
+    </header>
+    <section class="metrics" aria-label="Indicadores">
+      <div class="metric"><span>Visitantes ativos</span><strong id="active">0</strong><small id="pending">0 aguardando entrada</small></div>
+      <div class="metric"><span>Em filas</span><strong id="waiting">0</strong><small id="serving">0 em atendimento</small></div>
+      <div class="metric"><span>Atendidos</span><strong id="served">0</strong><small id="revenue">R$ 0 em vendas</small></div>
+      <div class="metric"><span>Rotas recalculadas</span><strong id="reroutes">0</strong><small id="switches">0 trocas de destino</small></div>
+      <div class="metric"><span>Decisões certificadas</span><strong id="verified">0</strong><small id="uncertain">0 inconclusivas</small></div>
+    </section>
+    <div class="layout">
+      <section class="map-card">
+        <div class="map-heading"><div><h2>Mapa do parque</h2><p>Toque em um visitante para seguir suas decisões.</p></div><div class="tag" id="roadTag">17 vias abertas</div></div>
+        <div class="stage"><canvas id="park" width="960" height="600" aria-label="Mapa interativo do parque com visitantes em movimento"></canvas></div>
+        <div class="map-footer"><div class="legend"><span><i style="--c:#e78a28"></i> Fome</span><span><i style="--c:#247fc4"></i> Sede</span><span><i style="--c:#8b5cc7"></i> Diversão</span><span><i style="--c:#b44336"></i> Via interditada</span></div><small>Mapa esquemático · movimento por segmentos</small></div>
+        <section class="controls transport" aria-label="Controles de tempo">
+          <button id="play" class="primary" type="button">Pausar</button>
+          <label>Velocidade <select id="speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+          <label>Visitantes <select id="population"><option value="24">24</option><option value="48" selected>48</option><option value="96">96</option><option value="128">128</option></select></label>
+          <button type="button" id="reset">Reiniciar</button>
+          <button type="button" id="spawn">+ 12 visitantes</button>
+          <button type="button" id="step">Avançar 1 s</button>
+        </section>
+      </section>
+      <aside class="sidebar">
+        <section class="side-card">
+          <h2>Intervenções</h2>
+          <p>Altere o parque durante a visita. Os NPCs decidem novamente ao chegar a um cruzamento.</p>
+          <label for="road-select">Via</label><div class="row"><select id="road-select"></select><button id="road-toggle" type="button">Interditar</button></div>
+          <label for="facility-select">Instalação</label><div class="row"><select id="facility-select"></select><button id="facility-toggle" type="button">Fechar</button></div>
+          <label for="capacity">Vagas de atendimento</label><div class="row"><select id="capacity"><option value="1">1 vaga</option><option value="2">2 vagas</option><option value="3">3 vagas</option><option value="4">4 vagas</option></select><button id="capacity-apply" type="button">Aplicar</button></div>
+        </section>
+        <section class="side-card"><h2>Instalações</h2><div id="facilities" class="facility-list"></div></section>
+        <section class="side-card" aria-live="polite"><h2>Visitante selecionado</h2><div id="inspector" class="inspector">Nenhum selecionado.</div></section>
+        <section class="side-card"><h2>Eventos recentes</h2><div id="events" class="events"></div></section>
+      </aside>
+    </div>
+    <footer>Geo Notebook · © 2026 Rodrigo Lopes / Softdown · avaliação pessoal não comercial</footer>
+  </main>
+  <script>
+"use strict";
+const __module3=(()=>{
+/** @typedef {{n: bigint, d: bigint}} Rational */
+
+/** @param {unknown} ok @returns {asserts ok} */
+function requireInput(ok, code = 'invalid_input') {
+  if (!ok) throw new RangeError(code)
+}
+
+/** @returns {Rational} */
+function reduce(n, d) {
+  requireInput(d !== 0n, 'zero_denominator')
+  if (d < 0n) return reduce(-n, -d)
+  let a = n < 0n ? -n : n
+  let b = d
+  while (b) [a, b] = [b, a % b]
+  return { n: n / a, d: d / a }
+}
+
+/** @param {unknown} input */
+function parse(input) {
+  requireInput(typeof input === 'string' && /^-?[0-9]{1,128}(\/-?[0-9]{1,128})?$/.test(input), 'invalid_rational')
+  const [n, d = '1'] = input.split('/')
+  return reduce(BigInt(n), BigInt(d))
+}
+
+/** @param {Rational} a */
+const format = a => a.d === 1n ? String(a.n) : a.n + '/' + a.d
+const add = (a, b) => reduce(a.n * b.d + b.n * a.d, a.d * b.d)
+const sub = (a, b) => reduce(a.n * b.d - b.n * a.d, a.d * b.d)
+const mul = (a, b) => reduce(a.n * b.n, a.d * b.d)
+function div(a, b) {
+  requireInput(b.n !== 0n, 'division_by_zero')
+  return reduce(a.n * b.d, a.d * b.n)
+}
+function compare(a, b) {
+  const delta = a.n * b.d - b.n * a.d
+  return delta === 0n ? 0 : delta < 0n ? -1 : 1
+}
+
+return {requireInput,parse,format,add,sub,mul,div,compare};
+})();
+const __module5=(()=>{
+// Integer square root by descending integer Newton iterations.
+// Start at a power of two above sqrt(n), determined from its bit length.
+function integerRoot(n) {
+  if (n < 0n) throw new RangeError('negative_radicand')
+  if (n < 2n) return n
+  let x = 1n << BigInt(Math.ceil(n.toString(2).length / 2))
+  for (;;) {
+    const y = (x + n / x) / 2n
+    if (y >= x) return x
+    x = y
+  }
+}
+
+return {integerRoot};
+})();
+const __module4=(()=>{
+const {parse, add, sub, mul, compare, format, requireInput}=__module3;
+const {integerRoot}=__module5;
+const square = x => mul(x, x)
+const vector = (a, b) => [sub(b[0], a[0]), sub(b[1], a[1])]
+const dot = (u, v) => add(mul(u[0], v[0]), mul(u[1], v[1]))
+const absolute = x => x.n < 0n ? sub(parse('0'), x) : x
+
+function point(pair) {
+  requireInput(Array.isArray(pair) && pair.length === 2, 'invalid_point')
+  return [parse(pair[0]), parse(pair[1])]
+}
+
+function squaredDistance(a, b) {
+  const delta = vector(a, b)
+  return dot(delta, delta)
+}
+
+function distance(a, b, steps) {
+  const q = squaredDistance(a,b)
+  steps.push({squaredLength: format(q)})
+  const n = integerRoot(q.n), d = integerRoot(q.d)
+  return n*n === q.n && d*d === q.d ? format({n,d}) : {sqrt: format(q)}
+}
+
+// Ax + By + C = 0
+function line(a, b, steps) {
+  const A = sub(a[1], b[1]), B = sub(b[0], a[0])
+  requireInput(A.n !== 0n || B.n !== 0n, 'coincident_points')
+  const C = sub(mul(a[0], b[1]), mul(b[0], a[1]))
+  steps.push({normal: [format(A), format(B)]})
+  return [A,B,C].map(format)
+}
+
+function triangle(a, b, c, steps) {
+  const u = vector(a,b), v = vector(a,c)
+  const det = sub(mul(u[0],v[1]), mul(u[1],v[0]))
+  steps.push({determinant: format(det)})
+  requireInput(det.n !== 0n, 'degenerate_triangle')
+  return format(mul(absolute(det), parse('1/2')))
+}
+
+function angle(a, b, c, steps) {
+  const u = vector(b,a), v = vector(b,c)
+  requireInput(dot(u,u).n > 0n && dot(v,v).n > 0n, 'zero_vector')
+  const product = dot(u,v)
+  steps.push({dot: format(product)})
+  if (product.n === 0n) return 'right'
+  const parallel = compare(mul(u[0],v[1]), mul(u[1],v[0])) === 0
+  if (product.n > 0n) return parallel ? 'zero' : 'acute'
+  return parallel ? 'straight' : 'obtuse'
+}
+
+function circle(center, radius, steps) {
+  requireInput(radius.n > 0n, 'invalid_radius')
+  const factor = format(square(radius))
+  steps.push({center: center.map(format), radiusSquared: factor})
+  return {piTimes: factor}
+}
+
+function pythagoras(a, b, c, steps) {
+  requireInput([a,b,c].every(x => x.n > 0n), 'invalid_length')
+  const sides = [a,b,c].sort(compare)
+  requireInput(compare(add(sides[0],sides[1]), sides[2]) > 0, 'degenerate_triangle')
+  const left = add(square(a), square(b)), right = square(c)
+  steps.push({sumOfSquares: format(left), candidateSquared: format(right)})
+  return compare(left,right) === 0
+}
+
+return {point,squaredDistance,distance,line,triangle,angle,circle,pythagoras};
+})();
+const __module6=(()=>{
+const {parse, add, format, requireInput}=__module3;
+// Each term is [coefficient, variable]. The empty name denotes a constant.
+function simplify(expression) {
+  requireInput(Array.isArray(expression) && expression.length <= 64, 'invalid_expression')
+  const sums = new Map()
+  for (const term of expression) {
+    requireInput(Array.isArray(term) && term.length === 2, 'invalid_term')
+    const [coefficient, name] = term
+    requireInput(typeof name === 'string' && /^(?:[a-zA-Z][a-zA-Z0-9_]{0,31})?$/.test(name), 'invalid_variable')
+    const value = add(sums.get(name) ?? parse('0'), parse(coefficient))
+    if (value.n === 0n) sums.delete(name)
+    else sums.set(name, value)
+  }
+  return [...sums.keys()].sort().map(name => [format(sums.get(name)), name])
+}
+
+return {simplify};
+})();
+const __module7=(()=>{
+const q=__module3;
+const {integerRoot}=__module5;
+function readRadicands(input) {
+  q.requireInput(Array.isArray(input) && input.length <= 64, 'invalid_radical_list')
+  return Array.from(input, value => {
+    const radicand = q.parse(value)
+    q.requireInput(radicand.n >= 0n, 'negative_radicand')
+    return radicand
+  })
+}
+
+function readPrecision(bits) {
+  q.requireInput(Number.isInteger(bits) && bits >= 1 && bits <= 4096, 'invalid_precision_budget')
+  return bits
+}
+
+function rationalRoot(value) {
+  const n = integerRoot(value.n), d = integerRoot(value.d)
+  return n*n === value.n && d*d === value.d ? {n,d} : null
+}
+
+// Collapse identical radicands first, then group the remaining ones
+// by rational-square ratios. No prime factorization is needed.
+function normalForm(left, right, steps) {
+  const counts = new Map()
+  for (const [values, sign] of [[left,1n],[right,-1n]]) {
+    for (const value of values) {
+      if (!value.n) continue
+      const key = q.format(value)
+      const row = counts.get(key) ?? {value,count:0n}
+      row.count += sign
+      counts.set(key,row)
+    }
+  }
+  const terms = [...counts.values()].filter(t => t.count !== 0n)
+    .sort((a,b) => q.compare(a.value,b.value))
+  const groups = [], assignments = []
+  for (const {value,count} of terms) {
+    let group, factor
+    for (const candidate of groups) {
+      factor = rationalRoot(q.div(value,candidate.base))
+      if (factor !== null) {
+        group = candidate
+        break
+      }
+    }
+    if (!group) {
+      factor = {n:1n,d:1n}
+      group = {base:value,coefficient:{n:0n,d:1n}}
+      groups.push(group)
+    }
+    const signedCount = {n:count,d:1n}
+    group.coefficient = q.add(group.coefficient,q.mul(signedCount,factor))
+    assignments.push({
+      radicand:q.format(value), count:String(count),
+      base:q.format(group.base), factor:q.format(factor)
+    })
+  }
+  const active = groups.filter(g => g.coefficient.n !== 0n)
+  steps.push({assignments, normalForm:active.map(g => ({
+    base:q.format(g.base), coefficient:q.format(g.coefficient)
+  }))})
+  return active
+}
+
+// A positive component sqrt(value) is bracketed by consecutive
+// multiples of 2^-bits, unless it lies exactly on the dyadic grid.
+function bracket(value, bits) {
+  const numerator = value.n << BigInt(2*bits)
+  const floor = integerRoot(numerator / value.d)
+  const exact = floor*floor*value.d === numerator
+  return {floor, ceiling:exact ? floor : floor+1n}
+}
+
+/**
+ * Compare two arrays of parsed nonnegative rationals under square roots.
+ * maxBits must be validated with readPrecision before calling.
+ * Returns -1, 0, 1, or null when the interval still contains zero.
+ * steps records the identities and integer inequalities to replay the result.
+ */
+function compareRadicalSums(left, right, maxBits, steps = []) {
+  const groups = normalForm(left,right,steps)
+  if (!groups.length) return 0
+  const components = groups.map(({base,coefficient}) => ({
+    sign:coefficient.n < 0n ? -1 : 1,
+    squared:q.mul(base,q.mul(coefficient,coefficient))
+  }))
+  let bits = Math.min(8,maxBits)
+  for (;;) {
+    let lower = 0n, upper = 0n
+    const bounds = components.map(({sign,squared}) => {
+      const {floor,ceiling} = bracket(squared,bits)
+      if (sign > 0) {
+        lower += floor
+        upper += ceiling
+      } else {
+        lower -= ceiling
+        upper -= floor
+      }
+      return {sign, squared:q.format(squared), floor:String(floor), ceiling:String(ceiling)}
+    })
+    steps.push({bits, lower:String(lower), upper:String(upper), bounds})
+    if (lower > 0n) return 1
+    if (upper < 0n) return -1
+    if (lower === 0n && upper === 0n) return 0
+    if (bits === maxBits) return null
+    bits = Math.min(bits*2,maxBits)
+  }
+}
+
+return {readRadicands,readPrecision,compareRadicalSums};
+})();
+const __module8=(()=>{
+const {requireInput}=__module3;
+/** @typedef {{version: 1, op: string, args: unknown[]}} Request */
+/** @typedef {'verified'|'hypothesis'|'invalid'|'unsupported'|'inconclusive'} Status */
+
+function validate(request) {
+  requireInput(request && typeof request === 'object' && !Array.isArray(request)
+    && ['version','op','args'].every(key => Object.hasOwn(request, key))
+    && Object.keys(request).length === 3
+    && request.version === 1 && typeof request.op === 'string'
+    && /^[a-z][a-zA-Z]{0,47}$/.test(request.op)
+    && Array.isArray(request.args), 'invalid_request')
+}
+
+/** @param {Status} status */
+function report(request, status, rule, steps, result, diagnostic) {
+  return {version: 1, request: request ?? null, status, rule, steps, result, diagnostic}
+}
+
+return {validate,report};
+})();
+const __module11=(()=>{
+const q=__module3;
+const moments=(a,p)=>a.reduce((sum,x)=>sum+BigInt(x)**BigInt(p),0n)
+const asQ=n=>({n,d:1n})
+const abs=x=>x.n<0n?{n:-x.n,d:x.d}:x
+function binomialHalf(p) {
+  let c=asQ(1n)
+  for(let j=1;j<=p;j++) c=q.mul(c,{n:1n-2n*BigInt(j-1),d:2n*BigInt(j)})
+  return c
+}
+
+// Inputs: equal nonempty arrays of at most eight nonnegative integer
+// offsets, N>0. Bounds are rational multipliers of sqrt(N).
+function momentCertificate(left,right,N) {
+  let p=1,delta=0n
+  const differences=[]
+  for(;p<=left.length;p++){
+    delta=moments(left,p)-moments(right,p)
+    differences.push(String(delta))
+    if(delta!==0n) break
+  }
+  if(delta===0n) return {order:null,momentDifferences:differences,status:'identical',sign:0}
+  const coefficient=q.mul(binomialHalf(p),asQ(delta))
+  const leading=q.div(coefficient,asQ(N**BigInt(p)))
+  const remainder=q.div(q.mul(abs(binomialHalf(p+1)),
+    asQ(moments(left,p+1)+moments(right,p+1))),asQ(N**BigInt(p+1)))
+  const lower=q.sub(leading,remainder),upper=q.add(leading,remainder)
+  const sign=lower.n>0n?1:upper.n<0n?-1:null
+  return {order:p,momentDifferences:differences,
+    leadingCoefficient:q.format(coefficient),
+    lowerMultiplier:q.format(lower),upperMultiplier:q.format(upper),
+    relativeRemainder:q.format(q.div(remainder,abs(leading))),
+    status:sign===null?'inconclusive':'verified',sign}
+}
+
+/** Find a small integer window after cancelling common terms. */
+function tryMomentComparison(left,right) {
+  const counts=new Map()
+  for(const [terms,sign] of [[left,1],[right,-1]]) for(const v of terms) {
+    if(!v.n) continue
+    const key=q.format(v),item=counts.get(key)??{value:v,count:0}
+    item.count+=sign
+    counts.set(key,item)
+  }
+  const a=[],b=[]
+  for(const {value,count} of counts.values()) {
+    if(!count) continue
+    if(value.d!==1n||value.n<=0n) return null
+    const target=count>0?a:b
+    for(let i=0;i<Math.abs(count);i++) target.push(value.n)
+  }
+  if(!a.length||a.length!==b.length||a.length>8) return null
+  let N=a[0],max=a[0]
+  for(const v of [...a,...b]) {
+    if(v<N) N=v
+    if(v>max) max=v
+  }
+  if(max-N>512n) return null
+  const offsets=v=>v.map(x=>Number(x-N))
+  const l=offsets(a),r=offsets(b)
+  return {base:String(N),left:l,right:r,...momentCertificate(l,r,N)}
+}
+
+return {moments,momentCertificate,tryMomentComparison};
+})();
+const __module10=(()=>{
+const {compareRadicalSums}=__module7;
+const {tryMomentComparison}=__module11;
+const {format,mul}=__module3;
+function costTerms(cost) {
+  const terms=cost.radicals.slice()
+  if(cost.penalty.n) terms.push(mul(cost.penalty,cost.penalty))
+  return terms
+}
+
+/** Nonnegative route cost represented by sum(sqrt(radicals)) + penalty. */
+function compareCosts(a,b,maxBits) {
+  const left=costTerms(a),right=costTerms(b)
+  const args=[left.map(format),right.map(format)]
+  const proof=[]
+  const initialBits=Math.min(32,maxBits)
+  let result=compareRadicalSums(left,right,initialBits,proof)
+  if(result!==null) return {result,strategy:'radical_dyadic',args,proof}
+  const moment=tryMomentComparison(left,right)
+  if(moment&&moment.sign!==null) return {result:moment.sign,strategy:'radical_moments',args,proof,moment}
+  if(maxBits>initialBits) {
+    const refined=[]
+    result=compareRadicalSums(left,right,maxBits,refined)
+    return {result,strategy:'radical_refined',args,proof:refined,moment}
+  }
+  return {result:null,strategy:'inconclusive',args,proof,moment}
+}
+
+return {costTerms,compareCosts};
+})();
+const __module9=(()=>{
+const q=__module3;
+const {point,squaredDistance}=__module4;
+const {compareCosts}=__module10;
+const needs=['food','drink','fun']
+const zero=()=>({n:0n,d:1n})
+const one=()=>({n:1n,d:1n})
+const byId=(a,b)=>a<b?-1:a>b?1:0
+const square=x=>q.mul(x,x)
+const optional=(obj,key,fallback)=>Object.hasOwn(obj,key)?obj[key]:fallback
+function fields(value,required,optional,code) {
+  q.requireInput(value!==null&&typeof value==='object'&&!Array.isArray(value)&&
+    required.every(key=>Object.hasOwn(value,key))&&
+    Object.keys(value).every(key=>required.includes(key)||optional.includes(key)),code)
+}
+function id(value) {
+  q.requireInput(typeof value==='string'&&/^[A-Za-z0-9_-]{1,48}$/.test(value),'invalid_id')
+  return value
+}
+function amount(value) {
+  const x=q.parse(value)
+  q.requireInput(x.n>=0n,'negative_cost')
+  return x
+}
+function flag(value) {
+  q.requireInput(typeof value==='boolean','invalid_flag')
+  return value
+}
+function kind(value) {
+  q.requireInput(needs.includes(value),'invalid_intention')
+  return value
+}
+function list(value,max,code) {
+  q.requireInput(Array.isArray(value)&&value.length<=max,code)
+  return Array.from(value)
+}
+
+function readWorld(input) {
+  fields(input,['nodes','edges','facilities'],[],'invalid_world')
+  const nodes=new Map()
+  for(const node of list(input.nodes,32,'invalid_nodes')) {
+    fields(node,['id','point'],[],'invalid_node')
+    const key=id(node.id)
+    q.requireInput(!nodes.has(key),'duplicate_node')
+    nodes.set(key,point(node.point))
+  }
+  q.requireInput(nodes.size>0,'invalid_nodes')
+  const edges=[],seen=new Set()
+  for(const edge of list(input.edges,160,'invalid_edges')) {
+    fields(edge,['from','to'],['traffic','closed'],'invalid_edge')
+    const from=id(edge.from),to=id(edge.to)
+    q.requireInput(from!==to&&nodes.has(from)&&nodes.has(to),'invalid_edge_endpoint')
+    const key=from+'/'+to
+    q.requireInput(!seen.has(key),'duplicate_edge')
+    seen.add(key)
+    edges.push({from,to,traffic:amount(optional(edge,'traffic','0')),
+      closed:flag(optional(edge,'closed',false)),squared:squaredDistance(nodes.get(from),nodes.get(to))})
+  }
+  edges.sort((a,b)=>byId(a.from,b.from)||byId(a.to,b.to))
+  const facilities=[],facilityIds=new Set()
+  for(const f of list(input.facilities,32,'invalid_facilities')) {
+    fields(f,['id','node','kind','price'],['queue','open'],'invalid_facility')
+    const key=id(f.id),node=id(f.node)
+    q.requireInput(nodes.has(node),'invalid_facility_node')
+    q.requireInput(!facilityIds.has(key),'duplicate_facility')
+    facilityIds.add(key)
+    facilities.push({id:key,node,kind:kind(f.kind),price:amount(f.price),
+      queue:amount(optional(f,'queue','0')),open:flag(optional(f,'open',true))})
+  }
+  facilities.sort((a,b)=>byId(a.id,b.id))
+  return {nodes,edges,facilities}
+}
+function readNpc(input) {
+  fields(input,['start','needs','budget'],['intent','weights'],'invalid_npc')
+  fields(input.needs,needs,[],'invalid_needs')
+  const urgency=Object.fromEntries(needs.map(k=>{
+    const n=amount(input.needs[k])
+    q.requireInput(q.compare(n,q.parse('100'))<=0,'need_out_of_range')
+    return [k,n]
+  }))
+  let weights={distance:one(),wait:one(),price:zero()}
+  if(Object.hasOwn(input,'weights')) {
+    fields(input.weights,['distance','wait','price'],[],'invalid_weights')
+    weights=Object.fromEntries(Object.entries(input.weights).map(([k,v])=>[k,amount(v)]))
+  }
+  return {start:id(input.start),needs:urgency,budget:amount(input.budget),
+    intent:input.intent==null?null:kind(input.intent),weights}
+}
+function reach(start,edges,reverse=false) {
+  const reached=new Set([start]),queue=[start]
+  for(let i=0;i<queue.length;i++) for(const e of edges) {
+    const from=reverse?e.to:e.from,to=reverse?e.from:e.to
+    if(from===queue[i]&&!reached.has(to)) {reached.add(to);queue.push(to)}
+  }
+  return reached
+}
+function plusEdge(label,e,npc) {
+  const squared=q.mul(e.squared,square(npc.weights.distance))
+  return {path:[...label.path,e.to],
+    radicals:squared.n?[...label.radicals,squared]:label.radicals,
+    penalty:q.add(label.penalty,q.mul(e.traffic,npc.weights.wait))}
+}
+function idle(reason) {
+  return {action:'idle',reason,target:null,intention:null,nextNode:null,path:[],cost:null}
+}
+class Unresolved extends Error {}
+
+/**
+ * Deterministic target selection and directed shortest paths. Inputs already
+ * validated by readWorld/readNpc. Returns null if exact ordering is undecided.
+ */
+function decideNpc(world,npc,maxBits,steps=[]) {
+  q.requireInput(world.nodes.has(npc.start),'unknown_start')
+  const openEdges=world.edges.filter(e=>!e.closed)
+  const reachable=reach(npc.start,openEdges)
+  const eligibility=world.facilities.map(f=>{
+    let reason=null
+    if(!f.open) reason='closed'
+    else if(!reachable.has(f.node)) reason='unreachable'
+    else if(q.compare(f.price,npc.budget)>0) reason='unaffordable'
+    else if(npc.intent!==null&&f.kind!==npc.intent) reason='different_intention'
+    else if(npc.intent===null&&!npc.needs[f.kind].n) reason='no_need'
+    return {id:f.id,kind:f.kind,priority:q.format(npc.needs[f.kind]),reason}
+  })
+  steps.push({phase:'eligibility',start:npc.start,reachable:[...reachable].sort(byId),facilities:eligibility})
+  const eligible=world.facilities.filter((_,i)=>eligibility[i].reason===null)
+  if(!eligible.length) return idle('no_eligible_destination')
+  const highest=eligible.reduce((best,f)=>q.compare(npc.needs[f.kind],best)>0?npc.needs[f.kind]:best,zero())
+  const targets=eligible.filter(f=>npc.intent!==null||q.compare(npc.needs[f.kind],highest)===0)
+  steps.push({phase:'priority',intention:npc.intent,highestNeed:q.format(highest),targets:targets.map(f=>f.id)})
+  // Ignore dead ends that cannot lead to any equally urgent destination.
+  const relevant=new Set()
+  for(const t of targets) for(const node of reach(t.node,openEdges,true)) relevant.add(node)
+  const edges=openEdges.filter(e=>relevant.has(e.from)&&relevant.has(e.to))
+  const labels=new Map([[npc.start,{path:[npc.start],radicals:[],penalty:zero()}]])
+  const settled=new Set()
+  const pending=new Set(targets.map(f=>f.node))
+  function order(a,b,phase,first,second) {
+    const result=compareCosts(a,b,maxBits)
+    steps.push({phase,first,second,...result})
+    if(result.result===null) throw new Unresolved()
+    return result.result
+  }
+  try {
+    while(pending.size) {
+      let node=null,label=null
+      for(const key of [...labels.keys()].sort(byId)) {
+        if(settled.has(key)) continue
+        const current=labels.get(key)
+        if(node===null||order(current,label,'frontier',key,node)<0) {node=key;label=current}
+      }
+      if(node===null) throw new Error('reachable_target_without_label')
+      settled.add(node)
+      pending.delete(node)
+      steps.push({phase:'settled',node,path:label.path})
+      if(!pending.size) break
+      for(const e of edges) {
+        if(e.from!==node||settled.has(e.to)) continue
+        const next=plusEdge(label,e,npc),old=labels.get(e.to)
+        if(!old||order(next,old,'relaxation',next.path,old.path)<0) labels.set(e.to,next)
+      }
+    }
+    let chosen=null,chosenCost=null
+    for(const f of targets) {
+      const route=labels.get(f.node)
+      const cost={...route,penalty:q.add(route.penalty,
+        q.add(q.mul(npc.weights.wait,f.queue),q.mul(npc.weights.price,f.price)))}
+      if(chosen===null||order(cost,chosenCost,'destination',f.id,chosen.id)<0) {
+        chosen=f;chosenCost=cost
+      }
+    }
+    const path=chosenCost.path
+    const result={action:path.length===1?'arrived':'go',reason:'minimum_cost_at_priority',
+      target:chosen.id,intention:chosen.kind,nextNode:path[1]??null,path,
+      cost:{radicands:chosenCost.radicals.map(q.format),penalty:q.format(chosenCost.penalty)},
+      price:q.format(chosen.price),remainingBudget:q.format(q.sub(npc.budget,chosen.price))}
+    steps.push({phase:'decision',target:chosen.id,path,settledNodes:settled.size})
+    return result
+  } catch(error) {
+    if(error instanceof Unresolved) return null
+    throw error
+  }
+}
+
+return {readWorld,readNpc,decideNpc};
+})();
+const __module2=(()=>{
+const q=__module3;
+const geo=__module4;
+const {simplify}=__module6;
+const {readRadicands,readPrecision,compareRadicalSums}=__module7;
+const {validate, report}=__module8;
+const {readWorld,readNpc,decideNpc}=__module9;
+const rules = new Map()
+for (const [op, formula] of Object.entries({
+  add: 'a+b', sub: 'a-b', mul: 'a*b', div: 'a/b', compare: 'sign(a-b)'
+})) {
+  rules.set(op, [formula, [q.parse,q.parse], (a,b,steps) => {
+    steps.push({reduced: [q.format(a),q.format(b)]})
+    const value = q[op](a,b)
+    return op === 'compare' ? value : q.format(value)
+  }])
+}
+
+rules.set('simplify', ['collect_like_terms', [simplify], (terms,steps) => {
+  steps.push({normalForm: terms})
+  return terms
+}])
+rules.set('equivalent', ['equal_coefficients', [simplify,simplify], (a,b,steps) => {
+  steps.push({normalForms: [a,b]})
+  return JSON.stringify(a) === JSON.stringify(b)
+}])
+
+rules.set('compareRadicalSums', ['radical_square_classes_and_dyadic_bounds',
+  [readRadicands,readRadicands,readPrecision], compareRadicalSums])
+
+rules.set('decideNpc', ['npc_priority_and_exact_cost_routes',
+  [readWorld,readNpc,readPrecision], decideNpc])
+
+const p = geo.point
+rules.set('distance', ['segment_length', [p,p], geo.distance])
+rules.set('line', ['line_through_points', [p,p], geo.line])
+rules.set('triangleArea', ['abs(det)/2', [p,p,p], geo.triangle])
+rules.set('angle', ['dot_and_collinearity', [p,p,p], geo.angle])
+rules.set('circleArea', ['pi*r^2', [p,q.parse], geo.circle])
+rules.set('pythagoras', ['a^2+b^2=c^2', [q.parse,q.parse,q.parse], geo.pythagoras])
+
+/** Public entry point for decoded JSON. */
+function verify(request) {
+  const steps = []
+  let rule = null
+  try {
+    validate(request)
+    const {op,args} = request
+    if (op === 'hypothesis') {
+      q.requireInput(args.length === 1 && typeof args[0] === 'string' && args[0].trim(), 'invalid_statement')
+      return report(request, 'hypothesis', null, steps, null, 'unproven')
+    }
+    const definition = rules.get(op)
+    if (!definition) return report(request, 'unsupported', null, steps, null, 'unknown_rule')
+    const [name, readers, calculate] = definition
+    q.requireInput(args.length === readers.length, 'wrong_arity')
+    const values = readers.map((read,i) => read(args[i]))
+    rule = name
+    const result = calculate(...values, steps)
+    if (['compareRadicalSums','decideNpc'].includes(op) && result === null) {
+      return report(request, 'inconclusive', rule, steps, null, 'precision_budget_exhausted')
+    }
+    return report(request, 'verified', rule, steps, result, 'ok')
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error
+    return report(request, 'invalid', rule, steps, null, error.message)
+  }
+}
+
+return {verify};
+})();
+const __module1=(()=>{
+const {verify}=__module2;
+const q=__module3;
+const HZ=10
+const SPEED=72
+const MAX_VISITORS=128
+const HEADWAY=2, RETRY=5, DECISION_LIMIT=12
+const pos=(id,x,y)=>({id,x,y,point:[String(x),String(y)]})
+const road=(id,a,b,label)=>({id,a,b,label,closed:false})
+const shop=(id,node,kind,label,price,capacity,seconds)=>({
+  id,node,kind,label,price:String(price),capacity,serviceTicks:seconds*HZ,
+  open:true,queue:[],serving:[],served:0,revenue:'0',maxQueue:0
+})
+function parkLayout(){
+  return {
+    nodes:[
+      pos('entry',480,542),pos('south',480,420),pos('cross',480,300),
+      pos('west',265,300),pos('east',695,300),pos('nw',265,128),
+      pos('ne',695,128),pos('top',480,128),pos('lw',265,420),pos('le',695,420),
+      pos('bistro',118,128),pos('snack',842,128),pos('water',118,420),pos('ride',842,420)
+    ],
+    roads:[
+      road('entry-south','entry','south','Entrada'),
+      road('south-cross','south','cross','Alameda central'),
+      road('west-cross','cross','west','Travessia oeste'),
+      road('east-cross','cross','east','Travessia leste'),
+      road('cross-top','cross','top','Alameda norte'),
+      road('south-lw','south','lw','Sul oeste'),
+      road('south-le','south','le','Sul leste'),
+      road('lw-west','lw','west','Caminho oeste'),
+      road('le-east','le','east','Caminho leste'),
+      road('west-nw','west','nw','Norte oeste'),
+      road('east-ne','east','ne','Norte leste'),
+      road('nw-top','nw','top','Jardim norte oeste'),
+      road('top-ne','top','ne','Jardim norte leste'),
+      road('nw-bistro','nw','bistro','Acesso bistrô'),
+      road('ne-snack','ne','snack','Acesso lanchonete'),
+      road('lw-water','lw','water','Acesso bebidas'),
+      road('le-ride','le','ride','Acesso atração')
+    ],
+    facilities:[
+      shop('bistro','bistro','food','Bistrô Verde',5,2,4),
+      shop('snack','snack','food','Lanche da Praça',2,2,3),
+      shop('water','water','drink','Fonte Azul',2,1,3),
+      shop('ride','ride','fun','Carrossel',7,2,5)
+    ]
+  }
+}
+const laneKey=(from,to)=>from+'>'+to
+const types=['food','drink','fun','food']
+function makeVisitor(index,releaseTick){
+  const kind=types[index%types.length]
+  return {id:'NPC-'+String(index+1).padStart(3,'0'),kind,preferredBudget:index%4===3?'3':'10',
+    budget:index%4===3?'3':'10',needs:{food:'0',drink:'0',fun:'0',[kind]:'90'},
+    status:'pending',node:'entry',releaseTick,readyAt:releaseTick,plan:null,
+    previous:null,move:null,facility:null,visited:[],decisions:0,reroutes:0,waitSince:null}
+}
+function requireInt(n,min,max,name){
+  if(!Number.isInteger(n)||n<min||n>max) throw new RangeError(name)
+}
+function minIndex(values){
+  let index=0
+  for(let i=1;i<values.length;i++)if(values[i]<values[index])index=i
+  return index
+}
+/** Predicted ticks before another visitor could start service. */
+function predictedWait(f,tick){
+  const remaining=f.serving.map(s=>Math.max(0,s.endTick-tick))
+  while(remaining.length<f.capacity)remaining.push(0)
+  // Capacity may be reduced while service is underway; do not preempt.
+  remaining.sort((a,b)=>a-b)
+  const slots=remaining.slice(Math.max(0,remaining.length-f.capacity))
+  for(let i=0;i<f.queue.length;i++)slots[minIndex(slots)]+=f.serviceTicks
+  return Math.min(...slots)
+}
+
+class ParkSimulation {
+  constructor({count=48,maxBits=128}={}){
+    requireInt(count,1,MAX_VISITORS,'visitor_count')
+    requireInt(maxBits,1,4096,'precision')
+    const layout=parkLayout()
+    this.nodes=new Map(layout.nodes.map(n=>[n.id,n]))
+    this.roads=layout.roads
+    this.facilities=new Map(layout.facilities.map(f=>[f.id,f]))
+    this.visitors=[]
+    this.tick=0;this.maxBits=maxBits;this.revision=0
+    this.laneReady=new Map()
+    this.events=[]
+    this.stats={decisions:0,verified:0,inconclusive:0,reroutes:0,destinationChanges:0,
+      served:0,maxQueue:0,comparisons:0,momentCertificates:0,spent:'0'}
+    this.addVisitors(count)
+  }
+  log(type,text,npc=null,details={}){
+    this.events.push({tick:this.tick,type,text,npc,...details})
+    if(this.events.length>200)this.events.shift()
+  }
+  addVisitors(count){
+    requireInt(count,1,MAX_VISITORS,'visitor_count')
+    const available=MAX_VISITORS-this.visitors.length
+    const n=Math.min(count,available)
+    const last=this.visitors.at(-1)?.releaseTick??0
+    const start=Math.max(this.tick+1,last+2)
+    for(let i=0;i<n;i++)this.visitors.push(makeVisitor(this.visitors.length,start+i*2))
+    if(n)this.log('spawn',n+' novos visitantes')
+    return n
+  }
+  setRoad(id,closed){
+    const r=this.roads.find(r=>r.id===id)
+    if(!r||typeof closed!=='boolean')throw new RangeError('road_state')
+    if(r.closed===closed)return
+    r.closed=closed;this.revision++
+    this.log('road',r.label+(closed?' interditada':' liberada'),null,{road:id,closed})
+  }
+  setFacility(id,open){
+    const f=this.facilities.get(id)
+    if(!f||typeof open!=='boolean')throw new RangeError('facility_state')
+    if(f.open===open)return
+    f.open=open;this.revision++
+    if(!open){
+      for(const n of f.queue){
+        n.status='node';n.facility=null;n.waitSince=null;n.readyAt=this.tick+1;n.plan=null
+      }
+      f.queue.length=0
+    }
+    this.log('facility',f.label+(open?' abriu':' fechou'),null,{facility:id,open})
+  }
+  setCapacity(id,capacity){
+    const f=this.facilities.get(id)
+    if(!f)throw new RangeError('facility_state')
+    requireInt(capacity,1,4,'capacity')
+    if(f.capacity===capacity)return
+    f.capacity=capacity;this.revision++
+    this.log('facility',f.label+' · '+capacity+' vagas',null,{facility:id,capacity})
+  }
+  edge(from,to){return this.roads.find(r=>(r.a===from&&r.b===to)||(r.b===from&&r.a===to))}
+  world(){
+    const load=new Map()
+    for(const n of this.visitors)if(n.status==='walking'){
+      const key=laneKey(n.move.from,n.move.to)
+      load.set(key,(load.get(key)??0)+1)
+    }
+    const edges=this.roads.flatMap(r=>[[r.a,r.b],[r.b,r.a]].map(([from,to])=>({
+      from,to,closed:r.closed,traffic:String((load.get(laneKey(from,to))??0)*9)
+    })))
+    const facilities=[...this.facilities.values()].map(f=>({
+      id:f.id,node:f.node,kind:f.kind,price:f.price,open:f.open,
+      // Convert waiting ticks to distance cost using the nominal walking speed.
+      queue:q.format({n:BigInt(predictedWait(f,this.tick)*SPEED),d:BigInt(HZ)})
+    }))
+    return {nodes:[...this.nodes.values()].map(n=>({id:n.id,point:n.point})),edges,facilities}
+  }
+  completeServices(){
+    for(const f of this.facilities.values()){
+      const active=[]
+      for(const service of f.serving){
+        if(service.endTick>this.tick){active.push(service);continue}
+        const n=service.npc
+        n.budget=q.format(q.sub(q.parse(n.budget),q.parse(service.price)))
+        n.needs[f.kind]='0';n.status='done';n.waitSince=null
+        n.visited.push(f.id);f.served++;this.stats.served++
+        f.revenue=q.format(q.add(q.parse(f.revenue),q.parse(service.price)))
+        this.stats.spent=q.format(q.add(q.parse(this.stats.spent),q.parse(service.price)))
+        this.log('served',n.id+' atendido em '+f.label,n.id,{facility:f.id})
+      }
+      f.serving=active
+    }
+  }
+  beginServices(){
+    for(const f of this.facilities.values()){
+      while(f.open&&f.serving.length<f.capacity&&f.queue.length){
+        const n=f.queue.shift()
+        n.status='service';n.waitSince=null
+        f.serving.push({npc:n,startTick:this.tick,endTick:this.tick+f.serviceTicks,price:f.price})
+        this.log('service',n.id+' iniciou atendimento',n.id,{facility:f.id})
+      }
+    }
+  }
+  arrive(n){
+    n.node=n.move.to;n.move=null;n.status='node';n.readyAt=this.tick
+    // Reevaluate even when a previously planned path remains traversable.
+    n.plan=null
+  }
+  depart(n){
+    const next=n.plan?.nextNode
+    if(!next)return false
+    const edge=this.edge(n.node,next)
+    if(!edge||edge.closed){n.plan=null;n.readyAt=this.tick+1;return false}
+    const key=laneKey(n.node,next)
+    if((this.laneReady.get(key)??0)>this.tick)return false
+    const a=this.nodes.get(n.node),b=this.nodes.get(next)
+    const duration=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)*HZ/SPEED))
+    this.laneReady.set(key,this.tick+HEADWAY)
+    n.move={from:n.node,to:next,startTick:this.tick,endTick:this.tick+duration,road:edge.id}
+    n.status='walking';return true
+  }
+  decide(n,world){
+    const response=verify({version:1,op:'decideNpc',args:[world,{
+      start:n.node,needs:n.needs,budget:n.budget,intent:n.kind
+    },this.maxBits]})
+    n.decisions++;this.stats.decisions++
+    for(const s of response.steps)if(s.strategy){
+      this.stats.comparisons++
+      if(s.strategy==='radical_moments')this.stats.momentCertificates++
+    }
+    n.readyAt=this.tick+RETRY
+    if(response.status==='inconclusive'){
+      this.stats.inconclusive++;n.plan=null
+      this.log('wait',n.id+' aguarda precisão suficiente',n.id);return
+    }
+    if(response.status!=='verified')throw new Error('park_decision:'+response.diagnostic)
+    this.stats.verified++
+    const r=response.result
+    if(r.action==='idle'){n.plan=null;return}
+    if(n.previous){
+      const index=n.previous.path.indexOf(n.node)
+      const expected=index>=0?n.previous.path[index+1]:null
+      const newTarget=n.previous.target!==r.target
+      const newEdge=expected!=null&&expected!==r.nextNode
+      if(newTarget||newEdge){
+        n.reroutes++;this.stats.reroutes++
+        if(newTarget)this.stats.destinationChanges++
+        this.log('reroute',n.id+' recalculou o caminho',n.id,{
+          at:n.node,oldTarget:n.previous.target,target:r.target,oldNext:expected??null,next:r.nextNode})
+      }
+    }
+    n.previous={target:r.target,path:r.path.slice()}
+    if(r.action==='arrived'){
+      const f=this.facilities.get(r.target)
+      if(!f.open){n.plan=null;return}
+      n.status='queued';n.facility=f.id;n.waitSince=this.tick;n.plan=null
+      f.queue.push(n)
+      f.maxQueue=Math.max(f.maxQueue,f.queue.length)
+      this.stats.maxQueue=Math.max(this.stats.maxQueue,f.queue.length)
+      this.log('queue',n.id+' entrou na fila · '+f.label,n.id,{facility:f.id,position:f.queue.length})
+      return
+    }
+    n.plan={nextNode:r.nextNode,revision:this.revision,target:r.target,path:r.path}
+    this.depart(n)
+  }
+  step(){
+    this.tick++
+    this.completeServices()
+    for(const n of this.visitors){
+      if(n.status==='pending'&&n.releaseTick<=this.tick){n.status='node';n.readyAt=this.tick}
+      if(n.status==='walking'&&n.move.endTick<=this.tick)this.arrive(n)
+    }
+    this.beginServices()
+    const world=this.world()
+    let used=0
+    const waiting=this.visitors.filter(n=>n.status==='node').sort((a,b)=>a.readyAt-b.readyAt||a.id.localeCompare(b.id))
+    for(const n of waiting){
+      if(n.plan&&(n.plan.revision!==this.revision||n.readyAt<=this.tick)){
+        n.plan=null;n.readyAt=this.tick
+      }
+      if(n.plan){this.depart(n);continue}
+      if(n.readyAt>this.tick||used>=DECISION_LIMIT)continue
+      used++;this.decide(n,world)
+    }
+    this.beginServices()
+  }
+  counts(){
+    const result={pending:0,node:0,walking:0,queued:0,service:0,done:0}
+    for(const n of this.visitors)result[n.status]++
+    return result
+  }
+  snapshot(){
+    return {tick:this.tick,counts:this.counts(),stats:{...this.stats},
+      facilities:[...this.facilities.values()].map(f=>({id:f.id,open:f.open,capacity:f.capacity,
+        queue:f.queue.map(n=>n.id),serving:f.serving.map(s=>s.npc.id),served:f.served,
+        revenue:f.revenue,maxQueue:f.maxQueue,waitTicks:predictedWait(f,this.tick)}))}
+  }
+  run(ticks){requireInt(ticks,0,100000,'tick_count');for(let i=0;i<ticks;i++)this.step();return this.snapshot()}
+}
+
+return {HZ,SPEED,MAX_VISITORS,parkLayout,predictedWait,ParkSimulation};
+})();
+const __module12=(()=>{
+const WIDTH=960
+const HEIGHT=600
+const COLORS={food:'#e78a28',drink:'#247fc4',fun:'#8b5cc7'}
+const ART={
+  bistro:{x:118,y:66,queueY:183,color:'#447c4b',label:'BISTRÔ VERDE'},
+  snack:{x:842,y:66,queueY:183,color:'#d08c42',label:'LANCHE DA PRAÇA'},
+  water:{x:118,y:358,queueY:472,color:'#427fa4',label:'FONTE AZUL'},
+  ride:{x:842,y:355,queueY:472,color:'#8256a0',label:'CARROSSEL'}
+}
+const mix=(a,b,t)=>a+(b-a)*t
+const clamp=x=>Math.max(0,Math.min(1,x))
+function rounding(c,x,y,w,h,r=8){
+  c.beginPath();c.roundRect(x,y,w,h,r)
+}
+function fillRound(c,x,y,w,h,r,color){rounding(c,x,y,w,h,r);c.fillStyle=color;c.fill()}
+function line(c,a,b,color,width,dash=[]){
+  c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.strokeStyle=color;c.lineWidth=width
+  c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function text(c,label,x,y,size,color='#263d2c',weight='600',align='center'){
+  c.font=weight+' '+size+'px system-ui, sans-serif'
+  c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(label,x,y)
+}
+function circle(c,x,y,r,color){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()}
+function tree(c,x,y,r=13){
+  circle(c,x+3,y+5,r,'#55754c38');circle(c,x,y,r,'#58854b')
+  circle(c,x-5,y-5,r*.7,'#78a65b');circle(c,x+4,y-5,r*.58,'#93b96d')
+  circle(c,x-6,y-1,r*.35,'#a8c17d')
+}
+function bench(c,x,y){
+  fillRound(c,x-10,y-5,20,10,3,'#75905f')
+  fillRound(c,x-9,y-6,18,3,1,'#bd9c67')
+  fillRound(c,x-9,y-1,18,4,1,'#a18150')
+}
+function pond(c,x,y){
+  c.fillStyle='#b4c994';c.beginPath();c.ellipse(x,y,74,43,-.07,0,Math.PI*2);c.fill()
+  c.fillStyle='#78b7b8';c.beginPath();c.ellipse(x,y,64,35,-.07,0,Math.PI*2);c.fill()
+  c.fillStyle='#9ed0ca';c.beginPath();c.ellipse(x-8,y-7,45,17,-.1,0,Math.PI*2);c.fill()
+  for(let i=0;i<4;i++)line(c,{x:x-28+i*16,y:y+9+i%2*6},{x:x-18+i*16,y:y+9+i%2*6},'#c5e2d8',2)
+  circle(c,x-37,y+8,5,'#648e67');circle(c,x+30,y-10,4,'#648e67')
+}
+function scenery(c){
+  c.fillStyle='#cddbb0';c.fillRect(0,0,WIDTH,HEIGHT)
+  fillRound(c,17,17,926,566,24,'#b8cf99')
+  fillRound(c,23,23,914,554,20,'#c7d9a8')
+  for(let y=42;y<580;y+=27)for(let x=42;x<930;x+=29){
+    const n=(x*31+y*17)%19
+    if(n>12){c.fillStyle='#abc28b55';c.fillRect(x+n%6,y,2,3)}
+  }
+  pond(c,480,218)
+  // Decorative garden beds in areas outside roads and queues.
+  for(const [x,y] of [[365,67],[595,67],[365,355],[595,355],[360,507],[600,507]]){
+    fillRound(c,x-43,y-21,86,42,17,'#b1c894')
+    for(let i=0;i<8;i++){
+      const px=x-28+(i%4)*19,py=y-9+Math.floor(i/4)*17
+      circle(c,px,py,7,'#8fa66d')
+      circle(c,px,py,3.1,['#e0b75c','#e8d8af','#d88b72'][i%3])
+    }
+  }
+  for(const [x,y,r] of [[33,54,12],[192,52,15],[220,183,12],[26,274,15],[193,274,14],
+      [221,355,12],[35,551,14],[205,551,13],[305,66,14],[422,67,11],[538,67,11],[650,66,13],
+      [740,52,14],[928,54,12],[730,183,12],[928,274,14],[766,274,14],[735,355,12],
+      [925,551,15],[755,551,13],[420,492,11],[540,492,11],[300,550,13],[660,550,13],
+      [310,214,12],[650,214,12],[320,355,12],[640,355,12]])tree(c,x,y,r)
+  for(const [x,y] of [[360,161],[600,161],[360,326],[600,326],[301,455],[659,455]])bench(c,x,y)
+}
+function roads(c,sim){
+  c.lineCap='round';c.lineJoin='round'
+  for(const r of sim.roads){
+    const a=sim.nodes.get(r.a),b=sim.nodes.get(r.b)
+    line(c,a,b,'#879a74',36);line(c,a,b,'#e3cfac',32);line(c,a,b,'#f0e0c3',27)
+  }
+  for(const n of sim.nodes.values())circle(c,n.x,n.y,13,'#f0e0c3')
+  for(const r of sim.roads)if(r.closed){
+    const a=sim.nodes.get(r.a),b=sim.nodes.get(r.b)
+    line(c,a,b,'#bc6d5d65',25,[9,9])
+    const x=(a.x+b.x)/2,y=(a.y+b.y)/2
+    c.save();c.translate(x,y);c.rotate(Math.atan2(b.y-a.y,b.x-a.x)+Math.PI/2)
+    fillRound(c,-19,-8,38,16,3,'#f3edf0')
+    for(let k=-15;k<=15;k+=10)line(c,{x:k-3,y:-6},{x:k+3,y:6},'#b8483c',5)
+    c.restore()
+  }
+  const cross=sim.nodes.get('cross')
+  circle(c,cross.x,cross.y,8,'#b0c195')
+  circle(c,cross.x,cross.y,4,'#5d8b58')
+  text(c,'PRAÇA CENTRAL',cross.x,cross.y-24,9,'#5d7255','800')
+  fillRound(c,426,563,108,18,5,'#4c704b')
+  text(c,'ENTRADA',480,572,10,'#fff','800')
+}
+function building(c,f){
+  const a=ART[f.id],x=a.x,y=a.y
+  const w=124,h=54
+  fillRound(c,x-w/2+4,y-h/2+7,w,h,9,'#677c5033')
+  fillRound(c,x-w/2,y-h/2,w,h,8,f.id==='ride'?'#e1d4e9':'#f1dfbd')
+  if(f.id==='ride'){
+    circle(c,x,y,27,'#694d86')
+    for(let i=0;i<8;i++){
+      c.beginPath();c.moveTo(x,y);c.arc(x,y,25,i*Math.PI/4,(i+1)*Math.PI/4);c.closePath()
+      c.fillStyle=i%2?'#ead9ae':'#a879c3';c.fill()
+    }
+    circle(c,x,y,6,'#f3e8c8')
+  }else{
+    fillRound(c,x-w/2+5,y-h/2-3,w-10,h-8,7,a.color)
+    for(let i=0;i<5;i++) fillRound(c,x-w/2+9+i*21,y-h/2+1,12,h-19,3,'#ffffff13')
+    fillRound(c,x-14,y+13,28,15,4,'#66806a')
+    fillRound(c,x-w/2+12,y+13,17,8,3,'#a8cdd0')
+    fillRound(c,x+w/2-29,y+13,17,8,3,'#a8cdd0')
+  }
+  fillRound(c,x-w/2+2,y-h/2-16,w-4,16,5,f.open?'#fff9e7':'#d4b7a8')
+  text(c,a.label,x,y-h/2-7,10,'#35482e','800')
+  if(!f.open){
+    fillRound(c,x-28,y+20,56,17,4,'#a94e3f')
+    text(c,'FECHADO',x,y+28,9,'#fff','800')
+  }
+  const qx=x-58,qy=a.queueY-13
+  fillRound(c,qx,qy,116,78,9,'#e4e9c8')
+  c.strokeStyle='#9da984';c.lineWidth=1.2;c.setLineDash([4,4]);rounding(c,qx,qy,116,78,9);c.stroke();c.setLineDash([])
+  text(c,'FILA  '+f.queue.length,x,qy-7,10,'#536c46','800')
+  for(let k=0;k<4;k++)line(c,{x:qx+9,y:qy+15+k*17},{x:qx+107,y:qy+15+k*17},'#bdc39e',1)
+  fillRound(c,x-30,y+35,60,16,5,'#f5f3dd')
+  text(c,f.serving.length+'/'+f.capacity+' serviço',x,y+43,10,'#42664b','700')
+}
+function queuePosition(f,index){
+  const a=ART[f.id],row=Math.floor(index/7),column=index%7
+  // Fit up to all 128 visitors within a visibly bounded queue field.
+  const visualRow=Math.min(row,17),x=a.x-47+(row%2?6-column:column)*15
+  return {x,y:a.queueY+5+visualRow*Math.min(17,62/Math.max(1,Math.ceil(f.queue.length/7)-1))}
+}
+function servicePosition(f,index){
+  const a=ART[f.id];return {x:a.x+(index-(f.serving.length-1)/2)*14,y:a.y+13}
+}
+function visitorPosition(n,sim,alpha){
+  if(n.status==='pending'||n.status==='done')return null
+  if(n.status==='walking'){
+    const a=sim.nodes.get(n.move.from),b=sim.nodes.get(n.move.to)
+    const t=clamp((sim.tick+alpha-n.move.startTick)/(n.move.endTick-n.move.startTick))
+    const len=Math.hypot(b.x-a.x,b.y-a.y)||1
+    return {x:mix(a.x,b.x,t)-(b.y-a.y)/len*5,y:mix(a.y,b.y,t)+(b.x-a.x)/len*5}
+  }
+  if(n.status==='queued'){
+    const f=sim.facilities.get(n.facility)
+    return queuePosition(f,Math.max(0,f.queue.indexOf(n)))
+  }
+  if(n.status==='service'){
+    const f=sim.facilities.get(n.facility)
+    return servicePosition(f,Math.max(0,f.serving.findIndex(s=>s.npc===n)))
+  }
+  const p=sim.nodes.get(n.node),i=Number(n.id.split('-')[1])
+  return {x:p.x+((i%5)-2)*6,y:p.y+(Math.floor(i/5)%5-2)*6}
+}
+function person(c,n,p,selected,tick){
+  const color=COLORS[n.kind]
+  const walk=n.status==='walking'?Math.sin(tick*1.2+Number(n.id.slice(4)))*2:0
+  circle(c,p.x+1,p.y+4,5.6,'#253c2f38')
+  if(selected){c.strokeStyle='#173e38';c.lineWidth=2.5;c.beginPath();c.arc(p.x,p.y,9.5,0,2*Math.PI);c.stroke();circle(c,p.x,p.y,8.5,'#fffcda')}
+  fillRound(c,p.x-3.5,p.y+1,2.5,4+Math.abs(walk),1.2,'#4b564b')
+  fillRound(c,p.x+1,p.y+1,2.5,4+Math.abs(-walk),1.2,'#4b564b')
+  fillRound(c,p.x-4,p.y-3,8,8,2.5,color)
+  circle(c,p.x,p.y-5,3.2,'#edc598')
+}
+class ParkRenderer{
+  constructor(canvas){
+    this.canvas=canvas;this.ctx=canvas.getContext('2d')
+    this.positions=new Map();this.smoothed=new Map()
+  }
+  draw(sim,alpha,selected){
+    const canvas=this.canvas,c=this.ctx
+    const width=Math.max(1,canvas.clientWidth||WIDTH)
+    const dpr=Math.min(2,globalThis.devicePixelRatio||1)
+    const w=Math.round(width*dpr),h=Math.round(width*HEIGHT/WIDTH*dpr)
+    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+    c.setTransform(w/WIDTH,0,0,h/HEIGHT,0,0)
+    scenery(c);roads(c,sim)
+    for(const f of sim.facilities.values())building(c,f)
+    const sel=sim.visitors.find(n=>n.id===selected)
+    if(sel?.previous&&sel.status!=='done'){
+      const path=sel.previous.path,offset=Math.max(0,path.indexOf(sel.node))
+      for(let i=offset;i<path.length-1;i++)line(c,sim.nodes.get(path[i]),sim.nodes.get(path[i+1]),'#277963',3,[7,5])
+    }
+    const active=[]
+    this.positions.clear()
+    for(const n of sim.visitors){
+      const p=visitorPosition(n,sim,alpha)
+      if(!p){this.smoothed.delete(n.id);continue}
+      const old=this.smoothed.get(n.id)
+      const v=old&&n.status!=='walking'?{x:mix(old.x,p.x,.22),y:mix(old.y,p.y,.22)}:p
+      this.smoothed.set(n.id,v);this.positions.set(n.id,v);active.push({n,p:v})
+    }
+    active.sort((a,b)=>a.p.y-b.p.y)
+    for(const {n,p} of active)person(c,n,p,n.id===selected,sim.tick+alpha)
+  }
+  hit(event){
+    const r=this.canvas.getBoundingClientRect(),x=(event.clientX-r.left)*WIDTH/r.width,y=(event.clientY-r.top)*HEIGHT/r.height
+    let id=null,best=16**2
+    for(const [key,p] of this.positions){
+      const d=(x-p.x)**2+(y-p.y)**2
+      if(d<best){best=d;id=key}
+    }
+    return id
+  }
+}
+
+return {WIDTH,HEIGHT,COLORS,ParkRenderer};
+})();
+const __module0=(()=>{
+const {ParkSimulation,HZ,MAX_VISITORS}=__module1;
+const {ParkRenderer}=__module12;
+const $=id=>document.getElementById(id)
+const canvas=$('park'),renderer=new ParkRenderer(canvas)
+let sim=new ParkSimulation({count:Number($('population').value)})
+let selected=null,running=true,speed=Number($('speed').value),accumulator=0,last=null
+let uiTime=0
+const tickMs=1000/HZ
+const kindName={food:'Fome',drink:'Sede',fun:'Diversão'}
+const stateName={pending:'Aguardando entrada',node:'No cruzamento',walking:'Caminhando',
+  queued:'Na fila',service:'Em atendimento',done:'Atendido'}
+const formatClock=t=>String(Math.floor(t/HZ/60)).padStart(2,'0')+':'+String(Math.floor(t/HZ)%60).padStart(2,'0')
+function el(tag,cls,content){
+  const node=document.createElement(tag)
+  if(cls)node.className=cls
+  if(content!=null)node.textContent=content
+  return node
+}
+function populate(){
+  $('road-select').replaceChildren(...sim.roads.map(r=>{let o=el('option','',r.label);o.value=r.id;return o}))
+  $('road-select').value='west-cross'
+  $('facility-select').replaceChildren(...[...sim.facilities.values()].map(f=>{let o=el('option','',f.label);o.value=f.id;return o}))
+  syncInterventions()
+}
+function syncInterventions(){
+  const r=sim.roads.find(r=>r.id===$('road-select').value)
+  $('road-toggle').textContent=r.closed?'Liberar':'Interditar'
+  const f=sim.facilities.get($('facility-select').value)
+  $('facility-toggle').textContent=f.open?'Fechar':'Abrir'
+  $('capacity').value=String(f.capacity)
+}
+function facilityRow(f){
+  const wrap=el('div','facility-item'),top=el('div','facility-top')
+  top.append(el('b','',f.label),el('span',f.open?'open':'closed',f.open?'Aberto':'Fechado'))
+  const detail=el('div','facility-details')
+  detail.append(el('span','',f.queue.length+' na fila'),el('span','',f.serving.length+'/'+f.capacity+' em serviço'))
+  const meter=el('div','queue-meter'),bar=el('div')
+  bar.style.width=Math.min(100,f.queue.length*10)+'%';meter.append(bar)
+  const footer=el('div','facility-details')
+  footer.append(el('span','',f.served+' atendidos'),el('span','','R$ '+f.revenue))
+  wrap.append(top,detail,meter,footer);return wrap
+}
+function updateInspector(){
+  const n=sim.visitors.find(n=>n.id===selected)
+  if(!n){$('inspector').textContent='Nenhum selecionado.';return}
+  const target=sim.facilities.get(n.previous?.target)
+  const values=[['ID',n.id],['Intenção',kindName[n.kind]],['Estado',stateName[n.status]],
+    ['Destino',target?.label??'—'],['Orçamento','R$ '+n.budget],
+    ['Decisões',n.decisions],['Rotas alteradas',n.reroutes]]
+  if(n.status==='queued'){const f=sim.facilities.get(n.facility);values.push(['Posição na fila',f.queue.indexOf(n)+1])}
+  $('inspector').replaceChildren(...values.map(([k,v])=>{let row=el('div','inspect-line');row.append(el('span','',k),el('b','',String(v)));return row}))
+}
+function update(){
+  const counts=sim.counts(),s=sim.stats
+  $('clock').textContent=formatClock(sim.tick)
+  $('active').textContent=String(counts.node+counts.walking+counts.queued+counts.service)
+  $('pending').textContent=counts.pending+' aguardando entrada'
+  $('waiting').textContent=String(counts.queued)
+  $('serving').textContent=counts.service+' em atendimento'
+  $('served').textContent=String(s.served)
+  $('revenue').textContent='R$ '+s.spent+' em vendas'
+  $('reroutes').textContent=String(s.reroutes)
+  $('switches').textContent=s.destinationChanges+' trocas de destino'
+  $('verified').textContent=String(s.verified)
+  $('uncertain').textContent=s.inconclusive+' inconclusivas · '+s.comparisons+' comparações'
+  $('roadTag').textContent=sim.roads.filter(r=>!r.closed).length+' vias abertas'
+  $('facilities').replaceChildren(...[...sim.facilities.values()].map(facilityRow))
+  $('spawn').disabled=sim.visitors.length>=MAX_VISITORS
+  updateInspector()
+  $('events').replaceChildren(...sim.events.slice(-12).reverse().map(e=>{
+    const row=el('div','event '+e.type);row.append(el('time','',formatClock(e.tick)),el('span','',e.text));return row
+  }))
+  const completed=sim.stats.served===sim.visitors.length
+  $('status-text').textContent=completed?'Visita concluída':running?'Simulação em andamento':'Simulação pausada'
+  $('status-dot').classList.toggle('paused',!running||completed)
+  $('play').textContent=running?'Pausar':'Continuar'
+}
+function reset(){
+  sim=new ParkSimulation({count:Number($('population').value)})
+  renderer.smoothed.clear();selected=null;accumulator=0;last=null;running=true
+  populate();update();renderer.draw(sim,0,selected)
+}
+$('play').addEventListener('click',()=>{running=!running;accumulator=0;update()})
+$('speed').addEventListener('change',e=>{speed=Number(e.target.value)})
+$('reset').addEventListener('click',reset)
+$('spawn').addEventListener('click',()=>{sim.addVisitors(12);update()})
+$('step').addEventListener('click',()=>{running=false;accumulator=0;sim.run(HZ);update();renderer.draw(sim,0,selected)})
+$('road-select').addEventListener('change',syncInterventions)
+$('road-toggle').addEventListener('click',()=>{
+  const r=sim.roads.find(r=>r.id===$('road-select').value);sim.setRoad(r.id,!r.closed);syncInterventions();update()
+})
+$('facility-select').addEventListener('change',syncInterventions)
+$('facility-toggle').addEventListener('click',()=>{
+  const f=sim.facilities.get($('facility-select').value);sim.setFacility(f.id,!f.open);syncInterventions();update()
+})
+$('capacity-apply').addEventListener('click',()=>{sim.setCapacity($('facility-select').value,Number($('capacity').value));update()})
+canvas.addEventListener('pointerdown',e=>{selected=renderer.hit(e);updateInspector()})
+function frame(now){
+  if(last===null)last=now
+  const elapsed=Math.min(250,Math.max(0,now-last));last=now
+  if(running&&sim.stats.served<sim.visitors.length){
+    accumulator+=elapsed*speed
+    let iterations=0
+    // A bounded catch-up budget keeps interaction responsive even after a suspended tab.
+    while(accumulator>=tickMs&&iterations<24){sim.step();accumulator-=tickMs;iterations++}
+    if(iterations===24)accumulator=Math.min(accumulator,tickMs)
+  }
+  renderer.draw(sim,running?Math.min(1,accumulator/tickMs):0,selected)
+  if(now-uiTime>=200){uiTime=now;update()}
+  requestAnimationFrame(frame)
+}
+populate();update();requestAnimationFrame(frame)
+
+return {};
+})();
+</script>
+</body>
+</html>

@@ -223,3 +223,7 @@ Próximo incremento: simulação visual 2D, taxa de atualização medida,
 cache de trajetórias, filas reais com capacidade e tempo de serviço,
 evitar replanejamento oscilatório e integrar eventos de mudança do
 mundo. Só então medir o impacto no jogo em navegador.
+
+O incremento seguinte foi implementado no
+[Parque Geo 2D](parque-2d.md), com ambiente visual independente,
+filas FIFO, movimento por segmentos e mudanças durante a simulação.

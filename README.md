@@ -53,6 +53,18 @@ discreta de visitantes em um parque original.
 Execute `node examples/npc-park.mjs 128 10 3` para simular 128 visitantes
 em três ondas ou `node examples/npc-report.mjs` para reproduzir o estudo.
 
+## Simulação visual interativa — Parque Geo
+
+Mapa Canvas 2D original com até 128 NPCs, decisões nos cruzamentos,
+filas FIFO, vagas de atendimento, orçamento e reação a mudanças nas vias
+e instalações. Sem bibliotecas externas e sem IA para decidir rotas.
+
+- [HTML autônomo](examples/park-live/standalone.html) — baixar e abrir no navegador.
+- [Arquitetura, instruções e resultados](docs/jogos/parque-2d.md).
+- [Dados reproduzíveis](docs/jogos/dados/parque-2d.json).
+
+O relatório é reproduzido com `node examples/park-live/report.mjs`.
+
 ## Licenciamento
 
 Código-fonte visível para estudo e avaliação pessoal não comercial. O uso comercial depende de autorização escrita. Consulte [LICENSE.md](LICENSE.md) para os termos completos.
