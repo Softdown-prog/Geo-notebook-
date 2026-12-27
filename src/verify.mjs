@@ -1,6 +1,7 @@
 import * as q from './rational.mjs'
 import * as geo from './geometry.mjs'
 import {simplify} from './algebra.mjs'
+import {readRadicands,readPrecision,compareRadicalSums} from './radicals.mjs'
 import {validate, report} from './contract.mjs'
 
 const rules = new Map()
@@ -22,6 +23,9 @@ rules.set('equivalent', ['equal_coefficients', [simplify,simplify], (a,b,steps) 
   steps.push({normalForms: [a,b]})
   return JSON.stringify(a) === JSON.stringify(b)
 }])
+
+rules.set('compareRadicalSums', ['radical_square_classes_and_dyadic_bounds',
+  [readRadicands,readRadicands,readPrecision], compareRadicalSums])
 
 const p = geo.point
 rules.set('distance', ['segment_length', [p,p], geo.distance])
@@ -49,6 +53,9 @@ export function verify(request) {
     const values = readers.map((read,i) => read(args[i]))
     rule = name
     const result = calculate(...values, steps)
+    if (op === 'compareRadicalSums' && result === null) {
+      return report(request, 'inconclusive', rule, steps, null, 'precision_budget_exhausted')
+    }
     return report(request, 'verified', rule, steps, result, 'ok')
   } catch (error) {
     if (!(error instanceof RangeError)) throw error

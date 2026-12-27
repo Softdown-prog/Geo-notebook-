@@ -1,7 +1,7 @@
 import {requireInput} from './rational.mjs'
 
 /** @typedef {{version: 1, op: string, args: unknown[]}} Request */
-/** @typedef {'verified'|'hypothesis'|'invalid'|'unsupported'} Status */
+/** @typedef {'verified'|'hypothesis'|'invalid'|'unsupported'|'inconclusive'} Status */
 
 export function validate(request) {
   requireInput(request && typeof request === 'object' && !Array.isArray(request)

@@ -28,6 +28,16 @@ O primeiro incremento reúne aritmética, expressões afins, geometria elementar
 
 Núcleo experimental v1. Execute `node --test` na raiz com Node 24, sem instalação de pacotes. Consulte [arquitetura, operações e próximos passos](docs/nucleo.md).
 
+## Laboratório de pesquisa matemática
+
+- [Catálogo de problemas acadêmicos em aberto e desafios de jogos](docs/pesquisa/catalogo.md)
+- [Problema 33 — comparação exata e separação de somas de raízes](docs/pesquisa/problema-33.md)
+
+O primeiro experimento de pesquisa inclui certificados de sinal, orçamento
+de precisão e busca exaustiva de separação mínima em domínios finitos.
+Execute `node experiments/problem33.mjs 20 3 128` para reproduzir a busca.
+O problema matemático geral permanece em aberto.
+
 ## Licenciamento
 
 Código-fonte visível para estudo e avaliação pessoal não comercial. O uso comercial depende de autorização escrita. Consulte [LICENSE.md](LICENSE.md) para os termos completos.

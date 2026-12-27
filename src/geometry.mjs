@@ -1,4 +1,5 @@
 import {parse, add, sub, mul, compare, format, requireInput} from './rational.mjs'
+import {integerRoot} from './roots.mjs'
 
 const square = x => mul(x, x)
 const vector = (a, b) => [sub(b[0], a[0]), sub(b[1], a[1])]
@@ -8,16 +9,6 @@ const absolute = x => x.n < 0n ? sub(parse('0'), x) : x
 export function point(pair) {
   requireInput(Array.isArray(pair) && pair.length === 2, 'invalid_point')
   return [parse(pair[0]), parse(pair[1])]
-}
-
-function integerRoot(n) {
-  let low = 0n, high = n + 1n
-  while (high - low > 1n) {
-    const mid = (low + high) / 2n
-    if (mid * mid <= n) low = mid
-    else high = mid
-  }
-  return low
 }
 
 export function distance(a, b, steps) {

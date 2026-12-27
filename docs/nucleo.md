@@ -66,6 +66,7 @@ entrada. Resultados maiores podem excedê-lo. Pontos são pares [x,y].
 | angle | A, B, C | ângulo ABC em B, zero, acute, right, obtuse ou straight |
 | circleArea | centro, raio positivo | {"piTimes":"9"} para 9π |
 | pythagoras | a, b, c positivos formando triângulo | booleano para a²+b²=c² na ordem dada |
+| compareRadicalSums | lista de radicandos, outra lista, bits | -1, 0, 1, ou null se inconclusivo; [contrato e certificados](pesquisa/problema-33.md) |
 | hypothesis | texto não vazio | null, enunciado apenas registrado no retorno |
 
 Uma expressão é uma soma de até 64 pares [coeficiente,nome]. Nome vazio
@@ -88,6 +89,8 @@ forem quadrados perfeitos, caso contrário o radicando permanece intacto.
   refuta a relação na entrada dada. Nenhum teste numérico prova um teorema geral.
 - hypothesis indica unproven. unsupported indica unknown_rule para operação
   desconhecida em envelope válido.
+- inconclusive indica orçamento de precisão esgotado sem certificar o sinal
+  na comparação de somas de raízes. Ver [problema 33](pesquisa/problema-33.md).
 - invalid indica falha no formato ou domínio, por exemplo invalid_request,
   wrong_arity, invalid_rational, zero_denominator ou division_by_zero.
   A regra pode ser null antes da seleção e as etapas podem estar incompletas.
@@ -111,3 +114,5 @@ Próximo incremento sugerido: testar em navegador e adicionar segmentContains
 com argumentos A, B, P. Verificar colinearidade e limites inclusivos com
 frações. Cobrir extremos, ponto externo colinear, ponto fora da reta e
 segmento degenerado (apenas A pertence quando A=B). Manter o contrato v1.
+
+Pesquisa autorizada posteriormente: [catálogo](pesquisa/catalogo.md) e [problema 33](pesquisa/problema-33.md). A investigação usa a mesma aritmética e precede a próxima expansão geométrica.

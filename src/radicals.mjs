@@ -1,0 +1,110 @@
+import * as q from './rational.mjs'
+import {integerRoot} from './roots.mjs'
+
+export function readRadicands(input) {
+  q.requireInput(Array.isArray(input) && input.length <= 64, 'invalid_radical_list')
+  return Array.from(input, value => {
+    const radicand = q.parse(value)
+    q.requireInput(radicand.n >= 0n, 'negative_radicand')
+    return radicand
+  })
+}
+
+export function readPrecision(bits) {
+  q.requireInput(Number.isInteger(bits) && bits >= 1 && bits <= 4096, 'invalid_precision_budget')
+  return bits
+}
+
+function rationalRoot(value) {
+  const n = integerRoot(value.n), d = integerRoot(value.d)
+  return n*n === value.n && d*d === value.d ? {n,d} : null
+}
+
+// Collapse identical radicands first, then group the remaining ones
+// by rational-square ratios. No prime factorization is needed.
+function normalForm(left, right, steps) {
+  const counts = new Map()
+  for (const [values, sign] of [[left,1n],[right,-1n]]) {
+    for (const value of values) {
+      if (!value.n) continue
+      const key = q.format(value)
+      const row = counts.get(key) ?? {value,count:0n}
+      row.count += sign
+      counts.set(key,row)
+    }
+  }
+  const terms = [...counts.values()].filter(t => t.count !== 0n)
+    .sort((a,b) => q.compare(a.value,b.value))
+  const groups = [], assignments = []
+  for (const {value,count} of terms) {
+    let group, factor
+    for (const candidate of groups) {
+      factor = rationalRoot(q.div(value,candidate.base))
+      if (factor !== null) {
+        group = candidate
+        break
+      }
+    }
+    if (!group) {
+      factor = {n:1n,d:1n}
+      group = {base:value,coefficient:{n:0n,d:1n}}
+      groups.push(group)
+    }
+    const signedCount = {n:count,d:1n}
+    group.coefficient = q.add(group.coefficient,q.mul(signedCount,factor))
+    assignments.push({
+      radicand:q.format(value), count:String(count),
+      base:q.format(group.base), factor:q.format(factor)
+    })
+  }
+  const active = groups.filter(g => g.coefficient.n !== 0n)
+  steps.push({assignments, normalForm:active.map(g => ({
+    base:q.format(g.base), coefficient:q.format(g.coefficient)
+  }))})
+  return active
+}
+
+// A positive component sqrt(value) is bracketed by consecutive
+// multiples of 2^-bits, unless it lies exactly on the dyadic grid.
+function bracket(value, bits) {
+  const numerator = value.n << BigInt(2*bits)
+  const floor = integerRoot(numerator / value.d)
+  const exact = floor*floor*value.d === numerator
+  return {floor, ceiling:exact ? floor : floor+1n}
+}
+
+/**
+ * Compare two arrays of parsed nonnegative rationals under square roots.
+ * maxBits must be validated with readPrecision before calling.
+ * Returns -1, 0, 1, or null when the interval still contains zero.
+ * steps records the identities and integer inequalities to replay the result.
+ */
+export function compareRadicalSums(left, right, maxBits, steps = []) {
+  const groups = normalForm(left,right,steps)
+  if (!groups.length) return 0
+  const components = groups.map(({base,coefficient}) => ({
+    sign:coefficient.n < 0n ? -1 : 1,
+    squared:q.mul(base,q.mul(coefficient,coefficient))
+  }))
+  let bits = Math.min(8,maxBits)
+  for (;;) {
+    let lower = 0n, upper = 0n
+    const bounds = components.map(({sign,squared}) => {
+      const {floor,ceiling} = bracket(squared,bits)
+      if (sign > 0) {
+        lower += floor
+        upper += ceiling
+      } else {
+        lower -= ceiling
+        upper -= floor
+      }
+      return {sign, squared:q.format(squared), floor:String(floor), ceiling:String(ceiling)}
+    })
+    steps.push({bits, lower:String(lower), upper:String(upper), bounds})
+    if (lower > 0n) return 1
+    if (upper < 0n) return -1
+    if (lower === 0n && upper === 0n) return 0
+    if (bits === maxBits) return null
+    bits = Math.min(bits*2,maxBits)
+  }
+}
