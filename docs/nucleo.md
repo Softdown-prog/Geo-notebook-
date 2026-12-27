@@ -1,0 +1,113 @@
+# Geo Notebook • incremento 1
+
+Rodrigo Lopes (Softdown / Softload) · 27/12/2026 · [Licença](../LICENSE.md)
+
+## Decisão antes da implementação
+
+A fase solicitada reúne as três primeiras etapas do AGENTS.md e antecipa o
+contrato. Primeiro testar frações, depois reutilizá-las em expressões e
+construções, por fim validar pedidos de agentes. Sem interface nesta entrega.
+
+TypeScript permitiria checar variantes de pedidos durante o desenvolvimento,
+mas ainda exigiria validação de JSON em execução e emissão de JS para a web.
+Escolhemos módulos ECMAScript com JSDoc e BigInt, sem dependências ou build.
+O custo é ter menos garantias estáticas. Reavaliar TypeScript quando crescer
+o número de variantes. Só os testes dependem do Node.
+
+- src/rational.mjs mantém frações reduzidas com denominador positivo.
+- src/algebra.mjs e src/geometry.mjs dependem da aritmética e não conhecem agentes.
+- src/contract.mjs define o envelope e seus estados.
+- src/verify.mjs seleciona regras e registra etapas para o futuro caderno.
+
+Conhecimento clássico usado diretamente, sem consultar implementações externas.
+Referências conceituais em Euclides, Elementos, VII.2 (MDC), I.47 (Pitágoras)
+e XII.2 (proporção entre áreas de círculos e quadrados dos diâmetros).
+Também usamos distributividade, determinante plano e produto escalar.
+
+## Contrato JSON v1
+
+Exemplo executável na raiz com Node 24 ou em módulo web servido a partir da raiz.
+O transporte é livre. Passe JSON já decodificado.
+
+```js
+import {verify} from './src/verify.mjs'
+const request = {version: 1, op: 'distance', args: [['0','0'], ['3','4']]}
+console.log(verify(request))
+```
+
+```json
+{
+  "version": 1,
+  "request": {"version":1,"op":"distance","args":[["0","0"],["3","4"]]},
+  "status": "verified",
+  "rule": "segment_length",
+  "steps": [{"squaredLength":"25"}],
+  "result": "5",
+  "diagnostic": "ok"
+}
+```
+
+Exatamente três campos de entrada. A versão é o número 1. O nome começa com
+letra minúscula e aceita até 48 letras ASCII em camelCase. args é uma lista
+posicional. Cada escalar é uma string inteira ou fração como "-2/3", até
+128 dígitos por componente, sinal negativo opcional em ambos. Sem espaços,
+decimais, denominador zero ou conversão de números JSON. O limite vale para
+entrada. Resultados maiores podem excedê-lo. Pontos são pares [x,y].
+
+| op | Argumentos em ordem | result |
+| --- | --- | --- |
+| add, sub, mul, div | a, b | racional reduzido, b diferente de zero na divisão |
+| compare | a, b | número -1, 0 ou 1 conforme a seja menor, igual ou maior |
+| simplify | expressão | lista canônica |
+| equivalent | duas expressões | igualdade de formas canônicas |
+| distance | A, B | comprimento do segmento, racional ou {"sqrt":"2"} para √2 |
+| line | A, B distintos | [a,b,c] de ax+by+c=0, sem normalizar escala |
+| triangleArea | A, B, C não colineares | metade do valor absoluto do determinante de AB e AC |
+| angle | A, B, C | ângulo ABC em B, zero, acute, right, obtuse ou straight |
+| circleArea | centro, raio positivo | {"piTimes":"9"} para 9π |
+| pythagoras | a, b, c positivos formando triângulo | booleano para a²+b²=c² na ordem dada |
+| hypothesis | texto não vazio | null, enunciado apenas registrado no retorno |
+
+Uma expressão é uma soma de até 64 pares [coeficiente,nome]. Nome vazio
+indica constante. Variáveis começam com letra ASCII e aceitam letras, dígitos
+e sublinhado, até 32 caracteres, diferenciando maiúsculas. Por distributividade,
+somam-se coeficientes de mesmo nome, removem-se zeros e ordenam-se nomes por
+código ASCII. Lista vazia vale zero. Exemplo para 2x − x + 3 = x + 3:
+
+```json
+{"version":1,"op":"equivalent","args":[[["2","x"],["-1","x"],["3",""]],[["1","x"],["3",""]]]}
+```
+
+A equivalência vale para variáveis racionais independentes. Sem interpretação
+de texto livre, produtos de variáveis ou equações gerais. A geometria usa
+o plano cartesiano com unidades compatíveis. O ângulo é classificado sem
+medida aproximada. A raiz é racional se numerador e denominador reduzidos
+forem quadrados perfeitos, caso contrário o radicando permanece intacto.
+
+- verified indica execução concluída com diagnóstico ok. Um resultado false
+  refuta a relação na entrada dada. Nenhum teste numérico prova um teorema geral.
+- hypothesis indica unproven. unsupported indica unknown_rule para operação
+  desconhecida em envelope válido.
+- invalid indica falha no formato ou domínio, por exemplo invalid_request,
+  wrong_arity, invalid_rational, zero_denominator ou division_by_zero.
+  A regra pode ser null antes da seleção e as etapas podem estar incompletas.
+  Fora de verified, result é null.
+
+O retorno inclui a entrada original. Antes de expor em rede, limitar tamanho
+e profundidade do JSON no transporte. Não há servidor, armazenamento, interface,
+modelo integrado ou demonstrador formal.
+
+## Registro de retomada
+
+Base main 16b5f98c80dbf2a584345823edc85358e1482bdc. O clone local falhou
+por certificado TLS. Leitura e edição pelo conector GitHub. Arquivos deste
+incremento incluem os cinco módulos acima, README.md, docs/nucleo.md,
+test/rational.test.mjs e test/verify.test.mjs. Em Node 24.24.0, na raiz,
+`node --test` passou primeiro nos 3 testes aritméticos e depois nos 37 da
+suíte completa. Navegador ainda sem teste. Para localizar a revisão entregue,
+execute `git log --oneline -- src/verify.mjs`.
+
+Próximo incremento sugerido: testar em navegador e adicionar segmentContains
+com argumentos A, B, P. Verificar colinearidade e limites inclusivos com
+frações. Cobrir extremos, ponto externo colinear, ponto fora da reta e
+segmento degenerado (apenas A pertence quando A=B). Manter o contrato v1.

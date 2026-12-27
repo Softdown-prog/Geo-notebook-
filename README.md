@@ -22,11 +22,11 @@ O projeto será construído com código e arquitetura próprios, sem reproduzir 
 
 A interface do caderno será separada do núcleo matemático. Agentes podem sugerir hipóteses e solicitar cálculos; o núcleo verifica as operações pelas regras implementadas, sem depender da resposta de um modelo de IA.
 
-A primeira etapa será limitada a operações aritméticas e geometria elementar. Verificação formal de demonstrações será uma etapa posterior; o projeto não possui, neste momento, um demonstrador de teoremas implementado.
+O primeiro incremento reúne aritmética, expressões afins, geometria elementar e o contrato de verificação. Verificação formal de demonstrações será uma etapa posterior; o projeto não possui, neste momento, um demonstrador de teoremas implementado.
 
 ## Status
 
-Fase inicial de definição e documentação. Nenhum motor matemático ou integração de IA foi publicado neste primeiro registro.
+Núcleo experimental v1. Execute `node --test` na raiz com Node 24, sem instalação de pacotes. Consulte [arquitetura, operações e próximos passos](docs/nucleo.md).
 
 ## Licenciamento
 

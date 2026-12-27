@@ -1,0 +1,57 @@
+import * as q from './rational.mjs'
+import * as geo from './geometry.mjs'
+import {simplify} from './algebra.mjs'
+import {validate, report} from './contract.mjs'
+
+const rules = new Map()
+for (const [op, formula] of Object.entries({
+  add: 'a+b', sub: 'a-b', mul: 'a*b', div: 'a/b', compare: 'sign(a-b)'
+})) {
+  rules.set(op, [formula, [q.parse,q.parse], (a,b,steps) => {
+    steps.push({reduced: [q.format(a),q.format(b)]})
+    const value = q[op](a,b)
+    return op === 'compare' ? value : q.format(value)
+  }])
+}
+
+rules.set('simplify', ['collect_like_terms', [simplify], (terms,steps) => {
+  steps.push({normalForm: terms})
+  return terms
+}])
+rules.set('equivalent', ['equal_coefficients', [simplify,simplify], (a,b,steps) => {
+  steps.push({normalForms: [a,b]})
+  return JSON.stringify(a) === JSON.stringify(b)
+}])
+
+const p = geo.point
+rules.set('distance', ['segment_length', [p,p], geo.distance])
+rules.set('line', ['line_through_points', [p,p], geo.line])
+rules.set('triangleArea', ['abs(det)/2', [p,p,p], geo.triangle])
+rules.set('angle', ['dot_and_collinearity', [p,p,p], geo.angle])
+rules.set('circleArea', ['pi*r^2', [p,q.parse], geo.circle])
+rules.set('pythagoras', ['a^2+b^2=c^2', [q.parse,q.parse,q.parse], geo.pythagoras])
+
+/** Public entry point for decoded JSON. */
+export function verify(request) {
+  const steps = []
+  let rule = null
+  try {
+    validate(request)
+    const {op,args} = request
+    if (op === 'hypothesis') {
+      q.requireInput(args.length === 1 && typeof args[0] === 'string' && args[0].trim(), 'invalid_statement')
+      return report(request, 'hypothesis', null, steps, null, 'unproven')
+    }
+    const definition = rules.get(op)
+    if (!definition) return report(request, 'unsupported', null, steps, null, 'unknown_rule')
+    const [name, readers, calculate] = definition
+    q.requireInput(args.length === readers.length, 'wrong_arity')
+    const values = readers.map((read,i) => read(args[i]))
+    rule = name
+    const result = calculate(...values, steps)
+    return report(request, 'verified', rule, steps, result, 'ok')
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error
+    return report(request, 'invalid', rule, steps, null, error.message)
+  }
+}
