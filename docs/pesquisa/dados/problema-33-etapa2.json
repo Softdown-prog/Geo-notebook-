@@ -1,0 +1,3759 @@
+{
+  "schema": "geo-notebook-topp33-study-2",
+  "node": "v24.24.0",
+  "performance": {
+    "reference": {
+      "medianMs": 134.107255,
+      "samplesMs": [
+        131.75989,
+        132.5763,
+        134.107255,
+        148.000323,
+        160.668418
+      ],
+      "verifiedComparisons": 17959,
+      "orderChecks": null
+    },
+    "batch": {
+      "medianMs": 2.51118,
+      "samplesMs": [
+        2.369599,
+        2.396149,
+        2.51118,
+        2.98574,
+        4.22467
+      ],
+      "verifiedComparisons": 1,
+      "orderChecks": 1671
+    }
+  },
+  "batch": [
+    {
+      "n": 21,
+      "k": 3,
+      "maxBits": 128,
+      "combinations": 1771,
+      "distinct": 1672,
+      "orderChecks": 1671,
+      "rounds": [
+        {
+          "bits": 32,
+          "overlaps": 0,
+          "rootEvaluations": 22
+        }
+      ],
+      "candidates": 1,
+      "fallbackComparisons": 0,
+      "peakBits": 32,
+      "minimum": {
+        "upper": [
+          "6",
+          "21",
+          "21"
+        ],
+        "lower": [
+          "14",
+          "15",
+          "16"
+        ],
+        "interval": {
+          "bits": 32,
+          "lower": "1715",
+          "upper": "1719"
+        }
+      },
+      "witness": {
+        "version": 1,
+        "request": {
+          "version": 1,
+          "op": "compareRadicalSums",
+          "args": [
+            [
+              "6",
+              "21",
+              "21"
+            ],
+            [
+              "14",
+              "15",
+              "16"
+            ],
+            128
+          ]
+        },
+        "status": "verified",
+        "rule": "radical_square_classes_and_dyadic_bounds",
+        "steps": [
+          {
+            "assignments": [
+              {
+                "radicand": "6",
+                "count": "1",
+                "base": "6",
+                "factor": "1"
+              },
+              {
+                "radicand": "14",
+                "count": "-1",
+                "base": "14",
+                "factor": "1"
+              },
+              {
+                "radicand": "15",
+                "count": "-1",
+                "base": "15",
+                "factor": "1"
+              },
+              {
+                "radicand": "16",
+                "count": "-1",
+                "base": "16",
+                "factor": "1"
+              },
+              {
+                "radicand": "21",
+                "count": "2",
+                "base": "21",
+                "factor": "1"
+              }
+            ],
+            "normalForm": [
+              {
+                "base": "6",
+                "coefficient": "1"
+              },
+              {
+                "base": "14",
+                "coefficient": "-1"
+              },
+              {
+                "base": "15",
+                "coefficient": "-1"
+              },
+              {
+                "base": "16",
+                "coefficient": "-1"
+              },
+              {
+                "base": "21",
+                "coefficient": "2"
+              }
+            ]
+          },
+          {
+            "bits": 8,
+            "lower": "-1",
+            "upper": "3",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "6",
+                "floor": "627",
+                "ceiling": "628"
+              },
+              {
+                "sign": -1,
+                "squared": "14",
+                "floor": "957",
+                "ceiling": "958"
+              },
+              {
+                "sign": -1,
+                "squared": "15",
+                "floor": "991",
+                "ceiling": "992"
+              },
+              {
+                "sign": -1,
+                "squared": "16",
+                "floor": "1024",
+                "ceiling": "1024"
+              },
+              {
+                "sign": 1,
+                "squared": "84",
+                "floor": "2346",
+                "ceiling": "2347"
+              }
+            ]
+          },
+          {
+            "bits": 16,
+            "lower": "-2",
+            "upper": "2",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "6",
+                "floor": "160529",
+                "ceiling": "160530"
+              },
+              {
+                "sign": -1,
+                "squared": "14",
+                "floor": "245213",
+                "ceiling": "245214"
+              },
+              {
+                "sign": -1,
+                "squared": "15",
+                "floor": "253819",
+                "ceiling": "253820"
+              },
+              {
+                "sign": -1,
+                "squared": "16",
+                "floor": "262144",
+                "ceiling": "262144"
+              },
+              {
+                "sign": 1,
+                "squared": "84",
+                "floor": "600647",
+                "ceiling": "600648"
+              }
+            ]
+          },
+          {
+            "bits": 32,
+            "lower": "1715",
+            "upper": "1719",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "6",
+                "floor": "10520478337",
+                "ceiling": "10520478338"
+              },
+              {
+                "sign": -1,
+                "squared": "14",
+                "floor": "16070296109",
+                "ceiling": "16070296110"
+              },
+              {
+                "sign": -1,
+                "squared": "15",
+                "floor": "16634336809",
+                "ceiling": "16634336810"
+              },
+              {
+                "sign": -1,
+                "squared": "16",
+                "floor": "17179869184",
+                "ceiling": "17179869184"
+              },
+              {
+                "sign": 1,
+                "squared": "84",
+                "floor": "39364025482",
+                "ceiling": "39364025483"
+              }
+            ]
+          }
+        ],
+        "result": 1,
+        "diagnostic": "ok"
+      },
+      "refinement": {
+        "bits": 128,
+        "lower": "136015455816015054027135368754924",
+        "upper": "136015455816015054027135368754929",
+        "terms": [
+          {
+            "radicand": "6",
+            "sign": 1,
+            "floor": "833518167422820588241988887694409386215",
+            "ceiling": "833518167422820588241988887694409386216"
+          },
+          {
+            "radicand": "21",
+            "sign": 1,
+            "floor": "1559369704073937722176473648619057902943",
+            "ceiling": "1559369704073937722176473648619057902944"
+          },
+          {
+            "radicand": "21",
+            "sign": 1,
+            "floor": "1559369704073937722176473648619057902943",
+            "ceiling": "1559369704073937722176473648619057902944"
+          },
+          {
+            "radicand": "14",
+            "sign": -1,
+            "floor": "1273220031778650086413735440614314777829",
+            "ceiling": "1273220031778650086413735440614314777830"
+          },
+          {
+            "radicand": "15",
+            "sign": -1,
+            "floor": "1317907940092836276312648287455768813522",
+            "ceiling": "1317907940092836276312648287455768813523"
+          },
+          {
+            "radicand": "16",
+            "sign": -1,
+            "floor": "1361129467683753853853498429727072845824",
+            "ceiling": "1361129467683753853853498429727072845824"
+          }
+        ]
+      },
+      "elapsedMs": 1.821801,
+      "memoryAtEndBytes": 70840320,
+      "bound": {
+        "status": "nonzero",
+        "terms": [
+          {
+            "base": 1,
+            "coefficient": -4,
+            "mask": "0"
+          },
+          {
+            "base": 6,
+            "coefficient": 1,
+            "mask": "3"
+          },
+          {
+            "base": 14,
+            "coefficient": -1,
+            "mask": "9"
+          },
+          {
+            "base": 15,
+            "coefficient": -1,
+            "mask": "6"
+          },
+          {
+            "base": 21,
+            "coefficient": 2,
+            "mask": "10"
+          }
+        ],
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19
+        ],
+        "rank": 3,
+        "degree": "8",
+        "signSymmetry": false,
+        "normFactors": "8",
+        "sumOfSquares": "135",
+        "squaredLowerBound": "823543/1713824268779520000000",
+        "dyadicLowerExponent": "28",
+        "sufficientBits": "32",
+        "priorCoarseBits": "221"
+      }
+    },
+    {
+      "n": 512,
+      "k": 2,
+      "maxBits": 128,
+      "combinations": 131328,
+      "distinct": 130764,
+      "orderChecks": 130763,
+      "rounds": [
+        {
+          "bits": 32,
+          "overlaps": 0,
+          "rootEvaluations": 513
+        }
+      ],
+      "candidates": 1,
+      "fallbackComparisons": 0,
+      "peakBits": 32,
+      "minimum": {
+        "upper": [
+          "234",
+          "289"
+        ],
+        "lower": [
+          "206",
+          "322"
+        ],
+        "interval": {
+          "bits": 32,
+          "lower": "5",
+          "upper": "8"
+        }
+      },
+      "witness": {
+        "version": 1,
+        "request": {
+          "version": 1,
+          "op": "compareRadicalSums",
+          "args": [
+            [
+              "234",
+              "289"
+            ],
+            [
+              "206",
+              "322"
+            ],
+            128
+          ]
+        },
+        "status": "verified",
+        "rule": "radical_square_classes_and_dyadic_bounds",
+        "steps": [
+          {
+            "assignments": [
+              {
+                "radicand": "206",
+                "count": "-1",
+                "base": "206",
+                "factor": "1"
+              },
+              {
+                "radicand": "234",
+                "count": "1",
+                "base": "234",
+                "factor": "1"
+              },
+              {
+                "radicand": "289",
+                "count": "1",
+                "base": "289",
+                "factor": "1"
+              },
+              {
+                "radicand": "322",
+                "count": "-1",
+                "base": "322",
+                "factor": "1"
+              }
+            ],
+            "normalForm": [
+              {
+                "base": "206",
+                "coefficient": "-1"
+              },
+              {
+                "base": "234",
+                "coefficient": "1"
+              },
+              {
+                "base": "289",
+                "coefficient": "1"
+              },
+              {
+                "base": "322",
+                "coefficient": "-1"
+              }
+            ]
+          },
+          {
+            "bits": 8,
+            "lower": "-1",
+            "upper": "2",
+            "bounds": [
+              {
+                "sign": -1,
+                "squared": "206",
+                "floor": "3674",
+                "ceiling": "3675"
+              },
+              {
+                "sign": 1,
+                "squared": "234",
+                "floor": "3916",
+                "ceiling": "3917"
+              },
+              {
+                "sign": 1,
+                "squared": "289",
+                "floor": "4352",
+                "ceiling": "4352"
+              },
+              {
+                "sign": -1,
+                "squared": "322",
+                "floor": "4593",
+                "ceiling": "4594"
+              }
+            ]
+          },
+          {
+            "bits": 16,
+            "lower": "-1",
+            "upper": "2",
+            "bounds": [
+              {
+                "sign": -1,
+                "squared": "206",
+                "floor": "940618",
+                "ceiling": "940619"
+              },
+              {
+                "sign": 1,
+                "squared": "234",
+                "floor": "1002508",
+                "ceiling": "1002509"
+              },
+              {
+                "sign": 1,
+                "squared": "289",
+                "floor": "1114112",
+                "ceiling": "1114112"
+              },
+              {
+                "sign": -1,
+                "squared": "322",
+                "floor": "1176001",
+                "ceiling": "1176002"
+              }
+            ]
+          },
+          {
+            "bits": 32,
+            "lower": "5",
+            "upper": "8",
+            "bounds": [
+              {
+                "sign": -1,
+                "squared": "206",
+                "floor": "61644377514",
+                "ceiling": "61644377515"
+              },
+              {
+                "sign": 1,
+                "squared": "234",
+                "floor": "65700366157",
+                "ceiling": "65700366158"
+              },
+              {
+                "sign": 1,
+                "squared": "289",
+                "floor": "73014444032",
+                "ceiling": "73014444032"
+              },
+              {
+                "sign": -1,
+                "squared": "322",
+                "floor": "77070432668",
+                "ceiling": "77070432669"
+              }
+            ]
+          }
+        ],
+        "result": 1,
+        "diagnostic": "ok"
+      },
+      "refinement": {
+        "bits": 128,
+        "lower": "491595723050930950634364981286",
+        "upper": "491595723050930950634364981289",
+        "terms": [
+          {
+            "radicand": "234",
+            "sign": 1,
+            "floor": "5205319287184215535526444943751216575321",
+            "ceiling": "5205319287184215535526444943751216575322"
+          },
+          {
+            "radicand": "289",
+            "sign": 1,
+            "floor": "5784800237655953878877368326340059594752",
+            "ceiling": "5784800237655953878877368326340059594752"
+          },
+          {
+            "radicand": "206",
+            "sign": -1,
+            "floor": "4883970759831301063852720893514571866993",
+            "ceiling": "4883970759831301063852720893514571866994"
+          },
+          {
+            "radicand": "322",
+            "sign": -1,
+            "floor": "6106148764517272627500161425942339321792",
+            "ceiling": "6106148764517272627500161425942339321793"
+          }
+        ]
+      },
+      "elapsedMs": 444.605399,
+      "memoryAtEndBytes": 208191488,
+      "bound": {
+        "status": "nonzero",
+        "terms": [
+          {
+            "base": 1,
+            "coefficient": 17,
+            "mask": "0"
+          },
+          {
+            "base": 26,
+            "coefficient": 3,
+            "mask": "33"
+          },
+          {
+            "base": 206,
+            "coefficient": -1,
+            "mask": "67108865"
+          },
+          {
+            "base": 322,
+            "coefficient": -1,
+            "mask": "265"
+          }
+        ],
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67,
+          71,
+          73,
+          79,
+          83,
+          89,
+          97,
+          101,
+          103,
+          107,
+          109,
+          113,
+          127,
+          131,
+          137,
+          139,
+          149,
+          151,
+          157,
+          163,
+          167,
+          173,
+          179,
+          181,
+          191,
+          193,
+          197,
+          199,
+          211,
+          223,
+          227,
+          229,
+          233,
+          239,
+          241,
+          251,
+          257,
+          263,
+          269,
+          271,
+          277,
+          281,
+          283,
+          293,
+          307,
+          311,
+          313,
+          317
+        ],
+        "rank": 3,
+        "degree": "8",
+        "signSymmetry": false,
+        "normFactors": "8",
+        "sumOfSquares": "1051",
+        "squaredLowerBound": "823543/2970632452333520887167844352",
+        "dyadicLowerExponent": "39",
+        "sufficientBits": "42",
+        "priorCoarseBits": "168"
+      }
+    },
+    {
+      "n": 100,
+      "k": 3,
+      "maxBits": 128,
+      "combinations": 171700,
+      "distinct": 164645,
+      "orderChecks": 164644,
+      "rounds": [
+        {
+          "bits": 32,
+          "overlaps": 0,
+          "rootEvaluations": 101
+        }
+      ],
+      "candidates": 2,
+      "fallbackComparisons": 1,
+      "peakBits": 64,
+      "minimum": {
+        "upper": [
+          "31",
+          "48",
+          "98"
+        ],
+        "lower": [
+          "42",
+          "42",
+          "89"
+        ],
+        "interval": {
+          "bits": 32,
+          "lower": "1",
+          "upper": "6"
+        }
+      },
+      "witness": {
+        "version": 1,
+        "request": {
+          "version": 1,
+          "op": "compareRadicalSums",
+          "args": [
+            [
+              "31",
+              "48",
+              "98"
+            ],
+            [
+              "42",
+              "42",
+              "89"
+            ],
+            128
+          ]
+        },
+        "status": "verified",
+        "rule": "radical_square_classes_and_dyadic_bounds",
+        "steps": [
+          {
+            "assignments": [
+              {
+                "radicand": "31",
+                "count": "1",
+                "base": "31",
+                "factor": "1"
+              },
+              {
+                "radicand": "42",
+                "count": "-2",
+                "base": "42",
+                "factor": "1"
+              },
+              {
+                "radicand": "48",
+                "count": "1",
+                "base": "48",
+                "factor": "1"
+              },
+              {
+                "radicand": "89",
+                "count": "-1",
+                "base": "89",
+                "factor": "1"
+              },
+              {
+                "radicand": "98",
+                "count": "1",
+                "base": "98",
+                "factor": "1"
+              }
+            ],
+            "normalForm": [
+              {
+                "base": "31",
+                "coefficient": "1"
+              },
+              {
+                "base": "42",
+                "coefficient": "-2"
+              },
+              {
+                "base": "48",
+                "coefficient": "1"
+              },
+              {
+                "base": "89",
+                "coefficient": "-1"
+              },
+              {
+                "base": "98",
+                "coefficient": "1"
+              }
+            ]
+          },
+          {
+            "bits": 8,
+            "lower": "-3",
+            "upper": "2",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "31",
+                "floor": "1425",
+                "ceiling": "1426"
+              },
+              {
+                "sign": -1,
+                "squared": "168",
+                "floor": "3318",
+                "ceiling": "3319"
+              },
+              {
+                "sign": 1,
+                "squared": "48",
+                "floor": "1773",
+                "ceiling": "1774"
+              },
+              {
+                "sign": -1,
+                "squared": "89",
+                "floor": "2415",
+                "ceiling": "2416"
+              },
+              {
+                "sign": 1,
+                "squared": "98",
+                "floor": "2534",
+                "ceiling": "2535"
+              }
+            ]
+          },
+          {
+            "bits": 16,
+            "lower": "-2",
+            "upper": "3",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "31",
+                "floor": "364889",
+                "ceiling": "364890"
+              },
+              {
+                "sign": -1,
+                "squared": "168",
+                "floor": "849443",
+                "ceiling": "849444"
+              },
+              {
+                "sign": 1,
+                "squared": "48",
+                "floor": "454046",
+                "ceiling": "454047"
+              },
+              {
+                "sign": -1,
+                "squared": "89",
+                "floor": "618265",
+                "ceiling": "618266"
+              },
+              {
+                "sign": 1,
+                "squared": "98",
+                "floor": "648773",
+                "ceiling": "648774"
+              }
+            ]
+          },
+          {
+            "bits": 32,
+            "lower": "1",
+            "upper": "6",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "31",
+                "floor": "23913365850",
+                "ceiling": "23913365851"
+              },
+              {
+                "sign": -1,
+                "squared": "168",
+                "floor": "55669138707",
+                "ceiling": "55669138708"
+              },
+              {
+                "sign": 1,
+                "squared": "48",
+                "floor": "29756406294",
+                "ceiling": "29756406295"
+              },
+              {
+                "sign": -1,
+                "squared": "89",
+                "floor": "40518640433",
+                "ceiling": "40518640434"
+              },
+              {
+                "sign": 1,
+                "squared": "98",
+                "floor": "42518006999",
+                "ceiling": "42518007000"
+              }
+            ]
+          }
+        ],
+        "result": 1,
+        "diagnostic": "ok"
+      },
+      "refinement": {
+        "bits": 128,
+        "lower": "287495099911785509292181258396",
+        "upper": "287495099911785509292181258402",
+        "terms": [
+          {
+            "radicand": "31",
+            "sign": 1,
+            "floor": "1894612035841850672721496773377059349225",
+            "ceiling": "1894612035841850672721496773377059349226"
+          },
+          {
+            "radicand": "48",
+            "sign": 1,
+            "floor": "2357545393707441931072699645486136618532",
+            "ceiling": "2357545393707441931072699645486136618533"
+          },
+          {
+            "radicand": "98",
+            "sign": 1,
+            "floor": "3368623568352063161630472814686750796979",
+            "ceiling": "3368623568352063161630472814686750796980"
+          },
+          {
+            "radicand": "42",
+            "sign": -1,
+            "floor": "2205281784255082493286697889847425923279",
+            "ceiling": "2205281784255082493286697889847425923280"
+          },
+          {
+            "radicand": "42",
+            "sign": -1,
+            "floor": "2205281784255082493286697889847425923279",
+            "ceiling": "2205281784255082493286697889847425923280"
+          },
+          {
+            "radicand": "89",
+            "sign": -1,
+            "floor": "3210217429103695678939487944562913659779",
+            "ceiling": "3210217429103695678939487944562913659780"
+          }
+        ]
+      },
+      "elapsedMs": 362.255795,
+      "memoryAtEndBytes": 272302080,
+      "bound": {
+        "status": "nonzero",
+        "terms": [
+          {
+            "base": 2,
+            "coefficient": 7,
+            "mask": "1"
+          },
+          {
+            "base": 3,
+            "coefficient": 4,
+            "mask": "2"
+          },
+          {
+            "base": 31,
+            "coefficient": 1,
+            "mask": "1024"
+          },
+          {
+            "base": 42,
+            "coefficient": -2,
+            "mask": "11"
+          },
+          {
+            "base": 89,
+            "coefficient": -1,
+            "mask": "8388608"
+          }
+        ],
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          61,
+          67,
+          71,
+          73,
+          79,
+          83,
+          89
+        ],
+        "rank": 5,
+        "degree": "32",
+        "signSymmetry": true,
+        "normFactors": "16",
+        "sumOfSquares": "434",
+        "squaredLowerBound": "437893890380859375/4208677832968000991328788809988865773588134704303438823424",
+        "dyadicLowerExponent": "68",
+        "sufficientBits": "72",
+        "priorCoarseBits": "314"
+      }
+    },
+    {
+      "n": 50,
+      "k": 4,
+      "maxBits": 128,
+      "combinations": 292825,
+      "distinct": 257573,
+      "orderChecks": 515144,
+      "rounds": [
+        {
+          "bits": 32,
+          "overlaps": 5,
+          "rootEvaluations": 51
+        },
+        {
+          "bits": 64,
+          "overlaps": 0,
+          "rootEvaluations": 51
+        }
+      ],
+      "candidates": 1,
+      "fallbackComparisons": 0,
+      "peakBits": 64,
+      "minimum": {
+        "upper": [
+          "16",
+          "34",
+          "41",
+          "46"
+        ],
+        "lower": [
+          "24",
+          "30",
+          "37",
+          "43"
+        ],
+        "interval": {
+          "bits": 64,
+          "lower": "3415961131",
+          "upper": "3415961138"
+        }
+      },
+      "witness": {
+        "version": 1,
+        "request": {
+          "version": 1,
+          "op": "compareRadicalSums",
+          "args": [
+            [
+              "16",
+              "34",
+              "41",
+              "46"
+            ],
+            [
+              "24",
+              "30",
+              "37",
+              "43"
+            ],
+            128
+          ]
+        },
+        "status": "verified",
+        "rule": "radical_square_classes_and_dyadic_bounds",
+        "steps": [
+          {
+            "assignments": [
+              {
+                "radicand": "16",
+                "count": "1",
+                "base": "16",
+                "factor": "1"
+              },
+              {
+                "radicand": "24",
+                "count": "-1",
+                "base": "24",
+                "factor": "1"
+              },
+              {
+                "radicand": "30",
+                "count": "-1",
+                "base": "30",
+                "factor": "1"
+              },
+              {
+                "radicand": "34",
+                "count": "1",
+                "base": "34",
+                "factor": "1"
+              },
+              {
+                "radicand": "37",
+                "count": "-1",
+                "base": "37",
+                "factor": "1"
+              },
+              {
+                "radicand": "41",
+                "count": "1",
+                "base": "41",
+                "factor": "1"
+              },
+              {
+                "radicand": "43",
+                "count": "-1",
+                "base": "43",
+                "factor": "1"
+              },
+              {
+                "radicand": "46",
+                "count": "1",
+                "base": "46",
+                "factor": "1"
+              }
+            ],
+            "normalForm": [
+              {
+                "base": "16",
+                "coefficient": "1"
+              },
+              {
+                "base": "24",
+                "coefficient": "-1"
+              },
+              {
+                "base": "30",
+                "coefficient": "-1"
+              },
+              {
+                "base": "34",
+                "coefficient": "1"
+              },
+              {
+                "base": "37",
+                "coefficient": "-1"
+              },
+              {
+                "base": "41",
+                "coefficient": "1"
+              },
+              {
+                "base": "43",
+                "coefficient": "-1"
+              },
+              {
+                "base": "46",
+                "coefficient": "1"
+              }
+            ]
+          },
+          {
+            "bits": 8,
+            "lower": "-4",
+            "upper": "3",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "16",
+                "floor": "1024",
+                "ceiling": "1024"
+              },
+              {
+                "sign": -1,
+                "squared": "24",
+                "floor": "1254",
+                "ceiling": "1255"
+              },
+              {
+                "sign": -1,
+                "squared": "30",
+                "floor": "1402",
+                "ceiling": "1403"
+              },
+              {
+                "sign": 1,
+                "squared": "34",
+                "floor": "1492",
+                "ceiling": "1493"
+              },
+              {
+                "sign": -1,
+                "squared": "37",
+                "floor": "1557",
+                "ceiling": "1558"
+              },
+              {
+                "sign": 1,
+                "squared": "41",
+                "floor": "1639",
+                "ceiling": "1640"
+              },
+              {
+                "sign": -1,
+                "squared": "43",
+                "floor": "1678",
+                "ceiling": "1679"
+              },
+              {
+                "sign": 1,
+                "squared": "46",
+                "floor": "1736",
+                "ceiling": "1737"
+              }
+            ]
+          },
+          {
+            "bits": 16,
+            "lower": "-3",
+            "upper": "4",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "16",
+                "floor": "262144",
+                "ceiling": "262144"
+              },
+              {
+                "sign": -1,
+                "squared": "24",
+                "floor": "321059",
+                "ceiling": "321060"
+              },
+              {
+                "sign": -1,
+                "squared": "30",
+                "floor": "358955",
+                "ceiling": "358956"
+              },
+              {
+                "sign": 1,
+                "squared": "34",
+                "floor": "382137",
+                "ceiling": "382138"
+              },
+              {
+                "sign": -1,
+                "squared": "37",
+                "floor": "398639",
+                "ceiling": "398640"
+              },
+              {
+                "sign": 1,
+                "squared": "41",
+                "floor": "419635",
+                "ceiling": "419636"
+              },
+              {
+                "sign": -1,
+                "squared": "43",
+                "floor": "429748",
+                "ceiling": "429749"
+              },
+              {
+                "sign": 1,
+                "squared": "46",
+                "floor": "444486",
+                "ceiling": "444487"
+              }
+            ]
+          },
+          {
+            "bits": 32,
+            "lower": "-3",
+            "upper": "4",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "16",
+                "floor": "17179869184",
+                "ceiling": "17179869184"
+              },
+              {
+                "sign": -1,
+                "squared": "24",
+                "floor": "21040956674",
+                "ceiling": "21040956675"
+              },
+              {
+                "sign": -1,
+                "squared": "30",
+                "floor": "23524504717",
+                "ceiling": "23524504718"
+              },
+              {
+                "sign": 1,
+                "squared": "34",
+                "floor": "25043747692",
+                "ceiling": "25043747693"
+              },
+              {
+                "sign": -1,
+                "squared": "37",
+                "floor": "26125266136",
+                "ceiling": "26125266137"
+              },
+              {
+                "sign": 1,
+                "squared": "41",
+                "floor": "27501209191",
+                "ceiling": "27501209192"
+              },
+              {
+                "sign": -1,
+                "squared": "43",
+                "floor": "28163984007",
+                "ceiling": "28163984008"
+              },
+              {
+                "sign": 1,
+                "squared": "46",
+                "floor": "29129885468",
+                "ceiling": "29129885469"
+              }
+            ]
+          },
+          {
+            "bits": 64,
+            "lower": "3415961131",
+            "upper": "3415961138",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "16",
+                "floor": "73786976294838206464",
+                "ceiling": "73786976294838206464"
+              },
+              {
+                "sign": -1,
+                "squared": "24",
+                "floor": "90370220792595849024",
+                "ceiling": "90370220792595849025"
+              },
+              {
+                "sign": -1,
+                "squared": "30",
+                "floor": "101036978416954620960",
+                "ceiling": "101036978416954620961"
+              },
+              {
+                "sign": 1,
+                "squared": "34",
+                "floor": "107562077310323027052",
+                "ceiling": "107562077310323027053"
+              },
+              {
+                "sign": -1,
+                "squared": "37",
+                "floor": "112207163657561200953",
+                "ceiling": "112207163657561200954"
+              },
+              {
+                "sign": 1,
+                "squared": "41",
+                "floor": "118116794080090393393",
+                "ceiling": "118116794080090393394"
+              },
+              {
+                "sign": -1,
+                "squared": "43",
+                "floor": "120963390236882638097",
+                "ceiling": "120963390236882638098"
+              },
+              {
+                "sign": 1,
+                "squared": "46",
+                "floor": "125111905422158643260",
+                "ceiling": "125111905422158643261"
+              }
+            ]
+          }
+        ],
+        "result": 1,
+        "diagnostic": "ok"
+      },
+      "refinement": {
+        "bits": 128,
+        "lower": "63013360800697650305725853494",
+        "upper": "63013360800697650305725853501",
+        "terms": [
+          {
+            "radicand": "16",
+            "sign": 1,
+            "floor": "1361129467683753853853498429727072845824",
+            "ceiling": "1361129467683753853853498429727072845824"
+          },
+          {
+            "radicand": "34",
+            "sign": 1,
+            "floor": "1984170112180089926777654513064404001813",
+            "ceiling": "1984170112180089926777654513064404001814"
+          },
+          {
+            "radicand": "41",
+            "sign": 1,
+            "floor": "2178870271202478913744702856346643274455",
+            "ceiling": "2178870271202478913744702856346643274456"
+          },
+          {
+            "radicand": "46",
+            "sign": 1,
+            "floor": "2307907299896714870106264123420918567405",
+            "ceiling": "2307907299896714870106264123420918567406"
+          },
+          {
+            "radicand": "24",
+            "sign": -1,
+            "floor": "1667036334845641176483977775388818772431",
+            "ceiling": "1667036334845641176483977775388818772432"
+          },
+          {
+            "radicand": "30",
+            "sign": -1,
+            "floor": "1863803282838477528231996370341888625702",
+            "ceiling": "1863803282838477528231996370341888625703"
+          },
+          {
+            "radicand": "37",
+            "sign": -1,
+            "floor": "2069856831227874859626027799811597383846",
+            "ceiling": "2069856831227874859626027799811597383847"
+          },
+          {
+            "radicand": "43",
+            "sign": -1,
+            "floor": "2231380701988030639339420326711008054020",
+            "ceiling": "2231380701988030639339420326711008054021"
+          }
+        ]
+      },
+      "elapsedMs": 654.82466,
+      "memoryAtEndBytes": 372158464,
+      "bound": {
+        "status": "nonzero",
+        "terms": [
+          {
+            "base": 1,
+            "coefficient": 4,
+            "mask": "0"
+          },
+          {
+            "base": 6,
+            "coefficient": -2,
+            "mask": "3"
+          },
+          {
+            "base": 30,
+            "coefficient": -1,
+            "mask": "7"
+          },
+          {
+            "base": 34,
+            "coefficient": 1,
+            "mask": "65"
+          },
+          {
+            "base": 37,
+            "coefficient": -1,
+            "mask": "2048"
+          },
+          {
+            "base": 41,
+            "coefficient": 1,
+            "mask": "4096"
+          },
+          {
+            "base": 43,
+            "coefficient": -1,
+            "mask": "8192"
+          },
+          {
+            "base": 46,
+            "coefficient": 1,
+            "mask": "257"
+          }
+        ],
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31,
+          37,
+          41,
+          43
+        ],
+        "rank": 7,
+        "degree": "128",
+        "signSymmetry": false,
+        "normFactors": "128",
+        "sumOfSquares": "271",
+        "squaredLowerBound": null,
+        "dyadicLowerExponent": "572",
+        "sufficientBits": "576",
+        "priorCoarseBits": "2299"
+      }
+    },
+    {
+      "n": 32,
+      "k": 5,
+      "maxBits": 128,
+      "combinations": 376992,
+      "distinct": 302659,
+      "orderChecks": 605316,
+      "rounds": [
+        {
+          "bits": 32,
+          "overlaps": 2,
+          "rootEvaluations": 33
+        },
+        {
+          "bits": 64,
+          "overlaps": 0,
+          "rootEvaluations": 33
+        }
+      ],
+      "candidates": 1,
+      "fallbackComparisons": 0,
+      "peakBits": 64,
+      "minimum": {
+        "upper": [
+          "6",
+          "22",
+          "22",
+          "22",
+          "22"
+        ],
+        "lower": [
+          "10",
+          "11",
+          "15",
+          "28",
+          "31"
+        ],
+        "interval": {
+          "bits": 64,
+          "lower": "7129613954",
+          "upper": "7129613961"
+        }
+      },
+      "witness": {
+        "version": 1,
+        "request": {
+          "version": 1,
+          "op": "compareRadicalSums",
+          "args": [
+            [
+              "6",
+              "22",
+              "22",
+              "22",
+              "22"
+            ],
+            [
+              "10",
+              "11",
+              "15",
+              "28",
+              "31"
+            ],
+            128
+          ]
+        },
+        "status": "verified",
+        "rule": "radical_square_classes_and_dyadic_bounds",
+        "steps": [
+          {
+            "assignments": [
+              {
+                "radicand": "6",
+                "count": "1",
+                "base": "6",
+                "factor": "1"
+              },
+              {
+                "radicand": "10",
+                "count": "-1",
+                "base": "10",
+                "factor": "1"
+              },
+              {
+                "radicand": "11",
+                "count": "-1",
+                "base": "11",
+                "factor": "1"
+              },
+              {
+                "radicand": "15",
+                "count": "-1",
+                "base": "15",
+                "factor": "1"
+              },
+              {
+                "radicand": "22",
+                "count": "4",
+                "base": "22",
+                "factor": "1"
+              },
+              {
+                "radicand": "28",
+                "count": "-1",
+                "base": "28",
+                "factor": "1"
+              },
+              {
+                "radicand": "31",
+                "count": "-1",
+                "base": "31",
+                "factor": "1"
+              }
+            ],
+            "normalForm": [
+              {
+                "base": "6",
+                "coefficient": "1"
+              },
+              {
+                "base": "10",
+                "coefficient": "-1"
+              },
+              {
+                "base": "11",
+                "coefficient": "-1"
+              },
+              {
+                "base": "15",
+                "coefficient": "-1"
+              },
+              {
+                "base": "22",
+                "coefficient": "4"
+              },
+              {
+                "base": "28",
+                "coefficient": "-1"
+              },
+              {
+                "base": "31",
+                "coefficient": "-1"
+              }
+            ]
+          },
+          {
+            "bits": 8,
+            "lower": "-4",
+            "upper": "3",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "6",
+                "floor": "627",
+                "ceiling": "628"
+              },
+              {
+                "sign": -1,
+                "squared": "10",
+                "floor": "809",
+                "ceiling": "810"
+              },
+              {
+                "sign": -1,
+                "squared": "11",
+                "floor": "849",
+                "ceiling": "850"
+              },
+              {
+                "sign": -1,
+                "squared": "15",
+                "floor": "991",
+                "ceiling": "992"
+              },
+              {
+                "sign": 1,
+                "squared": "352",
+                "floor": "4802",
+                "ceiling": "4803"
+              },
+              {
+                "sign": -1,
+                "squared": "28",
+                "floor": "1354",
+                "ceiling": "1355"
+              },
+              {
+                "sign": -1,
+                "squared": "31",
+                "floor": "1425",
+                "ceiling": "1426"
+              }
+            ]
+          },
+          {
+            "bits": 16,
+            "lower": "-4",
+            "upper": "3",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "6",
+                "floor": "160529",
+                "ceiling": "160530"
+              },
+              {
+                "sign": -1,
+                "squared": "10",
+                "floor": "207243",
+                "ceiling": "207244"
+              },
+              {
+                "sign": -1,
+                "squared": "11",
+                "floor": "217358",
+                "ceiling": "217359"
+              },
+              {
+                "sign": -1,
+                "squared": "15",
+                "floor": "253819",
+                "ceiling": "253820"
+              },
+              {
+                "sign": 1,
+                "squared": "352",
+                "floor": "1229564",
+                "ceiling": "1229565"
+              },
+              {
+                "sign": -1,
+                "squared": "28",
+                "floor": "346783",
+                "ceiling": "346784"
+              },
+              {
+                "sign": -1,
+                "squared": "31",
+                "floor": "364889",
+                "ceiling": "364890"
+              }
+            ]
+          },
+          {
+            "bits": 32,
+            "lower": "-1",
+            "upper": "6",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "6",
+                "floor": "10520478337",
+                "ceiling": "10520478338"
+              },
+              {
+                "sign": -1,
+                "squared": "10",
+                "floor": "13581879131",
+                "ceiling": "13581879132"
+              },
+              {
+                "sign": -1,
+                "squared": "11",
+                "floor": "14244795007",
+                "ceiling": "14244795008"
+              },
+              {
+                "sign": -1,
+                "squared": "15",
+                "floor": "16634336809",
+                "ceiling": "16634336810"
+              },
+              {
+                "sign": 1,
+                "squared": "352",
+                "floor": "80580729172",
+                "ceiling": "80580729173"
+              },
+              {
+                "sign": -1,
+                "squared": "28",
+                "floor": "22726830708",
+                "ceiling": "22726830709"
+              },
+              {
+                "sign": -1,
+                "squared": "31",
+                "floor": "23913365850",
+                "ceiling": "23913365851"
+              }
+            ]
+          },
+          {
+            "bits": 64,
+            "lower": "7129613954",
+            "upper": "7129613961",
+            "bounds": [
+              {
+                "sign": 1,
+                "squared": "6",
+                "floor": "45185110396297924512",
+                "ceiling": "45185110396297924513"
+              },
+              {
+                "sign": -1,
+                "squared": "10",
+                "floor": "58333726687135158848",
+                "ceiling": "58333726687135158849"
+              },
+              {
+                "sign": -1,
+                "squared": "11",
+                "floor": "61180928696206656209",
+                "ceiling": "61180928696206656210"
+              },
+              {
+                "sign": -1,
+                "squared": "15",
+                "floor": "71443932589227456047",
+                "ceiling": "71443932589227456048"
+              },
+              {
+                "sign": 1,
+                "squared": "352",
+                "floor": "346091596483026930977",
+                "ceiling": "346091596483026930978"
+              },
+              {
+                "sign": -1,
+                "squared": "28",
+                "floor": "97610994635780025827",
+                "ceiling": "97610994635780025828"
+              },
+              {
+                "sign": -1,
+                "squared": "31",
+                "floor": "102707124263845944599",
+                "ceiling": "102707124263845944600"
+              }
+            ]
+          }
+        ],
+        "result": 1,
+        "diagnostic": "ok"
+      },
+      "refinement": {
+        "bits": 128,
+        "lower": "131518164004325731883451359424",
+        "upper": "131518164004325731883451359434",
+        "terms": [
+          {
+            "radicand": "6",
+            "sign": 1,
+            "floor": "833518167422820588241988887694409386215",
+            "ceiling": "833518167422820588241988887694409386216"
+          },
+          {
+            "radicand": "22",
+            "sign": 1,
+            "floor": "1596065776595988633918104644088166144402",
+            "ceiling": "1596065776595988633918104644088166144403"
+          },
+          {
+            "radicand": "22",
+            "sign": 1,
+            "floor": "1596065776595988633918104644088166144402",
+            "ceiling": "1596065776595988633918104644088166144403"
+          },
+          {
+            "radicand": "22",
+            "sign": 1,
+            "floor": "1596065776595988633918104644088166144402",
+            "ceiling": "1596065776595988633918104644088166144403"
+          },
+          {
+            "radicand": "22",
+            "sign": 1,
+            "floor": "1596065776595988633918104644088166144402",
+            "ceiling": "1596065776595988633918104644088166144403"
+          },
+          {
+            "radicand": "10",
+            "sign": -1,
+            "floor": "1076067327063303206878105757264492625226",
+            "ceiling": "1076067327063303206878105757264492625227"
+          },
+          {
+            "radicand": "11",
+            "sign": -1,
+            "floor": "1128588933850796779847311188588898241723",
+            "ceiling": "1128588933850796779847311188588898241724"
+          },
+          {
+            "radicand": "15",
+            "sign": -1,
+            "floor": "1317907940092836276312648287455768813522",
+            "ceiling": "1317907940092836276312648287455768813523"
+          },
+          {
+            "radicand": "28",
+            "sign": -1,
+            "floor": "1800605036826470024150519725477403574698",
+            "ceiling": "1800605036826470024150519725477403574699"
+          },
+          {
+            "radicand": "31",
+            "sign": -1,
+            "floor": "1894612035841850672721496773377059349225",
+            "ceiling": "1894612035841850672721496773377059349226"
+          }
+        ]
+      },
+      "elapsedMs": 872.653845,
+      "memoryAtEndBytes": 427114496,
+      "bound": {
+        "status": "nonzero",
+        "terms": [
+          {
+            "base": 6,
+            "coefficient": 1,
+            "mask": "3"
+          },
+          {
+            "base": 7,
+            "coefficient": -2,
+            "mask": "8"
+          },
+          {
+            "base": 10,
+            "coefficient": -1,
+            "mask": "5"
+          },
+          {
+            "base": 11,
+            "coefficient": -1,
+            "mask": "16"
+          },
+          {
+            "base": 15,
+            "coefficient": -1,
+            "mask": "6"
+          },
+          {
+            "base": 22,
+            "coefficient": 4,
+            "mask": "17"
+          },
+          {
+            "base": 31,
+            "coefficient": -1,
+            "mask": "1024"
+          }
+        ],
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          31
+        ],
+        "rank": 6,
+        "degree": "64",
+        "signSymmetry": false,
+        "normFactors": "64",
+        "sumOfSquares": "453",
+        "squaredLowerBound": "199441516715584488889048606845379830138846367823781119690858994342082295723359270461/116114388790524916366640989646203680095969698647946684736442561770190378743990797759907142748640247895753782227751984446294636814935012388761388635781571896281043276754741806909567903249507982406090807998538490720271087098465945561922505089833546809344",
+        "dyadicLowerExponent": "284",
+        "sufficientBits": "288",
+        "priorCoarseBits": "1147"
+      }
+    },
+    {
+      "n": 22,
+      "k": 6,
+      "maxBits": 128,
+      "combinations": 296010,
+      "distinct": 227868,
+      "orderChecks": 227867,
+      "rounds": [
+        {
+          "bits": 32,
+          "overlaps": 0,
+          "rootEvaluations": 23
+        }
+      ],
+      "candidates": 80,
+      "fallbackComparisons": 79,
+      "peakBits": 64,
+      "minimum": {
+        "upper": [
+          "1",
+          "3",
+          "3",
+          "14",
+          "14",
+          "17"
+        ],
+        "lower": [
+          "1",
+          "1",
+          "10",
+          "10",
+          "15",
+          "15"
+        ],
+        "interval": {
+          "bits": 32,
+          "lower": "5",
+          "upper": "10"
+        }
+      },
+      "witness": {
+        "version": 1,
+        "request": {
+          "version": 1,
+          "op": "compareRadicalSums",
+          "args": [
+            [
+              "1",
+              "3",
+              "3",
+              "14",
+              "14",
+              "17"
+            ],
+            [
+              "1",
+              "1",
+              "10",
+              "10",
+              "15",
+              "15"
+            ],
+            128
+          ]
+        },
+        "status": "verified",
+        "rule": "radical_square_classes_and_dyadic_bounds",
+        "steps": [
+          {
+            "assignments": [
+              {
+                "radicand": "1",
+                "count": "-1",
+                "base": "1",
+                "factor": "1"
+              },
+              {
+                "radicand": "3",
+                "count": "2",
+                "base": "3",
+                "factor": "1"
+              },
+              {
+                "radicand": "10",
+                "count": "-2",
+                "base": "10",
+                "factor": "1"
+              },
+              {
+                "radicand": "14",
+                "count": "2",
+                "base": "14",
+                "factor": "1"
+              },
+              {
+                "radicand": "15",
+                "count": "-2",
+                "base": "15",
+                "factor": "1"
+              },
+              {
+                "radicand": "17",
+                "count": "1",
+                "base": "17",
+                "factor": "1"
+              }
+            ],
+            "normalForm": [
+              {
+                "base": "1",
+                "coefficient": "-1"
+              },
+              {
+                "base": "3",
+                "coefficient": "2"
+              },
+              {
+                "base": "10",
+                "coefficient": "-2"
+              },
+              {
+                "base": "14",
+                "coefficient": "2"
+              },
+              {
+                "base": "15",
+                "coefficient": "-2"
+              },
+              {
+                "base": "17",
+                "coefficient": "1"
+              }
+            ]
+          },
+          {
+            "bits": 8,
+            "lower": "-3",
+            "upper": "2",
+            "bounds": [
+              {
+                "sign": -1,
+                "squared": "1",
+                "floor": "256",
+                "ceiling": "256"
+              },
+              {
+                "sign": 1,
+                "squared": "12",
+                "floor": "886",
+                "ceiling": "887"
+              },
+              {
+                "sign": -1,
+                "squared": "40",
+                "floor": "1619",
+                "ceiling": "1620"
+              },
+              {
+                "sign": 1,
+                "squared": "56",
+                "floor": "1915",
+                "ceiling": "1916"
+              },
+              {
+                "sign": -1,
+                "squared": "60",
+                "floor": "1982",
+                "ceiling": "1983"
+              },
+              {
+                "sign": 1,
+                "squared": "17",
+                "floor": "1055",
+                "ceiling": "1056"
+              }
+            ]
+          },
+          {
+            "bits": 16,
+            "lower": "-3",
+            "upper": "2",
+            "bounds": [
+              {
+                "sign": -1,
+                "squared": "1",
+                "floor": "65536",
+                "ceiling": "65536"
+              },
+              {
+                "sign": 1,
+                "squared": "12",
+                "floor": "227023",
+                "ceiling": "227024"
+              },
+              {
+                "sign": -1,
+                "squared": "40",
+                "floor": "414486",
+                "ceiling": "414487"
+              },
+              {
+                "sign": 1,
+                "squared": "56",
+                "floor": "490426",
+                "ceiling": "490427"
+              },
+              {
+                "sign": -1,
+                "squared": "60",
+                "floor": "507639",
+                "ceiling": "507640"
+              },
+              {
+                "sign": 1,
+                "squared": "17",
+                "floor": "270211",
+                "ceiling": "270212"
+              }
+            ]
+          },
+          {
+            "bits": 32,
+            "lower": "5",
+            "upper": "10",
+            "bounds": [
+              {
+                "sign": -1,
+                "squared": "1",
+                "floor": "4294967296",
+                "ceiling": "4294967296"
+              },
+              {
+                "sign": 1,
+                "squared": "12",
+                "floor": "14878203147",
+                "ceiling": "14878203148"
+              },
+              {
+                "sign": -1,
+                "squared": "40",
+                "floor": "27163758262",
+                "ceiling": "27163758263"
+              },
+              {
+                "sign": 1,
+                "squared": "56",
+                "floor": "32140592218",
+                "ceiling": "32140592219"
+              },
+              {
+                "sign": -1,
+                "squared": "60",
+                "floor": "33268673619",
+                "ceiling": "33268673620"
+              },
+              {
+                "sign": 1,
+                "squared": "17",
+                "floor": "17708603819",
+                "ceiling": "17708603820"
+              }
+            ]
+          }
+        ],
+        "result": 1,
+        "diagnostic": "ok"
+      },
+      "refinement": {
+        "bits": 128,
+        "lower": "528018011350552413424547589155",
+        "upper": "528018011350552413424547589164",
+        "terms": [
+          {
+            "radicand": "1",
+            "sign": 1,
+            "floor": "340282366920938463463374607431768211456",
+            "ceiling": "340282366920938463463374607431768211456"
+          },
+          {
+            "radicand": "3",
+            "sign": 1,
+            "floor": "589386348426860482768174911371534154633",
+            "ceiling": "589386348426860482768174911371534154634"
+          },
+          {
+            "radicand": "3",
+            "sign": 1,
+            "floor": "589386348426860482768174911371534154633",
+            "ceiling": "589386348426860482768174911371534154634"
+          },
+          {
+            "radicand": "14",
+            "sign": 1,
+            "floor": "1273220031778650086413735440614314777829",
+            "ceiling": "1273220031778650086413735440614314777830"
+          },
+          {
+            "radicand": "14",
+            "sign": 1,
+            "floor": "1273220031778650086413735440614314777829",
+            "ceiling": "1273220031778650086413735440614314777830"
+          },
+          {
+            "radicand": "17",
+            "sign": 1,
+            "floor": "1403020141350214302831614406325140813187",
+            "ceiling": "1403020141350214302831614406325140813188"
+          },
+          {
+            "radicand": "1",
+            "sign": -1,
+            "floor": "340282366920938463463374607431768211456",
+            "ceiling": "340282366920938463463374607431768211456"
+          },
+          {
+            "radicand": "1",
+            "sign": -1,
+            "floor": "340282366920938463463374607431768211456",
+            "ceiling": "340282366920938463463374607431768211456"
+          },
+          {
+            "radicand": "10",
+            "sign": -1,
+            "floor": "1076067327063303206878105757264492625226",
+            "ceiling": "1076067327063303206878105757264492625227"
+          },
+          {
+            "radicand": "10",
+            "sign": -1,
+            "floor": "1076067327063303206878105757264492625226",
+            "ceiling": "1076067327063303206878105757264492625227"
+          },
+          {
+            "radicand": "15",
+            "sign": -1,
+            "floor": "1317907940092836276312648287455768813522",
+            "ceiling": "1317907940092836276312648287455768813523"
+          },
+          {
+            "radicand": "15",
+            "sign": -1,
+            "floor": "1317907940092836276312648287455768813522",
+            "ceiling": "1317907940092836276312648287455768813523"
+          }
+        ]
+      },
+      "elapsedMs": 484.461395,
+      "memoryAtEndBytes": 450138112,
+      "bound": {
+        "status": "nonzero",
+        "terms": [
+          {
+            "base": 1,
+            "coefficient": -1,
+            "mask": "0"
+          },
+          {
+            "base": 3,
+            "coefficient": 2,
+            "mask": "2"
+          },
+          {
+            "base": 10,
+            "coefficient": -2,
+            "mask": "5"
+          },
+          {
+            "base": 14,
+            "coefficient": 2,
+            "mask": "9"
+          },
+          {
+            "base": 15,
+            "coefficient": -2,
+            "mask": "6"
+          },
+          {
+            "base": 17,
+            "coefficient": 1,
+            "mask": "64"
+          }
+        ],
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17
+        ],
+        "rank": 5,
+        "degree": "32",
+        "signSymmetry": false,
+        "normFactors": "32",
+        "sumOfSquares": "186",
+        "squaredLowerBound": "1/60581230433064823234752623159725647309697472294284454981732926916395008",
+        "dyadicLowerExponent": "124",
+        "sufficientBits": "128",
+        "priorCoarseBits": "508"
+      }
+    },
+    {
+      "n": 17,
+      "k": 7,
+      "maxBits": 128,
+      "combinations": 245157,
+      "distinct": 173420,
+      "orderChecks": 173419,
+      "rounds": [
+        {
+          "bits": 32,
+          "overlaps": 0,
+          "rootEvaluations": 18
+        }
+      ],
+      "candidates": 459,
+      "fallbackComparisons": 458,
+      "peakBits": 32,
+      "minimum": {
+        "upper": [
+          "1",
+          "1",
+          "3",
+          "3",
+          "14",
+          "14",
+          "17"
+        ],
+        "lower": [
+          "1",
+          "1",
+          "1",
+          "10",
+          "10",
+          "15",
+          "15"
+        ],
+        "interval": {
+          "bits": 32,
+          "lower": "5",
+          "upper": "10"
+        }
+      },
+      "witness": {
+        "version": 1,
+        "request": {
+          "version": 1,
+          "op": "compareRadicalSums",
+          "args": [
+            [
+              "1",
+              "1",
+              "3",
+              "3",
+              "14",
+              "14",
+              "17"
+            ],
+            [
+              "1",
+              "1",
+              "1",
+              "10",
+              "10",
+              "15",
+              "15"
+            ],
+            128
+          ]
+        },
+        "status": "verified",
+        "rule": "radical_square_classes_and_dyadic_bounds",
+        "steps": [
+          {
+            "assignments": [
+              {
+                "radicand": "1",
+                "count": "-1",
+                "base": "1",
+                "factor": "1"
+              },
+              {
+                "radicand": "3",
+                "count": "2",
+                "base": "3",
+                "factor": "1"
+              },
+              {
+                "radicand": "10",
+                "count": "-2",
+                "base": "10",
+                "factor": "1"
+              },
+              {
+                "radicand": "14",
+                "count": "2",
+                "base": "14",
+                "factor": "1"
+              },
+              {
+                "radicand": "15",
+                "count": "-2",
+                "base": "15",
+                "factor": "1"
+              },
+              {
+                "radicand": "17",
+                "count": "1",
+                "base": "17",
+                "factor": "1"
+              }
+            ],
+            "normalForm": [
+              {
+                "base": "1",
+                "coefficient": "-1"
+              },
+              {
+                "base": "3",
+                "coefficient": "2"
+              },
+              {
+                "base": "10",
+                "coefficient": "-2"
+              },
+              {
+                "base": "14",
+                "coefficient": "2"
+              },
+              {
+                "base": "15",
+                "coefficient": "-2"
+              },
+              {
+                "base": "17",
+                "coefficient": "1"
+              }
+            ]
+          },
+          {
+            "bits": 8,
+            "lower": "-3",
+            "upper": "2",
+            "bounds": [
+              {
+                "sign": -1,
+                "squared": "1",
+                "floor": "256",
+                "ceiling": "256"
+              },
+              {
+                "sign": 1,
+                "squared": "12",
+                "floor": "886",
+                "ceiling": "887"
+              },
+              {
+                "sign": -1,
+                "squared": "40",
+                "floor": "1619",
+                "ceiling": "1620"
+              },
+              {
+                "sign": 1,
+                "squared": "56",
+                "floor": "1915",
+                "ceiling": "1916"
+              },
+              {
+                "sign": -1,
+                "squared": "60",
+                "floor": "1982",
+                "ceiling": "1983"
+              },
+              {
+                "sign": 1,
+                "squared": "17",
+                "floor": "1055",
+                "ceiling": "1056"
+              }
+            ]
+          },
+          {
+            "bits": 16,
+            "lower": "-3",
+            "upper": "2",
+            "bounds": [
+              {
+                "sign": -1,
+                "squared": "1",
+                "floor": "65536",
+                "ceiling": "65536"
+              },
+              {
+                "sign": 1,
+                "squared": "12",
+                "floor": "227023",
+                "ceiling": "227024"
+              },
+              {
+                "sign": -1,
+                "squared": "40",
+                "floor": "414486",
+                "ceiling": "414487"
+              },
+              {
+                "sign": 1,
+                "squared": "56",
+                "floor": "490426",
+                "ceiling": "490427"
+              },
+              {
+                "sign": -1,
+                "squared": "60",
+                "floor": "507639",
+                "ceiling": "507640"
+              },
+              {
+                "sign": 1,
+                "squared": "17",
+                "floor": "270211",
+                "ceiling": "270212"
+              }
+            ]
+          },
+          {
+            "bits": 32,
+            "lower": "5",
+            "upper": "10",
+            "bounds": [
+              {
+                "sign": -1,
+                "squared": "1",
+                "floor": "4294967296",
+                "ceiling": "4294967296"
+              },
+              {
+                "sign": 1,
+                "squared": "12",
+                "floor": "14878203147",
+                "ceiling": "14878203148"
+              },
+              {
+                "sign": -1,
+                "squared": "40",
+                "floor": "27163758262",
+                "ceiling": "27163758263"
+              },
+              {
+                "sign": 1,
+                "squared": "56",
+                "floor": "32140592218",
+                "ceiling": "32140592219"
+              },
+              {
+                "sign": -1,
+                "squared": "60",
+                "floor": "33268673619",
+                "ceiling": "33268673620"
+              },
+              {
+                "sign": 1,
+                "squared": "17",
+                "floor": "17708603819",
+                "ceiling": "17708603820"
+              }
+            ]
+          }
+        ],
+        "result": 1,
+        "diagnostic": "ok"
+      },
+      "refinement": {
+        "bits": 128,
+        "lower": "528018011350552413424547589155",
+        "upper": "528018011350552413424547589164",
+        "terms": [
+          {
+            "radicand": "1",
+            "sign": 1,
+            "floor": "340282366920938463463374607431768211456",
+            "ceiling": "340282366920938463463374607431768211456"
+          },
+          {
+            "radicand": "1",
+            "sign": 1,
+            "floor": "340282366920938463463374607431768211456",
+            "ceiling": "340282366920938463463374607431768211456"
+          },
+          {
+            "radicand": "3",
+            "sign": 1,
+            "floor": "589386348426860482768174911371534154633",
+            "ceiling": "589386348426860482768174911371534154634"
+          },
+          {
+            "radicand": "3",
+            "sign": 1,
+            "floor": "589386348426860482768174911371534154633",
+            "ceiling": "589386348426860482768174911371534154634"
+          },
+          {
+            "radicand": "14",
+            "sign": 1,
+            "floor": "1273220031778650086413735440614314777829",
+            "ceiling": "1273220031778650086413735440614314777830"
+          },
+          {
+            "radicand": "14",
+            "sign": 1,
+            "floor": "1273220031778650086413735440614314777829",
+            "ceiling": "1273220031778650086413735440614314777830"
+          },
+          {
+            "radicand": "17",
+            "sign": 1,
+            "floor": "1403020141350214302831614406325140813187",
+            "ceiling": "1403020141350214302831614406325140813188"
+          },
+          {
+            "radicand": "1",
+            "sign": -1,
+            "floor": "340282366920938463463374607431768211456",
+            "ceiling": "340282366920938463463374607431768211456"
+          },
+          {
+            "radicand": "1",
+            "sign": -1,
+            "floor": "340282366920938463463374607431768211456",
+            "ceiling": "340282366920938463463374607431768211456"
+          },
+          {
+            "radicand": "1",
+            "sign": -1,
+            "floor": "340282366920938463463374607431768211456",
+            "ceiling": "340282366920938463463374607431768211456"
+          },
+          {
+            "radicand": "10",
+            "sign": -1,
+            "floor": "1076067327063303206878105757264492625226",
+            "ceiling": "1076067327063303206878105757264492625227"
+          },
+          {
+            "radicand": "10",
+            "sign": -1,
+            "floor": "1076067327063303206878105757264492625226",
+            "ceiling": "1076067327063303206878105757264492625227"
+          },
+          {
+            "radicand": "15",
+            "sign": -1,
+            "floor": "1317907940092836276312648287455768813522",
+            "ceiling": "1317907940092836276312648287455768813523"
+          },
+          {
+            "radicand": "15",
+            "sign": -1,
+            "floor": "1317907940092836276312648287455768813522",
+            "ceiling": "1317907940092836276312648287455768813523"
+          }
+        ]
+      },
+      "elapsedMs": 484.907793,
+      "memoryAtEndBytes": 473501696,
+      "bound": {
+        "status": "nonzero",
+        "terms": [
+          {
+            "base": 1,
+            "coefficient": -1,
+            "mask": "0"
+          },
+          {
+            "base": 3,
+            "coefficient": 2,
+            "mask": "2"
+          },
+          {
+            "base": 10,
+            "coefficient": -2,
+            "mask": "5"
+          },
+          {
+            "base": 14,
+            "coefficient": 2,
+            "mask": "9"
+          },
+          {
+            "base": 15,
+            "coefficient": -2,
+            "mask": "6"
+          },
+          {
+            "base": 17,
+            "coefficient": 1,
+            "mask": "64"
+          }
+        ],
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17
+        ],
+        "rank": 5,
+        "degree": "32",
+        "signSymmetry": false,
+        "normFactors": "32",
+        "sumOfSquares": "186",
+        "squaredLowerBound": "1/60581230433064823234752623159725647309697472294284454981732926916395008",
+        "dyadicLowerExponent": "124",
+        "sufficientBits": "128",
+        "priorCoarseBits": "508"
+      }
+    },
+    {
+      "n": 15,
+      "k": 8,
+      "maxBits": 128,
+      "combinations": 319770,
+      "distinct": 241670,
+      "orderChecks": 241669,
+      "rounds": [
+        {
+          "bits": 32,
+          "overlaps": 0,
+          "rootEvaluations": 16
+        }
+      ],
+      "candidates": 4,
+      "fallbackComparisons": 3,
+      "peakBits": 32,
+      "minimum": {
+        "upper": [
+          "3",
+          "5",
+          "6",
+          "12",
+          "12",
+          "12",
+          "12",
+          "14"
+        ],
+        "lower": [
+          "1",
+          "7",
+          "8",
+          "10",
+          "11",
+          "11",
+          "15",
+          "15"
+        ],
+        "interval": {
+          "bits": 32,
+          "lower": "22",
+          "upper": "31"
+        }
+      },
+      "witness": {
+        "version": 1,
+        "request": {
+          "version": 1,
+          "op": "compareRadicalSums",
+          "args": [
+            [
+              "3",
+              "5",
+              "6",
+              "12",
+              "12",
+              "12",
+              "12",
+              "14"
+            ],
+            [
+              "1",
+              "7",
+              "8",
+              "10",
+              "11",
+              "11",
+              "15",
+              "15"
+            ],
+            128
+          ]
+        },
+        "status": "verified",
+        "rule": "radical_square_classes_and_dyadic_bounds",
+        "steps": [
+          {
+            "assignments": [
+              {
+                "radicand": "1",
+                "count": "-1",
+                "base": "1",
+                "factor": "1"
+              },
+              {
+                "radicand": "3",
+                "count": "1",
+                "base": "3",
+                "factor": "1"
+              },
+              {
+                "radicand": "5",
+                "count": "1",
+                "base": "5",
+                "factor": "1"
+              },
+              {
+                "radicand": "6",
+                "count": "1",
+                "base": "6",
+                "factor": "1"
+              },
+              {
+                "radicand": "7",
+                "count": "-1",
+                "base": "7",
+                "factor": "1"
+              },
+              {
+                "radicand": "8",
+                "count": "-1",
+                "base": "8",
+                "factor": "1"
+              },
+              {
+                "radicand": "10",
+                "count": "-1",
+                "base": "10",
+                "factor": "1"
+              },
+              {
+                "radicand": "11",
+                "count": "-2",
+                "base": "11",
+                "factor": "1"
+              },
+              {
+                "radicand": "12",
+                "count": "4",
+                "base": "3",
+                "factor": "2"
+              },
+              {
+                "radicand": "14",
+                "count": "1",
+                "base": "14",
+                "factor": "1"
+              },
+              {
+                "radicand": "15",
+                "count": "-2",
+                "base": "15",
+                "factor": "1"
+              }
+            ],
+            "normalForm": [
+              {
+                "base": "1",
+                "coefficient": "-1"
+              },
+              {
+                "base": "3",
+                "coefficient": "9"
+              },
+              {
+                "base": "5",
+                "coefficient": "1"
+              },
+              {
+                "base": "6",
+                "coefficient": "1"
+              },
+              {
+                "base": "7",
+                "coefficient": "-1"
+              },
+              {
+                "base": "8",
+                "coefficient": "-1"
+              },
+              {
+                "base": "10",
+                "coefficient": "-1"
+              },
+              {
+                "base": "11",
+                "coefficient": "-2"
+              },
+              {
+                "base": "14",
+                "coefficient": "1"
+              },
+              {
+                "base": "15",
+                "coefficient": "-2"
+              }
+            ]
+          },
+          {
+            "bits": 8,
+            "lower": "-5",
+            "upper": "4",
+            "bounds": [
+              {
+                "sign": -1,
+                "squared": "1",
+                "floor": "256",
+                "ceiling": "256"
+              },
+              {
+                "sign": 1,
+                "squared": "243",
+                "floor": "3990",
+                "ceiling": "3991"
+              },
+              {
+                "sign": 1,
+                "squared": "5",
+                "floor": "572",
+                "ceiling": "573"
+              },
+              {
+                "sign": 1,
+                "squared": "6",
+                "floor": "627",
+                "ceiling": "628"
+              },
+              {
+                "sign": -1,
+                "squared": "7",
+                "floor": "677",
+                "ceiling": "678"
+              },
+              {
+                "sign": -1,
+                "squared": "8",
+                "floor": "724",
+                "ceiling": "725"
+              },
+              {
+                "sign": -1,
+                "squared": "10",
+                "floor": "809",
+                "ceiling": "810"
+              },
+              {
+                "sign": -1,
+                "squared": "44",
+                "floor": "1698",
+                "ceiling": "1699"
+              },
+              {
+                "sign": 1,
+                "squared": "14",
+                "floor": "957",
+                "ceiling": "958"
+              },
+              {
+                "sign": -1,
+                "squared": "60",
+                "floor": "1982",
+                "ceiling": "1983"
+              }
+            ]
+          },
+          {
+            "bits": 16,
+            "lower": "-4",
+            "upper": "5",
+            "bounds": [
+              {
+                "sign": -1,
+                "squared": "1",
+                "floor": "65536",
+                "ceiling": "65536"
+              },
+              {
+                "sign": 1,
+                "squared": "243",
+                "floor": "1021605",
+                "ceiling": "1021606"
+              },
+              {
+                "sign": 1,
+                "squared": "5",
+                "floor": "146542",
+                "ceiling": "146543"
+              },
+              {
+                "sign": 1,
+                "squared": "6",
+                "floor": "160529",
+                "ceiling": "160530"
+              },
+              {
+                "sign": -1,
+                "squared": "7",
+                "floor": "173391",
+                "ceiling": "173392"
+              },
+              {
+                "sign": -1,
+                "squared": "8",
+                "floor": "185363",
+                "ceiling": "185364"
+              },
+              {
+                "sign": -1,
+                "squared": "10",
+                "floor": "207243",
+                "ceiling": "207244"
+              },
+              {
+                "sign": -1,
+                "squared": "44",
+                "floor": "434716",
+                "ceiling": "434717"
+              },
+              {
+                "sign": 1,
+                "squared": "14",
+                "floor": "245213",
+                "ceiling": "245214"
+              },
+              {
+                "sign": -1,
+                "squared": "60",
+                "floor": "507639",
+                "ceiling": "507640"
+              }
+            ]
+          },
+          {
+            "bits": 32,
+            "lower": "22",
+            "upper": "31",
+            "bounds": [
+              {
+                "sign": -1,
+                "squared": "1",
+                "floor": "4294967296",
+                "ceiling": "4294967296"
+              },
+              {
+                "sign": 1,
+                "squared": "243",
+                "floor": "66951914161",
+                "ceiling": "66951914162"
+              },
+              {
+                "sign": 1,
+                "squared": "5",
+                "floor": "9603838834",
+                "ceiling": "9603838835"
+              },
+              {
+                "sign": 1,
+                "squared": "6",
+                "floor": "10520478337",
+                "ceiling": "10520478338"
+              },
+              {
+                "sign": -1,
+                "squared": "7",
+                "floor": "11363415354",
+                "ceiling": "11363415355"
+              },
+              {
+                "sign": -1,
+                "squared": "8",
+                "floor": "12148001999",
+                "ceiling": "12148002000"
+              },
+              {
+                "sign": -1,
+                "squared": "10",
+                "floor": "13581879131",
+                "ceiling": "13581879132"
+              },
+              {
+                "sign": -1,
+                "squared": "44",
+                "floor": "28489590015",
+                "ceiling": "28489590016"
+              },
+              {
+                "sign": 1,
+                "squared": "14",
+                "floor": "16070296109",
+                "ceiling": "16070296110"
+              },
+              {
+                "sign": -1,
+                "squared": "60",
+                "floor": "33268673619",
+                "ceiling": "33268673620"
+              }
+            ]
+          }
+        ],
+        "result": 1,
+        "diagnostic": "ok"
+      },
+      "refinement": {
+        "bits": 128,
+        "lower": "2066198388447351608417527471177",
+        "upper": "2066198388447351608417527471192",
+        "terms": [
+          {
+            "radicand": "3",
+            "sign": 1,
+            "floor": "589386348426860482768174911371534154633",
+            "ceiling": "589386348426860482768174911371534154634"
+          },
+          {
+            "radicand": "5",
+            "sign": 1,
+            "floor": "760894503979744209794847347199792877672",
+            "ceiling": "760894503979744209794847347199792877673"
+          },
+          {
+            "radicand": "6",
+            "sign": 1,
+            "floor": "833518167422820588241988887694409386215",
+            "ceiling": "833518167422820588241988887694409386216"
+          },
+          {
+            "radicand": "12",
+            "sign": 1,
+            "floor": "1178772696853720965536349822743068309266",
+            "ceiling": "1178772696853720965536349822743068309267"
+          },
+          {
+            "radicand": "12",
+            "sign": 1,
+            "floor": "1178772696853720965536349822743068309266",
+            "ceiling": "1178772696853720965536349822743068309267"
+          },
+          {
+            "radicand": "12",
+            "sign": 1,
+            "floor": "1178772696853720965536349822743068309266",
+            "ceiling": "1178772696853720965536349822743068309267"
+          },
+          {
+            "radicand": "12",
+            "sign": 1,
+            "floor": "1178772696853720965536349822743068309266",
+            "ceiling": "1178772696853720965536349822743068309267"
+          },
+          {
+            "radicand": "14",
+            "sign": 1,
+            "floor": "1273220031778650086413735440614314777829",
+            "ceiling": "1273220031778650086413735440614314777830"
+          },
+          {
+            "radicand": "1",
+            "sign": -1,
+            "floor": "340282366920938463463374607431768211456",
+            "ceiling": "340282366920938463463374607431768211456"
+          },
+          {
+            "radicand": "7",
+            "sign": -1,
+            "floor": "900302518413235012075259862738701787349",
+            "ceiling": "900302518413235012075259862738701787350"
+          },
+          {
+            "radicand": "8",
+            "sign": -1,
+            "floor": "962463876672018046180135089910500227708",
+            "ceiling": "962463876672018046180135089910500227709"
+          },
+          {
+            "radicand": "10",
+            "sign": -1,
+            "floor": "1076067327063303206878105757264492625226",
+            "ceiling": "1076067327063303206878105757264492625227"
+          },
+          {
+            "radicand": "11",
+            "sign": -1,
+            "floor": "1128588933850796779847311188588898241723",
+            "ceiling": "1128588933850796779847311188588898241724"
+          },
+          {
+            "radicand": "11",
+            "sign": -1,
+            "floor": "1128588933850796779847311188588898241723",
+            "ceiling": "1128588933850796779847311188588898241724"
+          },
+          {
+            "radicand": "15",
+            "sign": -1,
+            "floor": "1317907940092836276312648287455768813522",
+            "ceiling": "1317907940092836276312648287455768813523"
+          },
+          {
+            "radicand": "15",
+            "sign": -1,
+            "floor": "1317907940092836276312648287455768813522",
+            "ceiling": "1317907940092836276312648287455768813523"
+          }
+        ]
+      },
+      "elapsedMs": 576.70809,
+      "memoryAtEndBytes": 492261376,
+      "bound": {
+        "status": "nonzero",
+        "terms": [
+          {
+            "base": 1,
+            "coefficient": -1,
+            "mask": "0"
+          },
+          {
+            "base": 2,
+            "coefficient": -2,
+            "mask": "1"
+          },
+          {
+            "base": 3,
+            "coefficient": 9,
+            "mask": "2"
+          },
+          {
+            "base": 5,
+            "coefficient": 1,
+            "mask": "4"
+          },
+          {
+            "base": 6,
+            "coefficient": 1,
+            "mask": "3"
+          },
+          {
+            "base": 7,
+            "coefficient": -1,
+            "mask": "8"
+          },
+          {
+            "base": 10,
+            "coefficient": -1,
+            "mask": "5"
+          },
+          {
+            "base": 11,
+            "coefficient": -2,
+            "mask": "16"
+          },
+          {
+            "base": 14,
+            "coefficient": 1,
+            "mask": "9"
+          },
+          {
+            "base": 15,
+            "coefficient": -2,
+            "mask": "6"
+          }
+        ],
+        "primes": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13
+        ],
+        "rank": 5,
+        "degree": "32",
+        "signSymmetry": false,
+        "normFactors": "32",
+        "sumOfSquares": "398",
+        "squaredLowerBound": "17069174130723235958610643029059314756044734431/18031197162221336142161774510273847282014197216964919613977271482491376800375686524523669519755492253342539996981289000722497536",
+        "dyadicLowerExponent": "140",
+        "sufficientBits": "145",
+        "priorCoarseBits": "16381"
+      }
+    }
+  ],
+  "families": [
+    {
+      "pair": {
+        "left": [
+          1,
+          1
+        ],
+        "right": [
+          0,
+          2
+        ],
+        "order": 2,
+        "examined": 8
+      },
+      "result": {
+        "left": [
+          1,
+          1
+        ],
+        "right": [
+          0,
+          2
+        ],
+        "base": "1000000",
+        "order": 2,
+        "momentDifferences": [
+          "0",
+          "-2"
+        ],
+        "leadingCoefficient": "1/4",
+        "lowerMultiplier": "399999/1600000000000000000",
+        "upperMultiplier": "400001/1600000000000000000",
+        "relativeRemainder": "1/400000",
+        "status": "verified",
+        "sign": 1,
+        "direct": {
+          "status": "verified",
+          "result": 1,
+          "bits": 64,
+          "interval": {
+            "lower": "4611679100",
+            "upper": "4611679102"
+          }
+        }
+      }
+    },
+    {
+      "pair": {
+        "left": [
+          1,
+          1,
+          4
+        ],
+        "right": [
+          0,
+          3,
+          3
+        ],
+        "order": 3,
+        "examined": 70
+      },
+      "result": {
+        "left": [
+          1,
+          1,
+          4
+        ],
+        "right": [
+          0,
+          3,
+          3
+        ],
+        "base": "1000000",
+        "order": 3,
+        "momentDifferences": [
+          "0",
+          "0",
+          "12"
+        ],
+        "leadingCoefficient": "3/4",
+        "lowerMultiplier": "959979/1280000000000000000000000",
+        "upperMultiplier": "960021/1280000000000000000000000",
+        "relativeRemainder": "7/320000",
+        "status": "verified",
+        "sign": 1,
+        "direct": {
+          "status": "verified",
+          "result": 1,
+          "bits": 64,
+          "interval": {
+            "lower": "13834",
+            "upper": "13837"
+          }
+        }
+      }
+    },
+    {
+      "pair": {
+        "left": [
+          1,
+          1,
+          6,
+          6
+        ],
+        "right": [
+          0,
+          3,
+          4,
+          7
+        ],
+        "order": 4,
+        "examined": 1040
+      },
+      "result": {
+        "left": [
+          1,
+          1,
+          6,
+          6
+        ],
+        "right": [
+          0,
+          3,
+          4,
+          7
+        ],
+        "base": "1000000",
+        "order": 4,
+        "momentDifferences": [
+          "0",
+          "0",
+          "0",
+          "-144"
+        ],
+        "leadingCoefficient": "45/8",
+        "lowerMultiplier": "359941151/64000000000000000000000000000000",
+        "upperMultiplier": "360058849/64000000000000000000000000000000",
+        "relativeRemainder": "58849/360000000",
+        "status": "verified",
+        "sign": 1,
+        "direct": {
+          "status": "verified",
+          "result": 1,
+          "bits": 128,
+          "interval": {
+            "lower": "1914064866551923175",
+            "upper": "1914064866551923180"
+          }
+        }
+      }
+    },
+    {
+      "pair": {
+        "left": [
+          1,
+          2,
+          10,
+          14,
+          18
+        ],
+        "right": [
+          0,
+          4,
+          8,
+          16,
+          17
+        ],
+        "order": 5,
+        "examined": 28523
+      },
+      "result": {
+        "left": [
+          1,
+          2,
+          10,
+          14,
+          18
+        ],
+        "right": [
+          0,
+          4,
+          8,
+          16,
+          17
+        ],
+        "base": "1000000",
+        "order": 5,
+        "momentDifferences": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "25200"
+        ],
+        "leadingCoefficient": "11025/16",
+        "lowerMultiplier": "14076836403/20480000000000000000000000000000000000",
+        "upperMultiplier": "14147163597/20480000000000000000000000000000000000",
+        "relativeRemainder": "1674457/672000000",
+        "status": "verified",
+        "sign": 1,
+        "direct": {
+          "status": "verified",
+          "result": 1,
+          "bits": 128,
+          "interval": {
+            "lower": "234466322442113",
+            "upper": "234466322442122"
+          }
+        }
+      }
+    },
+    {
+      "pair": {
+        "left": [
+          1,
+          1,
+          8,
+          8,
+          15,
+          15
+        ],
+        "right": [
+          0,
+          3,
+          5,
+          11,
+          13,
+          16
+        ],
+        "order": 6,
+        "examined": 38690
+      },
+      "result": {
+        "left": [
+          1,
+          1,
+          8,
+          8,
+          15,
+          15
+        ],
+        "right": [
+          0,
+          3,
+          5,
+          11,
+          13,
+          16
+        ],
+        "base": "1000000",
+        "order": 6,
+        "momentDifferences": [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "-86400"
+        ],
+        "leadingCoefficient": "14175/8",
+        "lowerMultiplier": "56340782361/32000000000000000000000000000000000000000000",
+        "upperMultiplier": "57059217639/32000000000000000000000000000000000000000000",
+        "relativeRemainder": "13304357/2100000000",
+        "status": "verified",
+        "sign": 1,
+        "direct": {
+          "status": "verified",
+          "result": 1,
+          "bits": 128,
+          "interval": {
+            "lower": "602911285",
+            "upper": "602911293"
+          }
+        }
+      }
+    }
+  ],
+  "nearCancellation": {
+    "lowBudget": {
+      "left": [
+        1,
+        1,
+        8,
+        8,
+        15,
+        15
+      ],
+      "right": [
+        0,
+        3,
+        5,
+        11,
+        13,
+        16
+      ],
+      "base": "1000000000000000000000000000000000000000000000000000000000000",
+      "order": 6,
+      "momentDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "-86400"
+      ],
+      "leadingCoefficient": "14175/8",
+      "lowerMultiplier": "56699999999999999999999999999999999999999999999999999999640782361/32000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "upperMultiplier": "56700000000000000000000000000000000000000000000000000000359217639/32000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "relativeRemainder": "13304357/2100000000000000000000000000000000000000000000000000000000000000",
+      "status": "verified",
+      "sign": 1,
+      "direct": {
+        "status": "inconclusive",
+        "result": null,
+        "bits": 128,
+        "interval": {
+          "lower": "-5",
+          "upper": "3"
+        }
+      }
+    },
+    "crossCheck": {
+      "left": [
+        1,
+        1,
+        8,
+        8,
+        15,
+        15
+      ],
+      "right": [
+        0,
+        3,
+        5,
+        11,
+        13,
+        16
+      ],
+      "base": "1000000000000000000000000000000000000000000000000000000000000",
+      "order": 6,
+      "momentDifferences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "-86400"
+      ],
+      "leadingCoefficient": "14175/8",
+      "lowerMultiplier": "56699999999999999999999999999999999999999999999999999999640782361/32000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "upperMultiplier": "56700000000000000000000000000000000000000000000000000000359217639/32000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "relativeRemainder": "13304357/2100000000000000000000000000000000000000000000000000000000000000",
+      "status": "verified",
+      "sign": 1,
+      "direct": {
+        "status": "verified",
+        "result": 1,
+        "bits": 2048,
+        "interval": {
+          "lower": "57261695132604191060954172132737071129911894417902123269428436289809413739774862192809950819912446170119059443584633161519708670287439624271098545118385585886146077601189215261507332552203107383055696224415079403144090899321016385675115334027982947510966103004439866918115620420801828553328",
+          "upper": "57261695132604191060954172132737071129911894417902123269428436289809413739774862192809950819912446170119059443584633161519708670287439624271098545118385585886146077601189215261507332552203107383055696224415079403144090899321016385675115334027982947510966103004439866918115620420801828553336"
+        }
+      }
+    }
+  }
+}

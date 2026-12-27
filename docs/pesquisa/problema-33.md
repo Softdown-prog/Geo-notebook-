@@ -206,3 +206,7 @@ hipóteses de separação em função de k e do número de classes quadradas.
 Medir bits necessários, contagem de operações e custo em CPU/memória.
 Só concluir uma melhoria geral após demonstração matemática e revisão
 da literatura; instâncias finitas por si não resolvem TOPP 33.
+
+## Continuação
+
+A [etapa 2](problema-33-etapa2.md) ampliou os experimentos, desenvolveu certificados por momentos e limites inferiores sensíveis ao posto das classes quadradas. A implementação original desta etapa permanece disponível para comparação.

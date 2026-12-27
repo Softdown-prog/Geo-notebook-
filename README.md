@@ -32,10 +32,13 @@ Núcleo experimental v1. Execute `node --test` na raiz com Node 24, sem instala�
 
 - [Catálogo de problemas acadêmicos em aberto e desafios de jogos](docs/pesquisa/catalogo.md)
 - [Problema 33 — comparação exata e separação de somas de raízes](docs/pesquisa/problema-33.md)
+- [Etapa 2 — padrões de momentos, busca em lote e limites algébricos](docs/pesquisa/problema-33-etapa2.md)
 
 O primeiro experimento de pesquisa inclui certificados de sinal, orçamento
 de precisão e busca exaustiva de separação mínima em domínios finitos.
 Execute `node experiments/problem33.mjs 20 3 128` para reproduzir a busca.
+O segundo experimento amplia a busca para 400 mil multiconjuntos por instância.
+Execute `node experiments/problem33-report.mjs` para reproduzir os novos dados.
 O problema matemático geral permanece em aberto.
 
 ## Licenciamento
