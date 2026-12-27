@@ -11,9 +11,13 @@ export function point(pair) {
   return [parse(pair[0]), parse(pair[1])]
 }
 
-export function distance(a, b, steps) {
+export function squaredDistance(a, b) {
   const delta = vector(a, b)
-  const q = dot(delta, delta)
+  return dot(delta, delta)
+}
+
+export function distance(a, b, steps) {
+  const q = squaredDistance(a,b)
   steps.push({squaredLength: format(q)})
   const n = integerRoot(q.n), d = integerRoot(q.d)
   return n*n === q.n && d*d === q.d ? format({n,d}) : {sqrt: format(q)}

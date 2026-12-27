@@ -3,6 +3,7 @@ import * as geo from './geometry.mjs'
 import {simplify} from './algebra.mjs'
 import {readRadicands,readPrecision,compareRadicalSums} from './radicals.mjs'
 import {validate, report} from './contract.mjs'
+import {readWorld,readNpc,decideNpc} from './npc-decision.mjs'
 
 const rules = new Map()
 for (const [op, formula] of Object.entries({
@@ -26,6 +27,9 @@ rules.set('equivalent', ['equal_coefficients', [simplify,simplify], (a,b,steps) 
 
 rules.set('compareRadicalSums', ['radical_square_classes_and_dyadic_bounds',
   [readRadicands,readRadicands,readPrecision], compareRadicalSums])
+
+rules.set('decideNpc', ['npc_priority_and_exact_cost_routes',
+  [readWorld,readNpc,readPrecision], decideNpc])
 
 const p = geo.point
 rules.set('distance', ['segment_length', [p,p], geo.distance])
@@ -53,7 +57,7 @@ export function verify(request) {
     const values = readers.map((read,i) => read(args[i]))
     rule = name
     const result = calculate(...values, steps)
-    if (op === 'compareRadicalSums' && result === null) {
+    if (['compareRadicalSums','decideNpc'].includes(op) && result === null) {
       return report(request, 'inconclusive', rule, steps, null, 'precision_budget_exhausted')
     }
     return report(request, 'verified', rule, steps, result, 'ok')

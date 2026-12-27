@@ -41,6 +41,18 @@ O segundo experimento amplia a busca para 400 mil multiconjuntos por instância.
 Execute `node experiments/problem33-report.mjs` para reproduzir os novos dados.
 O problema matemático geral permanece em aberto.
 
+## Motor de decisão de NPC
+
+Protótipo com necessidades, intenções, orçamento e trajetórias verificadas
+pelo núcleo matemático, incluindo certificados do TOPP 33. Simulação
+discreta de visitantes em um parque original.
+
+- [Contrato, regras e resultados](docs/jogos/decisao-npc.md)
+- [Dados de testes](docs/jogos/dados/npc-estudo-1.json)
+
+Execute `node examples/npc-park.mjs 128 10 3` para simular 128 visitantes
+em três ondas ou `node examples/npc-report.mjs` para reproduzir o estudo.
+
 ## Licenciamento
 
 Código-fonte visível para estudo e avaliação pessoal não comercial. O uso comercial depende de autorização escrita. Consulte [LICENSE.md](LICENSE.md) para os termos completos.

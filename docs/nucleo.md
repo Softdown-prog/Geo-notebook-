@@ -67,6 +67,7 @@ entrada. Resultados maiores podem excedê-lo. Pontos são pares [x,y].
 | circleArea | centro, raio positivo | {"piTimes":"9"} para 9π |
 | pythagoras | a, b, c positivos formando triângulo | booleano para a²+b²=c² na ordem dada |
 | compareRadicalSums | lista de radicandos, outra lista, bits | -1, 0, 1, ou null se inconclusivo; [contrato e certificados](pesquisa/problema-33.md) |
+| decideNpc | world, npc, maxBits | ação, destino, caminho e custo certificados ou null se inconclusivo; [contrato](jogos/decisao-npc.md) |
 | hypothesis | texto não vazio | null, enunciado apenas registrado no retorno |
 
 Uma expressão é uma soma de até 64 pares [coeficiente,nome]. Nome vazio
@@ -116,3 +117,7 @@ frações. Cobrir extremos, ponto externo colinear, ponto fora da reta e
 segmento degenerado (apenas A pertence quando A=B). Manter o contrato v1.
 
 Pesquisa autorizada posteriormente: [catálogo](pesquisa/catalogo.md) e [problema 33](pesquisa/problema-33.md). A investigação usa a mesma aritmética e precede a próxima expansão geométrica.
+
+## Integração em jogos
+
+O [motor de decisão de NPC](jogos/decisao-npc.md) usa as operações geométricas e a comparação adaptativa do TOPP 33. A política de objetivos e a busca em grafos ficam separadas da aritmética.
