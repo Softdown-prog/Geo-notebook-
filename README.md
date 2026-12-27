@@ -1,0 +1,35 @@
+# Geo Notebook — Caderno Geométrico
+
+**Projeto original de Rodrigo Lopes — Softdown / Softload.**  
+**Registro de início do projeto: 27/12/2026 (horário de Brasília).**
+
+## Objetivo
+
+Desenvolver, do zero, um caderno digital de cálculos, construções geométricas e verificação matemática. O Geo Notebook deverá fornecer a pessoas e agentes de inteligência artificial uma ferramenta independente para consultar operações matemáticas, verificar restrições e registrar resultados de forma reproduzível.
+
+O projeto será construído com código e arquitetura próprios, sem reproduzir implementações de terceiros. Os fundamentos matemáticos serão estudados a partir de conhecimentos clássicos, referências públicas e conceitos de domínio público.
+
+## Proposta inicial
+
+- **Aritmética:** inteiros, frações, operações básicas e cálculo exato.
+- **Geometria:** pontos, segmentos, retas, ângulos, círculos, triângulos e suas relações.
+- **Caderno de cálculo:** páginas com dados de entrada, operações, fórmulas, figuras, resultados e histórico.
+- **Verificação:** regras explícitas, validação de etapas e relatórios que distingam cálculos verificados de hipóteses não demonstradas.
+- **Integração com agentes:** contratos estruturados para consultar o núcleo matemático e receber resultados verificáveis.
+- **Aplicações:** proporções, escalas, dimensões, áreas, volumes e restrições geométricas na criação de assets e jogos.
+
+## Arquitetura proposta
+
+A interface do caderno será separada do núcleo matemático. Agentes podem sugerir hipóteses e solicitar cálculos; o núcleo verifica as operações pelas regras implementadas, sem depender da resposta de um modelo de IA.
+
+A primeira etapa será limitada a operações aritméticas e geometria elementar. Verificação formal de demonstrações será uma etapa posterior; o projeto não possui, neste momento, um demonstrador de teoremas implementado.
+
+## Status
+
+Fase inicial de definição e documentação. Nenhum motor matemático ou integração de IA foi publicado neste primeiro registro.
+
+## Licenciamento
+
+Código-fonte visível para estudo e avaliação pessoal não comercial. O uso comercial depende de autorização escrita. Consulte [LICENSE.md](LICENSE.md) para os termos completos.
+
+Contato: softloady@gmail.com.
