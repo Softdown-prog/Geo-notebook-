@@ -3,20 +3,26 @@ import {prepareSurface,readSurface,tree,overlaps,conflict} from '../surface.mjs'
 import {sub3,cross3,dot3} from '../geometry3d.mjs'
 import * as q from '../rational.mjs'
 
-function checked(op,...args){
+export function checked(op,...args){
   const r=verify({version:1,op,args})
   if(r.status!=='verified')throw new RangeError(r.diagnostic)
   return r.result
 }
 
 // Parent indices must precede children. A pose supplies local-to-parent matrices.
-export function prepare(job,pose){
-  const world=[],all=[],parts=[]
-  let offset=0
+export function worldMatrices(job,pose){
+  const world=[]
   for(const [id,part] of job.parts.entries()){
     const local=job.poses[pose][id]
-    const matrix=part.parent==null?local:checked('compose4',world[part.parent],local)
-    world.push(matrix)
+    world.push(part.parent==null?local:checked('compose4',world[part.parent],local))
+  }
+  return world
+}
+export function prepare(job,pose){
+  const world=worldMatrices(job,pose),all=[],parts=[]
+  let offset=0
+  for(const [id,part] of job.parts.entries()){
+    const matrix=world[id]
     const mesh=readSurface(checked('transformMesh3',matrix,part.mesh))
     const {result,triangles,normals}=prepareSurface(mesh,[])
     for(const t of triangles){

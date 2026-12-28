@@ -1,5 +1,6 @@
 import {Worker} from 'node:worker_threads'
-import {once} from 'node:events'
+import {validateSkeleton} from './skeleton.mjs'
+import {memoryPlan,memorySample} from './memory.mjs'
 import {createHash,randomUUID} from 'node:crypto'
 import {readFile,writeFile,rename,unlink,open} from 'node:fs/promises'
 import {requireInput as check} from '../rational.mjs'
@@ -27,6 +28,18 @@ function tasksFor(job,size){
       }
     }
   }
+  check(job.motion===undefined||job.motion==='worldLinear','invalid_motion')
+  validateSkeleton(job)
+  if(job.motion)for(let pose=0;pose+1<job.poses.length;pose++){
+    for(const [part,p] of job.parts.entries()){
+      // Last part owns no cross-part pairs but must certify its transform.
+      const count=part===job.parts.length-1?1:p.mesh.faces.length
+      for(let start=0;start<count;start+=size){
+        check(tasks.length<50000,'too_many_blocks')
+        tasks.push({id:tasks.length,pose,part,start,end:part===job.parts.length-1?0:Math.min(start+size,count),motion:true})
+      }
+    }
+  }
   return tasks
 }
 
@@ -43,7 +56,7 @@ export function localAgent({pending,history}){
     }
   }
   const pose=pending[0].pose
-  const ranked=pending.filter(t=>t.pose===pose).map(t=>({id:t.id,score:score(t)}))
+  const ranked=pending.filter(t=>t.pose===pose&&t.motion===pending[0].motion).map(t=>({id:t.id,score:score(t)}))
   ranked.sort((a,b)=>b.score-a.score||a.id-b.id)
   return {ids:ranked.slice(0,8).map(t=>t.id)}
 }
@@ -68,13 +81,14 @@ async function save(path,key,done){
 }
 function report(job,tasks,done){
   const poses=job.poses.map((_,pose)=>({pose,blocks:0,pairs:0,contacts:[],review:[],pending:0}))
+  const intervals=job.motion?job.poses.slice(1).map((_,from)=>({from,to:from+1,blocks:0,pairs:0,contacts:[],review:[],pending:0})):[]
   const seen=new Set()
   for(const t of tasks){
-    const r=done[t.id],p=poses[t.pose]
+    const r=done[t.id],p=(t.motion?intervals:poses)[t.pose]
     if(!r){p.pending++;continue}
     p.blocks++;p.pairs+=r.pairs
     for(const hit of r.contacts){
-      const key=[t.pose,...hit.parts,hit.kind].join('/')
+      const key=[Boolean(t.motion),t.pose,...hit.parts,hit.kind].join('/')
       if(!seen.has(key)){
         seen.add(key)
         p.contacts.push({...hit,parts:hit.parts.map(i=>job.parts[i].name)})
@@ -82,19 +96,37 @@ function report(job,tasks,done){
     }
     if(r.partial||r.uncertain.length||r.nonUnit||r.orientation==='negative')p.review.push(t.id)
   }
-  for(const p of poses)p.decision=p.contacts.length?'reject':p.pending||p.review.length?'review':'candidate'
+  for(const p of [...poses,...intervals])p.decision=p.contacts.length?'reject':p.pending||p.review.length?'review':'candidate'
   const complete=tasks.every(t=>done[t.id])
   return {complete,total:tasks.length,completed:Object.keys(done).length,poses,
-    decision:poses.some(p=>p.decision==='reject')?'reject':poses.every(p=>p.decision==='candidate')?'candidate':'review'}
+    ...(job.motion?{intervals}:{}),...(job.skeleton?{skeleton:'keyframes_validated'}:{}),
+    decision:[...poses,...intervals].some(p=>p.decision==='reject')?'reject':
+      [...poses,...intervals].every(p=>p.decision==='candidate')?'candidate':'review'}
 }
 
-async function execute(input,{workers=2,blockSize=512,checkpoint,agent=localAgent,maxBlocks=Infinity}={}){
+function request(worker,task){
+  return new Promise((resolve,reject)=>{
+    const cleanup=()=>{worker.off('message',reply);worker.off('error',fail);worker.off('exit',exit)}
+    const reply=message=>{cleanup();message.error?reject(new RangeError(message.error)):resolve(message)}
+    const fail=e=>{cleanup();reject(e)}
+    const exit=code=>fail(new Error('worker_exit_'+code))
+    worker.once('message',reply);worker.once('error',fail);worker.once('exit',exit)
+    worker.postMessage(task)
+  })
+}
+async function execute(input,{workers=2,blockSize=512,checkpoint,agent=localAgent,maxBlocks=Infinity,
+  memoryBudgetMB=2048,onMemory=()=>{}}={}){
   check(integer(workers,1,8)&&integer(blockSize,1,8192)&&
-    (maxBlocks===Infinity||integer(maxBlocks,0,50000)),'invalid_limits')
+    (maxBlocks===Infinity||integer(maxBlocks,0,50000))&&integer(memoryBudgetMB,128,65536)&&typeof onMemory==='function','invalid_limits')
   const job=structuredClone(input),tasks=tasksFor(job,blockSize)
-  const key=digest(['geo-queue-v1',job,blockSize])
+  const key=digest([job.motion||job.skeleton?'geo-queue-v2':'geo-queue-v1',job,blockSize])
   const done=await restore(checkpoint,key,tasks.length),pool=[]
+  const faces=job.parts.reduce((n,p)=>n+p.mesh.faces.length,0)
   let remaining=maxBlocks
+  const planMemory=()=>{
+    const sample=memorySample()
+    return {...sample,...memoryPlan({...sample,requested:workers,faces,motion:Boolean(job.motion),budgetMB:memoryBudgetMB,active:pool.length})}
+  }
   try{
     while(remaining>0){
       const pending=tasks.filter(t=>!done[t.id])
@@ -105,19 +137,31 @@ async function execute(input,{workers=2,blockSize=512,checkpoint,agent=localAgen
       check(Array.isArray(plan?.ids)&&integer(plan.ids.length,1,64)&&new Set(plan.ids).size===plan.ids.length&&
         plan.ids.every(i=>integer(i,0,tasks.length-1)&&!done[i]),'invalid_agent_plan')
       const ids=plan.ids.slice(0,remaining)
-      for(let i=0;i<ids.length;i+=workers){
-        const batch=ids.slice(i,i+workers)
-        const results=await Promise.all(batch.map(async(id,j)=>{
-          const worker=pool[j]??=new Worker(new URL('./worker.mjs',import.meta.url),{workerData:job,execArgv:[]})
-          const reply=once(worker,'message')
-          worker.postMessage(tasks[id])
-          const [message]=await reply
-          if(message.error)throw new RangeError(message.error)
-          return message.result
-        }))
-        batch.forEach((id,j)=>{done[id]=results[j]})
-        remaining-=batch.length
-        await save(checkpoint,key,done)
+      for(let i=0;i<ids.length;){
+        let memory=planMemory()
+        if(!memory.count&&pool.length){
+          await Promise.all(pool.splice(0).map(w=>w.terminate()))
+          memory=planMemory()
+        }
+        onMemory({...memory,phase:'admission'})
+        if(!memory.count)return {...report(job,tasks,done),paused:'memory_budget'}
+        const batch=ids.slice(i,i+memory.count)
+        try{
+          const results=await Promise.all(batch.map(async(id,j)=>{
+            const worker=pool[j]??=new Worker(new URL('./worker.mjs',import.meta.url),{
+              workerData:job,execArgv:[],
+              resourceLimits:{maxOldGenerationSizeMb:memory.workerMB,maxYoungGenerationSizeMb:64}})
+            return request(worker,tasks[id])
+          }))
+          batch.forEach((id,j)=>{done[id]=results[j].result})
+          remaining-=batch.length;i+=batch.length
+          await save(checkpoint,key,done)
+          onMemory({...memorySample(),phase:'batch',active:pool.length,heapMB:results.map(r=>r.heapMB)})
+        }catch(error){
+          if(error.code!=='ERR_WORKER_OUT_OF_MEMORY')throw error
+          onMemory({...memorySample(),phase:'worker_memory_limit'})
+          return {...report(job,tasks,done),paused:'worker_memory_limit'}
+        }
       }
     }
     return report(job,tasks,done)

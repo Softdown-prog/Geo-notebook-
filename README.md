@@ -30,6 +30,8 @@ Núcleo experimental v1. Execute `node --test` na raiz com Node 24, sem instala�
 
 ## Geometria 3D e triagem de malhas
 
+[Movimento contínuo, esqueletos e memória](docs/motion-3d.md) integra testes de colisão entre quadros, articulações e admissão de workers. Execute `node examples/motion-report.mjs` para os ensaios de 100 mil triângulos.
+
 [Fila 3D por blocos](docs/queue-3d.md) com workers determinísticos, agente local, checkpoints e colisões entre peças. Execute `node examples/organic-report.mjs` para reproduzir o ensaio articulado.
 
 [Matrizes 4×4, autointerseções e normais](docs/render-3d.md) integram a segunda etapa. A CLI usa renderCheck. Execute `node examples/surface-report.mjs` para reproduzir os testes com toros.

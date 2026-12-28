@@ -7,6 +7,8 @@ O agente recebe descritores dos blocos e pode priorizar partes ou pausar.
 A validade geométrica permanece sob controle do núcleo. Persistir resultados
 por bloco para retomar após interrupção. Nenhum serviço externo necessário.
 
+> A etapa seguinte adiciona [movimento contínuo, esqueletos e limites de memória](motion-3d.md). Os trabalhos anteriores permanecem compatíveis.
+
 ## Execução local com Node 24
 
 Na raiz, gere o exemplo e pause depois de sete blocos. Depois execute

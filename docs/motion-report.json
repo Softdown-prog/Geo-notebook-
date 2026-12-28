@@ -1,0 +1,149 @@
+{
+  "integrated": {
+    "faces": [
+      100000,
+      128
+    ],
+    "seconds": 21.058,
+    "budgetMB": 2304,
+    "requestedWorkers": 2,
+    "rssSampleMaxMB": 1054,
+    "maxActiveWorkers": 2,
+    "workerHeapSampleMaxMB": 359,
+    "result": {
+      "complete": true,
+      "total": 150,
+      "completed": 150,
+      "poses": [
+        {
+          "pose": 0,
+          "blocks": 50,
+          "pairs": 654356,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 1,
+          "blocks": 50,
+          "pairs": 654356,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        }
+      ],
+      "intervals": [
+        {
+          "from": 0,
+          "to": 1,
+          "blocks": 50,
+          "pairs": 91,
+          "contacts": [
+            {
+              "parts": [
+                "corpo",
+                "cauda"
+              ],
+              "faces": [
+                17398,
+                115
+              ],
+              "kind": "continuous_contact",
+              "time": "728031/1045000"
+            }
+          ],
+          "review": [],
+          "pending": 0,
+          "decision": "reject"
+        }
+      ],
+      "skeleton": "keyframes_validated",
+      "decision": "reject"
+    }
+  },
+  "motion": {
+    "pausedAt": 3,
+    "identical": true,
+    "resumed": {
+      "complete": true,
+      "total": 21,
+      "completed": 21,
+      "poses": [
+        {
+          "pose": 0,
+          "blocks": 8,
+          "pairs": 1824,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 1,
+          "blocks": 8,
+          "pairs": 1824,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        }
+      ],
+      "intervals": [
+        {
+          "from": 0,
+          "to": 1,
+          "blocks": 5,
+          "pairs": 7,
+          "contacts": [
+            {
+              "parts": [
+                "corpo",
+                "cauda"
+              ],
+              "faces": [
+                0,
+                14
+              ],
+              "kind": "continuous_contact",
+              "time": "227/400"
+            }
+          ],
+          "review": [],
+          "pending": 0,
+          "decision": "reject"
+        }
+      ],
+      "skeleton": "keyframes_validated",
+      "decision": "reject"
+    }
+  },
+  "stress": {
+    "vertices": 50000,
+    "faces": 100000,
+    "seconds": 12.69,
+    "requestedWorkers": 2,
+    "budgetMB": 1280,
+    "rssSampleMaxMB": 924,
+    "maxActiveWorkers": 2,
+    "workerHeapSampleMaxMB": 364,
+    "result": {
+      "complete": true,
+      "total": 98,
+      "completed": 98,
+      "poses": [
+        {
+          "pose": 0,
+          "blocks": 98,
+          "pairs": 653444,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        }
+      ],
+      "decision": "candidate"
+    }
+  }
+}
