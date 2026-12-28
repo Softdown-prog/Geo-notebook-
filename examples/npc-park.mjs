@@ -2,6 +2,7 @@ import {pathToFileURL} from 'node:url'
 import {verify} from '../src/verify.mjs'
 import * as q from '../src/rational.mjs'
 import {createNpcDecisionPool} from '../src/queue/npc-batch.mjs'
+import {createNpcDispatcher} from '../src/queue/npc-dispatch.mjs'
 
 const node=(id,x,y)=>({id,point:[String(x),String(y)]})
 const link=(from,to,traffic='0')=>({from,to,traffic})
@@ -104,6 +105,20 @@ export async function simulateParkWorkers(count=24,maxTicks=10,maxBits=128,arriv
     while(!state.done)state=ticks.next(await pool.run(state.value))
     return state.value
   }finally{await pool.close()}
+}
+
+export async function simulateParkAuto(count=24,maxTicks=10,maxBits=128,arrivalWaves=1,options={}) {
+  const ticks=parkTicks(count,maxTicks,maxBits,arrivalWaves),dispatcher=createNpcDispatcher(options)
+  const dispatch=[]
+  try {
+    let state=ticks.next()
+    while(!state.done){
+      const batch=await dispatcher.run(state.value)
+      dispatch.push(batch.dispatch)
+      state=ticks.next(batch.reports)
+    }
+    return {simulation:state.value,dispatch,cache:dispatcher.stats()}
+  }finally{await dispatcher.close()}
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href) {

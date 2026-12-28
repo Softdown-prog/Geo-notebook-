@@ -1,0 +1,271 @@
+{
+  "schema": "geo-notebook-render-effects-v1",
+  "node": "v24.24.0",
+  "synthetic": true,
+  "replayEqual": true,
+  "results": {
+    "erosion": {
+      "op": "terrainErosion",
+      "ms": 36.57,
+      "result": {
+        "width": 64,
+        "height": 64,
+        "iterations": 16,
+        "converged": false,
+        "sumBefore": "2010768",
+        "sumAfter": "2010768",
+        "totalTransferred": "2081147",
+        "model": "integer_thermal_relaxation",
+        "exact": true,
+        "min": 255,
+        "max": 692
+      }
+    },
+    "tileLeft": {
+      "op": "mapClipTriangle",
+      "ms": 0.611,
+      "result": {
+        "status": "clipped",
+        "touchOnly": false,
+        "vertices": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            "2",
+            "2"
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        "areaXY": "3/2",
+        "winding": "ccw",
+        "exact": true
+      }
+    },
+    "tileRight": {
+      "op": "mapClipTriangle",
+      "ms": 0.056,
+      "result": {
+        "status": "clipped",
+        "touchOnly": false,
+        "vertices": [
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "2",
+            "0",
+            "2"
+          ],
+          [
+            "1",
+            "1",
+            "2"
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "areaXY": "1/2",
+        "winding": "ccw",
+        "exact": true
+      }
+    },
+    "texture": {
+      "op": "textureBlend",
+      "ms": 0.407,
+      "result": {
+        "width": 2,
+        "height": 1,
+        "pixels": [
+          [
+            "1",
+            "0",
+            "0",
+            "1/2"
+          ],
+          [
+            "1/4",
+            "0",
+            "3/4",
+            "1"
+          ]
+        ],
+        "exact": true,
+        "colorSpace": "linear",
+        "alphaMode": "straight"
+      }
+    },
+    "rayleigh": {
+      "op": "rayleighScatter",
+      "ms": 0.316,
+      "result": {
+        "channels": [
+          {
+            "wavelengthNm": "450",
+            "relative": "14641/6561",
+            "beta": "14641/65610",
+            "opticalDepth": "14641/6561"
+          },
+          {
+            "wavelengthNm": "550",
+            "relative": "1",
+            "beta": "1/10",
+            "opticalDepth": "1"
+          },
+          {
+            "wavelengthNm": "650",
+            "relative": "14641/28561",
+            "beta": "14641/285610",
+            "opticalDepth": "14641/28561"
+          }
+        ],
+        "phasePerPi": "3/16",
+        "exact": true,
+        "model": "relative_rayleigh_single_scattering"
+      }
+    },
+    "cone-1/2": {
+      "op": "vaporCone",
+      "ms": 0.229,
+      "result": {
+        "inside": true,
+        "heightFraction": "1/8",
+        "density": "7/8",
+        "exact": true,
+        "model": "tapered_finite_cone"
+      }
+    },
+    "cone-3/2": {
+      "op": "vaporCone",
+      "ms": 0.019,
+      "result": {
+        "inside": true,
+        "heightFraction": "3/8",
+        "density": "5/8",
+        "exact": true,
+        "model": "tapered_finite_cone"
+      }
+    },
+    "cone-5/2": {
+      "op": "vaporCone",
+      "ms": 0.017,
+      "result": {
+        "inside": true,
+        "heightFraction": "5/8",
+        "density": "3/8",
+        "exact": true,
+        "model": "tapered_finite_cone"
+      }
+    },
+    "cone-7/2": {
+      "op": "vaporCone",
+      "ms": 0.016,
+      "result": {
+        "inside": true,
+        "heightFraction": "7/8",
+        "density": "1/8",
+        "exact": true,
+        "model": "tapered_finite_cone"
+      }
+    },
+    "environment": {
+      "op": "imageBasedLighting",
+      "ms": 8.196,
+      "result": {
+        "irradiance": [
+          6.285078255242955,
+          9.427617382864636,
+          12.57015651048591
+        ],
+        "diffuseRadiance": [
+          2.0006025440826027,
+          1.5004519080619845,
+          0
+        ],
+        "solidAngle": 12.566370614359725,
+        "approximate": true,
+        "model": "lambertian_environment_quadrature"
+      }
+    },
+    "shaftLit": {
+      "op": "crepuscularRay",
+      "ms": 0.35,
+      "result": {
+        "radiance": [
+          0.05160587392126751,
+          0.025802936960633755,
+          0.012901468480316878
+        ],
+        "inScattered": [
+          0.05160587392126751,
+          0.025802936960633755,
+          0.012901468480316878
+        ],
+        "transmittance": 0.1353352832366127,
+        "opticalDepth": 2,
+        "phaseValue": 0.05968310365946075,
+        "approximate": true,
+        "model": "piecewise_constant_single_scattering"
+      }
+    },
+    "shaftBlocked": {
+      "op": "crepuscularRay",
+      "ms": 0.089,
+      "result": {
+        "radiance": [
+          0,
+          0,
+          0
+        ],
+        "inScattered": [
+          0,
+          0,
+          0
+        ],
+        "transmittance": 0.1353352832366127,
+        "opticalDepth": 2,
+        "phaseValue": 0.05968310365946075,
+        "approximate": true,
+        "model": "piecewise_constant_single_scattering"
+      }
+    }
+  },
+  "checks": {
+    "terrainConserved": true,
+    "tilesArea": "2",
+    "rayleigh450Over650": "28561/6561",
+    "environmentSolidAngleError": 5.524469770534779e-13,
+    "shaftSameTransmittance": true
+  }
+}

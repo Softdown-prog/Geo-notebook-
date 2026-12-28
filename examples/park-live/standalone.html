@@ -1829,6 +1829,261 @@ function registerTerrain(rules){
 return {readTerrain,countChunkReferences,chunkBlock,mergeChunkBlocks,indexTerrain,terrainAt,routeTerrain,advanceTerrainPath,terrainSummary,registerTerrain};
 })();
 const __module17=(()=>{
+// Geo Notebook / Softdown — exact, bounded terrain operations.
+const q=__module5;
+const {point}=__module15;
+const {vector,sub3,add3,scale3,format3}=__module8;
+const check=q.requireInput,zero=q.parse('0'),one=q.parse('1'),two=q.parse('2')
+const fields=(v,keys,code)=>check(v&&typeof v==='object'&&!Array.isArray(v)&&
+  Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k)),code)
+const boundedInt=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max
+const heightInt=s=>{
+  check(typeof s==='string'&&/^-?(0|[1-9][0-9]{0,31})(?![\s\S])/.test(s),'invalid_erosion_integer')
+  return BigInt(s)
+}
+const sum=rows=>rows.reduce((a,b)=>a+b,0n)
+
+/** Thermal relaxation in integer height units; closed boundaries, Jacobi
+ * transfers, conservative mass. No water, combustion or hydraulic claims. */
+function thermalErosion(raw,steps=[]) {
+  fields(raw,['heights','talus','rate','iterations'],'invalid_erosion')
+  const rows=raw.heights
+  check(Array.isArray(rows)&&boundedInt(rows.length,1,64)&&Array.isArray(rows[0])&&boundedInt(rows[0].length,1,64),'invalid_erosion_grid')
+  const h=rows.length,w=rows[0].length
+  check(boundedInt(raw.iterations,0,64)&&Array.from(rows).every(r=>Array.isArray(r)&&r.length===w),'invalid_erosion_grid')
+  const talus=heightInt(raw.talus),rate=q.parse(raw.rate)
+  check(talus>=0n&&q.compare(rate,zero)>=0&&q.compare(rate,one)<=0,'invalid_erosion_parameters')
+  let heights=rows.flatMap(r=>Array.from(r,heightInt)),movedTotal=0n,executed=0,converged=false
+  const initial=sum(heights)
+  for(let iteration=0;iteration<raw.iterations;iteration++){
+    const delta=Array(heights.length).fill(0n);let moved=0n
+    function pair(a,b) {
+      const diff=heights[a]-heights[b],abs=diff<0n?-diff:diff
+      if(abs<=talus)return
+      // Divide by maximum degree four: a cell cannot transfer more than
+      // its height above the global minimum in a single synchronous step.
+      const amount=(abs-talus)*rate.n/(4n*rate.d)
+      if(!amount)return
+      if(diff>0n){delta[a]-=amount;delta[b]+=amount}else{delta[a]+=amount;delta[b]-=amount}
+      moved+=amount
+    }
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const i=y*w+x
+      if(x+1<w)pair(i,i+1)
+      if(y+1<h)pair(i,i+w)
+    }
+    heights=heights.map((v,i)=>v+delta[i])
+    movedTotal+=moved;executed++
+    const total=sum(heights)
+    if(total!==initial)throw new Error('erosion_conservation_failure')
+    steps.push({iteration:executed,moved:String(moved),sum:String(total)})
+    if(!moved){converged=true;break}
+  }
+  return {heightmap:Array.from({length:h},(_,y)=>heights.slice(y*w,(y+1)*w).map(String)),
+    width:w,height:h,iterations:executed,converged,sumBefore:String(initial),sumAfter:String(sum(heights)),
+    totalTransferred:String(movedTotal),model:'integer_thermal_relaxation',exact:true}
+}
+
+const equal=(a,b)=>a.every((v,i)=>q.compare(v,b[i])===0)
+const area2=(a,b,c)=>{
+  const u=sub3(b,a),v=sub3(c,a)
+  return q.sub(q.mul(u[0],v[1]),q.mul(u[1],v[0]))
+}
+const absQ=x=>x.n<0n?q.sub(zero,x):x
+function dedup(polygon) {
+  const out=[]
+  for(const p of polygon)if(!out.length||!equal(p,out.at(-1)))out.push(p)
+  if(out.length>1&&equal(out[0],out.at(-1)))out.pop()
+  return out
+}
+function clipPlane(poly,axis,value,keepGreater) {
+  if(!poly.length)return []
+  const inside=p=>keepGreater?q.compare(p[axis],value)>=0:q.compare(p[axis],value)<=0
+  const out=[]
+  for(let i=0;i<poly.length;i++){
+    const a=poly[(i+poly.length-1)%poly.length],b=poly[i],inA=inside(a),inB=inside(b)
+    if(inA!==inB){
+      const t=q.div(q.sub(value,a[axis]),q.sub(b[axis],a[axis]))
+      out.push(add3(a,scale3(sub3(b,a),t)))
+    }
+    if(inB)out.push(b)
+  }
+  return dedup(out)
+}
+
+/** Clip a projected terrain triangle against a closed XY tile rectangle.
+ * Rational plane intersections carry the original interpolated Z. */
+function clipMapTriangle(raw,steps=[]) {
+  fields(raw,['triangle','bounds'],'invalid_map_clip')
+  fields(raw.bounds,['min','max'],'invalid_map_clip_bounds')
+  check(Array.isArray(raw.triangle)&&raw.triangle.length===3,'invalid_map_clip_triangle')
+  const poly=Array.from(raw.triangle,vector),lo=point(raw.bounds.min),hi=point(raw.bounds.max)
+  check(lo.every((x,i)=>q.compare(x,hi[i])<0),'invalid_map_clip_bounds')
+  const orientation=area2(...poly)
+  check(orientation.n!==0n,'degenerate_map_clip_triangle')
+  const inside=p=>lo.every((x,i)=>q.compare(x,p[i])<=0&&q.compare(p[i],hi[i])<=0)
+  let result=poly
+  for(const [axis,v,greater] of [[0,lo[0],true],[0,hi[0],false],[1,lo[1],true],[1,hi[1],false]]){
+    result=clipPlane(result,axis,v,greater)
+    steps.push({axis,plane:q.format(v),keep:greater?'greater_or_equal':'less_or_equal',vertices:result.length})
+  }
+  const triangles=[];let signed=zero
+  for(let i=1;i+1<result.length;i++){
+    const a=area2(result[0],result[i],result[i+1])
+    if(a.n){triangles.push([0,i,i+1]);signed=q.add(signed,a)}
+  }
+  if(!signed.n)return {status:'outside',touchOnly:result.length>0,vertices:[],triangles:[],areaXY:'0',exact:true}
+  return {status:poly.every(inside)?'inside':'clipped',touchOnly:false,vertices:result.map(format3),
+    triangles,areaXY:q.format(q.div(absQ(signed),two)),winding:orientation.n>0n?'ccw':'cw',exact:true}
+}
+
+function registerTerrainEffects(rules) {
+  const identity=x=>x
+  rules.set('terrainErosion',['conservative_integer_thermal_relaxation',[identity],thermalErosion])
+  rules.set('mapClipTriangle',['rational_clip_triangle_to_xy_tile',[identity],clipMapTriangle])
+}
+
+return {thermalErosion,clipMapTriangle,registerTerrainEffects};
+})();
+const __module18=(()=>{
+// Geo Notebook / Softdown. Exact parameter algebra and explicitly numerical
+// reference integrators for graphics. No external renderer or image decoder.
+const q=__module5;
+const {vector,sub3,dot3}=__module8;
+const {scalar,vector3,unit,dot}=__module6;
+const check=q.requireInput,zero=q.parse('0'),one=q.parse('1')
+const fields=(v,keys,code)=>check(v&&typeof v==='object'&&!Array.isArray(v)&&
+  Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k)),code)
+const int=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max
+const qr=(v,lo,hi,code)=>{
+  const x=q.parse(v)
+  check(q.compare(x,lo)>=0&&(!hi||q.compare(x,hi)<=0),code)
+  return x
+}
+const unitQ=v=>qr(v,zero,one,'invalid_texture_component')
+const rgb=(v,limit=1e6)=>{
+  check(Array.isArray(v)&&v.length===3,'invalid_light_rgb')
+  return Array.from(v,x=>{const n=scalar(x);check(n>=0&&n<=limit,'invalid_light_rgb');return n})
+}
+const num=(v,lo,hi,code)=>{const n=scalar(v);check(n>=lo&&n<=hi,code);return n}
+const pow4=x=>{const n=q.mul(x,x);return q.mul(n,n)}
+
+/** Exact per-texel weighted linear-light RGBA blend, with premultiplication. */
+function blendTextureLayers(raw,steps=[]) {
+  fields(raw,['width','height','layers','weights'],'invalid_texture_blend')
+  const {width,height,layers,weights}=raw,count=width*height
+  check(int(width,1,256)&&int(height,1,256)&&count<=4096&&Array.isArray(layers)&&int(layers.length,1,8)&&
+    Array.isArray(weights)&&weights.length===layers.length,'invalid_texture_dimensions')
+  check(Array.from(layers).every(l=>Array.isArray(l)&&l.length===count)&&Array.from(weights).every(l=>Array.isArray(l)&&l.length===count),'invalid_texture_length')
+  const pixels=[]
+  for(let i=0;i<count;i++){
+    let sum=zero,alpha=zero;const color=[zero,zero,zero]
+    for(let j=0;j<layers.length;j++){
+      const rawPixel=layers[j][i]
+      check(Array.isArray(rawPixel)&&rawPixel.length===4,'invalid_texture_pixel')
+      const p=Array.from(rawPixel,unitQ),w=unitQ(weights[j][i]),wa=q.mul(w,p[3])
+      sum=q.add(sum,w);alpha=q.add(alpha,wa)
+      for(let k=0;k<3;k++)color[k]=q.add(color[k],q.mul(p[k],wa))
+    }
+    check(q.compare(sum,one)===0,'texture_weights_not_normalized')
+    pixels.push([...color.map(v=>alpha.n?q.format(q.div(v,alpha)):'0'),q.format(alpha)])
+  }
+  steps.push({texels:count,layers:layers.length,space:'linear_rgba',weightSum:'1',alphaMode:'premultiplied_then_straight'})
+  return {width,height,pixels,exact:true,colorSpace:'linear',alphaMode:'straight'}
+}
+
+/** Relative Rayleigh scattering: beta(lambda)=betaRef*(lambdaRef/lambda)^4.
+ * Phase = phasePerPi / pi. Optical depth is exact beta*pathLength. */
+function rayleighCoefficients(raw,steps=[]) {
+  fields(raw,['wavelengthsNm','referenceNm','referenceBeta','cosTheta','pathLength'],'invalid_rayleigh')
+  check(Array.isArray(raw.wavelengthsNm)&&int(raw.wavelengthsNm.length,1,32),'invalid_wavelengths')
+  const lo=q.parse('200'),hi=q.parse('2000'),ref=qr(raw.referenceNm,lo,hi,'invalid_wavelength'),
+    beta=qr(raw.referenceBeta,zero,null,'negative_scattering'),distance=qr(raw.pathLength,zero,null,'negative_optical_path'),
+    cosine=qr(raw.cosTheta,q.parse('-1'),one,'invalid_scattering_cosine')
+  const phase=q.mul(q.parse('3/16'),q.add(one,q.mul(cosine,cosine)))
+  const channels=Array.from(raw.wavelengthsNm,v=>{
+    const w=qr(v,lo,hi,'invalid_wavelength'),ratio=pow4(q.div(ref,w)),b=q.mul(beta,ratio)
+    return {wavelengthNm:q.format(w),relative:q.format(ratio),beta:q.format(b),opticalDepth:q.format(q.mul(b,distance))}
+  })
+  steps.push({referenceNm:q.format(ref),law:'inverse_fourth_power',phase:'3*(1+cosTheta^2)/(16*pi)'})
+  return {channels,phasePerPi:q.format(phase),exact:true,model:'relative_rayleigh_single_scattering'}
+}
+
+/** Exact finite cone and tapered, illustrative vapor density field. */
+function vaporCone(raw,steps=[]) {
+  fields(raw,['apex','baseCenter','radius','peakDensity','point'],'invalid_vapor_cone')
+  const a=vector(raw.apex),b=vector(raw.baseCenter),p=vector(raw.point),axis=sub3(b,a),d=sub3(p,a)
+  const axis2=dot3(axis,axis),radius=qr(raw.radius,zero,null,'invalid_cone_radius'),peak=qr(raw.peakDensity,zero,null,'invalid_vapor_density')
+  check(axis2.n>0n&&radius.n>0n,'degenerate_vapor_cone')
+  const projection=dot3(d,axis),t=q.div(projection,axis2),
+    radial2=q.sub(dot3(d,d),q.div(q.mul(projection,projection),axis2)),
+    crossRadius2=q.mul(q.mul(radius,radius),q.mul(t,t))
+  const inside=q.compare(t,zero)>=0&&q.compare(t,one)<=0&&q.compare(radial2,crossRadius2)<=0
+  let density=zero
+  if(inside)density=t.n===0n?peak:q.mul(q.mul(peak,q.sub(one,t)),q.sub(one,q.div(radial2,crossRadius2)))
+  steps.push({axisSquared:q.format(axis2),projection:q.format(projection),radialSquared:q.format(radial2),radiusSquaredAtHeight:q.format(crossRadius2)})
+  return {inside,heightFraction:q.format(t),density:q.format(density),exact:true,model:'tapered_finite_cone'}
+}
+
+/** Midpoint equirectangular environment quadrature. Exact row solid-angle
+ * formula evaluated in binary64; diffuse irradiance, not specular IBL. */
+function imageBasedLighting(raw,steps=[]) {
+  fields(raw,['width','height','pixels','normal','albedo'],'invalid_environment_map')
+  const {width,height,pixels}=raw
+  check(int(width,1,256)&&int(height,1,128)&&width*height<=16384&&Array.isArray(pixels)&&pixels.length===width*height,'invalid_environment_dimensions')
+  const n=unit(vector3(raw.normal)),albedo=rgb(raw.albedo,1),irradiance=[0,0,0],dphi=2*Math.PI/width
+  let solidAngle=0
+  for(let y=0;y<height;y++){
+    const theta=Math.PI*(y+.5)/height,sin=Math.sin(theta),cos=Math.cos(theta),
+      omega=dphi*(Math.cos(Math.PI*y/height)-Math.cos(Math.PI*(y+1)/height))
+    for(let x=0;x<width;x++){
+      const phi=dphi*(x+.5),direction=[sin*Math.cos(phi),cos,sin*Math.sin(phi)]
+      const c=rgb(pixels[y*width+x]),weight=Math.max(0,dot(n,direction))*omega
+      for(let k=0;k<3;k++)irradiance[k]+=c[k]*weight
+      solidAngle+=omega
+    }
+  }
+  steps.push({samples:pixels.length,solidAngle,quadrature:'latlong_pixel_center_exact_cell_solid_angle'})
+  return {irradiance,diffuseRadiance:irradiance.map((c,i)=>c*albedo[i]/Math.PI),solidAngle,
+    approximate:true,model:'lambertian_environment_quadrature'}
+}
+
+/** Segment-wise constant single scattering with a supplied visibility mask.
+ * Beer-Lambert integration is analytic per segment, evaluated in binary64. */
+function integrateCrepuscularRay(raw,steps=[]) {
+  fields(raw,['segments','background','phase','cosTheta'],'invalid_volume_ray')
+  check(Array.isArray(raw.segments)&&int(raw.segments.length,1,256)&&['isotropic','rayleigh'].includes(raw.phase),'invalid_volume_segments')
+  const cos=num(raw.cosTheta,-1,1,'invalid_scattering_cosine'),phase=raw.phase==='rayleigh'?3*(1+cos*cos)/(16*Math.PI):1/(4*Math.PI)
+  const background=rgb(raw.background),scatter=[0,0,0];let tau=0,T=1
+  for(const [i,s] of raw.segments.entries()){
+    fields(s,['length','density','extinction','scattering','visibility','light'],'invalid_volume_segment')
+    const length=num(s.length,0,1e6,'invalid_volume_length'),density=num(s.density,0,1e6,'invalid_volume_density'),
+      extinction=num(s.extinction,0,1e6,'invalid_volume_extinction'),scattering=num(s.scattering,0,extinction,'invalid_volume_scattering'),
+      visibility=num(s.visibility,0,1,'invalid_volume_visibility'),light=rgb(s.light)
+    const depth=density*extinction*length,incoming=T,attenuation=Math.exp(-depth)
+    // -expm1(-depth) avoids subtracting nearly equal floats in thin media.
+    const factor=extinction===0?0:incoming*(-Math.expm1(-depth))*(scattering/extinction)*visibility*phase
+    const contribution=light.map(c=>c*factor)
+    for(let k=0;k<3;k++)scatter[k]+=contribution[k]
+    tau+=depth;T*=attenuation
+    steps.push({segment:i,opticalDepth:depth,incomingTransmittance:incoming,outgoingTransmittance:T,contribution})
+  }
+  return {radiance:scatter.map((c,i)=>c+T*background[i]),inScattered:scatter,transmittance:T,opticalDepth:tau,phaseValue:phase,
+    approximate:true,model:'piecewise_constant_single_scattering'}
+}
+
+function registerRenderEffects(rules) {
+  const identity=x=>x
+  rules.set('textureBlend',['exact_linear_premultiplied_texture_blend',[identity],blendTextureLayers])
+  rules.set('rayleighScatter',['relative_rayleigh_inverse_fourth_power',[identity],rayleighCoefficients])
+  rules.set('vaporCone',['exact_finite_cone_density',[identity],vaporCone])
+  rules.set('imageBasedLighting',['approx_lambertian_latlong_quadrature',[identity],imageBasedLighting])
+  rules.set('crepuscularRay',['approx_beer_lambert_single_scattering',[identity],integrateCrepuscularRay])
+}
+
+return {blendTextureLayers,rayleighCoefficients,vaporCone,imageBasedLighting,integrateCrepuscularRay,registerRenderEffects};
+})();
+const __module19=(()=>{
 const q=__module5;
 const {point}=__module15;
 const {vector}=__module8;
@@ -1887,7 +2142,7 @@ function registerMaps(rules){
 
 return {registerMaps};
 })();
-const __module19=(()=>{
+const __module21=(()=>{
 const q=__module5;
 const {vector,format3,sub3,dot3,cross3,volumes}=__module8;
 const check=q.requireInput
@@ -1980,10 +2235,10 @@ function meshVolume({vertices,faces},steps){
 
 return {readMesh,meshVolume};
 })();
-const __module18=(()=>{
+const __module20=(()=>{
 const q=__module5;
 const {vector,add3,sub3,cross3,dot3,format3}=__module8;
-const {readMesh,meshVolume}=__module19;
+const {readMesh,meshVolume}=__module21;
 const {integerRoot}=__module11;
 const zero=q.parse('0')
 function smoothDirections(mesh){
@@ -2024,11 +2279,11 @@ function registerSmooth(rules){
 
 return {smoothDirections,unitNormal9,registerSmooth};
 })();
-const __module20=(()=>{
+const __module22=(()=>{
 const q=__module5;
 const {vector,format3,add3,sub3,scale3,dot3,det3}=__module8;
-const {readMesh,meshVolume}=__module19;
-const {smoothDirections}=__module18;
+const {readMesh,meshVolume}=__module21;
+const {smoothDirections}=__module20;
 const zero=q.parse('0'),one=q.parse('1'),two=q.parse('2')
 const check=q.requireInput
 const axes=[0,1,2]
@@ -2200,7 +2455,7 @@ function registerRig(rules){
 
 return {bindingMatrices,readRig,readSkin,rigFrames,bonePose,skinMesh,registerRig};
 })();
-const __module21=(()=>{
+const __module23=(()=>{
 const q=__module5;
 const {vector,format3,det3,cross3,dot3}=__module8;
 function readMatrix(rows){
@@ -2269,10 +2524,10 @@ function axis(value){
 
 return {registerAffine};
 })();
-const __module22=(()=>{
+const __module24=(()=>{
 const q=__module5;
 const {vector,sub3,cross3,dot3}=__module8;
-const {readMesh,meshVolume}=__module19;
+const {readMesh,meshVolume}=__module21;
 const zero=q.parse('0'),one=q.parse('1')
 const axes=[0,1,2]
 function triangle(vertices,ids,index){
@@ -2400,7 +2655,7 @@ function renderCheck(mesh,steps){
 
 return {conflict,tree,overlaps,scan,readSurface,prepareSurface,renderCheck};
 })();
-const __module23=(()=>{
+const __module25=(()=>{
 const {parse, add, format, requireInput}=__module5;
 // Each term is [coefficient, variable]. The empty name denotes a constant.
 function simplify(expression) {
@@ -2419,7 +2674,7 @@ function simplify(expression) {
 
 return {simplify};
 })();
-const __module24=(()=>{
+const __module26=(()=>{
 const q=__module5;
 const {sqrtInterval}=__module16;
 /**
@@ -2590,7 +2845,7 @@ function angleMeasure(a, b, c, bits, steps) {
 
 return {piInterval,atanInterval,angleMeasure};
 })();
-const __module25=(()=>{
+const __module27=(()=>{
 const {requireInput}=__module5;
 /** @typedef {{version: 1, op: string, args: unknown[]}} Request */
 /** @typedef {'verified'|'hypothesis'|'invalid'|'unsupported'|'inconclusive'} Status */
@@ -2611,7 +2866,7 @@ function report(request, status, rule, steps, result, diagnostic) {
 
 return {validate,report};
 })();
-const __module29=(()=>{
+const __module31=(()=>{
 // Geo Notebook — Rodrigo Lopes (Softdown / Softload). See LICENSE.md.
 // Experimental sign comparison via directed Taylor bounds. No external dependencies.
 const MAX_TERMS = 64
@@ -2694,7 +2949,7 @@ function compareMomentSigns(left, right, maxDegree = 12) {
 
 return {compareMomentSigns};
 })();
-const __module30=(()=>{
+const __module32=(()=>{
 const q=__module5;
 const moments=(a,p)=>a.reduce((sum,x)=>sum+BigInt(x)**BigInt(p),0n)
 const asQ=n=>({n,d:1n})
@@ -2759,14 +3014,14 @@ function tryMomentComparison(left,right) {
 
 return {moments,momentCertificate,tryMomentComparison};
 })();
-const __module28=(()=>{
+const __module30=(()=>{
 // Geo Notebook — Rodrigo Lopes (Softdown / Softload). See LICENSE.md.
 // Strategy selection is deterministic; heuristics never establish a sign.
 const {format,compare,mul}=__module5;
 const {integerRoot}=__module11;
 const {compareRadicalSums,readPrecision}=__module16;
-const {compareMomentSigns}=__module29;
-const {tryMomentComparison}=__module30;
+const {compareMomentSigns}=__module31;
+const {tryMomentComparison}=__module32;
 function residual(left,right,args) {
   const map=new Map()
   for(const [values,keys,sign] of [[left,args[0],1n],[right,args[1],-1n]]) {
@@ -2887,8 +3142,8 @@ function selectRadicalComparison(left,right,maxBits) {
 
 return {selectRadicalComparison};
 })();
-const __module27=(()=>{
-const {selectRadicalComparison}=__module28;
+const __module29=(()=>{
+const {selectRadicalComparison}=__module30;
 const {mul}=__module5;
 function costTerms(cost) {
   const terms=cost.radicals.slice()
@@ -2903,10 +3158,10 @@ function compareCosts(a,b,maxBits) {
 
 return {costTerms,compareCosts};
 })();
-const __module26=(()=>{
+const __module28=(()=>{
 const q=__module5;
 const {point,squaredDistance}=__module15;
-const {compareCosts}=__module27;
+const {compareCosts}=__module29;
 const needs=['food','drink','fun']
 const zero=()=>({n:0n,d:1n})
 const one=()=>({n:1n,d:1n})
@@ -3095,25 +3350,29 @@ const {registerGameMotion}=__module7;
 const {registerPhysics}=__module9;
 const {registerProjectile}=__module13;
 const {registerTerrain}=__module14;
-const {registerMaps}=__module17;
-const {registerSmooth}=__module18;
-const {registerRig}=__module20;
-const {registerAffine}=__module21;
-const {readSurface,renderCheck}=__module22;
+const {registerTerrainEffects}=__module17;
+const {registerRenderEffects}=__module18;
+const {registerMaps}=__module19;
+const {registerSmooth}=__module20;
+const {registerRig}=__module22;
+const {registerAffine}=__module23;
+const {readSurface,renderCheck}=__module24;
 const {register3D}=__module8;
-const {readMesh,meshVolume}=__module19;
+const {readMesh,meshVolume}=__module21;
 const q=__module5;
 const geo=__module15;
-const {simplify}=__module23;
+const {simplify}=__module25;
 const {readRadicands,readPrecision,compareRadicalSums}=__module16;
-const {angleMeasure}=__module24;
-const {validate, report}=__module25;
-const {readWorld,readNpc,decideNpc}=__module26;
+const {angleMeasure}=__module26;
+const {validate, report}=__module27;
+const {readWorld,readNpc,decideNpc}=__module28;
 const rules = new Map()
 register3D(rules)
 registerRig(rules)
 registerMaps(rules)
 registerTerrain(rules)
+registerTerrainEffects(rules)
+registerRenderEffects(rules)
 registerProjectile(rules)
 registerPhysics(rules)
 registerRigid(rules)
@@ -3159,8 +3418,7 @@ rules.set('polygonArea', ['shoelace_abs_sum_over_2', [geo.readPolygon], geo.poly
 rules.set('polygonPerimeter', ['radical_sum_of_sides', [geo.readPolygon], geo.polygonPerimeter])
 rules.set('pythagoras', ['a^2+b^2=c^2', [q.parse,q.parse,q.parse], geo.pythagoras])
 
-/** Public entry point for decoded JSON. */
-function verify(request) {
+function runVerification(request,npcCompare) {
   const steps = []
   let rule = null
   try {
@@ -3176,7 +3434,7 @@ function verify(request) {
     q.requireInput(args.length === readers.length, 'wrong_arity')
     const values = readers.map((read,i) => read(args[i]))
     rule = name
-    const result = calculate(...values, steps)
+    const result = op==='decideNpc'&&npcCompare ? calculate(...values, steps,npcCompare) : calculate(...values, steps)
     if (['compareRadicalSums','decideNpc'].includes(op) && result === null) {
       return report(request, 'inconclusive', rule, steps, null, 'precision_budget_exhausted')
     }
@@ -3187,7 +3445,15 @@ function verify(request) {
   }
 }
 
-return {verify};
+/** Public entry point for decoded JSON. */
+function verify(request) {return runVerification(request)}
+
+/** Internal execution hook; the queue supplies only the exact cost memo. */
+function verifyWithNpcComparator(request,compare) {
+  return runVerification(request,compare)
+}
+
+return {verify,verifyWithNpcComparator};
 })();
 const __module1=(()=>{
 const {initNeeds,growNeeds,priorities}=__module2;
@@ -3489,7 +3755,7 @@ class ParkSimulation {
 
 return {HZ,SPEED,MAX_VISITORS,parkLayout,predictedWait,ParkSimulation};
 })();
-const __module31=(()=>{
+const __module33=(()=>{
 const WIDTH=960
 const HEIGHT=600
 const COLORS={food:'#e78a28',drink:'#247fc4',fun:'#8b5cc7'}
@@ -3703,7 +3969,7 @@ return {WIDTH,HEIGHT,COLORS,ParkRenderer};
 })();
 const __module0=(()=>{
 const {ParkSimulation,HZ,MAX_VISITORS}=__module1;
-const {ParkRenderer}=__module31;
+const {ParkRenderer}=__module33;
 const $=id=>document.getElementById(id)
 const canvas=$('park'),renderer=new ParkRenderer(canvas)
 let sim=new ParkSimulation({count:Number($('population').value),dynamic:$('mode').value!=='single'})

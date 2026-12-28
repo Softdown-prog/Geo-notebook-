@@ -3,6 +3,8 @@ import {registerGameMotion} from './game-motion.mjs'
 import {registerPhysics} from './physics-scene.mjs'
 import {registerProjectile} from './projectile.mjs'
 import {registerTerrain} from './terrain.mjs'
+import {registerTerrainEffects} from './terrain-effects.mjs'
+import {registerRenderEffects} from './render-effects.mjs'
 import {registerMaps} from './maps.mjs'
 import {registerSmooth} from './smooth.mjs'
 import {registerRig} from './rig.mjs'
@@ -23,6 +25,8 @@ register3D(rules)
 registerRig(rules)
 registerMaps(rules)
 registerTerrain(rules)
+registerTerrainEffects(rules)
+registerRenderEffects(rules)
 registerProjectile(rules)
 registerPhysics(rules)
 registerRigid(rules)
@@ -68,8 +72,7 @@ rules.set('polygonArea', ['shoelace_abs_sum_over_2', [geo.readPolygon], geo.poly
 rules.set('polygonPerimeter', ['radical_sum_of_sides', [geo.readPolygon], geo.polygonPerimeter])
 rules.set('pythagoras', ['a^2+b^2=c^2', [q.parse,q.parse,q.parse], geo.pythagoras])
 
-/** Public entry point for decoded JSON. */
-export function verify(request) {
+function runVerification(request,npcCompare) {
   const steps = []
   let rule = null
   try {
@@ -85,7 +88,7 @@ export function verify(request) {
     q.requireInput(args.length === readers.length, 'wrong_arity')
     const values = readers.map((read,i) => read(args[i]))
     rule = name
-    const result = calculate(...values, steps)
+    const result = op==='decideNpc'&&npcCompare ? calculate(...values, steps,npcCompare) : calculate(...values, steps)
     if (['compareRadicalSums','decideNpc'].includes(op) && result === null) {
       return report(request, 'inconclusive', rule, steps, null, 'precision_budget_exhausted')
     }
@@ -94,4 +97,12 @@ export function verify(request) {
     if (!(error instanceof RangeError)) throw error
     return report(request, 'invalid', rule, steps, null, error.message)
   }
+}
+
+/** Public entry point for decoded JSON. */
+export function verify(request) {return runVerification(request)}
+
+/** Internal execution hook; the queue supplies only the exact cost memo. */
+export function verifyWithNpcComparator(request,compare) {
+  return runVerification(request,compare)
 }

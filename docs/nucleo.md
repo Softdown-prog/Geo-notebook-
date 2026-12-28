@@ -72,6 +72,13 @@ entrada. Resultados maiores podem excedê-lo. Pontos são pares [x,y].
 | pythagoras | a, b, c positivos formando triângulo | booleano para a²+b²=c² na ordem dada |
 | compareRadicalSums | lista de radicandos, outra lista, bits | -1, 0, 1, ou null se inconclusivo; [contrato e certificados](pesquisa/problema-33.md) |
 | decideNpc | world, npc, maxBits | ação, destino, caminho e custo certificados ou null se inconclusivo; [contrato](jogos/decisao-npc.md) |
+| terrainErosion | objeto de alturas, talus, taxa e iterações | relaxamento térmico inteiro conservativo |
+| mapClipTriangle | objeto triangle,bounds | recorte racional XY com Z interpolado |
+| textureBlend | objeto de camadas RGBA e pesos | mistura racional em luz linear |
+| rayleighScatter | objeto de comprimentos de onda, referência, cosseno e trajeto | coeficientes exatos relativos e fase simbólica |
+| vaporCone | objeto de ápice, centro, raio, densidade e ponto | pertinência e densidade racional modelada |
+| imageBasedLighting | objeto de mapa RGB, normal e albedo | quadratura difusa aproximada |
+| crepuscularRay | objeto de segmentos, fundo e fase | integração aproximada de espalhamento único |
 | hypothesis | texto não vazio | null, enunciado apenas registrado no retorno |
 
 Uma expressão é uma soma de até 64 pares [coeficiente,nome]. Nome vazio
@@ -222,3 +229,8 @@ as simulações numéricas são identificadas explicitamente como aproximadas.
 A [geometria procedural de assets](procedural-assets.md) oferece um núcleo
 TS e C++17 para lofts fechados por receitas inteiras, geração determinística,
 OBJ e malhas compatíveis com a triagem geométrica existente.
+
+O [despachante de NPCs](jogos/npc-dispatch.md) escolhe execução serial ou
+paralela e limita os caches por entradas e bytes serializados. As operações
+de [terreno e luz](render-effects.md) separam cálculos exatos de integradores
+numéricos aproximados.

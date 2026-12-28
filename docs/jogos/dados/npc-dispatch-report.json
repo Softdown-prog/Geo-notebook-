@@ -1,0 +1,888 @@
+{
+  "schema": "geo-notebook-npc-dispatch-v1",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "availableParallelism": 9
+  },
+  "samples": 3,
+  "results": [
+    {
+      "name": "park_repeated_1024",
+      "npcs": 1024,
+      "verified": 1024,
+      "signature": "55ee3349e78335e051c00b915aea60a2dd8f883f1a339248f8bddd4990db2d7d",
+      "changedSig": "61597f984b0c1a3fe3b7f5cdb7b41d6086594a4f5ba9b9133856cf2b286e2c0f",
+      "times": {
+        "serial": {
+          "medianMs": 73.302,
+          "samplesMs": [
+            220.188,
+            73.302,
+            50.081
+          ]
+        },
+        "resident4": {
+          "medianMs": 73.569,
+          "samplesMs": [
+            73.569,
+            78.426,
+            66.324
+          ]
+        },
+        "autoCold": {
+          "medianMs": 24.902,
+          "samplesMs": [
+            24.902,
+            24.91,
+            23.287
+          ]
+        },
+        "autoWarm": {
+          "medianMs": 23.359,
+          "samplesMs": [
+            23.359,
+            24.345,
+            23.203
+          ]
+        },
+        "autoChanged": {
+          "medianMs": 23.545,
+          "samplesMs": [
+            22.642,
+            36.59,
+            23.545
+          ]
+        },
+        "prewarmCost": {
+          "medianMs": 111.274,
+          "samplesMs": [
+            111.274,
+            114.621,
+            68.207
+          ]
+        },
+        "autoPrewarmed": {
+          "medianMs": 24.727,
+          "samplesMs": [
+            29.552,
+            24.406,
+            24.727
+          ]
+        }
+      },
+      "cold": {
+        "path": "serial",
+        "requested": 1024,
+        "computed": 4,
+        "cacheHits": 0,
+        "coalesced": 1020,
+        "worldChanged": false,
+        "score": 328,
+        "threshold": 400000
+      },
+      "warm": {
+        "path": "cache",
+        "requested": 1024,
+        "computed": 0,
+        "cacheHits": 1024,
+        "coalesced": 0,
+        "worldChanged": false,
+        "score": 0,
+        "threshold": 400000
+      },
+      "changed": {
+        "path": "serial",
+        "requested": 1024,
+        "computed": 4,
+        "cacheHits": 0,
+        "coalesced": 1020,
+        "worldChanged": true,
+        "score": 328,
+        "threshold": 400000
+      },
+      "cache": {
+        "totals": {
+          "batches": 3,
+          "serial": 2,
+          "parallel": 0,
+          "cache": 1,
+          "invalidations": 1,
+          "requested": 3072,
+          "computed": 8,
+          "cacheHits": 1024,
+          "coalesced": 2040
+        },
+        "decisions": {
+          "hits": 1024,
+          "misses": 2048,
+          "stores": 8,
+          "evictions": 0,
+          "clears": 1,
+          "entries": 4,
+          "bytes": 19999
+        },
+        "math": {
+          "serial": {
+            "serial": {
+              "hits": 58,
+              "misses": 8,
+              "stores": 8,
+              "evictions": 0,
+              "clears": 0,
+              "entries": 8,
+              "bytes": 2003
+            },
+            "workers": [],
+            "resident": 0
+          },
+          "parallel": {
+            "serial": {
+              "hits": 0,
+              "misses": 0,
+              "stores": 0,
+              "evictions": 0,
+              "clears": 0,
+              "entries": 0,
+              "bytes": 0
+            },
+            "workers": [],
+            "resident": 0
+          }
+        }
+      },
+      "prewarmed": {
+        "dispatch": {
+          "path": "serial",
+          "requested": 1024,
+          "computed": 4,
+          "cacheHits": 0,
+          "coalesced": 1020,
+          "worldChanged": false,
+          "score": 328,
+          "threshold": 60000
+        },
+        "cache": {
+          "totals": {
+            "batches": 1,
+            "serial": 1,
+            "parallel": 0,
+            "cache": 0,
+            "invalidations": 0,
+            "requested": 1024,
+            "computed": 4,
+            "cacheHits": 0,
+            "coalesced": 1020
+          },
+          "decisions": {
+            "hits": 0,
+            "misses": 1024,
+            "stores": 4,
+            "evictions": 0,
+            "clears": 0,
+            "entries": 4,
+            "bytes": 19914
+          },
+          "math": {
+            "serial": {
+              "serial": {
+                "hits": 26,
+                "misses": 7,
+                "stores": 7,
+                "evictions": 0,
+                "clears": 0,
+                "entries": 7,
+                "bytes": 1672
+              },
+              "workers": [],
+              "resident": 0
+            },
+            "parallel": {
+              "serial": {
+                "hits": 0,
+                "misses": 0,
+                "stores": 0,
+                "evictions": 0,
+                "clears": 0,
+                "entries": 0,
+                "bytes": 0
+              },
+              "workers": [
+                {
+                  "hits": 0,
+                  "misses": 0,
+                  "stores": 0,
+                  "evictions": 0,
+                  "clears": 0,
+                  "entries": 0,
+                  "bytes": 0
+                },
+                {
+                  "hits": 0,
+                  "misses": 0,
+                  "stores": 0,
+                  "evictions": 0,
+                  "clears": 0,
+                  "entries": 0,
+                  "bytes": 0
+                },
+                {
+                  "hits": 0,
+                  "misses": 0,
+                  "stores": 0,
+                  "evictions": 0,
+                  "clears": 0,
+                  "entries": 0,
+                  "bytes": 0
+                },
+                {
+                  "hits": 0,
+                  "misses": 0,
+                  "stores": 0,
+                  "evictions": 0,
+                  "clears": 0,
+                  "entries": 0,
+                  "bytes": 0
+                }
+              ],
+              "resident": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "park_distinct_384",
+      "npcs": 384,
+      "verified": 384,
+      "signature": "321f72643c07d514a8887b0f9e693616c6ba42f2f707c17efd6614e40e727721",
+      "changedSig": "28e4dac513378eb0759d98357e88c464ddce3dcf04380a9b74d76366e3ced3e5",
+      "times": {
+        "serial": {
+          "medianMs": 16.265,
+          "samplesMs": [
+            17.167,
+            13.898,
+            16.265
+          ]
+        },
+        "resident4": {
+          "medianMs": 20.395,
+          "samplesMs": [
+            24.581,
+            20.395,
+            17.896
+          ]
+        },
+        "autoCold": {
+          "medianMs": 25.547,
+          "samplesMs": [
+            25.547,
+            28.847,
+            22.879
+          ]
+        },
+        "autoWarm": {
+          "medianMs": 9.305,
+          "samplesMs": [
+            9.33,
+            9.305,
+            8.781
+          ]
+        },
+        "autoChanged": {
+          "medianMs": 30.297,
+          "samplesMs": [
+            30.297,
+            25.22,
+            31.831
+          ]
+        },
+        "prewarmCost": {
+          "medianMs": 66.328,
+          "samplesMs": [
+            66.328,
+            66.47,
+            61.388
+          ]
+        },
+        "autoPrewarmed": {
+          "medianMs": 29.752,
+          "samplesMs": [
+            25.002,
+            29.752,
+            37.763
+          ]
+        }
+      },
+      "cold": {
+        "path": "serial",
+        "requested": 384,
+        "computed": 384,
+        "cacheHits": 0,
+        "coalesced": 0,
+        "worldChanged": false,
+        "score": 31488,
+        "threshold": 400000
+      },
+      "warm": {
+        "path": "cache",
+        "requested": 384,
+        "computed": 0,
+        "cacheHits": 384,
+        "coalesced": 0,
+        "worldChanged": false,
+        "score": 0,
+        "threshold": 400000
+      },
+      "changed": {
+        "path": "serial",
+        "requested": 384,
+        "computed": 384,
+        "cacheHits": 0,
+        "coalesced": 0,
+        "worldChanged": true,
+        "score": 31488,
+        "threshold": 400000
+      },
+      "cache": {
+        "totals": {
+          "batches": 3,
+          "serial": 2,
+          "parallel": 0,
+          "cache": 1,
+          "invalidations": 1,
+          "requested": 1152,
+          "computed": 768,
+          "cacheHits": 384,
+          "coalesced": 0
+        },
+        "decisions": {
+          "hits": 384,
+          "misses": 768,
+          "stores": 768,
+          "evictions": 0,
+          "clears": 1,
+          "entries": 384,
+          "bytes": 1953227
+        },
+        "math": {
+          "serial": {
+            "serial": {
+              "hits": 6520,
+              "misses": 8,
+              "stores": 8,
+              "evictions": 0,
+              "clears": 0,
+              "entries": 8,
+              "bytes": 2003
+            },
+            "workers": [],
+            "resident": 0
+          },
+          "parallel": {
+            "serial": {
+              "hits": 0,
+              "misses": 0,
+              "stores": 0,
+              "evictions": 0,
+              "clears": 0,
+              "entries": 0,
+              "bytes": 0
+            },
+            "workers": [],
+            "resident": 0
+          }
+        }
+      },
+      "prewarmed": {
+        "dispatch": {
+          "path": "serial",
+          "requested": 384,
+          "computed": 384,
+          "cacheHits": 0,
+          "coalesced": 0,
+          "worldChanged": false,
+          "score": 31488,
+          "threshold": 60000
+        },
+        "cache": {
+          "totals": {
+            "batches": 1,
+            "serial": 1,
+            "parallel": 0,
+            "cache": 0,
+            "invalidations": 0,
+            "requested": 384,
+            "computed": 384,
+            "cacheHits": 0,
+            "coalesced": 0
+          },
+          "decisions": {
+            "hits": 0,
+            "misses": 384,
+            "stores": 384,
+            "evictions": 0,
+            "clears": 0,
+            "entries": 384,
+            "bytes": 1936904
+          },
+          "math": {
+            "serial": {
+              "serial": {
+                "hits": 3257,
+                "misses": 7,
+                "stores": 7,
+                "evictions": 0,
+                "clears": 0,
+                "entries": 7,
+                "bytes": 1672
+              },
+              "workers": [],
+              "resident": 0
+            },
+            "parallel": {
+              "serial": {
+                "hits": 0,
+                "misses": 0,
+                "stores": 0,
+                "evictions": 0,
+                "clears": 0,
+                "entries": 0,
+                "bytes": 0
+              },
+              "workers": [
+                {
+                  "hits": 0,
+                  "misses": 0,
+                  "stores": 0,
+                  "evictions": 0,
+                  "clears": 0,
+                  "entries": 0,
+                  "bytes": 0
+                },
+                {
+                  "hits": 0,
+                  "misses": 0,
+                  "stores": 0,
+                  "evictions": 0,
+                  "clears": 0,
+                  "entries": 0,
+                  "bytes": 0
+                },
+                {
+                  "hits": 0,
+                  "misses": 0,
+                  "stores": 0,
+                  "evictions": 0,
+                  "clears": 0,
+                  "entries": 0,
+                  "bytes": 0
+                },
+                {
+                  "hits": 0,
+                  "misses": 0,
+                  "stores": 0,
+                  "evictions": 0,
+                  "clears": 0,
+                  "entries": 0,
+                  "bytes": 0
+                }
+              ],
+              "resident": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "rational_near_distinct_512",
+      "npcs": 512,
+      "verified": 512,
+      "signature": "2782b52438a20efb1bb5677c182e3dc3fca84fd1ba7596fa1e62f28f080c73d1",
+      "changedSig": "8125b4c51810586e85245a8d0350b7a6d824f09be7b3a6c708dbb9d2ae03ac55",
+      "times": {
+        "serial": {
+          "medianMs": 100.105,
+          "samplesMs": [
+            150.658,
+            100.105,
+            90.505
+          ]
+        },
+        "resident4": {
+          "medianMs": 76.651,
+          "samplesMs": [
+            91.998,
+            76.651,
+            45.784
+          ]
+        },
+        "autoCold": {
+          "medianMs": 124.52,
+          "samplesMs": [
+            187.343,
+            124.52,
+            121.252
+          ]
+        },
+        "autoWarm": {
+          "medianMs": 11.285,
+          "samplesMs": [
+            19.736,
+            11.235,
+            11.285
+          ]
+        },
+        "autoChanged": {
+          "medianMs": 128.554,
+          "samplesMs": [
+            147.166,
+            128.554,
+            119.358
+          ]
+        },
+        "prewarmCost": {
+          "medianMs": 68.566,
+          "samplesMs": [
+            74.561,
+            59.332,
+            68.566
+          ]
+        },
+        "autoPrewarmed": {
+          "medianMs": 96.081,
+          "samplesMs": [
+            112.021,
+            96.081,
+            83.917
+          ]
+        }
+      },
+      "cold": {
+        "path": "serial",
+        "requested": 512,
+        "computed": 512,
+        "cacheHits": 0,
+        "coalesced": 0,
+        "worldChanged": false,
+        "score": 172032,
+        "threshold": 400000
+      },
+      "warm": {
+        "path": "cache",
+        "requested": 512,
+        "computed": 0,
+        "cacheHits": 512,
+        "coalesced": 0,
+        "worldChanged": false,
+        "score": 0,
+        "threshold": 400000
+      },
+      "changed": {
+        "path": "serial",
+        "requested": 512,
+        "computed": 512,
+        "cacheHits": 0,
+        "coalesced": 0,
+        "worldChanged": true,
+        "score": 172032,
+        "threshold": 400000
+      },
+      "cache": {
+        "totals": {
+          "batches": 3,
+          "serial": 2,
+          "parallel": 0,
+          "cache": 1,
+          "invalidations": 1,
+          "requested": 1536,
+          "computed": 1024,
+          "cacheHits": 512,
+          "coalesced": 0
+        },
+        "decisions": {
+          "hits": 512,
+          "misses": 1024,
+          "stores": 1024,
+          "evictions": 0,
+          "clears": 1,
+          "entries": 512,
+          "bytes": 7899225
+        },
+        "math": {
+          "serial": {
+            "serial": {
+              "hits": 0,
+              "misses": 3072,
+              "stores": 3072,
+              "evictions": 2642,
+              "clears": 0,
+              "entries": 430,
+              "bytes": 2096106
+            },
+            "workers": [],
+            "resident": 0
+          },
+          "parallel": {
+            "serial": {
+              "hits": 0,
+              "misses": 0,
+              "stores": 0,
+              "evictions": 0,
+              "clears": 0,
+              "entries": 0,
+              "bytes": 0
+            },
+            "workers": [],
+            "resident": 0
+          }
+        }
+      },
+      "prewarmed": {
+        "dispatch": {
+          "path": "parallel",
+          "requested": 512,
+          "computed": 512,
+          "cacheHits": 0,
+          "coalesced": 0,
+          "worldChanged": false,
+          "score": 172032,
+          "threshold": 60000
+        },
+        "cache": {
+          "totals": {
+            "batches": 1,
+            "serial": 0,
+            "parallel": 1,
+            "cache": 0,
+            "invalidations": 0,
+            "requested": 512,
+            "computed": 512,
+            "cacheHits": 0,
+            "coalesced": 0
+          },
+          "decisions": {
+            "hits": 0,
+            "misses": 512,
+            "stores": 512,
+            "evictions": 0,
+            "clears": 0,
+            "entries": 512,
+            "bytes": 7893081
+          },
+          "math": {
+            "serial": {
+              "serial": {
+                "hits": 0,
+                "misses": 0,
+                "stores": 0,
+                "evictions": 0,
+                "clears": 0,
+                "entries": 0,
+                "bytes": 0
+              },
+              "workers": [],
+              "resident": 0
+            },
+            "parallel": {
+              "serial": {
+                "hits": 0,
+                "misses": 0,
+                "stores": 0,
+                "evictions": 0,
+                "clears": 0,
+                "entries": 0,
+                "bytes": 0
+              },
+              "workers": [
+                {
+                  "hits": 0,
+                  "misses": 384,
+                  "stores": 384,
+                  "evictions": 0,
+                  "clears": 0,
+                  "entries": 384,
+                  "bytes": 1850017
+                },
+                {
+                  "hits": 0,
+                  "misses": 384,
+                  "stores": 384,
+                  "evictions": 0,
+                  "clears": 0,
+                  "entries": 384,
+                  "bytes": 1853566
+                },
+                {
+                  "hits": 0,
+                  "misses": 384,
+                  "stores": 384,
+                  "evictions": 0,
+                  "clears": 0,
+                  "entries": 384,
+                  "bytes": 1859054
+                },
+                {
+                  "hits": 0,
+                  "misses": 384,
+                  "stores": 384,
+                  "evictions": 0,
+                  "clears": 0,
+                  "entries": 384,
+                  "bytes": 1872160
+                }
+              ],
+              "resident": 4
+            }
+          }
+        }
+      }
+    }
+  ],
+  "park": {
+    "stats": {
+      "decisions": 512,
+      "verified": 512,
+      "inconclusive": 0,
+      "comparisons": {
+        "radical_exact": 2016,
+        "radical_interval": 1372
+      },
+      "arrivals": 128
+    },
+    "dispatch": [
+      {
+        "path": "serial",
+        "requested": 43,
+        "computed": 4,
+        "cacheHits": 0,
+        "coalesced": 39,
+        "worldChanged": false,
+        "score": 328,
+        "threshold": 400000
+      },
+      {
+        "path": "serial",
+        "requested": 86,
+        "computed": 8,
+        "cacheHits": 0,
+        "coalesced": 78,
+        "worldChanged": true,
+        "score": 656,
+        "threshold": 400000
+      },
+      {
+        "path": "serial",
+        "requested": 128,
+        "computed": 12,
+        "cacheHits": 0,
+        "coalesced": 116,
+        "worldChanged": true,
+        "score": 984,
+        "threshold": 400000
+      },
+      {
+        "path": "serial",
+        "requested": 128,
+        "computed": 12,
+        "cacheHits": 0,
+        "coalesced": 116,
+        "worldChanged": true,
+        "score": 984,
+        "threshold": 400000
+      },
+      {
+        "path": "serial",
+        "requested": 85,
+        "computed": 8,
+        "cacheHits": 0,
+        "coalesced": 77,
+        "worldChanged": true,
+        "score": 656,
+        "threshold": 400000
+      },
+      {
+        "path": "serial",
+        "requested": 42,
+        "computed": 4,
+        "cacheHits": 0,
+        "coalesced": 38,
+        "worldChanged": true,
+        "score": 328,
+        "threshold": 400000
+      }
+    ],
+    "cache": {
+      "totals": {
+        "batches": 6,
+        "serial": 6,
+        "parallel": 0,
+        "cache": 0,
+        "invalidations": 5,
+        "requested": 512,
+        "computed": 48,
+        "cacheHits": 0,
+        "coalesced": 464
+      },
+      "decisions": {
+        "hits": 0,
+        "misses": 512,
+        "stores": 48,
+        "evictions": 0,
+        "clears": 5,
+        "entries": 4,
+        "bytes": 13049
+      },
+      "math": {
+        "serial": {
+          "serial": {
+            "hits": 216,
+            "misses": 102,
+            "stores": 102,
+            "evictions": 0,
+            "clears": 0,
+            "entries": 102,
+            "bytes": 39192
+          },
+          "workers": [],
+          "resident": 0
+        },
+        "parallel": {
+          "serial": {
+            "hits": 0,
+            "misses": 0,
+            "stores": 0,
+            "evictions": 0,
+            "clears": 0,
+            "entries": 0,
+            "bytes": 0
+          },
+          "workers": [],
+          "resident": 0
+        }
+      }
+    },
+    "signature": "3ee5dbe23572a1e1bc03b25b31b929b438fcce647e72ba2a1dd66e1294448a47",
+    "times": {
+      "serial": {
+        "medianMs": 28.969,
+        "samplesMs": [
+          36.257,
+          28.969,
+          26.048
+        ]
+      },
+      "auto": {
+        "medianMs": 15.639,
+        "samplesMs": [
+          16.581,
+          15.427,
+          15.639
+        ]
+      }
+    }
+  }
+}

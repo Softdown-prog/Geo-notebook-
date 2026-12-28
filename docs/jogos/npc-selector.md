@@ -226,3 +226,8 @@ A suíte inclui os testes existentes de geometria, física, certificados,
 parque visual (DOM/Canvas simulado) e os novos testes diferenciais,
 workers e pool. O HTML do parque foi reconstruído com o núcleo atual;
 não houve teste em navegador físico nem medição de FPS.
+
+## Continuação
+
+O [despachante automático](npc-dispatch.md) combina este seletor matemático
+com lotes seriais/paralelos, cache por mundo e cache de sinais certificados.

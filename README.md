@@ -94,6 +94,7 @@ discreta de visitantes em um parque original.
 - [Contrato, regras e resultados](docs/jogos/decisao-npc.md)
 - [Dados de testes da primeira etapa](docs/jogos/dados/npc-estudo-1.json)
 - [Seletor matemático automático e workers determinísticos](docs/jogos/npc-selector.md)
+- [Despachante serial/paralelo, cache matemático e ensaios de NPCs](docs/jogos/npc-dispatch.md)
 
 Execute `node examples/npc-park.mjs 128 10 3` para simular 128 visitantes
 em três ondas. Execute `node experiments/npc-selector-report.mjs` para
@@ -120,3 +121,10 @@ O relatório é reproduzido com `node examples/park-live/report.mjs`.
 Código-fonte visível para estudo e avaliação pessoal não comercial. O uso comercial depende de autorização escrita. Consulte [LICENSE.md](LICENSE.md) para os termos completos.
 
 Contato: softloady@gmail.com.
+
+## Terrenos, texturas e iluminação volumétrica
+
+[Operações e limites](docs/render-effects.md): erosão térmica, recorte de tiles,
+mistura de texturas, Rayleigh, cone de vapor, iluminação por ambiente e raios
+crepusculares. Execute `node experiments/render-effects-report.mjs` para
+reproduzir os cálculos sintéticos. Não é um renderizador GPU.
