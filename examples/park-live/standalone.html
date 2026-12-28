@@ -498,7 +498,7 @@ function readSurface(input){
   }
   return mesh
 }
-function renderCheck(mesh,steps){
+function prepareSurface(mesh,steps){
   const result=meshVolume(mesh,steps)
   const triangles=mesh.faces.map((ids,i)=>triangle(mesh.vertices,ids,i))
   let nonUnit=0
@@ -511,15 +511,19 @@ function renderCheck(mesh,steps){
     if(q.compare(length,one)!==0)nonUnit++
   }
   const normals={source:mesh.normals?'provided':'geometric',nonUnit}
+  return {result,triangles,normals}
+}
+function renderCheck(mesh,steps){
+  const {result,triangles,normals}=prepareSurface(mesh,steps)
   const contacts=scan(triangles)
   steps.push({normals,contacts})
   q.requireInput(contacts.status!=='intersection','self_intersection')
   // Closed connected oriented manifolds may be concave or have handles.
-  const screening=contacts.status==='clear'&&result.orientation==='positive'&&!nonUnit?'candidate':'review'
+  const screening=contacts.status==='clear'&&result.orientation==='positive'&&!normals.nonUnit?'candidate':'review'
   return {...result,normals,contacts,screening}
 }
 
-return {scan,readSurface,renderCheck};
+return {conflict,tree,overlaps,scan,readSurface,prepareSurface,renderCheck};
 })();
 const __module10=(()=>{
 // Integer square root by descending integer Newton iterations.

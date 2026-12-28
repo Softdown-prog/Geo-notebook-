@@ -29,3 +29,8 @@ credentials/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Trabalhos e checkpoints locais da fila 3D
+*.job.json
+*.checkpoint.json
+*.checkpoint.json.lock

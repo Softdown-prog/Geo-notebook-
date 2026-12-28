@@ -1,0 +1,80 @@
+{
+  "faces": [
+    9216,
+    240,
+    160
+  ],
+  "pausedAt": 7,
+  "identical": true,
+  "resumed": {
+    "complete": true,
+    "total": 60,
+    "completed": 60,
+    "poses": [
+      {
+        "pose": 0,
+        "blocks": 20,
+        "pairs": 66196,
+        "contacts": [],
+        "review": [],
+        "pending": 0,
+        "decision": "candidate"
+      },
+      {
+        "pose": 1,
+        "blocks": 20,
+        "pairs": 66196,
+        "contacts": [],
+        "review": [],
+        "pending": 0,
+        "decision": "candidate"
+      },
+      {
+        "pose": 2,
+        "blocks": 20,
+        "pairs": 68081,
+        "contacts": [
+          {
+            "parts": [
+              "tronco",
+              "cauda"
+            ],
+            "faces": [
+              8304,
+              46
+            ],
+            "kind": "surface_contact"
+          },
+          {
+            "parts": [
+              "ponta",
+              "tronco"
+            ],
+            "kind": "inside_sample"
+          }
+        ],
+        "review": [],
+        "pending": 0,
+        "decision": "reject"
+      }
+    ],
+    "decision": "reject"
+  },
+  "dense": {
+    "complete": true,
+    "total": 18,
+    "completed": 18,
+    "poses": [
+      {
+        "pose": 0,
+        "blocks": 18,
+        "pairs": 60304,
+        "contacts": [],
+        "review": [],
+        "pending": 0,
+        "decision": "candidate"
+      }
+    ],
+    "decision": "candidate"
+  }
+}

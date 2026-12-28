@@ -36,7 +36,7 @@ function intersects(a,b,t){
   }
   return true
 }
-function conflict(a,b){
+export function conflict(a,b){
   const shared=a.ids.filter(i=>b.ids.includes(i))
   if(shared.length===2){
     // Noncoplanar neighbors share only their edge. In the same plane,
@@ -52,7 +52,7 @@ function conflict(a,b){
   }
   return false
 }
-function tree(items){
+export function tree(items){
   const min=items[0].min.slice(),max=items[0].max.slice()
   for(const t of items)for(const k of axes){
     if(q.compare(t.min[k],min[k])<0)min[k]=t.min[k]
@@ -65,7 +65,7 @@ function tree(items){
   const mid=Math.floor(items.length/2)
   return {min,max,left:tree(items.slice(0,mid)),right:tree(items.slice(mid))}
 }
-function overlaps(a,b){
+export function overlaps(a,b){
   return axes.every(k=>q.compare(a.min[k],b.max[k])<=0&&q.compare(b.min[k],a.max[k])<=0)
 }
 export function scan(tris,limit=500000){
@@ -102,7 +102,7 @@ export function readSurface(input){
   }
   return mesh
 }
-export function renderCheck(mesh,steps){
+export function prepareSurface(mesh,steps){
   const result=meshVolume(mesh,steps)
   const triangles=mesh.faces.map((ids,i)=>triangle(mesh.vertices,ids,i))
   let nonUnit=0
@@ -115,10 +115,14 @@ export function renderCheck(mesh,steps){
     if(q.compare(length,one)!==0)nonUnit++
   }
   const normals={source:mesh.normals?'provided':'geometric',nonUnit}
+  return {result,triangles,normals}
+}
+export function renderCheck(mesh,steps){
+  const {result,triangles,normals}=prepareSurface(mesh,steps)
   const contacts=scan(triangles)
   steps.push({normals,contacts})
   q.requireInput(contacts.status!=='intersection','self_intersection')
   // Closed connected oriented manifolds may be concave or have handles.
-  const screening=contacts.status==='clear'&&result.orientation==='positive'&&!nonUnit?'candidate':'review'
+  const screening=contacts.status==='clear'&&result.orientation==='positive'&&!normals.nonUnit?'candidate':'review'
   return {...result,normals,contacts,screening}
 }
