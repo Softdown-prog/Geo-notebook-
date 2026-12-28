@@ -202,7 +202,7 @@ Pesquisa autorizada posteriormente: [catálogo](pesquisa/catalogo.md) e [problem
 
 ## Integração em jogos
 
-O [motor de decisão de NPC](jogos/decisao-npc.md) usa as operações geométricas e a comparação adaptativa do TOPP 33. A política de objetivos e a busca em grafos ficam separadas da aritmética.
+O [motor de decisão de NPC](jogos/decisao-npc.md) usa as operações geométricas e a comparação adaptativa do TOPP 33. A política de objetivos e a busca em grafos ficam separadas da aritmética. O [seletor automático e a fila determinística de NPCs](jogos/npc-selector.md) preservam o contrato v1, combinando cancelamento exato, cotas diádicas, momentos dirigidos e fallback. Os certificados de momentos são exportáveis separadamente; o certificado geral v1 não certifica ainda a decisão completa de NPC.
 
 Consulte a [extensão de geometria 3D](geometria-3d.md) para operações
 vetoriais, volumes, superfícies triangulares e limites de triagem.

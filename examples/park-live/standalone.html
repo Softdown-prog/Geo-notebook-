@@ -1311,9 +1311,137 @@ function registerProjectile(rules){
 
 return {readProjectileState,readProjectileEnvironment,projectileAt,projectileImpact,projectileTrace,registerProjectile};
 })();
-const __module15=(()=>{
-const {parse, add, sub, mul, compare, format, requireInput}=__module5;
+const __module16=(()=>{
+const q=__module5;
 const {integerRoot}=__module11;
+function readRadicands(input) {
+  q.requireInput(Array.isArray(input) && input.length <= 64, 'invalid_radical_list')
+  return Array.from(input, value => {
+    const radicand = q.parse(value)
+    q.requireInput(radicand.n >= 0n, 'negative_radicand')
+    return radicand
+  })
+}
+
+function readPrecision(bits) {
+  q.requireInput(Number.isInteger(bits) && bits >= 1 && bits <= 4096, 'invalid_precision_budget')
+  return bits
+}
+
+function rationalRoot(value) {
+  const n = integerRoot(value.n), d = integerRoot(value.d)
+  return n*n === value.n && d*d === value.d ? {n,d} : null
+}
+
+// Collapse identical radicands first, then group the remaining ones
+// by rational-square ratios. No prime factorization is needed.
+function normalForm(left, right, steps) {
+  const counts = new Map()
+  for (const [values, sign] of [[left,1n],[right,-1n]]) {
+    for (const value of values) {
+      if (!value.n) continue
+      const key = q.format(value)
+      const row = counts.get(key) ?? {value,count:0n}
+      row.count += sign
+      counts.set(key,row)
+    }
+  }
+  const terms = [...counts.values()].filter(t => t.count !== 0n)
+    .sort((a,b) => q.compare(a.value,b.value))
+  const groups = [], assignments = []
+  for (const {value,count} of terms) {
+    let group, factor
+    for (const candidate of groups) {
+      factor = rationalRoot(q.div(value,candidate.base))
+      if (factor !== null) {
+        group = candidate
+        break
+      }
+    }
+    if (!group) {
+      factor = {n:1n,d:1n}
+      group = {base:value,coefficient:{n:0n,d:1n}}
+      groups.push(group)
+    }
+    const signedCount = {n:count,d:1n}
+    group.coefficient = q.add(group.coefficient,q.mul(signedCount,factor))
+    assignments.push({
+      radicand:q.format(value), count:String(count),
+      base:q.format(group.base), factor:q.format(factor)
+    })
+  }
+  const active = groups.filter(g => g.coefficient.n !== 0n)
+  steps.push({assignments, normalForm:active.map(g => ({
+    base:q.format(g.base), coefficient:q.format(g.coefficient)
+  }))})
+  return active
+}
+
+// A positive component sqrt(value) is bracketed by consecutive
+// multiples of 2^-bits, unless it lies exactly on the dyadic grid.
+function bracket(value, bits) {
+  const numerator = value.n << BigInt(2*bits)
+  const floor = integerRoot(numerator / value.d)
+  const exact = floor*floor*value.d === numerator
+  return {floor, ceiling:exact ? floor : floor+1n}
+}
+
+/**
+ * Certified interval for sqrt(value), value a nonnegative rational:
+ * lower <= sqrt(value) <= upper, with upper - lower <= 2^-bits.
+ * Endpoints are exact rationals on the dyadic grid.
+ */
+function sqrtInterval(value, bits) {
+  const {floor, ceiling} = bracket(value, bits)
+  const scale = {n:1n, d:1n << BigInt(bits)}
+  return {
+    lower: q.mul({n:floor, d:1n}, scale),
+    upper: q.mul({n:ceiling, d:1n}, scale)
+  }
+}
+
+/**
+ * Compare two arrays of parsed nonnegative rationals under square roots.
+ * maxBits must be validated with readPrecision before calling.
+ * Returns -1, 0, 1, or null when the interval still contains zero.
+ * steps records the identities and integer inequalities to replay the result.
+ */
+function compareRadicalSums(left, right, maxBits, steps = []) {
+  const groups = normalForm(left,right,steps)
+  if (!groups.length) return 0
+  const components = groups.map(({base,coefficient}) => ({
+    sign:coefficient.n < 0n ? -1 : 1,
+    squared:q.mul(base,q.mul(coefficient,coefficient))
+  }))
+  let bits = Math.min(8,maxBits)
+  for (;;) {
+    let lower = 0n, upper = 0n
+    const bounds = components.map(({sign,squared}) => {
+      const {floor,ceiling} = bracket(squared,bits)
+      if (sign > 0) {
+        lower += floor
+        upper += ceiling
+      } else {
+        lower -= ceiling
+        upper -= floor
+      }
+      return {sign, squared:q.format(squared), floor:String(floor), ceiling:String(ceiling)}
+    })
+    steps.push({bits, lower:String(lower), upper:String(upper), bounds})
+    if (lower > 0n) return 1
+    if (upper < 0n) return -1
+    if (lower === 0n && upper === 0n) return 0
+    if (bits === maxBits) return null
+    bits = Math.min(bits*2,maxBits)
+  }
+}
+
+return {readRadicands,readPrecision,sqrtInterval,compareRadicalSums};
+})();
+const __module15=(()=>{
+const {parse, add, sub, mul, div, compare, format, requireInput}=__module5;
+const {integerRoot}=__module11;
+const {sqrtInterval}=__module16;
 const square = x => mul(x, x)
 const vector = (a, b) => [sub(b[0], a[0]), sub(b[1], a[1])]
 const dot = (u, v) => add(mul(u[0], v[0]), mul(u[1], v[1]))
@@ -1371,6 +1499,102 @@ function circle(center, radius, steps) {
   return {piTimes: factor}
 }
 
+// Circumference is 2*pi*r: irrational, so the exact result is the
+// rational coefficient of pi, in the same spirit as circleArea.
+function circumference(center, radius, steps) {
+  requireInput(radius.n > 0n, 'invalid_radius')
+  const diameter = mul(radius, parse('2'))
+  steps.push({center: center.map(format), diameter: format(diameter)})
+  return {piTimes: format(diameter)}
+}
+
+function readPolygon(input) {
+  requireInput(Array.isArray(input) && input.length >= 3 && input.length <= 4096, 'invalid_polygon')
+  return input.map(point)
+}
+
+// Shoelace sum over the closed polygon: exact signed area times two.
+// The result is its absolute half; for self-intersecting polygons the
+// signed sum is the net area, and it stays visible in the steps.
+function polygonArea(points, steps) {
+  let sum = parse('0')
+  for (let i = 0; i < points.length; i++) {
+    const [x1, y1] = points[i]
+    const [x2, y2] = points[(i + 1) % points.length]
+    sum = add(sum, sub(mul(x1, y2), mul(x2, y1)))
+  }
+  steps.push({signedSum: format(sum), vertices: points.length})
+  requireInput(sum.n !== 0n, 'degenerate_polygon')
+  return format(mul(absolute(sum), parse('1/2')))
+}
+
+function rationalSqrt(value) {
+  const n = integerRoot(value.n), d = integerRoot(value.d)
+  return n*n === value.n && d*d === value.d ? {n,d} : null
+}
+
+// Fixed dyadic budget for the certified interval that accompanies a
+// radical-sum perimeter; the formal sum itself is exact at any budget.
+const PERIMETER_INTERVAL_BITS = 64
+
+// Exact perimeter of the closed polygon. Each side is sqrt of its
+// rational squared length; sides are grouped by rational-square ratio
+// classes (the normal form of radicals.mjs: squared lengths sorted,
+// the smallest of each class is the base, no prime factorization),
+// rational sides fold into a rational total, and the remaining value
+// is the formal sum rational + sum(coefficient * sqrt(base)). When
+// every side is rational the result collapses to the plain rational
+// string, like `distance`. Otherwise a certified interval at
+// PERIMETER_INTERVAL_BITS accompanies the formal sum.
+function polygonPerimeter(points, steps) {
+  const squared = []
+  for (let i = 0; i < points.length; i++) {
+    squared.push(squaredDistance(points[i], points[(i + 1) % points.length]))
+  }
+  steps.push({squaredLengths: squared.map(format)})
+  squared.sort(compare)
+  let rationalTotal = parse('0')
+  const groups = []
+  for (const side of squared) {
+    if (!side.n) continue
+    const root = rationalSqrt(side)
+    if (root) {
+      rationalTotal = add(rationalTotal, root)
+      continue
+    }
+    let group = null, factor = null
+    for (const candidate of groups) {
+      factor = rationalSqrt(div(side, candidate.base))
+      if (factor) {
+        group = candidate
+        break
+      }
+    }
+    if (!group) {
+      group = {base: side, coefficient: parse('0')}
+      groups.push(group)
+      factor = parse('1')
+    }
+    group.coefficient = add(group.coefficient, factor)
+  }
+  groups.sort((a, b) => compare(a.base, b.base))
+  if (!groups.length) return format(rationalTotal)
+  let lower = rationalTotal, upper = rationalTotal
+  for (const {base, coefficient} of groups) {
+    const bracket = sqrtInterval(base, PERIMETER_INTERVAL_BITS)
+    lower = add(lower, mul(coefficient, bracket.lower))
+    upper = add(upper, mul(coefficient, bracket.upper))
+  }
+  const result = {
+    radicalSum: groups.map(({base, coefficient}) => ({
+      base: format(base), coefficient: format(coefficient)
+    })),
+    interval: {lower: format(lower), upper: format(upper), bits: PERIMETER_INTERVAL_BITS}
+  }
+  if (rationalTotal.n) result.rational = format(rationalTotal)
+  return result
+}
+
 function pythagoras(a, b, c, steps) {
   requireInput([a,b,c].every(x => x.n > 0n), 'invalid_length')
   const sides = [a,b,c].sort(compare)
@@ -1380,7 +1604,7 @@ function pythagoras(a, b, c, steps) {
   return compare(left,right) === 0
 }
 
-return {point,squaredDistance,distance,line,triangle,angle,circle,pythagoras};
+return {point,squaredDistance,distance,line,triangle,angle,circle,circumference,readPolygon,polygonArea,polygonPerimeter,pythagoras};
 })();
 const __module14=(()=>{
 const q=__module5;
@@ -1604,7 +1828,7 @@ function registerTerrain(rules){
 
 return {readTerrain,countChunkReferences,chunkBlock,mergeChunkBlocks,indexTerrain,terrainAt,routeTerrain,advanceTerrainPath,terrainSummary,registerTerrain};
 })();
-const __module16=(()=>{
+const __module17=(()=>{
 const q=__module5;
 const {point}=__module15;
 const {vector}=__module8;
@@ -1663,7 +1887,7 @@ function registerMaps(rules){
 
 return {registerMaps};
 })();
-const __module18=(()=>{
+const __module19=(()=>{
 const q=__module5;
 const {vector,format3,sub3,dot3,cross3,volumes}=__module8;
 const check=q.requireInput
@@ -1756,10 +1980,10 @@ function meshVolume({vertices,faces},steps){
 
 return {readMesh,meshVolume};
 })();
-const __module17=(()=>{
+const __module18=(()=>{
 const q=__module5;
 const {vector,add3,sub3,cross3,dot3,format3}=__module8;
-const {readMesh,meshVolume}=__module18;
+const {readMesh,meshVolume}=__module19;
 const {integerRoot}=__module11;
 const zero=q.parse('0')
 function smoothDirections(mesh){
@@ -1800,11 +2024,11 @@ function registerSmooth(rules){
 
 return {smoothDirections,unitNormal9,registerSmooth};
 })();
-const __module19=(()=>{
+const __module20=(()=>{
 const q=__module5;
 const {vector,format3,add3,sub3,scale3,dot3,det3}=__module8;
-const {readMesh,meshVolume}=__module18;
-const {smoothDirections}=__module17;
+const {readMesh,meshVolume}=__module19;
+const {smoothDirections}=__module18;
 const zero=q.parse('0'),one=q.parse('1'),two=q.parse('2')
 const check=q.requireInput
 const axes=[0,1,2]
@@ -1976,7 +2200,7 @@ function registerRig(rules){
 
 return {bindingMatrices,readRig,readSkin,rigFrames,bonePose,skinMesh,registerRig};
 })();
-const __module20=(()=>{
+const __module21=(()=>{
 const q=__module5;
 const {vector,format3,det3,cross3,dot3}=__module8;
 function readMatrix(rows){
@@ -2045,10 +2269,10 @@ function axis(value){
 
 return {registerAffine};
 })();
-const __module21=(()=>{
+const __module22=(()=>{
 const q=__module5;
 const {vector,sub3,cross3,dot3}=__module8;
-const {readMesh,meshVolume}=__module18;
+const {readMesh,meshVolume}=__module19;
 const zero=q.parse('0'),one=q.parse('1')
 const axes=[0,1,2]
 function triangle(vertices,ids,index){
@@ -2176,7 +2400,7 @@ function renderCheck(mesh,steps){
 
 return {conflict,tree,overlaps,scan,readSurface,prepareSurface,renderCheck};
 })();
-const __module22=(()=>{
+const __module23=(()=>{
 const {parse, add, format, requireInput}=__module5;
 // Each term is [coefficient, variable]. The empty name denotes a constant.
 function simplify(expression) {
@@ -2195,120 +2419,178 @@ function simplify(expression) {
 
 return {simplify};
 })();
-const __module23=(()=>{
+const __module24=(()=>{
 const q=__module5;
-const {integerRoot}=__module11;
-function readRadicands(input) {
-  q.requireInput(Array.isArray(input) && input.length <= 64, 'invalid_radical_list')
-  return Array.from(input, value => {
-    const radicand = q.parse(value)
-    q.requireInput(radicand.n >= 0n, 'negative_radicand')
-    return radicand
-  })
+const {sqrtInterval}=__module16;
+/**
+ * Medida numérica de ângulo com certificado, sem ponto flutuante.
+ *
+ * A op `angle` do núcleo só classifica (sinal do produto escalar). Esta
+ * camada mede: devolve intervalos racionais [lower, upper] que contêm o
+ * valor verdadeiro do ângulo, em radianos e em graus, com largura
+ * <= 2^-bits para o orçamento de precisão pedido (leitor readPrecision,
+ * 1..4096 bits). Nenhum float é produzido nem apresentado como exato:
+ * os extremos são frações exatas e o refinamento é sempre possível
+ * pedindo mais bits.
+ *
+ * Construção (só aritmética racional e a raiz inteira do núcleo):
+ * - atan(t) para 0 <= t <= 1/4 pela série alternada de Taylor: somas
+ *   parciais consecutivas enquadram o valor e a largura é o primeiro
+ *   termo omitido.
+ * - atan(t) para t <= 1 por redução de meio-ângulo
+ *   atan(t) = 2*atan(t / (1 + sqrt(1 + t^2))), com a raiz enquadrada
+ *   por sqrtInterval (malha diádica certificada de radicals.mjs).
+ * - atan(t) para t > 1 por atan(t) = pi/2 - atan(1/t).
+ * - pi pela fórmula de Machin, 16*atan(1/5) - 4*atan(1/239), com as
+ *   mesmas séries certificadas.
+ * - O ângulo ABC (vértice B) é atan2(|cross|, dot): quadrante decidido
+ *   pelos sinais exatos de dot e cross; casos degenerados de cross = 0
+ *   são exatos (0, ou o intervalo de pi quando o ângulo é raso).
+ */
+
+const zero = {n:0n, d:1n}
+const one = {n:1n, d:1n}
+const two = {n:2n, d:1n}
+const rat = (n, d) => q.mul({n, d:1n}, {n:1n, d})
+const absolute = x => x.n < 0n ? q.sub(zero, x) : x
+const dot = (u, v) => q.add(q.mul(u[0], v[0]), q.mul(u[1], v[1]))
+
+// Dyadic grid rounding, outward: keeps every series value on the
+// grid 2^-K so numerators stay O(K) bits even for large epsBits,
+// instead of compounding the denominators of the input rational.
+function floorGrid(x, K) {
+  const scaled = x.n << BigInt(K)
+  return rat(scaled / x.d, 1n << BigInt(K))
+}
+function ceilGrid(x, K) {
+  const scaled = x.n << BigInt(K)
+  const f = scaled / x.d
+  return rat(scaled % x.d === 0n ? f : f + 1n, 1n << BigInt(K))
 }
 
-function readPrecision(bits) {
-  q.requireInput(Number.isInteger(bits) && bits >= 1 && bits <= 4096, 'invalid_precision_budget')
-  return bits
-}
-
-function rationalRoot(value) {
-  const n = integerRoot(value.n), d = integerRoot(value.d)
-  return n*n === value.n && d*d === value.d ? {n,d} : null
-}
-
-// Collapse identical radicands first, then group the remaining ones
-// by rational-square ratios. No prime factorization is needed.
-function normalForm(left, right, steps) {
-  const counts = new Map()
-  for (const [values, sign] of [[left,1n],[right,-1n]]) {
-    for (const value of values) {
-      if (!value.n) continue
-      const key = q.format(value)
-      const row = counts.get(key) ?? {value,count:0n}
-      row.count += sign
-      counts.set(key,row)
+// Alternating Taylor series for atan(t), 0 <= t <= 1/4, as a certified
+// interval. Terms are intervals on a dyadic working grid, rounded
+// outward at each multiplication; partial sums of grid values are
+// exact. The alternating-series remainder is at most the first omitted
+// term, so once that term drops to 2^-epsBits the true value lies in
+// [sumLo - next, sumHi + next].
+function atanSeries(t, epsBits) {
+  const K = epsBits + 24
+  const limit = rat(1n, 1n << BigInt(epsBits))
+  let termLo = floorGrid(t, K)
+  let termHi = ceilGrid(t, K)
+  const t2Lo = floorGrid(q.mul(termLo, termLo), K)
+  const t2Hi = ceilGrid(q.mul(termHi, termHi), K)
+  let sumLo = zero, sumHi = zero
+  let sign = 1n
+  for (let j = 0; ; j++) {
+    if (sign > 0n) {
+      sumLo = q.add(sumLo, termLo)
+      sumHi = q.add(sumHi, termHi)
+    } else {
+      sumLo = q.sub(sumLo, termHi)
+      sumHi = q.sub(sumHi, termLo)
     }
+    const ratio = rat(BigInt(2*j + 1), BigInt(2*j + 3))
+    const nextLo = floorGrid(q.mul(q.mul(termLo, t2Lo), ratio), K)
+    const nextHi = ceilGrid(q.mul(q.mul(termHi, t2Hi), ratio), K)
+    if (q.compare(nextHi, limit) <= 0) {
+      return [q.sub(sumLo, nextHi), q.add(sumHi, nextHi)]
+    }
+    termLo = nextLo
+    termHi = nextHi
+    sign = -sign
   }
-  const terms = [...counts.values()].filter(t => t.count !== 0n)
-    .sort((a,b) => q.compare(a.value,b.value))
-  const groups = [], assignments = []
-  for (const {value,count} of terms) {
-    let group, factor
-    for (const candidate of groups) {
-      factor = rationalRoot(q.div(value,candidate.base))
-      if (factor !== null) {
-        group = candidate
-        break
-      }
-    }
-    if (!group) {
-      factor = {n:1n,d:1n}
-      group = {base:value,coefficient:{n:0n,d:1n}}
-      groups.push(group)
-    }
-    const signedCount = {n:count,d:1n}
-    group.coefficient = q.add(group.coefficient,q.mul(signedCount,factor))
-    assignments.push({
-      radicand:q.format(value), count:String(count),
-      base:q.format(group.base), factor:q.format(factor)
-    })
-  }
-  const active = groups.filter(g => g.coefficient.n !== 0n)
-  steps.push({assignments, normalForm:active.map(g => ({
-    base:q.format(g.base), coefficient:q.format(g.coefficient)
-  }))})
-  return active
 }
 
-// A positive component sqrt(value) is bracketed by consecutive
-// multiples of 2^-bits, unless it lies exactly on the dyadic grid.
-function bracket(value, bits) {
-  const numerator = value.n << BigInt(2*bits)
-  const floor = integerRoot(numerator / value.d)
-  const exact = floor*floor*value.d === numerator
-  return {floor, ceiling:exact ? floor : floor+1n}
+/** Certified interval for pi: lower <= pi <= upper, width <= 2^-bits. */
+function piInterval(bits) {
+  const [aLo, aHi] = atanSeries(rat(1n, 5n), bits + 6)
+  const [bLo, bHi] = atanSeries(rat(1n, 239n), bits + 6)
+  const sixteen = rat(16n, 1n), four = rat(4n, 1n)
+  return [q.sub(q.mul(aLo, sixteen), q.mul(bHi, four)),
+          q.sub(q.mul(aHi, sixteen), q.mul(bLo, four))]
+}
+
+/** Certified interval for atan(t), t a nonnegative rational. */
+function atanInterval(t, bits) {
+  if (!t.n) return [zero, zero]
+  if (q.compare(t, one) > 0) {
+    const [lo, hi] = atanInterval(q.div(one, t), bits + 2)
+    const [pLo, pHi] = piInterval(bits + 3)
+    return [q.sub(q.div(pLo, two), hi), q.sub(q.div(pHi, two), lo)]
+  }
+  // Half-angle reduction until the argument is at most 1/4; at most two
+  // reductions from t <= 1. atan is increasing and 1-Lipschitz, so the
+  // interval maps endpointwise and widths do not grow beyond the
+  // accumulated dyadic root brackets.
+  let lo = t, hi = t, reductions = 0
+  const quarter = rat(1n, 4n)
+  while (q.compare(hi, quarter) > 0) {
+    const sLo = sqrtInterval(q.add(one, q.mul(lo, lo)), bits + 16).lower
+    const sHi = sqrtInterval(q.add(one, q.mul(hi, hi)), bits + 16).upper
+    const nextLo = q.div(lo, q.add(one, sHi))
+    const nextHi = q.div(hi, q.add(one, sLo))
+    lo = nextLo
+    hi = nextHi
+    reductions++
+  }
+  const seriesLo = atanSeries(lo, bits + 6)[0]
+  const seriesHi = atanSeries(hi, bits + 6)[1]
+  const scale = {n:1n << BigInt(reductions), d:1n}
+  return [q.mul(seriesLo, scale), q.mul(seriesHi, scale)]
 }
 
 /**
- * Compare two arrays of parsed nonnegative rationals under square roots.
- * maxBits must be validated with readPrecision before calling.
- * Returns -1, 0, 1, or null when the interval still contains zero.
- * steps records the identities and integer inequalities to replay the result.
+ * Angle ABC at vertex b as certified intervals in radians and degrees.
+ * Both widths are <= 2^-bits: the radian interval is computed with
+ * margin bits so the degree conversion (factor 180/pi, itself enclosed
+ * by piInterval) stays inside the same budget.
  */
-function compareRadicalSums(left, right, maxBits, steps = []) {
-  const groups = normalForm(left,right,steps)
-  if (!groups.length) return 0
-  const components = groups.map(({base,coefficient}) => ({
-    sign:coefficient.n < 0n ? -1 : 1,
-    squared:q.mul(base,q.mul(coefficient,coefficient))
-  }))
-  let bits = Math.min(8,maxBits)
-  for (;;) {
-    let lower = 0n, upper = 0n
-    const bounds = components.map(({sign,squared}) => {
-      const {floor,ceiling} = bracket(squared,bits)
-      if (sign > 0) {
-        lower += floor
-        upper += ceiling
-      } else {
-        lower -= ceiling
-        upper -= floor
-      }
-      return {sign, squared:q.format(squared), floor:String(floor), ceiling:String(ceiling)}
-    })
-    steps.push({bits, lower:String(lower), upper:String(upper), bounds})
-    if (lower > 0n) return 1
-    if (upper < 0n) return -1
-    if (lower === 0n && upper === 0n) return 0
-    if (bits === maxBits) return null
-    bits = Math.min(bits*2,maxBits)
+function angleMeasure(a, b, c, bits, steps) {
+  const u = [q.sub(a[0], b[0]), q.sub(a[1], b[1])]
+  const v = [q.sub(c[0], b[0]), q.sub(c[1], b[1])]
+  q.requireInput(dot(u, u).n > 0n && dot(v, v).n > 0n, 'zero_vector')
+  const product = dot(u, v)
+  const cross = q.sub(q.mul(u[0], v[1]), q.mul(u[1], v[0]))
+  steps.push({dot: q.format(product), cross: q.format(cross), precisionBits: bits})
+  const margin = bits + 8
+  let rLo, rHi
+  if (!cross.n) {
+    if (product.n > 0n) {
+      rLo = zero
+      rHi = zero
+    } else {
+      [rLo, rHi] = piInterval(margin)
+    }
+  } else if (!product.n) {
+    const [pLo, pHi] = piInterval(margin)
+    rLo = q.div(pLo, two)
+    rHi = q.div(pHi, two)
+  } else {
+    const t = q.div(absolute(cross), absolute(product))
+    const [aLo, aHi] = atanInterval(t, margin)
+    if (product.n > 0n) {
+      rLo = aLo
+      rHi = aHi
+    } else {
+      const [pLo, pHi] = piInterval(margin)
+      rLo = q.sub(pLo, aHi)
+      rHi = q.sub(pHi, aLo)
+    }
+  }
+  const [pLo, pHi] = piInterval(bits + 10)
+  const factorLo = q.div(rat(180n, 1n), pHi)
+  const factorHi = q.div(rat(180n, 1n), pLo)
+  return {
+    radians: {lower: q.format(rLo), upper: q.format(rHi)},
+    degrees: {lower: q.format(q.mul(rLo, factorLo)), upper: q.format(q.mul(rHi, factorHi))}
   }
 }
 
-return {readRadicands,readPrecision,compareRadicalSums};
+return {piInterval,atanInterval,angleMeasure};
 })();
-const __module24=(()=>{
+const __module25=(()=>{
 const {requireInput}=__module5;
 /** @typedef {{version: 1, op: string, args: unknown[]}} Request */
 /** @typedef {'verified'|'hypothesis'|'invalid'|'unsupported'|'inconclusive'} Status */
@@ -2329,7 +2611,90 @@ function report(request, status, rule, steps, result, diagnostic) {
 
 return {validate,report};
 })();
-const __module27=(()=>{
+const __module29=(()=>{
+// Geo Notebook — Rodrigo Lopes (Softdown / Softload). See LICENSE.md.
+// Experimental sign comparison via directed Taylor bounds. No external dependencies.
+const MAX_TERMS = 64
+const MAX_DEGREE = 32
+const INPUT = /^(0|[1-9][0-9]{0,127})(?![\s\S])/
+const FORMAT = 'geo-notebook-moment-certificate'
+
+function validList(list) {
+  return Array.isArray(list) && list.length <= MAX_TERMS &&
+    Array.from(list).every(v => typeof v === 'string' && INPUT.test(v))
+}
+
+const invalid = diagnostic => ({status: 'invalid', result: null, diagnostic, certificate: null})
+
+/**
+ * Compare sum(sqrt(left)) - sum(sqrt(right)) for exact integer strings.
+ * Degree is a work budget, not a decimal precision. A verified nonzero
+ * sign has a bracket for the difference divided by sqrt(base).
+ * General algebraic equalities and unresolved intervals are NOT guessed.
+ */
+function compareMomentSigns(left, right, maxDegree = 12) {
+  if (!validList(left) || !validList(right)) return invalid('invalid_integer_radical_list')
+  if (!Number.isInteger(maxDegree) || maxDegree < 0 || maxDegree > MAX_DEGREE) {
+    return invalid('invalid_degree_budget')
+  }
+  const args = {left: [...left], right: [...right]}
+  const counts = new Map()
+  for (const [list, sign] of [[left, 1n], [right, -1n]]) {
+    for (const n of list) if (n !== '0') counts.set(n, (counts.get(n) ?? 0n) + sign)
+  }
+  const terms = [...counts].filter(([, count]) => count !== 0n)
+    .map(([n, count]) => ({n: BigInt(n), count, power: 1n}))
+  const finish = (certificate, diagnostic) => ({
+    status: 'verified', result: certificate.sign, diagnostic, certificate
+  })
+  const header = {format: FORMAT, version: 1, args}
+  if (!terms.length) return finish({
+    ...header, method: 'cancel-identical', sign: 0
+  }, 'identical_multisets_after_zero_removal')
+
+  const base = terms.reduce((min, t) => t.n < min ? t.n : min, terms[0].n)
+  const scale = 4n * base
+  for (const t of terms) t.offset = t.n - base
+  // Taylor coefficient at j>=1 = (-1)^(j-1)*2*Catalan(j-1)/4^j.
+  // H_p = (4N)^p * the degree-p polynomial for D/sqrt(N).
+  let H = terms.reduce((sum, t) => sum + t.count, 0n)
+  let first = H === 0n ? null : 0
+  let denominator = 1n, catalan = 1n
+  for (let p = 0; p <= maxDegree; p++) {
+    const j = p + 1
+    const k = (j % 2 ? 2n : -2n) * catalan
+    let positive = 0n, negative = 0n
+    for (const t of terms) {
+      t.power *= t.offset
+      if (t.count > 0n) positive += t.count * t.power
+      else negative -= t.count * t.power
+    }
+    const center = H * scale
+    denominator *= scale
+    // For x>=0, sqrt(1+x) lies between Taylor polynomials of
+    // consecutive degrees p and p+1 (derivative sign of remainder).
+    // Signed terms reverse their individual inequalities.
+    const lower = center + (k > 0n ? -k * negative : k * positive)
+    const upper = center + (k > 0n ? k * positive : -k * negative)
+    const sign = lower > 0n ? 1 : upper < 0n ? -1 : null
+    if (sign !== null) return finish({
+      ...header, method: 'directed-taylor', base: String(base), degree: p,
+      firstNonzeroOrder: first, lower: String(lower), upper: String(upper),
+      denominator: String(denominator), sign
+    }, 'strict_rational_interval')
+    const moment = positive - negative
+    if (first === null && moment !== 0n) first = j
+    H = center + k * moment
+    // C_j = C_(j-1) * 2*(2j-1)/(j+1), an exact integer recurrence.
+    catalan = catalan * 2n * (2n * BigInt(j) - 1n) / BigInt(j + 1)
+  }
+  return {status: 'inconclusive', result: null, diagnostic: 'degree_budget_exhausted',
+    certificate: null}
+}
+
+return {compareMomentSigns};
+})();
+const __module30=(()=>{
 const q=__module5;
 const moments=(a,p)=>a.reduce((sum,x)=>sum+BigInt(x)**BigInt(p),0n)
 const asQ=n=>({n,d:1n})
@@ -2394,10 +2759,137 @@ function tryMomentComparison(left,right) {
 
 return {moments,momentCertificate,tryMomentComparison};
 })();
-const __module26=(()=>{
-const {compareRadicalSums}=__module23;
-const {tryMomentComparison}=__module27;
-const {format,mul}=__module5;
+const __module28=(()=>{
+// Geo Notebook — Rodrigo Lopes (Softdown / Softload). See LICENSE.md.
+// Strategy selection is deterministic; heuristics never establish a sign.
+const {format,compare,mul}=__module5;
+const {integerRoot}=__module11;
+const {compareRadicalSums,readPrecision}=__module16;
+const {compareMomentSigns}=__module29;
+const {tryMomentComparison}=__module30;
+function residual(left,right,args) {
+  const map=new Map()
+  for(const [values,keys,sign] of [[left,args[0],1n],[right,args[1],-1n]]) {
+    for(let i=0;i<values.length;i++) {
+      const value=values[i],key=keys[i]
+      if(!value.n)continue
+      const row=map.get(key)??{value,key,count:0n}
+      row.count+=sign
+      map.set(key,row)
+    }
+  }
+  return [...map.values()].filter(t=>t.count!==0n)
+}
+const signedTerms=rows=>rows.map(t=>({radicand:t.key,count:String(t.count)}))
+const sign=x=>x>0n?1:x<0n?-1:0
+const absolute=x=>x<0n?-x:x
+
+// All terms on one side are positive; for one distinct term on each
+// side, monotonicity on nonnegative numbers permits squaring exactly.
+function algebraic(rows) {
+  if(!rows.length)return {result:0,proof:{kind:'identical',terms:[]}}
+  if(rows.every(t=>t.count>0n)||rows.every(t=>t.count<0n)) {
+    return {result:sign(rows[0].count),proof:{kind:'one_side',terms:signedTerms(rows)}}
+  }
+  if(rows.length!==2)return null
+  const [a,b]=rows[0].count>0n?rows:[rows[1],rows[0]]
+  const square=t=>mul(t.value,{n:t.count*t.count,d:1n})
+  const l=square(a),r=square(b)
+  return {result:compare(l,r),proof:{kind:'squared_single_components',
+    terms:signedTerms(rows),leftSquared:format(l),rightSquared:format(r)}}
+}
+
+function quickInterval(rows,bits) {
+  let lower=0n,upper=0n
+  const bounds=[]
+  for(const {value,key,count} of rows) {
+    const scaled=value.n<<BigInt(2*bits)
+    const floor=integerRoot(scaled/value.d)
+    const ceiling=floor*floor*value.d===scaled?floor:floor+1n
+    lower+=count*(count>0n?floor:ceiling)
+    upper+=count*(count>0n?ceiling:floor)
+    bounds.push({radicand:key,count:String(count),floor:String(floor),ceiling:String(ceiling)})
+  }
+  const result=lower>0n?1:upper<0n?-1:lower===0n&&upper===0n?0:null
+  return {result,proof:{kind:'signed_dyadic',bits,lower:String(lower),upper:String(upper),bounds}}
+}
+
+// The moment implementation accepts canonical integers up to 128 digits
+// and 64 terms per side. Base/width gates only allocate work, not signs.
+function momentWindow(rows) {
+  if(rows.some(t=>t.value.d!==1n||t.key.length>128))return null
+  let min=rows[0].value.n,max=min,positive=0n,negative=0n
+  for(const t of rows) {
+    if(t.value.n<min)min=t.value.n
+    if(t.value.n>max)max=t.value.n
+    if(t.count>0n)positive+=t.count;else negative-=t.count
+  }
+  if(positive>64n||negative>64n)return null
+  const width=max-min
+  if(width*4n>min&&width>512n)return null
+  return {early:positive===negative&&min>=2n**32n&&width*4n<=min}
+}
+
+function directed(rows) {
+  const left=[],right=[]
+  for(const t of rows) {
+    const target=t.count>0n?left:right
+    for(let i=0n;i<absolute(t.count);i++)target.push(t.key)
+  }
+  return compareMomentSigns(left,right,12)
+}
+
+/**
+ * Parsed nonnegative rational radicands. Public NPC input is validated by
+ * readWorld/readNpc; maxBits limits only dyadic refinement, not exact algebra
+ * or the separate fixed moment-degree budget.
+ */
+function selectRadicalComparison(left,right,maxBits) {
+  readPrecision(maxBits)
+  const args=[left.map(format),right.map(format)]
+  const rows=residual(left,right,args),attempts=[]
+  const finish=(result,strategy,proof,extra={})=>({result,strategy,args,proof,selection:{attempts:[...attempts]},...extra})
+  attempts.push('exact_residual')
+  const exact=algebraic(rows)
+  if(exact)return finish(exact.result,'radical_exact',[exact.proof])
+  const window=momentWindow(rows)
+  const momentProof=()=> {
+    attempts.push('directed_moments')
+    const r=directed(rows)
+    if(r.status!=='verified')return null
+    return finish(r.result,'radical_moments',[{kind:'cancel_identical',terms:signedTerms(rows)}],{
+      moment:{method:'directed-taylor',status:'verified',order:r.certificate.firstNonzeroOrder,
+        sign:r.result,certificate:r.certificate}})
+  }
+  if(window?.early) {
+    const result=momentProof()
+    if(result)return result
+  }
+  attempts.push('quick_dyadic')
+  const quick=quickInterval(rows,Math.min(8,maxBits))
+  if(quick.result!==null)return finish(quick.result,'radical_interval',[quick.proof])
+  if(window&&!window.early) {
+    const result=momentProof()
+    if(result)return result
+  }
+  // Keep the earlier successful domain available, including internally
+  // constructed integers wider than 128 digits. It is never a guess.
+  attempts.push('legacy_moments')
+  const moment=tryMomentComparison(left,right)
+  if(moment&&moment.sign!==null)return finish(moment.sign,'radical_moments',[quick.proof],{
+    moment:{...moment,method:'legacy-taylor'}})
+  attempts.push('square_classes_and_dyadic')
+  const proof=[]
+  const result=compareRadicalSums(left,right,maxBits,proof)
+  return finish(result,result===null?'inconclusive':'radical_refined',proof,
+    moment?{moment:{...moment,method:'legacy-taylor'}}:{})
+}
+
+return {selectRadicalComparison};
+})();
+const __module27=(()=>{
+const {selectRadicalComparison}=__module28;
+const {mul}=__module5;
 function costTerms(cost) {
   const terms=cost.radicals.slice()
   if(cost.penalty.n) terms.push(mul(cost.penalty,cost.penalty))
@@ -2406,28 +2898,15 @@ function costTerms(cost) {
 
 /** Nonnegative route cost represented by sum(sqrt(radicals)) + penalty. */
 function compareCosts(a,b,maxBits) {
-  const left=costTerms(a),right=costTerms(b)
-  const args=[left.map(format),right.map(format)]
-  const proof=[]
-  const initialBits=Math.min(32,maxBits)
-  let result=compareRadicalSums(left,right,initialBits,proof)
-  if(result!==null) return {result,strategy:'radical_dyadic',args,proof}
-  const moment=tryMomentComparison(left,right)
-  if(moment&&moment.sign!==null) return {result:moment.sign,strategy:'radical_moments',args,proof,moment}
-  if(maxBits>initialBits) {
-    const refined=[]
-    result=compareRadicalSums(left,right,maxBits,refined)
-    return {result,strategy:'radical_refined',args,proof:refined,moment}
-  }
-  return {result:null,strategy:'inconclusive',args,proof,moment}
+  return selectRadicalComparison(costTerms(a),costTerms(b),maxBits)
 }
 
 return {costTerms,compareCosts};
 })();
-const __module25=(()=>{
+const __module26=(()=>{
 const q=__module5;
 const {point,squaredDistance}=__module15;
-const {compareCosts}=__module26;
+const {compareCosts}=__module27;
 const needs=['food','drink','fun']
 const zero=()=>({n:0n,d:1n})
 const one=()=>({n:1n,d:1n})
@@ -2535,7 +3014,7 @@ class Unresolved extends Error {}
  * Deterministic target selection and directed shortest paths. Inputs already
  * validated by readWorld/readNpc. Returns null if exact ordering is undecided.
  */
-function decideNpc(world,npc,maxBits,steps=[]) {
+function decideNpc(world,npc,maxBits,steps=[],compare=compareCosts) {
   q.requireInput(world.nodes.has(npc.start),'unknown_start')
   const openEdges=world.edges.filter(e=>!e.closed)
   const reachable=reach(npc.start,openEdges)
@@ -2562,7 +3041,7 @@ function decideNpc(world,npc,maxBits,steps=[]) {
   const settled=new Set()
   const pending=new Set(targets.map(f=>f.node))
   function order(a,b,phase,first,second) {
-    const result=compareCosts(a,b,maxBits)
+    const result=compare(a,b,maxBits)
     steps.push({phase,first,second,...result})
     if(result.result===null) throw new Unresolved()
     return result.result
@@ -2616,19 +3095,20 @@ const {registerGameMotion}=__module7;
 const {registerPhysics}=__module9;
 const {registerProjectile}=__module13;
 const {registerTerrain}=__module14;
-const {registerMaps}=__module16;
-const {registerSmooth}=__module17;
-const {registerRig}=__module19;
-const {registerAffine}=__module20;
-const {readSurface,renderCheck}=__module21;
+const {registerMaps}=__module17;
+const {registerSmooth}=__module18;
+const {registerRig}=__module20;
+const {registerAffine}=__module21;
+const {readSurface,renderCheck}=__module22;
 const {register3D}=__module8;
-const {readMesh,meshVolume}=__module18;
+const {readMesh,meshVolume}=__module19;
 const q=__module5;
 const geo=__module15;
-const {simplify}=__module22;
-const {readRadicands,readPrecision,compareRadicalSums}=__module23;
-const {validate, report}=__module24;
-const {readWorld,readNpc,decideNpc}=__module25;
+const {simplify}=__module23;
+const {readRadicands,readPrecision,compareRadicalSums}=__module16;
+const {angleMeasure}=__module24;
+const {validate, report}=__module25;
+const {readWorld,readNpc,decideNpc}=__module26;
 const rules = new Map()
 register3D(rules)
 registerRig(rules)
@@ -2672,7 +3152,11 @@ rules.set('distance', ['segment_length', [p,p], geo.distance])
 rules.set('line', ['line_through_points', [p,p], geo.line])
 rules.set('triangleArea', ['abs(det)/2', [p,p,p], geo.triangle])
 rules.set('angle', ['dot_and_collinearity', [p,p,p], geo.angle])
+rules.set('angleMeasure', ['atan2_certified_interval', [p,p,p,readPrecision], angleMeasure])
 rules.set('circleArea', ['pi*r^2', [p,q.parse], geo.circle])
+rules.set('circleCircumference', ['2*pi*r', [p,q.parse], geo.circumference])
+rules.set('polygonArea', ['shoelace_abs_sum_over_2', [geo.readPolygon], geo.polygonArea])
+rules.set('polygonPerimeter', ['radical_sum_of_sides', [geo.readPolygon], geo.polygonPerimeter])
 rules.set('pythagoras', ['a^2+b^2=c^2', [q.parse,q.parse,q.parse], geo.pythagoras])
 
 /** Public entry point for decoded JSON. */
@@ -3005,7 +3489,7 @@ class ParkSimulation {
 
 return {HZ,SPEED,MAX_VISITORS,parkLayout,predictedWait,ParkSimulation};
 })();
-const __module28=(()=>{
+const __module31=(()=>{
 const WIDTH=960
 const HEIGHT=600
 const COLORS={food:'#e78a28',drink:'#247fc4',fun:'#8b5cc7'}
@@ -3219,7 +3703,7 @@ return {WIDTH,HEIGHT,COLORS,ParkRenderer};
 })();
 const __module0=(()=>{
 const {ParkSimulation,HZ,MAX_VISITORS}=__module1;
-const {ParkRenderer}=__module28;
+const {ParkRenderer}=__module31;
 const $=id=>document.getElementById(id)
 const canvas=$('park'),renderer=new ParkRenderer(canvas)
 let sim=new ParkSimulation({count:Number($('population').value),dynamic:$('mode').value!=='single'})

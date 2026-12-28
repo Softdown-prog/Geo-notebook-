@@ -3,6 +3,11 @@
 Geo Notebook · Rodrigo Lopes (Softdown / Softload)
 27/12/2026 (Brasília). Base Git: 47e7ca37341428b4be67d1fb09d8c77845998f94.
 
+**Atualização de 28/12/2026:** o contrato e a política permanecem; o
+comparador de custos foi substituído pelo [seletor matemático automático
+com workers determinísticos](npc-selector.md). As medições e os exemplos
+abaixo da primeira etapa são históricos (não representam o seletor atual).
+
 ## Decisão de arquitetura antes da implementação
 
 O titular autorizou iniciar o motor de decisão para visitantes e NPCs usando
@@ -99,18 +104,15 @@ A distância de uma aresta, com peso w, é sqrt(w²*(dx²+dy²)).
 módulo agrupa custos racionais de trânsito, fila e preço em P>=0;
 sqrt(P²)=P, logo dois custos podem ser comparados pelo núcleo
 compareRadicalSums. Não há arredondamento em ponto flutuante nos custos.
-O adaptador src/cost-comparison.mjs tenta até min(32,maxBits) bits
-diádicos; se inconclusivo, tenta o certificado de Taylor por momentos
-da pesquisa TOPP 33 (extraído para src/radical-moments.mjs e reutilizado
-pelo experimento anterior). Para a tentativa de momentos, cancelar os
-radicandos iguais, exigir listas restantes de mesma cardinalidade
-de 1 a 8 e inteiros positivos em janela de largura até 512. O resto
-Taylor é calculado por frações e só resolve o sinal se a faixa não
-contiver zero (ou se as identidades demonstrarem igualdade).
-Se a tentativa não resolver, refinar a aproximação diádica até maxBits.
-O limite por posto algébrico continua como experimento, sem uso na
-decisão desta etapa. O orçamento maxBits governa apenas a aproximação
-diádica, não a prova racional por momentos.
+O adaptador `src/cost-comparison.mjs` delega agora ao seletor de
+`src/radical-selector.mjs`: cancelamento exato, comparação por quadrados
+quando sobra um componente de cada lado, triagem diádica curta, momentos
+dirigidos da etapa 3 em janelas estreitas, e fallback por momentos
+anteriores e classes quadradas/intervalos refinados. A ordem depende dos
+radicandos; critérios heurísticos escolhem o método, nunca o sinal.
+O orçamento maxBits governa somente a aproximação diádica, não a prova
+racional nem algébrica. O resultado inconclusivo continua bloqueando
+a decisão. Veja [especificação e novos resultados](npc-selector.md).
 
 A busca usa Dijkstra (algoritmo clássico para pesos não negativos)
 com implementação própria. Filtra arestas fechadas, calcula
@@ -173,7 +175,7 @@ demonstram mudanças de destino por preço/fila, e de próxima aresta
 por trânsito ou fechamento de via. A simulação não é um teste de FPS
 nem de movimentação física em jogos.
 
-### Caso adversarial geométrico com certificado por momentos
+### Caso adversarial geométrico histórico
 
 A origem é (0,0), o destino (2M,0), M=10^60.
 A rota A passa por (M,2), a rota B passa por (M,1). Os comprimentos
@@ -186,10 +188,13 @@ No caso análogo com alturas racionais 1/2 e 1/3, o recorte atual de
 momentos não se aplica porque os radicandos não são inteiros. Com
 orçamento de 16 bits o motor retorna inconclusive sem escolher
 uma trajetória. A 512 bits, o comparador diádico resolve e seleciona
-a rota B (altura 1/3). Estes casos não alegam tratamento geral de
-todas as somas de raízes nem ganho de desempenho em motores comerciais.
+a rota B (altura 1/3). No seletor atual, os dois casos simples são resolvidos por quadrados
+exatos, sem exigir momentos ou 512 bits. Para exercícios de momentos
+e casos ainda inconclusivos, consulte as rotas com segmentos distintos
+da [nova campanha](npc-selector.md). Estes casos não alegam tratamento
+geral de todas as somas de raízes.
 
-## Reprodução e testes
+## Reprodução e testes da primeira etapa (histórico)
 
 - `node --test`: 82 aprovados, 0 falhas (66 anteriores, 16 novos).
 - Casos de necessidades, intenção explícita, custo e preço, fila,
@@ -203,7 +208,10 @@ todas as somas de raízes nem ganho de desempenho em motores comerciais.
   compartilhava objeto de instalação que outro teste havia alterado;
   isolamos a fixture com cópia própria. Após essa correção os 82
   testes passaram.
-- `node examples/npc-report.mjs` reproduz os [dados](dados/npc-estudo-1.json).
+- Os [dados](dados/npc-estudo-1.json) preservam a primeira etapa.
+  `node examples/npc-report.mjs` executa o exemplo com o núcleo atual;
+  portanto seus relatórios de estratégias não coincidem byte a byte com
+  a versão histórica.
 - O núcleo usa ESM sem dependências de Node; os exemplos CLI usam Node.
   Validação de navegador, integração com Terrania/City Horizon/Lan House
   Simulator e teste de performance real ainda não foram realizados.

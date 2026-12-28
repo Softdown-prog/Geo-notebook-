@@ -92,10 +92,12 @@ pelo núcleo matemático, incluindo certificados do TOPP 33. Simulação
 discreta de visitantes em um parque original.
 
 - [Contrato, regras e resultados](docs/jogos/decisao-npc.md)
-- [Dados de testes](docs/jogos/dados/npc-estudo-1.json)
+- [Dados de testes da primeira etapa](docs/jogos/dados/npc-estudo-1.json)
+- [Seletor matemático automático e workers determinísticos](docs/jogos/npc-selector.md)
 
 Execute `node examples/npc-park.mjs 128 10 3` para simular 128 visitantes
-em três ondas ou `node examples/npc-report.mjs` para reproduzir o estudo.
+em três ondas. Execute `node experiments/npc-selector-report.mjs` para
+reproduzir a campanha atual de desempenho e paridade dos workers (Node 24 + Python 3).
 
 ## Simulação visual interativa — Parque Geo
 

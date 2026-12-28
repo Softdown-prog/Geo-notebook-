@@ -1,6 +1,7 @@
 import {pathToFileURL} from 'node:url'
 import {verify} from '../src/verify.mjs'
 import * as q from '../src/rational.mjs'
+import {createNpcDecisionPool} from '../src/queue/npc-batch.mjs'
 
 const node=(id,x,y)=>({id,point:[String(x),String(y)]})
 const link=(from,to,traffic='0')=>({from,to,traffic})
@@ -31,7 +32,7 @@ export function visitor(index) {
 // Discrete demonstration: one edge per tick, all requests use the same
 // snapshot. Extra traffic derives from occupancy; extra queue cost from
 // prior arrivals. Service is instantaneous upon reaching a chosen facility.
-export function simulatePark(count=24,maxTicks=10,maxBits=128,arrivalWaves=1) {
+function* parkTicks(count=24,maxTicks=10,maxBits=128,arrivalWaves=1) {
   if(!Number.isInteger(count)||count<1||count>128||
     !Number.isInteger(maxTicks)||maxTicks<1||maxTicks>32||
     !Number.isInteger(arrivalWaves)||arrivalWaves<1||arrivalWaves>4) throw new RangeError('simulation_domain')
@@ -46,9 +47,12 @@ export function simulatePark(count=24,maxTicks=10,maxBits=128,arrivalWaves=1) {
       facilities:base.facilities.map(f=>({...f,queue:String(Number(f.queue)+(arrivalsByFacility.get(f.id)??0))}))}
     snapshots.push({tick,occupancy:Object.fromEntries(occupancy),queues:Object.fromEntries(world.facilities.map(f=>[f.id,f.queue]))})
     const newArrivals=new Map()
-    for(const n of npcs) if(!n.done&&n.releaseTick<=tick) {
-      const {id,done,releaseTick,...input}=n
-      const response=verify({version:1,op:'decideNpc',args:[world,input,maxBits]})
+    const active=npcs.filter(n=>!n.done&&n.releaseTick<=tick)
+    const inputs=active.map(({id,done,releaseTick,...input})=>input)
+    // All decisions see the same snapshot; apply only after the full barrier.
+    const responses=inputs.length?yield {world,npcs:inputs,maxBits}:[]
+    for(let i=0;i<active.length;i++) {
+      const n=active[i],id=n.id,response=responses[i]
       stats.decisions++
       for(const step of response.steps) if(step.strategy) {
         stats.comparisons[step.strategy]=(stats.comparisons[step.strategy]??0)+1
@@ -80,6 +84,26 @@ export function simulatePark(count=24,maxTicks=10,maxBits=128,arrivalWaves=1) {
   const byFacility={}
   for(const n of visitors) if(n.destination) byFacility[n.destination]=(byFacility[n.destination]??0)+1
   return {count,maxTicks,arrivalWaves,stats,byFacility,visitors,events,snapshots}
+}
+
+export function simulatePark(count=24,maxTicks=10,maxBits=128,arrivalWaves=1) {
+  const ticks=parkTicks(count,maxTicks,maxBits,arrivalWaves)
+  let state=ticks.next()
+  while(!state.done) {
+    const {world,npcs,maxBits}=state.value
+    state=ticks.next(npcs.map(npc=>verify({version:1,op:'decideNpc',args:[world,npc,maxBits]})))
+  }
+  return state.value
+}
+
+export async function simulateParkWorkers(count=24,maxTicks=10,maxBits=128,arrivalWaves=1,workers=2) {
+  const ticks=parkTicks(count,maxTicks,maxBits,arrivalWaves)
+  const pool=createNpcDecisionPool({workers})
+  try {
+    let state=ticks.next()
+    while(!state.done)state=ticks.next(await pool.run(state.value))
+    return state.value
+  }finally{await pool.close()}
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href) {

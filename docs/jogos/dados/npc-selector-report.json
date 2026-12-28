@@ -1,0 +1,490 @@
+{
+  "schema": "geo-notebook-npc-selector-study-v1",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "availableParallelism": 9
+  },
+  "rounds": 3,
+  "comparisons": [
+    {
+      "name": "ordinary_rational_costs",
+      "cases": 500,
+      "previous": {
+        "signature": "5e5c89ae5a07af5b673d5d017e2a85cd08836328739fbc660ea17908d0ea2f2a",
+        "medianMs": 16.35,
+        "samplesMs": [
+          27.909,
+          16.35,
+          15.603
+        ],
+        "resolved": 500
+      },
+      "selector": {
+        "signature": "6bb322c77924a199be889f5685e39ac7a0b4041124bd7ad7050ea3a7d585fa4d",
+        "medianMs": 2.963,
+        "samplesMs": [
+          2.963,
+          2.895,
+          7.813
+        ],
+        "resolved": 500,
+        "strategies": {
+          "radical_interval": 500
+        }
+      }
+    },
+    {
+      "name": "sixth_order_1e120",
+      "cases": 300,
+      "previous": {
+        "signature": "c7d8e855d76b2eb55ff19da55e7957f51518cc50c26424daef9c1ae0355b7c7f",
+        "medianMs": 111.1,
+        "samplesMs": [
+          106.259,
+          111.1,
+          585.287
+        ],
+        "resolved": 300
+      },
+      "selector": {
+        "signature": "cb7eb0652a9dc4831567f4b9a973b3da1a2236c9a62a0d8d44952061075fb1b3",
+        "medianMs": 9.918,
+        "samplesMs": [
+          9.918,
+          8.883,
+          11.234
+        ],
+        "resolved": 300,
+        "strategies": {
+          "radical_moments": 300
+        }
+      }
+    },
+    {
+      "name": "seventh_order_64_terms_1e120",
+      "cases": 300,
+      "previous": {
+        "signature": "169f54da031df75c12881335a921320280769270e7ab8317317cc61c183aeafb",
+        "medianMs": 242.529,
+        "samplesMs": [
+          242.529,
+          264.357,
+          238.562
+        ],
+        "resolved": 0
+      },
+      "selector": {
+        "signature": "d64be36402ae6f22c0a81e61332fdeb9e7f065a5fe089492da06e4676c380112",
+        "medianMs": 44.283,
+        "samplesMs": [
+          44.283,
+          48.265,
+          36.256
+        ],
+        "resolved": 300,
+        "strategies": {
+          "radical_moments": 300
+        }
+      }
+    }
+  ],
+  "batches": [
+    {
+      "name": "park_1024",
+      "npcs": 1024,
+      "maxBits": 128,
+      "previous": {
+        "signature": "abfed3fefa373c1cbad0e2947d6536fb8cad217882e8b688090fecfdfe7b7a8a",
+        "medianMs": 73.837,
+        "samplesMs": [
+          72.275,
+          74.641,
+          73.837
+        ],
+        "statuses": {
+          "verified": 1024
+        }
+      },
+      "selector": {
+        "signature": "31aa3a5be8e5ba3d3372ff40f1f51f0795af7e91b92a9defdc62e59ae891c22b",
+        "medianMs": 53.153,
+        "samplesMs": [
+          88.653,
+          43.539,
+          53.153
+        ],
+        "statuses": {
+          "verified": 1024
+        },
+        "strategies": {
+          "radical_exact": 8448
+        }
+      },
+      "workers": {
+        "1": {
+          "signature": "31aa3a5be8e5ba3d3372ff40f1f51f0795af7e91b92a9defdc62e59ae891c22b",
+          "medianMs": 48.537,
+          "samplesMs": [
+            48.537,
+            57.626,
+            44.14
+          ]
+        },
+        "2": {
+          "signature": "31aa3a5be8e5ba3d3372ff40f1f51f0795af7e91b92a9defdc62e59ae891c22b",
+          "medianMs": 192.052,
+          "samplesMs": [
+            158.564,
+            203.926,
+            192.052
+          ]
+        },
+        "4": {
+          "signature": "31aa3a5be8e5ba3d3372ff40f1f51f0795af7e91b92a9defdc62e59ae891c22b",
+          "medianMs": 187.428,
+          "samplesMs": [
+            173.319,
+            187.428,
+            192.488
+          ]
+        }
+      },
+      "residentWorkers": {
+        "2": {
+          "signature": "31aa3a5be8e5ba3d3372ff40f1f51f0795af7e91b92a9defdc62e59ae891c22b",
+          "medianMs": 71.905,
+          "samplesMs": [
+            95.153,
+            71.905,
+            64.641
+          ]
+        },
+        "4": {
+          "signature": "31aa3a5be8e5ba3d3372ff40f1f51f0795af7e91b92a9defdc62e59ae891c22b",
+          "medianMs": 57.66,
+          "samplesMs": [
+            52.524,
+            76.442,
+            57.66
+          ]
+        }
+      },
+      "parity": "full_json_sha256"
+    },
+    {
+      "name": "near_wide_integer_512",
+      "npcs": 512,
+      "maxBits": 16,
+      "previous": {
+        "signature": "b93ef25656d253172c894a69a03fc0cb3f8b9ba84852a6678b0d0c7ea719433b",
+        "medianMs": 21.874,
+        "samplesMs": [
+          18.528,
+          27.724,
+          21.874
+        ],
+        "statuses": {
+          "inconclusive": 512
+        }
+      },
+      "selector": {
+        "signature": "7e3e7d04f3986db9896d3b141441474a251e2f55ee31e5158c0895a7fa1dd420",
+        "medianMs": 19.699,
+        "samplesMs": [
+          19.699,
+          19.204,
+          31.297
+        ],
+        "statuses": {
+          "verified": 512
+        },
+        "strategies": {
+          "radical_exact": 512,
+          "radical_interval": 512,
+          "radical_moments": 512
+        }
+      },
+      "workers": {
+        "1": {
+          "signature": "7e3e7d04f3986db9896d3b141441474a251e2f55ee31e5158c0895a7fa1dd420",
+          "medianMs": 23.109,
+          "samplesMs": [
+            23.109,
+            19.06,
+            24.363
+          ]
+        },
+        "2": {
+          "signature": "7e3e7d04f3986db9896d3b141441474a251e2f55ee31e5158c0895a7fa1dd420",
+          "medianMs": 116.641,
+          "samplesMs": [
+            120.402,
+            116.641,
+            101.322
+          ]
+        },
+        "4": {
+          "signature": "7e3e7d04f3986db9896d3b141441474a251e2f55ee31e5158c0895a7fa1dd420",
+          "medianMs": 101.76,
+          "samplesMs": [
+            91.885,
+            103.767,
+            101.76
+          ]
+        }
+      },
+      "residentWorkers": {
+        "2": {
+          "signature": "7e3e7d04f3986db9896d3b141441474a251e2f55ee31e5158c0895a7fa1dd420",
+          "medianMs": 29.332,
+          "samplesMs": [
+            29.332,
+            43.339,
+            26.429
+          ]
+        },
+        "4": {
+          "signature": "7e3e7d04f3986db9896d3b141441474a251e2f55ee31e5158c0895a7fa1dd420",
+          "medianMs": 19.832,
+          "samplesMs": [
+            21.755,
+            19.832,
+            15.633
+          ]
+        }
+      },
+      "parity": "full_json_sha256"
+    },
+    {
+      "name": "near_rational_256_low_budget",
+      "npcs": 256,
+      "maxBits": 16,
+      "previous": {
+        "signature": "156f1270f91a0a692fdb7f1459e540ffa80b7b2ed3e5ddcfe32ef365f5f19088",
+        "medianMs": 9.485,
+        "samplesMs": [
+          9.485,
+          9.282,
+          10.302
+        ],
+        "statuses": {
+          "inconclusive": 256
+        }
+      },
+      "selector": {
+        "signature": "c96407d1e1c2ae2bb5f6aef67ce1210bd164f2fe9ada69e8035a37046edc4910",
+        "medianMs": 27.631,
+        "samplesMs": [
+          26.82,
+          32.94,
+          27.631
+        ],
+        "statuses": {
+          "inconclusive": 256
+        },
+        "strategies": {
+          "radical_exact": 256,
+          "radical_interval": 256,
+          "inconclusive": 256
+        }
+      },
+      "workers": {
+        "1": {
+          "signature": "c96407d1e1c2ae2bb5f6aef67ce1210bd164f2fe9ada69e8035a37046edc4910",
+          "medianMs": 29.807,
+          "samplesMs": [
+            31.51,
+            28.4,
+            29.807
+          ]
+        },
+        "2": {
+          "signature": "c96407d1e1c2ae2bb5f6aef67ce1210bd164f2fe9ada69e8035a37046edc4910",
+          "medianMs": 93.269,
+          "samplesMs": [
+            88.252,
+            93.269,
+            97.718
+          ]
+        },
+        "4": {
+          "signature": "c96407d1e1c2ae2bb5f6aef67ce1210bd164f2fe9ada69e8035a37046edc4910",
+          "medianMs": 107.588,
+          "samplesMs": [
+            107.588,
+            146.703,
+            85.844
+          ]
+        }
+      },
+      "residentWorkers": {
+        "2": {
+          "signature": "c96407d1e1c2ae2bb5f6aef67ce1210bd164f2fe9ada69e8035a37046edc4910",
+          "medianMs": 27.773,
+          "samplesMs": [
+            28.051,
+            27.656,
+            27.773
+          ]
+        },
+        "4": {
+          "signature": "c96407d1e1c2ae2bb5f6aef67ce1210bd164f2fe9ada69e8035a37046edc4910",
+          "medianMs": 20.222,
+          "samplesMs": [
+            19.076,
+            22.064,
+            20.222
+          ]
+        }
+      },
+      "parity": "full_json_sha256"
+    },
+    {
+      "name": "near_rational_256_refined",
+      "npcs": 256,
+      "maxBits": 512,
+      "previous": {
+        "signature": "097d94dab24f488abf13300c2215a3c813233768126742c1bfc65aa65a80793b",
+        "medianMs": 95.09,
+        "samplesMs": [
+          111.6,
+          95.09,
+          84.884
+        ],
+        "statuses": {
+          "verified": 256
+        }
+      },
+      "selector": {
+        "signature": "f078aa7592de1d7b0f09ae3ca3a13f0404896680db63b81d1dbf226f75ec687a",
+        "medianMs": 43.502,
+        "samplesMs": [
+          53.993,
+          43.502,
+          41.869
+        ],
+        "statuses": {
+          "verified": 256
+        },
+        "strategies": {
+          "radical_exact": 256,
+          "radical_interval": 256,
+          "radical_refined": 256
+        }
+      },
+      "workers": {
+        "1": {
+          "signature": "f078aa7592de1d7b0f09ae3ca3a13f0404896680db63b81d1dbf226f75ec687a",
+          "medianMs": 44.412,
+          "samplesMs": [
+            55.522,
+            43.787,
+            44.412
+          ]
+        },
+        "2": {
+          "signature": "f078aa7592de1d7b0f09ae3ca3a13f0404896680db63b81d1dbf226f75ec687a",
+          "medianMs": 112.958,
+          "samplesMs": [
+            100.996,
+            131.927,
+            112.958
+          ]
+        },
+        "4": {
+          "signature": "f078aa7592de1d7b0f09ae3ca3a13f0404896680db63b81d1dbf226f75ec687a",
+          "medianMs": 101.629,
+          "samplesMs": [
+            99.862,
+            101.629,
+            122.409
+          ]
+        }
+      },
+      "residentWorkers": {
+        "2": {
+          "signature": "f078aa7592de1d7b0f09ae3ca3a13f0404896680db63b81d1dbf226f75ec687a",
+          "medianMs": 49.616,
+          "samplesMs": [
+            42.976,
+            49.616,
+            55.537
+          ]
+        },
+        "4": {
+          "signature": "f078aa7592de1d7b0f09ae3ca3a13f0404896680db63b81d1dbf226f75ec687a",
+          "medianMs": 27.574,
+          "samplesMs": [
+            29.039,
+            27.574,
+            24.325
+          ]
+        }
+      },
+      "parity": "full_json_sha256"
+    }
+  ],
+  "independentMomentChecks": {
+    "certificates": 512,
+    "valid": 512
+  },
+  "park": {
+    "count": 128,
+    "waves": 3,
+    "ticks": 6,
+    "stats": {
+      "decisions": 512,
+      "verified": 512,
+      "inconclusive": 0,
+      "comparisons": {
+        "radical_exact": 2016,
+        "radical_interval": 1372
+      },
+      "arrivals": 128
+    },
+    "serial": {
+      "signature": "3ee5dbe23572a1e1bc03b25b31b929b438fcce647e72ba2a1dd66e1294448a47",
+      "medianMs": 45.219,
+      "samplesMs": [
+        85.941,
+        45.219,
+        32.067
+      ]
+    },
+    "workers4": {
+      "signature": "3ee5dbe23572a1e1bc03b25b31b929b438fcce647e72ba2a1dd66e1294448a47",
+      "medianMs": 112.738,
+      "samplesMs": [
+        112.738,
+        118.078,
+        106.341
+      ]
+    },
+    "parity": "full_json_sha256"
+  },
+  "sampleCertificate": {
+    "format": "geo-notebook-moment-certificate",
+    "version": 1,
+    "args": {
+      "left": [
+        "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004000000",
+        "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009000000"
+      ],
+      "right": [
+        "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000",
+        "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016000000"
+      ]
+    },
+    "method": "directed-taylor",
+    "base": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000",
+    "degree": 1,
+    "firstNonzeroOrder": 1,
+    "lower": "-32000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000178000000000000",
+    "upper": "-31999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999582000000000000",
+    "denominator": "16000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000032000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000016000000000000",
+    "sign": -1
+  }
+}

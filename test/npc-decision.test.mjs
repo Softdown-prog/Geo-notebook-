@@ -94,22 +94,38 @@ function nearWorld(rational=false){
     edges:[road('cross','a-high'),road('a-high','goal'),road('cross','z-low'),road('z-low','goal')],
     facilities:[{...goal}]}
 }
-test('near-equal geometric routes are resolved by the Taylor moment certificate',()=>{
-  const r=call(nearWorld(),npc(),16)
-  assert.equal(r.status,'verified')
-  assert.deepEqual(r.result.path,['cross','z-low','goal'])
-  const moment=r.steps.find(s=>s.strategy==='radical_moments')
-  assert.ok(moment)
-  assert.equal(moment.moment.status,'verified')
-  assert.equal(moment.moment.order,1)
-  assert.notEqual(moment.result,0)
+test('single radical routes compare exactly even at low precision',()=>{
+  for(const rational of [false,true]){
+    const r=call(nearWorld(rational),npc(),1)
+    assert.equal(r.status,'verified')
+    assert.deepEqual(r.result.path,['cross','z-low','goal'])
+    assert.ok(r.steps.some(s=>s.strategy==='radical_exact'&&s.proof[0].kind==='squared_single_components'))
+  }
 })
-test('unresolved rational geometry fails closed and succeeds with enough precision',()=>{
-  const low=call(nearWorld(true),npc(),16)
+function multiNearWorld(rational=false){
+  const M=10n**60n
+  return {nodes:[node('cross',0,0),node('a-high',M,rational?'1/2':1),
+    node('z-low',M,rational?'1/3':2),node('goal',2n*M,rational?'5/4':5)],
+    edges:[road('cross','a-high'),road('a-high','goal'),road('cross','z-low'),road('z-low','goal')],
+    facilities:[{...goal}]}
+}
+test('near-equal sums of distinct geometric segments use directed moments',()=>{
+  const r=call(multiNearWorld(),npc(),16)
+  assert.deepEqual(verified(r).path,['cross','z-low','goal'])
+  const comparison=r.steps.find(s=>s.phase==='relaxation'&&s.strategy==='radical_moments')
+  assert.ok(comparison)
+  assert.equal(comparison.moment.method,'directed-taylor')
+  assert.equal(comparison.moment.order,1)
+  assert.equal(comparison.moment.certificate.sign,comparison.result)
+})
+test('nontrivial unresolved rational geometry fails closed then refines',()=>{
+  const low=call(multiNearWorld(true),npc(),16)
   assert.equal(low.status,'inconclusive')
   assert.equal(low.diagnostic,'precision_budget_exhausted')
   assert.equal(low.result,null)
-  assert.deepEqual(verified(call(nearWorld(true),npc(),512)).path,['cross','z-low','goal'])
+  const high=call(multiNearWorld(true),npc(),512)
+  assert.deepEqual(verified(high).path,['cross','a-high','goal'])
+  assert.ok(high.steps.some(s=>s.strategy==='radical_refined'))
 })
 test('adaptive cost comparator uses the earlier sixth-order family',()=>{
   const N=10n**60n
@@ -117,6 +133,7 @@ test('adaptive cost comparator uses the earlier sixth-order family',()=>{
   const r=compareCosts(cost([1,1,8,8,15,15]),cost([0,3,5,11,13,16]),128)
   assert.equal(r.strategy,'radical_moments')
   assert.equal(r.moment.order,6)
+  assert.equal(r.moment.method,'directed-taylor')
   assert.equal(r.result,1)
 })
 test('invalid worlds and NPC states produce explicit diagnostics',()=>{

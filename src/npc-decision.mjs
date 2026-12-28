@@ -109,7 +109,7 @@ class Unresolved extends Error {}
  * Deterministic target selection and directed shortest paths. Inputs already
  * validated by readWorld/readNpc. Returns null if exact ordering is undecided.
  */
-export function decideNpc(world,npc,maxBits,steps=[]) {
+export function decideNpc(world,npc,maxBits,steps=[],compare=compareCosts) {
   q.requireInput(world.nodes.has(npc.start),'unknown_start')
   const openEdges=world.edges.filter(e=>!e.closed)
   const reachable=reach(npc.start,openEdges)
@@ -136,7 +136,7 @@ export function decideNpc(world,npc,maxBits,steps=[]) {
   const settled=new Set()
   const pending=new Set(targets.map(f=>f.node))
   function order(a,b,phase,first,second) {
-    const result=compareCosts(a,b,maxBits)
+    const result=compare(a,b,maxBits)
     steps.push({phase,first,second,...result})
     if(result.result===null) throw new Unresolved()
     return result.result
