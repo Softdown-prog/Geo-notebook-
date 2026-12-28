@@ -83,15 +83,18 @@ export function prepareSkinInterval(compiled,frames,index){
   return {rig,skins,segment,lo,hi,uniform,node}
 }
 function edgeData(skin,a,b){
+  return relativeData(skin,a,skin,b)
+}
+export function relativeData(first,a,second,b){
   const v=new Map()
-  for(const [i,sign] of [[a,-1],[b,1]])for(const {bone,w} of skin.weights[i]){
+  for(const [skin,i,sign] of [[first,a,-1],[second,b,1]])for(const {bone,w} of skin.weights[i]){
     const weight=sign===1?w:q.sub(zero,w)
     const e=v.get(bone)??{w:zero,p:[zero,zero,zero]}
     e.w=q.add(e.w,weight);e.p=add3(e.p,scale3(skin.vertices[i],weight));v.set(bone,e)
   }
   return [...v].map(([bone,{w,p}])=>({bone,w:bound(w),p:p.map(bound)}))
 }
-function edgeBounds(data,node){
+export function edgeBounds(data,node){
   let result=[Z,Z,Z]
   for(const {bone,w,p} of data){
     const m=node.matrices[bone]
@@ -99,7 +102,16 @@ function edgeBounds(data,node){
   }
   return result
 }
-function exactVertex(ctx,skin,id,node){
+export function vertexBounds(ctx,part,id,node){
+  node.positions??=new Map()
+  const key=part+':'+id
+  if(node.positions.has(key))return node.positions.get(key)
+  const skin=ctx.skins[part]
+  const p=edgeBounds(skin.weights[id].map(({bone,w})=>({bone,w:bound(w),p:scale3(skin.vertices[id],w).map(bound)})),node)
+  node.positions.set(key,p);return p
+}
+export const intervalMath={bound,add,sub,cross,dot,excluded,midpoint}
+export function exactVertex(ctx,skin,id,node){
   node.world??=bonePose(ctx.rig,{segment:ctx.segment,t:q.format(node.mid)})
   let p=[zero,zero,zero]
   for(const {bone,w} of skin.weights[id]){

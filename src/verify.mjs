@@ -1,3 +1,4 @@
+import {registerTerrain} from './terrain.mjs'
 import {registerMaps} from './maps.mjs'
 import {registerSmooth} from './smooth.mjs'
 import {registerRig} from './rig.mjs'
@@ -16,6 +17,7 @@ const rules = new Map()
 register3D(rules)
 registerRig(rules)
 registerMaps(rules)
+registerTerrain(rules)
 registerSmooth(rules)
 registerAffine(rules,readSurface,meshVolume)
 rules.set('renderCheck',['surface_contacts_and_normals',[readSurface],renderCheck])

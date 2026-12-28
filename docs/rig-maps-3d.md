@@ -3,6 +3,8 @@
 Rodrigo Lopes — Softdown. Incremento de 27/12/2026.
 Base: 3cacf78c11e7ef5eb04c7a7ae53654391f1dec66.
 
+> Atualização posterior: [contatos contínuos e navegação em terrenos](continuous-terrain.md). Este texto mantém o registro do incremento anterior.
+
 ## Decisões antes da implementação
 
 Manter ECMAScript, BigInt, contrato verify v1 e a fila determinística.

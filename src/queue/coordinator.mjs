@@ -91,6 +91,8 @@ function report(job,tasks,done){
   const intervals=job.motion?job.poses.slice(1).map((_,from)=>({from,to:from+1,blocks:0,pairs:0,contacts:[],review:[],pending:0})):[]
   const deformation=job.rig?.continuous?job.poses.slice(1).map(()=>({pending:0,blocks:0,certified:0,
     unresolved:0,visits:0,affine:true,witnesses:[],invalid:[]})):[]
+  if(job.rig?.continuousContacts)for(const d of deformation)d.contacts={pairs:0,certified:0,unresolved:0,visits:0,
+    comparisons:0,partial:false,witnesses:[],affineBlocks:0,witnessStoppedBlocks:0}
   const seen=new Set()
   for(const t of tasks){
     const r=done[t.id]
@@ -102,6 +104,12 @@ function report(job,tasks,done){
       const s=r.skin
       d.certified+=s.certified;d.unresolved+=s.unresolved;d.visits+=s.visits;d.affine&&=s.affine
       for(const w of s.witnesses)d.witnesses.push({...w,part:job.parts[t.part].name})
+      if(r.skinContacts){
+        const c=r.skinContacts,dst=d.contacts
+        for(const k of ['pairs','certified','unresolved','visits','comparisons'])dst[k]+=c[k]??0
+        dst.partial||=c.partial;dst.affineBlocks+=Number(c.commonAffine);dst.witnessStoppedBlocks+=Number(c.stoppedOnWitness)
+        for(const w of c.witnesses)dst.witnesses.push({...w,parts:w.parts.map(i=>job.parts[i].name)})
+      }
       continue
     }
     const p=(t.motion?intervals:poses)[t.pose]
@@ -145,7 +153,7 @@ async function execute(input,{workers=2,blockSize=512,checkpoint,agent=localAgen
     (maxBlocks===Infinity||integer(maxBlocks,0,50000))&&integer(memoryBudgetMB,128,65536)&&typeof onMemory==='function','invalid_limits')
   const job=compileRigJob(structuredClone(input)),tasks=tasksFor(job,blockSize)
   const extendedRig=job.rig&&(job.rig.continuous||job.parts.some(p=>p.smooth)||job.rig.bones.some(b=>b.bindRotation!==undefined))
-  const key=digest([job.rig?(extendedRig?'geo-queue-rig-v2':'geo-queue-rig-v1'):job.motion||job.skeleton?'geo-queue-v2':'geo-queue-v1',job,blockSize])
+  const key=digest([job.rig?(job.rig.continuousContacts?'geo-queue-rig-v3':extendedRig?'geo-queue-rig-v2':'geo-queue-rig-v1'):job.motion||job.skeleton?'geo-queue-v2':'geo-queue-v1',job,blockSize])
   const done=await restore(checkpoint,key,tasks.length),pool=[]
   const faces=job.parts.reduce((n,p)=>n+p.mesh.faces.length,0)
   let remaining=maxBlocks
@@ -157,7 +165,7 @@ async function execute(input,{workers=2,blockSize=512,checkpoint,agent=localAgen
     while(remaining>0){
       const pending=tasks.filter(t=>!done[t.id])
       if(!pending.length)break
-      const history=tasks.filter(t=>done[t.id]).map(t=>({...t,risk:done[t.id].invalid||done[t.id].contacts.length||done[t.id].skin?.witnesses.length?2:done[t.id].partial||done[t.id].skin?.unresolved?1:0}))
+      const history=tasks.filter(t=>done[t.id]).map(t=>({...t,risk:done[t.id].invalid||done[t.id].contacts.length||done[t.id].skin?.witnesses.length||done[t.id].skinContacts?.witnesses.length?2:done[t.id].partial||done[t.id].skin?.unresolved||done[t.id].skinContacts?.unresolved||done[t.id].skinContacts?.partial?1:0}))
       const plan=await agent(structuredClone({pending,history,parts:job.parts.map(p=>p.name)}))
       if(plan?.pause===true)break
       check(Array.isArray(plan?.ids)&&integer(plan.ids.length,1,64)&&new Set(plan.ids).size===plan.ids.length&&

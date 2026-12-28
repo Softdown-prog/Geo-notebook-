@@ -30,6 +30,8 @@ Núcleo experimental v1. Execute `node --test` na raiz com Node 24, sem instala�
 
 ## Geometria 3D e triagem de malhas
 
+[Contatos contínuos e navegação em terrenos](docs/continuous-terrain.md) incluem seleção de pares por caixas varridas, autointerseções no movimento, índice de chunks por workers e trajetórias 3D. Execute `node examples/continuous-terrain-report.mjs`.
+
 [Ligação orientada, normais suaves e deformação contínua](docs/rig-maps-3d.md) adicionam certificados intervalares, OBJ com normais e operações exatas de coordenadas de mapas (projeção, tiles, chunks e altura de terreno). Execute `node examples/rig-maps-report.mjs` para reproduzir os ensaios.
 
 [Arcos e skinning](docs/skinning-3d.md) adicionam deformação por pesos dos ossos, amostras articuladas, exportação JSON/OBJ e triagem pelo worker. Execute `node examples/rig-report.mjs` para reproduzir os novos ensaios.

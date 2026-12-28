@@ -1,0 +1,455 @@
+{
+  "node": "v24.24.0",
+  "organic": {
+    "triangles": 384,
+    "bones": 2,
+    "seconds": 0.633,
+    "rssSampleMaxMiB": 173,
+    "workerHeapSampleMaxMiB": 30,
+    "maxActiveWorkers": 2,
+    "result": {
+      "complete": true,
+      "total": 18,
+      "completed": 18,
+      "poses": [
+        {
+          "pose": 0,
+          "blocks": 6,
+          "pairs": 2678,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "smooth": [
+            {
+              "part": "pele_organica",
+              "zero": 0,
+              "misaligned": 0
+            }
+          ],
+          "decision": "candidate"
+        },
+        {
+          "pose": 1,
+          "blocks": 6,
+          "pairs": 2591,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "smooth": [
+            {
+              "part": "pele_organica",
+              "zero": 0,
+              "misaligned": 0
+            }
+          ],
+          "decision": "candidate"
+        }
+      ],
+      "rig": {
+        "method": "rational_half_angle_lbs",
+        "sampleDecision": "candidate",
+        "intervals": [
+          {
+            "from": 0,
+            "to": 1,
+            "decision": "candidate",
+            "reason": "continuous_surface_separation",
+            "deformation": {
+              "pending": 0,
+              "blocks": 6,
+              "certified": 384,
+              "unresolved": 0,
+              "visits": 224,
+              "affine": false,
+              "witnesses": [],
+              "invalid": [],
+              "contacts": {
+                "pairs": 2710,
+                "certified": 2710,
+                "unresolved": 0,
+                "visits": 1677,
+                "comparisons": 12142,
+                "partial": false,
+                "witnesses": [],
+                "affineBlocks": 0,
+                "witnessStoppedBlocks": 0
+              }
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "segment": 0,
+          "t": "0"
+        },
+        {
+          "segment": 0,
+          "t": "1"
+        }
+      ],
+      "decision": "candidate"
+    }
+  },
+  "folded": {
+    "triangles": 12,
+    "bones": 3,
+    "seconds": 0.166,
+    "rssSampleMaxMiB": 166,
+    "workerHeapSampleMaxMiB": 20,
+    "maxActiveWorkers": 1,
+    "result": {
+      "complete": true,
+      "total": 3,
+      "completed": 3,
+      "poses": [
+        {
+          "pose": 0,
+          "blocks": 1,
+          "pairs": 60,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 1,
+          "blocks": 1,
+          "pairs": 54,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        }
+      ],
+      "rig": {
+        "method": "rational_half_angle_lbs",
+        "sampleDecision": "candidate",
+        "intervals": [
+          {
+            "from": 0,
+            "to": 1,
+            "decision": "reject",
+            "reason": "continuous_contact",
+            "deformation": {
+              "pending": 0,
+              "blocks": 1,
+              "certified": 12,
+              "unresolved": 0,
+              "visits": 12,
+              "affine": false,
+              "witnesses": [],
+              "invalid": [],
+              "contacts": {
+                "pairs": 29,
+                "certified": 26,
+                "unresolved": 2,
+                "visits": 169,
+                "comparisons": 9,
+                "partial": false,
+                "witnesses": [
+                  {
+                    "parts": [
+                      "skin",
+                      "skin"
+                    ],
+                    "faces": [
+                      2,
+                      4
+                    ],
+                    "segment": 0,
+                    "t": "1/2",
+                    "kind": "continuous_self_intersection"
+                  }
+                ],
+                "affineBlocks": 0,
+                "witnessStoppedBlocks": 1
+              }
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "segment": 0,
+          "t": "0"
+        },
+        {
+          "segment": 0,
+          "t": "1"
+        }
+      ],
+      "decision": "reject"
+    }
+  },
+  "crossPart": {
+    "triangles": 624,
+    "bones": 2,
+    "seconds": 0.288,
+    "rssSampleMaxMiB": 178,
+    "workerHeapSampleMaxMiB": 27,
+    "maxActiveWorkers": 2,
+    "result": {
+      "complete": true,
+      "total": 33,
+      "completed": 33,
+      "poses": [
+        {
+          "pose": 0,
+          "blocks": 11,
+          "pairs": 4426,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 1,
+          "blocks": 11,
+          "pairs": 4426,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        }
+      ],
+      "rig": {
+        "method": "rational_half_angle_lbs",
+        "sampleDecision": "candidate",
+        "intervals": [
+          {
+            "from": 0,
+            "to": 1,
+            "decision": "reject",
+            "reason": "continuous_contact",
+            "deformation": {
+              "pending": 0,
+              "blocks": 11,
+              "certified": 624,
+              "unresolved": 0,
+              "visits": 0,
+              "affine": false,
+              "witnesses": [],
+              "invalid": [],
+              "contacts": {
+                "pairs": 16515,
+                "certified": 16491,
+                "unresolved": 23,
+                "visits": 347,
+                "comparisons": 86789,
+                "partial": false,
+                "witnesses": [
+                  {
+                    "parts": [
+                      "corpo",
+                      "membro"
+                    ],
+                    "faces": [
+                      0,
+                      252
+                    ],
+                    "segment": 0,
+                    "t": "1/2",
+                    "kind": "continuous_surface_contact"
+                  }
+                ],
+                "affineBlocks": 0,
+                "witnessStoppedBlocks": 1
+              }
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "segment": 0,
+          "t": "0"
+        },
+        {
+          "segment": 0,
+          "t": "1"
+        }
+      ],
+      "decision": "reject"
+    }
+  },
+  "review": {
+    "triangles": 96,
+    "bones": 2,
+    "seconds": 0.759,
+    "rssSampleMaxMiB": 183,
+    "workerHeapSampleMaxMiB": 37,
+    "maxActiveWorkers": 2,
+    "result": {
+      "complete": true,
+      "total": 6,
+      "completed": 6,
+      "poses": [
+        {
+          "pose": 0,
+          "blocks": 2,
+          "pairs": 656,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "smooth": [
+            {
+              "part": "pele_organica",
+              "zero": 0,
+              "misaligned": 0
+            }
+          ],
+          "decision": "candidate"
+        },
+        {
+          "pose": 1,
+          "blocks": 2,
+          "pairs": 694,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "smooth": [
+            {
+              "part": "pele_organica",
+              "zero": 0,
+              "misaligned": 0
+            }
+          ],
+          "decision": "candidate"
+        }
+      ],
+      "rig": {
+        "method": "rational_half_angle_lbs",
+        "sampleDecision": "candidate",
+        "intervals": [
+          {
+            "from": 0,
+            "to": 1,
+            "decision": "review",
+            "reason": "continuous_faces_nonzero_contacts_unresolved",
+            "deformation": {
+              "pending": 0,
+              "blocks": 2,
+              "certified": 96,
+              "unresolved": 0,
+              "visits": 100,
+              "affine": false,
+              "witnesses": [],
+              "invalid": [],
+              "contacts": {
+                "pairs": 1214,
+                "certified": 1213,
+                "unresolved": 1,
+                "visits": 3004,
+                "comparisons": 1916,
+                "partial": false,
+                "witnesses": [],
+                "affineBlocks": 0,
+                "witnessStoppedBlocks": 0
+              }
+            }
+          }
+        ]
+      },
+      "frames": [
+        {
+          "segment": 0,
+          "t": "0"
+        },
+        {
+          "segment": 0,
+          "t": "1"
+        }
+      ],
+      "decision": "review"
+    }
+  },
+  "terrain": {
+    "vertices": 16641,
+    "faces": 32768,
+    "chunks": 289,
+    "references": 41472,
+    "blocked": 250,
+    "workers": 4,
+    "blockSize": 2048,
+    "serialSeconds": 0.534,
+    "parallelSeconds": 0.706,
+    "identical": true,
+    "routes": [
+      {
+        "npc": 0,
+        "from": 2052,
+        "to": 30715,
+        "faces": 246,
+        "visited": 29463,
+        "cost": "13237/48",
+        "waypoints": 493
+      },
+      {
+        "npc": 1,
+        "from": 6138,
+        "to": 26629,
+        "faces": 410,
+        "visited": 31874,
+        "cost": "6179/16",
+        "waypoints": 821
+      },
+      {
+        "npc": 2,
+        "from": 9732,
+        "to": 23035,
+        "faces": 246,
+        "visited": 28169,
+        "cost": "2033/8",
+        "waypoints": 493
+      },
+      {
+        "npc": 3,
+        "from": 13818,
+        "to": 18949,
+        "faces": 290,
+        "visited": 29418,
+        "cost": "2205/8",
+        "waypoints": 581
+      },
+      {
+        "npc": 4,
+        "from": 17412,
+        "to": 15355,
+        "faces": 264,
+        "visited": 28208,
+        "cost": "6047/24",
+        "waypoints": 529
+      },
+      {
+        "npc": 5,
+        "from": 21498,
+        "to": 11269,
+        "faces": 248,
+        "visited": 28094,
+        "cost": "2009/8",
+        "waypoints": 497
+      },
+      {
+        "npc": 6,
+        "from": 25092,
+        "to": 7675,
+        "faces": 384,
+        "visited": 31516,
+        "cost": "2901/8",
+        "waypoints": 769
+      },
+      {
+        "npc": 7,
+        "from": 29178,
+        "to": 3589,
+        "faces": 248,
+        "visited": 29460,
+        "cost": "2185/8",
+        "waypoints": 497
+      }
+    ],
+    "positionsChecked": 136,
+    "routeSeconds": 0.595
+  }
+}

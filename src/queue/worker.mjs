@@ -1,3 +1,4 @@
+import {processSkinContacts} from './skin-contact.mjs'
 import {prepareSkinInterval,processSkinInterval} from './skin-interval.mjs'
 import {parentPort,workerData} from 'node:worker_threads'
 import {prepare,prepareMeshes,processBlock} from './pose.mjs'
@@ -32,6 +33,7 @@ parentPort.on('message',task=>{
     }
     const result=cache.invalid?{pairs:0,contacts:[],uncertain:[],partial:false,invalid:cache.invalid}:
       task.skinInterval?processSkinInterval(cache,task):task.motion?processMotion(cache,task):processBlock(cache,task)
+    if(task.skinInterval&&!result.invalid&&workerData.rig.continuousContacts)result.skinContacts=processSkinContacts(cache,task,result.skin)
     if(!task.motion&&!result.invalid&&task.start===0&&cache.smooth?.[task.part])result.smooth=cache.smooth[task.part]
     parentPort.postMessage({result,heapMB:Math.ceil(process.memoryUsage().heapUsed/1048576)})
   }catch(e){parentPort.postMessage({error:e.message})}

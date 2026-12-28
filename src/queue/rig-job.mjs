@@ -8,6 +8,8 @@ export function compileRigJob(job){
   check(Array.isArray(job.parts)&&job.parts.length>=1&&job.parts.length<=32,'invalid_job')
   check(job.rig&&typeof job.rig==='object','invalid_rig')
   check(job.rig.continuous===undefined||typeof job.rig.continuous==='boolean','invalid_continuous_flag')
+  check(job.rig.continuousContacts===undefined||typeof job.rig.continuousContacts==='boolean','invalid_contacts_flag')
+  check(!job.rig.continuousContacts||job.rig.continuous,'continuous_contacts_require_intervals')
   const rig=readRig(job.rig)
   for(const part of job.parts){
     check(part&&part.parent==null,'rig_part_parent_forbidden')
@@ -37,12 +39,14 @@ export function rigCoverage(job,poses,deformation=[]){
     const start=rig.keys[key],end=rig.keys[key+1]??start
     const translation=start.angles.every((x,i)=>equal(x,end.angles[i]))
     const proof=deformation[from]
-    const certified=rigid||translation||Boolean(proof?.affine&&proof.pending===0&&proof.unresolved===0)
-    const rejected=a.decision==='reject'||p.decision==='reject'||Boolean(proof?.witnesses.length)
+    const contacts=proof?.contacts
+    const separated=Boolean(contacts&&proof.pending===0&&proof.unresolved===0&&!contacts.partial&&!contacts.unresolved&&!contacts.witnesses.length&&!proof.invalid.length)
+    const certified=rigid||translation||Boolean(proof?.affine&&proof.pending===0&&proof.unresolved===0)||separated
+    const rejected=a.decision==='reject'||p.decision==='reject'||Boolean(proof?.witnesses.length||contacts?.witnesses.length)
     const clear=certified&&(!proof||proof.pending===0)&&a.decision==='candidate'&&p.decision==='candidate'
     return {from,to:from+1,decision:rejected?'reject':clear?'candidate':'review',
-      reason:proof?.witnesses.length?'continuous_zero_area':rejected?'sample_rejected':clear?
-        (rigid?'shared_rigid_arc':translation?'common_translation':'shared_positive_affine'):
+      reason:proof?.witnesses.length?'continuous_zero_area':contacts?.witnesses.length?'continuous_contact':rejected?'sample_rejected':clear?
+        (rigid?'shared_rigid_arc':translation?'common_translation':proof?.affine?'shared_positive_affine':'continuous_surface_separation'):
         certified?'sample_pending_or_review':proof&&proof.pending===0&&proof.unresolved===0?
         'continuous_faces_nonzero_contacts_unresolved':'continuous_skinning_not_certified',
       ...(proof?{deformation:proof}:{})}
