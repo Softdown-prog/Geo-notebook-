@@ -1,1 +1,223 @@
-aW1wb3J0IHRlc3QgZnJvbSAnbm9kZTp0ZXN0JwppbXBvcnQgYXNzZXJ0IGZyb20gJ25vZGU6YXNzZXJ0L3N0cmljdCcKaW1wb3J0IHtyZWFkRmlsZVN5bmN9IGZyb20gJ25vZGU6ZnMnCmltcG9ydCB7dmVyaWZ5fSBmcm9tICcuLi9zcmMvdmVyaWZ5Lm1qcycKaW1wb3J0IHtjZXJ0aWZ5fSBmcm9tICcuLi9zcmMvY2VydGlmaWNhdGUubWpzJwppbXBvcnQge2NoZWNrQ2VydGlmaWNhdGV9IGZyb20gJy4uL3NyYy9jZXJ0aWZpY2F0ZS1jaGVjay5tanMnCgovLyBDZXJ0aWZpY2FkbyBleHBvcnTDoXZlbDogY2VydGlmeSBlbWl0ZSBhIHBhcnRpciBkZSByZWxhdMOzcmlvcyByZWFpcwovLyBkZSB2ZXJpZnk7IGNoZWNrQ2VydGlmaWNhdGUgY29uZmVyZSBzw7MgY29tIGFyaXRtw6l0aWNhIHJhY2lvbmFsLgovLyBPcyBjYXNvcyBkZSBhZHVsdGVyYcOnw6NvIHPDo28gb2JyaWdhdMOzcmlvczogdW0gdmVyaWZpY2Fkb3IgcXVlIGFjZWl0YQovLyBjZXJ0aWZpY2FkbyBtZXhpZG8gbsOjbyB2ZXJpZmljYSBuYWRhLgoKY29uc3QgY2FsbCA9IChvcCwgLi4uYXJncykgPT4gdmVyaWZ5KHt2ZXJzaW9uOiAxLCBvcCwgYXJnc30pCmNvbnN0IE8gPSBbJzAnLCAnMCddLCBYID0gWyczJywgJzAnXSwgWSA9IFsnMCcsICc0J10KCmZ1bmN0aW9uIGNlcnRpZmllZChvcCwgLi4uYXJncykgewogIGNvbnN0IHJlcG9ydCA9IGNhbGwob3AsIC4uLmFyZ3MpCiAgYXNzZXJ0LmVxdWFsKHJlcG9ydC5zdGF0dXMsICd2ZXJpZmllZCcsIG9wICsgJyBkZXZlcmlhIHZlcmlmaWNhcicpCiAgY29uc3QgY2VydCA9IGNlcnRpZnkocmVwb3J0KQogIGFzc2VydC5kZWVwRXF1YWwoSlNPTi5wYXJzZShKU09OLnN0cmluZ2lmeShjZXJ0KSksIGNlcnQpCiAgcmV0dXJuIGNlcnQKfQoKZnVuY3Rpb24gZXhwZWN0VmFsaWQob3AsIC4uLmFyZ3MpIHsKICBjb25zdCBjZXJ0ID0gY2VydGlmaWVkKG9wLCAuLi5hcmdzKQogIGNvbnN0IHZlcmRpY3QgPSBjaGVja0NlcnRpZmljYXRlKEpTT04ucGFyc2UoSlNPTi5zdHJpbmdpZnkoY2VydCkpKQogIGFzc2VydC5lcXVhbCh2ZXJkaWN0LnZhbGlkLCB0cnVlLCBvcCArICc6ICcgKyB2ZXJkaWN0LmRpYWdub3N0aWMpCiAgYXNzZXJ0LmVxdWFsKHZlcmRpY3QuZGlhZ25vc3RpYywgJ29rJykKICBhc3NlcnQuZGVlcEVxdWFsKHZlcmRpY3QucmVzdWx0LCBjZXJ0LnJlc3VsdCkKICByZXR1cm4gY2VydAp9Cgpmb3IgKGNvbnN0IFtvcCwgYXJnc10gb2YgWwogIFsnYWRkJywgWyc5MDA3MTk5MjU0NzQwOTkzJywgJzEnXV0sCiAgWydhZGQnLCBbJzEvMicsICcxLzMnXV0sCiAgWydzdWInLCBbJzEnLCAnMy8yJ11dLAogIFsnbXVsJywgWyctMi83JywgJzcnXV0sCiAgWydkaXYnLCBbJzEvMicsICcyJ11dLAogIFsnY29tcGFyZScsIFsnMScsICcyLzInXV0sCiAgWydjb21wYXJlJywgWyczJywgJzInXV0sCiAgWydjb21wYXJlJywgWycyJywgJzMnXV0sCiAgWydweXRoYWdvcmFzJywgWyczJywgJzQnLCAnNSddXSwKICBbJ3B5dGhhZ29yYXMnLCBbJzMnLCAnNCcsICc2J11dLAogIFsncHl0aGFnb3JhcycsIFsnNScsICc1JywgJzcnXV0sCiAgWydkaXN0YW5jZScsIFtYLCBZXV0sCiAgWydkaXN0YW5jZScsIFtPLCBbJzEnLCAnMSddXV0sCiAgWydkaXN0YW5jZScsIFtPLCBbJzInLCAnMiddXV0sCiAgWydkaXN0YW5jZScsIFtPLCBPXV0sCiAgWydkaXN0YW5jZScsIFtPLCBbJzMvNycsICc0LzcnXV1dLAogIFsnbGluZScsIFtYLCBZXV0sCiAgWyd0cmlhbmdsZUFyZWEnLCBbTywgWSwgWF1dLAogIFsnYW5nbGUnLCBbWCwgTywgWV1dLAogIFsnYW5nbGUnLCBbWCwgTywgWycxJywgJzEnXV1dLAogIFsnYW5nbGUnLCBbWCwgTywgWyctMScsICcxJ11dXSwKICBbJ2FuZ2xlJywgW1gsIE8sIFsnLTEnLCAnMCddXV0sCiAgWydhbmdsZScsIFtYLCBPLCBYXV0sCiAgWydjaXJjbGVBcmVhJywgW08sICczLzInXV0sCiAgWydjaXJjbGVDaXJjdW1mZXJlbmNlJywgW08sICczLzInXV0sCiAgWydwb2x5Z29uQXJlYScsIFtbTywgWycyJywgJzAnXSwgWycyJywgJzInXSwgWycwJywgJzInXV1dXSwKICBbJ3BvbHlnb25BcmVhJywgW1tPLCBbJzMvMicsICcwJ10sIFsnMy8yJywgJzEnXSwgWycwJywgJzEnXV1dXSwKICBbJ3BvbHlnb25QZXJpbWV0ZXInLCBbW08sIFsnMycsICcwJ10sIFsnMCcsICc0J11dXV0sCiAgWydwb2x5Z29uUGVyaW1ldGVyJywgW1tPLCBbJzInLCAnMCddLCBbJzInLCAnMiddLCBbJzAnLCAnMiddXV1dLAogIFsncG9seWdvblBlcmltZXRlcicsIFtbTywgWycxJywgJzAnXSwgWycwJywgJzEnXV1dXSwKICBbJ3BvbHlnb25QZXJpbWV0ZXInLCBbW08sIFsnMicsICcwJ10sIFsnMycsICcxJ10sIFsnMCcsICcxJ11dXV0sCiAgWydwb2x5Z29uUGVyaW1ldGVyJywgW1tPLCBbJzEnLCAnMSddLCBbJzInLCAnMSddLCBbJzMnLCAnMiddLCBbJzAnLCAnMiddXV1dLAogIFsnY29tcGFyZVJhZGljYWxTdW1zJywgW1snMTAnLCAnMTEnXSwgWyc1JywgJzE4J10sIDEyOF1dLAogIFsnY29tcGFyZVJhZGljYWxTdW1zJywgW1snMicsICcyJ10sIFsnOCddLCA2NF1dLAogIFsnY29tcGFyZVJhZGljYWxTdW1zJywgW1snOSddLCBbJzQnXSwgNjRdXSwKICBbJ2NvbXBhcmVSYWRpY2FsU3VtcycsIFtbJzQnXSwgWyc5J10sIDY0XV0sCiAgWydjb21wYXJlUmFkaWNhbFN1bXMnLCBbWycyJ10sIFsnMiddLCA2NF1dLAogIFsnY29tcGFyZVJhZGljYWxTdW1zJywgW1snNCddLCBbJzEnLCAnMScsICcxJywgJzEnXSwgNjRdXSwKICBbJ2NvbXBhcmVSYWRpY2FsU3VtcycsIFtbXSwgW10sIDY0XV0sCiAgWydjb21wYXJlUmFkaWNhbFN1bXMnLCBbWycxLzInXSwgWycxLzMnXSwgNjRdXQpdKSB7CiAgdGVzdCgnY2VydGlmaWNhZG8gdsOhbGlkbzogJyArIG9wICsgJyAnICsgSlNPTi5zdHJpbmdpZnkoYXJncykuc2xpY2UoMCwgNDgpLCAoKSA9PiB7CiAgICBleHBlY3RWYWxpZChvcCwgLi4uYXJncykKICB9KQp9Cgp0ZXN0KCdjZXJ0aWZ5IG7Do28gYWx0ZXJhIG8gcmVsYXTDs3JpbyBuZW0gbyBlbnZlbG9wZSB2MScsICgpID0+IHsKICBjb25zdCByZXBvcnQgPSBjYWxsKCdhZGQnLCAnMS8yJywgJzEvMycpCiAgY29uc3QgYmVmb3JlID0gSlNPTi5zdHJpbmdpZnkocmVwb3J0KQogIGNlcnRpZnkocmVwb3J0KQogIGFzc2VydC5lcXVhbChKU09OLnN0cmluZ2lmeShyZXBvcnQpLCBiZWZvcmUpCn0pCgpmb3IgKGNvbnN0IFtvcCwgYXJncywgY29kZV0gb2YgWwogIFsnaHlwb3RoZXNpcycsIFsnQUIgPSBDRCddLCAnc3RhdHVzX25vdF9jZXJ0aWZpYWJsZSddLAogIFsnY29tcGFyZVJhZGljYWxTdW1zJywgW1snMTAnLCAnMTEnXSwgWyc1JywgJzE4J10sIDFdLCAnc3RhdHVzX25vdF9jZXJ0aWZpYWJsZSddLAogIFsnYWRkJywgWycxJ10sICdzdGF0dXNfbm90X2NlcnRpZmlhYmxlJ10sCiAgWydhbmdsZU1lYXN1cmUnLCBbWCwgTywgWSwgNjRdLCAnb3Bfbm90X2NlcnRpZmlhYmxlJ10sCiAgWydkZWNpZGVOcGMnLCBbe30sIHt9LCA2NF0sICdzdGF0dXNfbm90X2NlcnRpZmlhYmxlJ10KXSkgewogIHRlc3QoJ2NlcnRpZnkgcmVjdXNhICcgKyBvcCArICcgKCcgKyBjb2RlICsgJyknLCAoKSA9PiB7CiAgICBhc3NlcnQudGhyb3dzKCgpID0+IGNlcnRpZnkoY2FsbChvcCwgLi4uYXJncykpLAogICAgICBlcnJvciA9PiBlcnJvciBpbnN0YW5jZW9mIFJhbmdlRXJyb3IgJiYgZXJyb3IubWVzc2FnZSA9PT0gY29kZSkKICB9KQp9Cgp0ZXN0KCdjZXJ0aWZ5IHJlY3VzYSByZWxhdMOzcmlvIG1hbGZvcm1hZG8nLCAoKSA9PiB7CiAgZm9yIChjb25zdCBiYWQgb2YgW251bGwsIHt9LCB7c3RhdHVzOiAndmVyaWZpZWQnfSwgJ3gnXSkgewogICAgYXNzZXJ0LnRocm93cygoKSA9PiBjZXJ0aWZ5KGJhZCksCiAgICAgIGVycm9yID0+IGVycm9yIGluc3RhbmNlb2YgUmFuZ2VFcnJvciAmJiBlcnJvci5tZXNzYWdlID09PSAnaW52YWxpZF9yZXBvcnQnKQogIH0KfSkKCi8vIC0tLSBBZHVsdGVyYcOnw6NvOiBjYWRhIGNlcnRpZmljYWRvIG1leGlkbyBwcmVjaXNhIHNlciByZWplaXRhZG8uIC0tLQoKY29uc3QgdGFtcGVyID0gKGNlcnQsIGZuKSA9PiB7CiAgY29uc3QgY29weSA9IEpTT04ucGFyc2UoSlNPTi5zdHJpbmdpZnkoY2VydCkpCiAgZm4oY29weSkKICByZXR1cm4gY2hlY2tDZXJ0aWZpY2F0ZShjb3B5KQp9Cgp0ZXN0KCdhZHVsdGVyYcOnw6NvOiByZXN1bHRhZG8gYWx0ZXJhZG8nLCAoKSA9PiB7CiAgY29uc3QgY2VydCA9IGNlcnRpZmllZCgnYWRkJywgJzEvMicsICcxLzMnKQogIGFzc2VydC5lcXVhbCh0YW1wZXIoY2VydCwgYyA9PiB7IGMucmVzdWx0ID0gJzcvNicgfSkudmFsaWQsIGZhbHNlKQogIGNvbnN0IGFyZWEgPSBjZXJ0aWZpZWQoJ3BvbHlnb25BcmVhJywgW08sIFsnMicsICcwJ10sIFsnMicsICcyJ10sIFsnMCcsICcyJ11dKQogIGFzc2VydC5lcXVhbCh0YW1wZXIoYXJlYSwgYyA9PiB7IGMucmVzdWx0ID0gJzUnIH0pLnZhbGlkLCBmYWxzZSkKfSkKCnRlc3QoJ2FkdWx0ZXJhw6fDo286IGNvbmNsdXPDo28gaW5mbGFkYSAoZmFsc28gdmlyYSB2ZXJkYWRlaXJvLCBzaW5hbCB0cm9jYWRvKScsICgpID0+IHsKICBjb25zdCBweXRoID0gY2VydGlmaWVkKCdweXRoYWdvcmFzJywgJzMnLCAnNCcsICc2JykKICBjb25zdCBmbGlwcGVkID0gdGFtcGVyKHB5dGgsIGMgPT4geyBjLnJlc3VsdCA9IHRydWUgfSkKICBhc3NlcnQuZXF1YWwoZmxpcHBlZC52YWxpZCwgZmFsc2UpCiAgYXNzZXJ0LmVxdWFsKGZsaXBwZWQuZGlhZ25vc3RpYywgJ2NvbmNsdXNpb25fbWlzbWF0Y2gnKQogIGNvbnN0IHN1bXMgPSBjZXJ0aWZpZWQoJ2NvbXBhcmVSYWRpY2FsU3VtcycsIFsnOSddLCBbJzQnXSwgNjQpCiAgYXNzZXJ0LmVxdWFsKHRhbXBlcihzdW1zLCBjID0+IHsgYy5yZXN1bHQgPSAtMSB9KS52YWxpZCwgZmFsc2UpCn0pCgp0ZXN0KCdhZHVsdGVyYcOnw6NvOiBjb3RhIGRlIHJhZGljYWwgdHJvY2FkYScsICgpID0+IHsKICBjb25zdCBzdW1zID0gY2VydGlmaWVkKCdjb21wYXJlUmFkaWNhbFN1bXMnLCBbJzEwJywgJzExJ10sIFsnNScsICcxOCddLCAxMjgpCiAgY29uc3QgcmFpc2VkID0gdGFtcGVyKHN1bXMsIGMgPT4gewogICAgY29uc3QgYm91bmQgPSBjLmNsYWltcy5maW5kKGsgPT4gay5raW5kID09PSAnc3FydEJvdW5kcycpCiAgICBib3VuZC5sb3dlciA9IGJvdW5kLnVwcGVyCiAgICBib3VuZC51cHBlciA9IGJvdW5kLmxvd2VyCiAgfSkKICBhc3NlcnQuZXF1YWwocmFpc2VkLnZhbGlkLCBmYWxzZSkKICBjb25zdCBwZXIgPSBjZXJ0aWZpZWQoJ3BvbHlnb25QZXJpbWV0ZXInLCBbTywgWycxJywgJzAnXSwgWycwJywgJzEnXV0pCiAgY29uc3Qgc3dhcHBlZCA9IHRhbXBlcihwZXIsIGMgPT4gewogICAgY29uc3QgYm91bmQgPSBjLmNsYWltcy5maW5kKGsgPT4gay5raW5kID09PSAnc3FydEJvdW5kcycpCiAgICA7W2JvdW5kLmxvd2VyLCBib3VuZC51cHBlcl0gPSBbYm91bmQudXBwZXIsIGJvdW5kLmxvd2VyXQogIH0pCiAgYXNzZXJ0LmVxdWFsKHN3YXBwZWQudmFsaWQsIGZhbHNlKQp9KQoKdGVzdCgnYWR1bHRlcmHDp8OjbzogYWZpcm1hw6fDo28gcmVtb3ZpZGEnLCAoKSA9PiB7CiAgY29uc3QgYXJlYSA9IGNlcnRpZmllZCgncG9seWdvbkFyZWEnLCBbTywgWycyJywgJzAnXSwgWycyJywgJzInXSwgWycwJywgJzInXV0pCiAgYXNzZXJ0LmVxdWFsKHRhbXBlcihhcmVhLCBjID0+IHsKICAgIGMuY2xhaW1zID0gYy5jbGFpbXMuZmlsdGVyKGsgPT4gay5raW5kICE9PSAnc3VtJykKICB9KS52YWxpZCwgZmFsc2UpCiAgY29uc3Qgc3VtcyA9IGNlcnRpZmllZCgnY29tcGFyZVJhZGljYWxTdW1zJywgWycxMCcsICcxMSddLCBbJzUnLCAnMTgnXSwgMTI4KQogIGFzc2VydC5lcXVhbCh0YW1wZXIoc3VtcywgYyA9PiB7CiAgICBjLmNsYWltcyA9IGMuY2xhaW1zLmZpbHRlcihrID0+IGsua2luZCAhPT0gJ3NxcnRCb3VuZHMnKQogIH0pLnZhbGlkLCBmYWxzZSkKICBjb25zdCBkaXN0ID0gY2VydGlmaWVkKCdkaXN0YW5jZScsIE8sIFsnMScsICcxJ10pCiAgYXNzZXJ0LmVxdWFsKHRhbXBlcihkaXN0LCBjID0+IHsKICAgIGMuY2xhaW1zID0gYy5jbGFpbXMuZmlsdGVyKGsgPT4gay5raW5kICE9PSAnbm90U3F1YXJlJykKICB9KS52YWxpZCwgZmFsc2UpCn0pCgp0ZXN0KCdhZHVsdGVyYcOnw6NvOiBpbnRlcnZhbG8gZGVjbGFyYWRvIGVzdHJlaXRhZG8gbm8gcGVyw61tZXRybycsICgpID0+IHsKICBjb25zdCBwZXIgPSBjZXJ0aWZpZWQoJ3BvbHlnb25QZXJpbWV0ZXInLCBbTywgWycxJywgJzAnXSwgWycwJywgJzEnXV0pCiAgY29uc3QgbmFycm93ZWQgPSB0YW1wZXIocGVyLCBjID0+IHsgYy5yZXN1bHQuaW50ZXJ2YWwudXBwZXIgPSBjLnJlc3VsdC5pbnRlcnZhbC5sb3dlciB9KQogIGFzc2VydC5lcXVhbChuYXJyb3dlZC52YWxpZCwgZmFsc2UpCiAgYXNzZXJ0LmVxdWFsKG5hcnJvd2VkLmRpYWdub3N0aWMsICdjb25jbHVzaW9uX21pc21hdGNoJykKfSkKCnRlc3QoJ2FkdWx0ZXJhw6fDo286IGNvZWZpY2llbnRlIGRhIHNvbWEgZGUgcmFkaWNhaXMgbWV4aWRvJywgKCkgPT4gewogIGNvbnN0IHBlciA9IGNlcnRpZmllZCgncG9seWdvblBlcmltZXRlcicsIFtPLCBbJzInLCAnMCddLCBbJzMnLCAnMSddLCBbJzAnLCAnMSddXSkKICBhc3NlcnQuZXF1YWwodGFtcGVyKHBlciwgYyA9PiB7IGMucmVzdWx0LnJhZGljYWxTdW1bMF0uY29lZmZpY2llbnQgPSAnMicgfSkudmFsaWQsIGZhbHNlKQogIGNvbnN0IHN1bXMgPSBjZXJ0aWZpZWQoJ2NvbXBhcmVSYWRpY2FsU3VtcycsIFsnMicsICcyJ10sIFsnOCddLCA2NCkKICBhc3NlcnQuZXF1YWwodGFtcGVyKHN1bXMsIGMgPT4gewogICAgYy5jbGFpbXMuZmluZChrID0+IGsua2luZCA9PT0gJ3JhZGljYWxUZXJtJykuY291bnQgPSAnMScKICB9KS52YWxpZCwgZmFsc2UpCn0pCgp0ZXN0KCdhZHVsdGVyYcOnw6NvOiBlbnRyYWRhIHRyb2NhZGEgZGVwb2lzIGRhIGVtaXNzw6NvJywgKCkgPT4gewogIGNvbnN0IGFyZWEgPSBjZXJ0aWZpZWQoJ3BvbHlnb25BcmVhJywgW08sIFsnMicsICcwJ10sIFsnMicsICcyJ10sIFsnMCcsICcyJ11dKQogIGFzc2VydC5lcXVhbCh0YW1wZXIoYXJlYSwgYyA9PiB7IGMuYXJnc1swXVsxXSA9IFsnMycsICcwJ10gfSkudmFsaWQsIGZhbHNlKQogIGNvbnN0IGFuZ2xlID0gY2VydGlmaWVkKCdhbmdsZScsIFgsIE8sIFkpCiAgYXNzZXJ0LmVxdWFsKHRhbXBlcihhbmdsZSwgYyA9PiB7IGMuYXJnc1syXSA9IFsnMScsICcxJ10gfSkudmFsaWQsIGZhbHNlKQp9KQoKdGVzdCgnYWR1bHRlcmHDp8OjbzogaWRlbnRpZGFkZSBmYWxzYSBpbmpldGFkYSBlIGFmaXJtYcOnw6NvIGV4dHJhJywgKCkgPT4gewogIGNvbnN0IGRpc3QgPSBjZXJ0aWZpZWQoJ2Rpc3RhbmNlJywgTywgWycxJywgJzEnXSkKICBhc3NlcnQuZXF1YWwodGFtcGVyKGRpc3QsIGMgPT4gewogICAgYy5jbGFpbXMuZmluZChrID0+IGsua2luZCA9PT0gJ25vdFNxdWFyZScpLmJlbG93ID0gJzInCiAgfSkudmFsaWQsIGZhbHNlKQogIGNvbnN0IHN1bSA9IGNlcnRpZmllZCgnYWRkJywgJzEvMicsICcxLzMnKQogIGNvbnN0IGV4dHJhID0gdGFtcGVyKHN1bSwgYyA9PiB7CiAgICBjLmNsYWltcy5wdXNoKHtraW5kOiAnYXJpdGgnLCBvcDogJ211bCcsIGE6ICcyJywgYjogJzMnLCByZXN1bHQ6ICc2J30pCiAgfSkKICBhc3NlcnQuZXF1YWwoZXh0cmEudmFsaWQsIGZhbHNlKQp9KQoKdGVzdCgnYWR1bHRlcmHDp8OjbzogZW52ZWxvcGUgZG8gY2VydGlmaWNhZG8gbWV4aWRvJywgKCkgPT4gewogIGNvbnN0IGNlcnQgPSBjZXJ0aWZpZWQoJ2FkZCcsICcxLzInLCAnMS8zJykKICBhc3NlcnQuZXF1YWwodGFtcGVyKGNlcnQsIGMgPT4geyBjLnN0YXR1cyA9ICdoeXBvdGhlc2lzJyB9KS52YWxpZCwgZmFsc2UpCiAgYXNzZXJ0LmVxdWFsKHRhbXBlcihjZXJ0LCBjID0+IHsgYy52ZXJzaW9uID0gMiB9KS52YWxpZCwgZmFsc2UpCiAgYXNzZXJ0LmVxdWFsKHRhbXBlcihjZXJ0LCBjID0+IHsgYy5leHRyYSA9IHRydWUgfSkudmFsaWQsIGZhbHNlKQogIGFzc2VydC5lcXVhbCh0YW1wZXIoY2VydCwgYyA9PiB7IGMub3AgPSAnYW5nbGVNZWFzdXJlJyB9KS5kaWFnbm9zdGljLCAndW5zdXBwb3J0ZWRfY2VydGlmaWNhdGVfb3AnKQp9KQoKdGVzdCgnY2hlY2tDZXJ0aWZpY2F0ZSBudW5jYSBsYW7Dp2EgZXhjZcOnw6NvIGNvbSBsaXhvJywgKCkgPT4gewogIGZvciAoY29uc3QganVuayBvZiBbbnVsbCwgdW5kZWZpbmVkLCA0MiwgJ2NlcnQnLCBbXSwge2Zvcm1hdDogJ3gnfSwKICAgIHtmb3JtYXQ6ICdnZW8tbm90ZWJvb2stY2VydGlmaWNhdGUnLCB2ZXJzaW9uOiAxLCBvcDogJ2FkZCcsIGFyZ3M6IFtdLCByZXN1bHQ6ICcwJywKICAgICBzdGF0dXM6ICd2ZXJpZmllZCcsIGNsYWltczogW3traW5kOiAnZGVzY29uaGVjaWRvJ31dfSwKICAgIHtmb3JtYXQ6ICdnZW8tbm90ZWJvb2stY2VydGlmaWNhdGUnLCB2ZXJzaW9uOiAxLCBvcDogJ2FkZCcsIGFyZ3M6IFsnMScsICcyJ10sIHJlc3VsdDogJzMnLAogICAgIHN0YXR1czogJ3ZlcmlmaWVkJywgY2xhaW1zOiBbbnVsbF19XSkgewogICAgY29uc3QgdmVyZGljdCA9IGNoZWNrQ2VydGlmaWNhdGUoanVuaykKICAgIGFzc2VydC5lcXVhbCh2ZXJkaWN0LnZhbGlkLCBmYWxzZSkKICAgIGFzc2VydC5vayh2ZXJkaWN0LmRpYWdub3N0aWMpCiAgfQp9KQoKdGVzdCgndmVyaWZpY2Fkb3Igw6kgaW5kZXBlbmRlbnRlOiBjZXJ0aWZpY2F0ZS1jaGVjay5tanMgc8OzIGltcG9ydGEgcmF0aW9uYWwubWpzJywgKCkgPT4gewogIGNvbnN0IHNvdXJjZSA9IHJlYWRGaWxlU3luYyhuZXcgVVJMKCcuLi9zcmMvY2VydGlmaWNhdGUtY2hlY2subWpzJywgaW1wb3J0Lm1ldGEudXJsKSwgJ3V0ZjgnKQogIGNvbnN0IGltcG9ydHMgPSBbLi4uc291cmNlLm1hdGNoQWxsKC9eaW1wb3J0XHMuKz9mcm9tXHMrJyhbXiddKyknL2dtKV0ubWFwKG0gPT4gbVsxXSkKICBhc3NlcnQuZGVlcEVxdWFsKGltcG9ydHMsIFsnLi9yYXRpb25hbC5tanMnXSkKICBhc3NlcnQub2soIS9nZW9tZXRyeXxyYWRpY2Fsc3x2ZXJpZnl8cGlwZWxpbmV8cm9vdHMvLnRlc3QoCiAgICBzb3VyY2Uuc3BsaXQoJ1xuJykuZmlsdGVyKGxpbmUgPT4gbGluZS5zdGFydHNXaXRoKCdpbXBvcnQnKSkuam9pbignXG4nKSkpCn0pCg==
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {verify} from '../src/verify.mjs'
+import {certify} from '../src/certificate.mjs'
+import {checkCertificate} from '../src/certificate-check.mjs'
+
+// Certificado exportável: certify emite a partir de relatórios reais
+// de verify; checkCertificate confere só com aritmética racional.
+// Os casos de adulteração são obrigatórios: um verificador que aceita
+// certificado mexido não verifica nada.
+
+const call = (op, ...args) => verify({version: 1, op, args})
+const O = ['0', '0'], X = ['3', '0'], Y = ['0', '4']
+
+function certified(op, ...args) {
+  const report = call(op, ...args)
+  assert.equal(report.status, 'verified', op + ' deveria verificar')
+  const cert = certify(report)
+  assert.deepEqual(JSON.parse(JSON.stringify(cert)), cert)
+  return cert
+}
+
+function expectValid(op, ...args) {
+  const cert = certified(op, ...args)
+  const verdict = checkCertificate(JSON.parse(JSON.stringify(cert)))
+  assert.equal(verdict.valid, true, op + ': ' + verdict.diagnostic)
+  assert.equal(verdict.diagnostic, 'ok')
+  assert.deepEqual(verdict.result, cert.result)
+  return cert
+}
+
+for (const [op, args] of [
+  ['add', ['9007199254740993', '1']],
+  ['add', ['1/2', '1/3']],
+  ['sub', ['1', '3/2']],
+  ['mul', ['-2/7', '7']],
+  ['div', ['1/2', '2']],
+  ['compare', ['1', '2/2']],
+  ['compare', ['3', '2']],
+  ['compare', ['2', '3']],
+  ['pythagoras', ['3', '4', '5']],
+  ['pythagoras', ['3', '4', '6']],
+  ['pythagoras', ['5', '5', '7']],
+  ['distance', [X, Y]],
+  ['distance', [O, ['1', '1']]],
+  ['distance', [O, ['2', '2']]],
+  ['distance', [O, O]],
+  ['distance', [O, ['3/7', '4/7']]],
+  ['line', [X, Y]],
+  ['triangleArea', [O, Y, X]],
+  ['angle', [X, O, Y]],
+  ['angle', [X, O, ['1', '1']]],
+  ['angle', [X, O, ['-1', '1']]],
+  ['angle', [X, O, ['-1', '0']]],
+  ['angle', [X, O, X]],
+  ['circleArea', [O, '3/2']],
+  ['circleCircumference', [O, '3/2']],
+  ['polygonArea', [[O, ['2', '0'], ['2', '2'], ['0', '2']]]],
+  ['polygonArea', [[O, ['3/2', '0'], ['3/2', '1'], ['0', '1']]]],
+  ['polygonPerimeter', [[O, ['3', '0'], ['0', '4']]]],
+  ['polygonPerimeter', [[O, ['2', '0'], ['2', '2'], ['0', '2']]]],
+  ['polygonPerimeter', [[O, ['1', '0'], ['0', '1']]]],
+  ['polygonPerimeter', [[O, ['2', '0'], ['3', '1'], ['0', '1']]]],
+  ['polygonPerimeter', [[O, ['1', '1'], ['2', '1'], ['3', '2'], ['0', '2']]]],
+  ['compareRadicalSums', [['10', '11'], ['5', '18'], 128]],
+  ['compareRadicalSums', [['2', '2'], ['8'], 64]],
+  ['compareRadicalSums', [['9'], ['4'], 64]],
+  ['compareRadicalSums', [['4'], ['9'], 64]],
+  ['compareRadicalSums', [['2'], ['2'], 64]],
+  ['compareRadicalSums', [['4'], ['1', '1', '1', '1'], 64]],
+  ['compareRadicalSums', [[], [], 64]],
+  ['compareRadicalSums', [['1/2'], ['1/3'], 64]]
+]) {
+  test('certificado válido: ' + op + ' ' + JSON.stringify(args).slice(0, 48), () => {
+    expectValid(op, ...args)
+  })
+}
+
+test('certify não altera o relatório nem o envelope v1', () => {
+  const report = call('add', '1/2', '1/3')
+  const before = JSON.stringify(report)
+  certify(report)
+  assert.equal(JSON.stringify(report), before)
+})
+
+for (const [op, args, code] of [
+  ['hypothesis', ['AB = CD'], 'status_not_certifiable'],
+  ['compareRadicalSums', [['10', '11'], ['5', '18'], 1], 'status_not_certifiable'],
+  ['add', ['1'], 'status_not_certifiable'],
+  ['angleMeasure', [X, O, Y, 64], 'op_not_certifiable'],
+  ['decideNpc', [{}, {}, 64], 'status_not_certifiable']
+]) {
+  test('certify recusa ' + op + ' (' + code + ')', () => {
+    assert.throws(() => certify(call(op, ...args)),
+      error => error instanceof RangeError && error.message === code)
+  })
+}
+
+test('certify recusa relatório malformado', () => {
+  for (const bad of [null, {}, {status: 'verified'}, 'x']) {
+    assert.throws(() => certify(bad),
+      error => error instanceof RangeError && error.message === 'invalid_report')
+  }
+})
+
+// --- Adulteração: cada certificado mexido precisa ser rejeitado. ---
+
+const tamper = (cert, fn) => {
+  const copy = JSON.parse(JSON.stringify(cert))
+  fn(copy)
+  return checkCertificate(copy)
+}
+
+test('adulteração: resultado alterado', () => {
+  const cert = certified('add', '1/2', '1/3')
+  assert.equal(tamper(cert, c => { c.result = '7/6' }).valid, false)
+  const area = certified('polygonArea', [O, ['2', '0'], ['2', '2'], ['0', '2']])
+  assert.equal(tamper(area, c => { c.result = '5' }).valid, false)
+})
+
+test('adulteração: conclusão inflada (falso vira verdadeiro, sinal trocado)', () => {
+  const pyth = certified('pythagoras', '3', '4', '6')
+  const flipped = tamper(pyth, c => { c.result = true })
+  assert.equal(flipped.valid, false)
+  assert.equal(flipped.diagnostic, 'conclusion_mismatch')
+  const sums = certified('compareRadicalSums', ['9'], ['4'], 64)
+  assert.equal(tamper(sums, c => { c.result = -1 }).valid, false)
+})
+
+test('adulteração: cota de radical trocada', () => {
+  const sums = certified('compareRadicalSums', ['10', '11'], ['5', '18'], 128)
+  const raised = tamper(sums, c => {
+    const bound = c.claims.find(k => k.kind === 'sqrtBounds')
+    bound.lower = bound.upper
+    bound.upper = bound.lower
+  })
+  assert.equal(raised.valid, false)
+  const per = certified('polygonPerimeter', [O, ['1', '0'], ['0', '1']])
+  const swapped = tamper(per, c => {
+    const bound = c.claims.find(k => k.kind === 'sqrtBounds')
+    ;[bound.lower, bound.upper] = [bound.upper, bound.lower]
+  })
+  assert.equal(swapped.valid, false)
+})
+
+test('adulteração: afirmação removida', () => {
+  const area = certified('polygonArea', [O, ['2', '0'], ['2', '2'], ['0', '2']])
+  assert.equal(tamper(area, c => {
+    c.claims = c.claims.filter(k => k.kind !== 'sum')
+  }).valid, false)
+  const sums = certified('compareRadicalSums', ['10', '11'], ['5', '18'], 128)
+  assert.equal(tamper(sums, c => {
+    c.claims = c.claims.filter(k => k.kind !== 'sqrtBounds')
+  }).valid, false)
+  const dist = certified('distance', O, ['1', '1'])
+  assert.equal(tamper(dist, c => {
+    c.claims = c.claims.filter(k => k.kind !== 'notSquare')
+  }).valid, false)
+})
+
+test('adulteração: intervalo declarado estreitado no perímetro', () => {
+  const per = certified('polygonPerimeter', [O, ['1', '0'], ['0', '1']])
+  const narrowed = tamper(per, c => { c.result.interval.upper = c.result.interval.lower })
+  assert.equal(narrowed.valid, false)
+  assert.equal(narrowed.diagnostic, 'conclusion_mismatch')
+})
+
+test('adulteração: coeficiente da soma de radicais mexido', () => {
+  const per = certified('polygonPerimeter', [O, ['2', '0'], ['3', '1'], ['0', '1']])
+  assert.equal(tamper(per, c => { c.result.radicalSum[0].coefficient = '2' }).valid, false)
+  const sums = certified('compareRadicalSums', ['2', '2'], ['8'], 64)
+  assert.equal(tamper(sums, c => {
+    c.claims.find(k => k.kind === 'radicalTerm').count = '1'
+  }).valid, false)
+})
+
+test('adulteração: entrada trocada depois da emissão', () => {
+  const area = certified('polygonArea', [O, ['2', '0'], ['2', '2'], ['0', '2']])
+  assert.equal(tamper(area, c => { c.args[0][1] = ['3', '0'] }).valid, false)
+  const angle = certified('angle', X, O, Y)
+  assert.equal(tamper(angle, c => { c.args[2] = ['1', '1'] }).valid, false)
+})
+
+test('adulteração: identidade falsa injetada e afirmação extra', () => {
+  const dist = certified('distance', O, ['1', '1'])
+  assert.equal(tamper(dist, c => {
+    c.claims.find(k => k.kind === 'notSquare').below = '2'
+  }).valid, false)
+  const sum = certified('add', '1/2', '1/3')
+  const extra = tamper(sum, c => {
+    c.claims.push({kind: 'arith', op: 'mul', a: '2', b: '3', result: '6'})
+  })
+  assert.equal(extra.valid, false)
+})
+
+test('adulteração: envelope do certificado mexido', () => {
+  const cert = certified('add', '1/2', '1/3')
+  assert.equal(tamper(cert, c => { c.status = 'hypothesis' }).valid, false)
+  assert.equal(tamper(cert, c => { c.version = 2 }).valid, false)
+  assert.equal(tamper(cert, c => { c.extra = true }).valid, false)
+  assert.equal(tamper(cert, c => { c.op = 'angleMeasure' }).diagnostic, 'unsupported_certificate_op')
+})
+
+test('checkCertificate nunca lança exceção com lixo', () => {
+  for (const junk of [null, undefined, 42, 'cert', [], {format: 'x'},
+    {format: 'geo-notebook-certificate', version: 1, op: 'add', args: [], result: '0',
+     status: 'verified', claims: [{kind: 'desconhecido'}]},
+    {format: 'geo-notebook-certificate', version: 1, op: 'add', args: ['1', '2'], result: '3',
+     status: 'verified', claims: [null]}]) {
+    const verdict = checkCertificate(junk)
+    assert.equal(verdict.valid, false)
+    assert.ok(verdict.diagnostic)
+  }
+})
+
+test('verificador é independente: certificate-check.mjs só importa rational.mjs', () => {
+  const source = readFileSync(new URL('../src/certificate-check.mjs', import.meta.url), 'utf8')
+  const imports = [...source.matchAll(/^import\s.+?from\s+'([^']+)'/gm)].map(m => m[1])
+  assert.deepEqual(imports, ['./rational.mjs'])
+  assert.ok(!/geometry|radicals|verify|pipeline|roots/.test(
+    source.split('\n').filter(line => line.startsWith('import')).join('\n')))
+})

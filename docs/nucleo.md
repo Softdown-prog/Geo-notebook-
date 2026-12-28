@@ -1,1 +1,224 @@
-IyBHZW8gTm90ZWJvb2sg4oCiIGluY3JlbWVudG8gMQoKUm9kcmlnbyBMb3BlcyAoU29mdGRvd24gLyBTb2Z0bG9hZCkgwrcgMjcvMTIvMjAyNiDCtyBbTGljZW7Dp2FdKC4uL0xJQ0VOU0UubWQpCgojIyBEZWNpc8OjbyBhbnRlcyBkYSBpbXBsZW1lbnRhw6fDo28KCkEgZmFzZSBzb2xpY2l0YWRhIHJlw7puZSBhcyB0csOqcyBwcmltZWlyYXMgZXRhcGFzIGRvIEFHRU5UUy5tZCBlIGFudGVjaXBhIG8KY29udHJhdG8uIFByaW1laXJvIHRlc3RhciBmcmHDp8O1ZXMsIGRlcG9pcyByZXV0aWxpesOhLWxhcyBlbSBleHByZXNzw7VlcyBlCmNvbnN0cnXDp8O1ZXMsIHBvciBmaW0gdmFsaWRhciBwZWRpZG9zIGRlIGFnZW50ZXMuIFNlbSBpbnRlcmZhY2UgbmVzdGEgZW50cmVnYS4KClR5cGVTY3JpcHQgcGVybWl0aXJpYSBjaGVjYXIgdmFyaWFudGVzIGRlIHBlZGlkb3MgZHVyYW50ZSBvIGRlc2Vudm9sdmltZW50bywKbWFzIGFpbmRhIGV4aWdpcmlhIHZhbGlkYcOnw6NvIGRlIEpTT04gZW0gZXhlY3XDp8OjbyBlIGVtaXNzw6NvIGRlIEpTIHBhcmEgYSB3ZWIuCkVzY29saGVtb3MgbcOzZHVsb3MgRUNNQVNjcmlwdCBjb20gSlNEb2MgZSBCaWdJbnQsIHNlbSBkZXBlbmTDqm5jaWFzIG91IGJ1aWxkLgpPIGN1c3RvIMOpIHRlciBtZW5vcyBnYXJhbnRpYXMgZXN0w6F0aWNhcy4gUmVhdmFsaWFyIFR5cGVTY3JpcHQgcXVhbmRvIGNyZXNjZXIKbyBuw7ptZXJvIGRlIHZhcmlhbnRlcy4gU8OzIG9zIHRlc3RlcyBkZXBlbmRlbSBkbyBOb2RlLgoKLSBzcmMvcmF0aW9uYWwubWpzIG1hbnTDqW0gZnJhw6fDtWVzIHJlZHV6aWRhcyBjb20gZGVub21pbmFkb3IgcG9zaXRpdm8uCi0gc3JjL2FsZ2VicmEubWpzIGUgc3JjL2dlb21ldHJ5Lm1qcyBkZXBlbmRlbSBkYSBhcml0bcOpdGljYSBlIG7Do28gY29uaGVjZW0gYWdlbnRlcy4KLSBzcmMvY29udHJhY3QubWpzIGRlZmluZSBvIGVudmVsb3BlIGUgc2V1cyBlc3RhZG9zLgotIHNyYy92ZXJpZnkubWpzIHNlbGVjaW9uYSByZWdyYXMgZSByZWdpc3RyYSBldGFwYXMgcGFyYSBvIGZ1dHVybyBjYWRlcm5vLgoKQ29uaGVjaW1lbnRvIGNsw6Fzc2ljbyB1c2FkbyBkaXJldGFtZW50ZSwgc2VtIGNvbnN1bHRhciBpbXBsZW1lbnRhw6fDtWVzIGV4dGVybmFzLgpSZWZlcsOqbmNpYXMgY29uY2VpdHVhaXMgZW0gRXVjbGlkZXMsIEVsZW1lbnRvcywgVklJLjIgKE1EQyksIEkuNDcgKFBpdMOhZ29yYXMpCmUgWElJLjIgKHByb3BvcsOnw6NvIGVudHJlIMOhcmVhcyBkZSBjw61yY3Vsb3MgZSBxdWFkcmFkb3MgZG9zIGRpw6JtZXRyb3MpLgpUYW1iw6ltIHVzYW1vcyBkaXN0cmlidXRpdmlkYWRlLCBkZXRlcm1pbmFudGUgcGxhbm8gZSBwcm9kdXRvIGVzY2FsYXIuCgojIyBDb250cmF0byBKU09OIHYxCgpFeGVtcGxvIGV4ZWN1dMOhdmVsIG5hIHJhaXogY29tIE5vZGUgMjQgb3UgZW0gbcOzZHVsbyB3ZWIgc2VydmlkbyBhIHBhcnRpciBkYSByYWl6LgpPIHRyYW5zcG9ydGUgw6kgbGl2cmUuIFBhc3NlIEpTT04gasOhIGRlY29kaWZpY2Fkby4KCmBgYGpzCmltcG9ydCB7dmVyaWZ5fSBmcm9tICcuL3NyYy92ZXJpZnkubWpzJwpjb25zdCByZXF1ZXN0ID0ge3ZlcnNpb246IDEsIG9wOiAnZGlzdGFuY2UnLCBhcmdzOiBbWycwJywnMCddLCBbJzMnLCc0J11dfQpjb25zb2xlLmxvZyh2ZXJpZnkocmVxdWVzdCkpCmBgYAoKYGBganNvbgp7CiAgInZlcnNpb24iOiAxLAogICJyZXF1ZXN0IjogeyJ2ZXJzaW9uIjoxLCJvcCI6ImRpc3RhbmNlIiwiYXJncyI6W1siMCIsIjAiXSxbIjMiLCI0Il1dfSwKICAic3RhdHVzIjogInZlcmlmaWVkIiwKICAicnVsZSI6ICJzZWdtZW50X2xlbmd0aCIsCiAgInN0ZXBzIjogW3sic3F1YXJlZExlbmd0aCI6IjI1In1dLAogICJyZXN1bHQiOiAiNSIsCiAgImRpYWdub3N0aWMiOiAib2siCn0KYGBgCgpFeGF0YW1lbnRlIHRyw6pzIGNhbXBvcyBkZSBlbnRyYWRhLiBBIHZlcnPDo28gw6kgbyBuw7ptZXJvIDEuIE8gbm9tZSBjb21lw6dhIGNvbQpsZXRyYSBtaW7DunNjdWxhIGUgYWNlaXRhIGxldHJhcyBlIGTDrWdpdG9zIEFTQ0lJIGF0w6kgNDggY2FyYWN0ZXJlcyBubyB0b3RhbC4gYXJncyDDqSB1bWEgbGlzdGEKcG9zaWNpb25hbC4gQ2FkYSBlc2NhbGFyIMOpIHVtYSBzdHJpbmcgaW50ZWlyYSBvdSBmcmHDp8OjbyBjb21vICItMi8zIiwgYXTDqQoxMjggZMOtZ2l0b3MgcG9yIGNvbXBvbmVudGUsIHNpbmFsIG5lZ2F0aXZvIG9wY2lvbmFsIGVtIGFtYm9zLiBTZW0gZXNwYcOnb3MsCmRlY2ltYWlzLCBkZW5vbWluYWRvciB6ZXJvIG91IGNvbnZlcnPDo28gZGUgbsO6bWVyb3MgSlNPTi4gTyBsaW1pdGUgdmFsZSBwYXJhCmVudHJhZGEuIFJlc3VsdGFkb3MgbWFpb3JlcyBwb2RlbSBleGNlZMOqLWxvLiBQb250b3Mgc8OjbyBwYXJlcyBbeCx5XS4KCnwgb3AgfCBBcmd1bWVudG9zIGVtIG9yZGVtIHwgcmVzdWx0IHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IGFkZCwgc3ViLCBtdWwsIGRpdiB8IGEsIGIgfCByYWNpb25hbCByZWR1emlkbywgYiBkaWZlcmVudGUgZGUgemVybyBuYSBkaXZpc8OjbyB8CnwgY29tcGFyZSB8IGEsIGIgfCBuw7ptZXJvIC0xLCAwIG91IDEgY29uZm9ybWUgYSBzZWphIG1lbm9yLCBpZ3VhbCBvdSBtYWlvciB8Cnwgc2ltcGxpZnkgfCBleHByZXNzw6NvIHwgbGlzdGEgY2Fuw7RuaWNhIHwKfCBlcXVpdmFsZW50IHwgZHVhcyBleHByZXNzw7VlcyB8IGlndWFsZGFkZSBkZSBmb3JtYXMgY2Fuw7RuaWNhcyB8CnwgZGlzdGFuY2UgfCBBLCBCIHwgY29tcHJpbWVudG8gZG8gc2VnbWVudG8sIHJhY2lvbmFsIG91IHsic3FydCI6IjIifSBwYXJhIOKImjIgfAp8IGxpbmUgfCBBLCBCIGRpc3RpbnRvcyB8IFthLGIsY10gZGUgYXgrYnkrYz0wLCBzZW0gbm9ybWFsaXphciBlc2NhbGEgfAp8IHRyaWFuZ2xlQXJlYSB8IEEsIEIsIEMgbsOjbyBjb2xpbmVhcmVzIHwgbWV0YWRlIGRvIHZhbG9yIGFic29sdXRvIGRvIGRldGVybWluYW50ZSBkZSBBQiBlIEFDIHwKfCBhbmdsZSB8IEEsIEIsIEMgfCDDom5ndWxvIEFCQyBlbSBCLCB6ZXJvLCBhY3V0ZSwgcmlnaHQsIG9idHVzZSBvdSBzdHJhaWdodCB8CnwgYW5nbGVNZWFzdXJlIHwgQSwgQiwgQywgYml0cyB8IHsicmFkaWFucyI6eyJsb3dlciIsInVwcGVyIn0sImRlZ3JlZXMiOnsibG93ZXIiLCJ1cHBlciJ9fTogaW50ZXJ2YWxvIHJhY2lvbmFsIGNlcnRpZmljYWRvIGRhIG1lZGlkYSwgbGFyZ3VyYSDiiaQgMl4tYml0cyBlbSBjYWRhIHVuaWRhZGUgfAp8IGNpcmNsZUFyZWEgfCBjZW50cm8sIHJhaW8gcG9zaXRpdm8gfCB7InBpVGltZXMiOiI5In0gcGFyYSA5z4AgfAp8IGNpcmNsZUNpcmN1bWZlcmVuY2UgfCBjZW50cm8sIHJhaW8gcG9zaXRpdm8gfCB7InBpVGltZXMiOiIzIn0gcGFyYSAzz4AgKGNvZWZpY2llbnRlIHJhY2lvbmFsIGRlIM+ALCBjb21vIGVtIGNpcmNsZUFyZWEpIHwKfCBwb2x5Z29uQXJlYSB8IGxpc3RhIGRlIDMgYSA0MDk2IHBvbnRvcyB8IMOhcmVhIGV4YXRhOiBtZXRhZGUgZG8gbcOzZHVsbyBkYSBzb21hIGRlIHNob2VsYWNlOyBhIHNvbWEgY29tIHNpbmFsIGZpY2EgbmFzIGV0YXBhcyB8CnwgcG9seWdvblBlcmltZXRlciB8IGxpc3RhIGRlIDMgYSA0MDk2IHBvbnRvcyB8IHJhY2lvbmFsIHF1YW5kbyB0b2RvcyBvcyBsYWRvcyBzw6NvIHJhY2lvbmFpczsgc2Vuw6NvIHsicmFkaWNhbFN1bSI6W3siYmFzZSIsImNvZWZmaWNpZW50In1dLCJyYXRpb25hbCI6Li4uLCJpbnRlcnZhbCI6eyJsb3dlciIsInVwcGVyIiwiYml0cyI6NjR9fSwgYSBzb21hIGZvcm1hbCBleGF0YSDOoyBjb2VmaWNpZW50ZcK34oiaYmFzZSBtYWlzIGEgcGFydGUgcmFjaW9uYWwsIGNvbSBpbnRlcnZhbG8gY2VydGlmaWNhZG8gfAp8IHB5dGhhZ29yYXMgfCBhLCBiLCBjIHBvc2l0aXZvcyBmb3JtYW5kbyB0cmnDom5ndWxvIHwgYm9vbGVhbm8gcGFyYSBhwrIrYsKyPWPCsiBuYSBvcmRlbSBkYWRhIHwKfCBjb21wYXJlUmFkaWNhbFN1bXMgfCBsaXN0YSBkZSByYWRpY2FuZG9zLCBvdXRyYSBsaXN0YSwgYml0cyB8IC0xLCAwLCAxLCBvdSBudWxsIHNlIGluY29uY2x1c2l2bzsgW2NvbnRyYXRvIGUgY2VydGlmaWNhZG9zXShwZXNxdWlzYS9wcm9ibGVtYS0zMy5tZCkgfAp8IGRlY2lkZU5wYyB8IHdvcmxkLCBucGMsIG1heEJpdHMgfCBhw6fDo28sIGRlc3Rpbm8sIGNhbWluaG8gZSBjdXN0byBjZXJ0aWZpY2Fkb3Mgb3UgbnVsbCBzZSBpbmNvbmNsdXNpdm87IFtjb250cmF0b10oam9nb3MvZGVjaXNhby1ucGMubWQpIHwKfCBoeXBvdGhlc2lzIHwgdGV4dG8gbsOjbyB2YXppbyB8IG51bGwsIGVudW5jaWFkbyBhcGVuYXMgcmVnaXN0cmFkbyBubyByZXRvcm5vIHwKClVtYSBleHByZXNzw6NvIMOpIHVtYSBzb21hIGRlIGF0w6kgNjQgcGFyZXMgW2NvZWZpY2llbnRlLG5vbWVdLiBOb21lIHZhemlvCmluZGljYSBjb25zdGFudGUuIFZhcmnDoXZlaXMgY29tZcOnYW0gY29tIGxldHJhIEFTQ0lJIGUgYWNlaXRhbSBsZXRyYXMsIGTDrWdpdG9zCmUgc3VibGluaGFkbywgYXTDqSAzMiBjYXJhY3RlcmVzLCBkaWZlcmVuY2lhbmRvIG1hacO6c2N1bGFzLiBQb3IgZGlzdHJpYnV0aXZpZGFkZSwKc29tYW0tc2UgY29lZmljaWVudGVzIGRlIG1lc21vIG5vbWUsIHJlbW92ZW0tc2UgemVyb3MgZSBvcmRlbmFtLXNlIG5vbWVzIHBvcgpjw7NkaWdvIEFTQ0lJLiBMaXN0YSB2YXppYSB2YWxlIHplcm8uIEV4ZW1wbG8gcGFyYSAyeCDiiJIgeCArIDMgPSB4ICsgMzoKCmBgYGpzb24KeyJ2ZXJzaW9uIjoxLCJvcCI6ImVxdWl2YWxlbnQiLCJhcmdzIjpbW1siMiIsIngiXSxbIi0xIiwieCJdLFsiMyIsIiJdXSxbWyIxIiwieCJdLFsiMyIsIiJdXV19CmBgYAoKQSBlcXVpdmFsw6puY2lhIHZhbGUgcGFyYSB2YXJpw6F2ZWlzIHJhY2lvbmFpcyBpbmRlcGVuZGVudGVzLiBTZW0gaW50ZXJwcmV0YcOnw6NvCmRlIHRleHRvIGxpdnJlLCBwcm9kdXRvcyBkZSB2YXJpw6F2ZWlzIG91IGVxdWHDp8O1ZXMgZ2VyYWlzLiBBIGdlb21ldHJpYSB1c2EKbyBwbGFubyBjYXJ0ZXNpYW5vIGNvbSB1bmlkYWRlcyBjb21wYXTDrXZlaXMuIE8gw6JuZ3VsbyDDqSBjbGFzc2lmaWNhZG8gc2VtCm1lZGlkYSBhcHJveGltYWRhOyBxdWFuZG8gYSBtZWRpZGEgw6kgcGVkaWRhLCBhIG9wIGFuZ2xlTWVhc3VyZSBhIGRldm9sdmUKY29tbyBpbnRlcnZhbG8gcmFjaW9uYWwgY2VydGlmaWNhZG8g4oCUIHPDqXJpZXMgYWx0ZXJuYWRhcyBkZSBUYXlsb3IgY29tCmFycmVkb25kYW1lbnRvIGRpw6FkaWNvIGV4dGVybm8sIHJlZHXDp8OjbyBkZSBtZWlvLcOibmd1bG8gZSDPgCBwZWxhIGbDs3JtdWxhCmRlIE1hY2hpbiDigJQsIG51bmNhIHVtIGZsb2F0IGFwcmVzZW50YWRvIGNvbW8gZXhhdG8sIGUgbyBpbnRlcnZhbG8gcG9kZQpzZXIgcmVmaW5hZG8gcGVkaW5kbyBtYWlzIGJpdHMuIE8gcGVyw61tZXRybyBhZ3J1cGEgb3MgbGFkb3MgcGVsYXMgY2xhc3NlcwpkZSByYXrDo28gcXVhZHJhZGEgZGEgZm9ybWEgbm9ybWFsIGRlIGNvbXBhcmVSYWRpY2FsU3VtcyAobWVub3IgcmFkaWNhbmRvCmRhIGNsYXNzZSBjb21vIGJhc2UsIHNlbSBmYXRvcmHDp8OjbyBlbSBwcmltb3MpLiBBIHJhaXogw6kgcmFjaW9uYWwgc2UgbnVtZXJhZG9yIGUgZGVub21pbmFkb3IgcmVkdXppZG9zCmZvcmVtIHF1YWRyYWRvcyBwZXJmZWl0b3MsIGNhc28gY29udHLDoXJpbyBvIHJhZGljYW5kbyBwZXJtYW5lY2UgaW50YWN0by4KCi0gdmVyaWZpZWQgaW5kaWNhIGV4ZWN1w6fDo28gY29uY2x1w61kYSBjb20gZGlhZ27Ds3N0aWNvIG9rLiBVbSByZXN1bHRhZG8gZmFsc2UKICByZWZ1dGEgYSByZWxhw6fDo28gbmEgZW50cmFkYSBkYWRhLiBOZW5odW0gdGVzdGUgbnVtw6lyaWNvIHByb3ZhIHVtIHRlb3JlbWEgZ2VyYWwuCi0gaHlwb3RoZXNpcyBpbmRpY2EgdW5wcm92ZW4uIHVuc3VwcG9ydGVkIGluZGljYSB1bmtub3duX3J1bGUgcGFyYSBvcGVyYcOnw6NvCiAgZGVzY29uaGVjaWRhIGVtIGVudmVsb3BlIHbDoWxpZG8uCi0gaW5jb25jbHVzaXZlIGluZGljYSBvcsOnYW1lbnRvIGRlIHByZWNpc8OjbyBlc2dvdGFkbyBzZW0gY2VydGlmaWNhciBvIHNpbmFsCiAgbmEgY29tcGFyYcOnw6NvIGRlIHNvbWFzIGRlIHJhw616ZXMuIFZlciBbcHJvYmxlbWEgMzNdKHBlc3F1aXNhL3Byb2JsZW1hLTMzLm1kKS4KLSBpbnZhbGlkIGluZGljYSBmYWxoYSBubyBmb3JtYXRvIG91IGRvbcOtbmlvLCBwb3IgZXhlbXBsbyBpbnZhbGlkX3JlcXVlc3QsCiAgd3JvbmdfYXJpdHksIGludmFsaWRfcmF0aW9uYWwsIHplcm9fZGVub21pbmF0b3Igb3UgZGl2aXNpb25fYnlfemVyby4KICBBIHJlZ3JhIHBvZGUgc2VyIG51bGwgYW50ZXMgZGEgc2VsZcOnw6NvIGUgYXMgZXRhcGFzIHBvZGVtIGVzdGFyIGluY29tcGxldGFzLgogIEZvcmEgZGUgdmVyaWZpZWQsIHJlc3VsdCDDqSBudWxsLgoKTyByZXRvcm5vIGluY2x1aSBhIGVudHJhZGEgb3JpZ2luYWwuIEFudGVzIGRlIGV4cG9yIGVtIHJlZGUsIGxpbWl0YXIgdGFtYW5obwplIHByb2Z1bmRpZGFkZSBkbyBKU09OIG5vIHRyYW5zcG9ydGUuIE7Do28gaMOhIHNlcnZpZG9yLCBhcm1hemVuYW1lbnRvLCBpbnRlcmZhY2UsCm1vZGVsbyBpbnRlZ3JhZG8gb3UgZGVtb25zdHJhZG9yIGZvcm1hbC4KCiMjIENlcnRpZmljYWRvcyBleHBvcnTDoXZlaXMKClVtIHJlbGF0w7NyaW8gYHZlcmlmaWVkYCBkaXogImNvbmZpZSBubyBtb3RvciIuIE8gY2VydGlmaWNhZG8gZXhwb3J0w6F2ZWwKKGBzcmMvY2VydGlmaWNhdGUubWpzYCwgZnVuw6fDo28gYGNlcnRpZnlgKSBtdWRhIG8gw7RudXM6IGVsZSDDqSB1bSBvYmpldG8KSlNPTiBwdXJvIGUgYXV0b2NvbnRpZG8gcXVlIHVtIHZlcmlmaWNhZG9yIHBlcXVlbm8gZSBpbmRlcGVuZGVudGUKY29uZmVyZSBzZW0gcmVleGVjdXRhciBvIG1vdG9yLiBPIHZlcmlmaWNhZG9yIMOpCmBjaGVja0NlcnRpZmljYXRlYCBlbSBgc3JjL2NlcnRpZmljYXRlLWNoZWNrLm1qc2AsIHF1ZSBpbXBvcnRhCioqc29tZW50ZSoqIGBzcmMvcmF0aW9uYWwubWpzYCDigJQgbmFkYSBkZSBnZW9tZXRyeSwgcmFkaWNhbHMsIHJvb3RzLAp2ZXJpZnkgb3UgcGlwZWxpbmUg4oCUIGUgbnVuY2EgbGFuw6dhIGV4Y2XDp8OjbzogZGV2b2x2ZQpge3ZhbGlkOiB0cnVlLCBvcCwgcmVzdWx0LCBkaWFnbm9zdGljOiAnb2snfWAgb3UKYHt2YWxpZDogZmFsc2UsIGRpYWdub3N0aWM6IDxjw7NkaWdvPn1gLgoKYGBganNvbgp7CiAgImZvcm1hdCI6ICJnZW8tbm90ZWJvb2stY2VydGlmaWNhdGUiLAogICJ2ZXJzaW9uIjogMSwKICAib3AiOiAicG9seWdvblBlcmltZXRlciIsCiAgImFyZ3MiOiBbW1siMCIsIjAiXSxbIjEiLCIwIl0sWyIwIiwiMSJdXV0sCiAgInJlc3VsdCI6IHsicmFkaWNhbFN1bSI6IFt7ImJhc2UiOiAiMiIsICJjb2VmZmljaWVudCI6ICIxIn1dLAogICAgICAgICAgICAgInJhdGlvbmFsIjogIjIiLAogICAgICAgICAgICAgImludGVydmFsIjogeyJsb3dlciI6ICLigKYiLCAidXBwZXIiOiAi4oCmIiwgImJpdHMiOiA2NH19LAogICJzdGF0dXMiOiAidmVyaWZpZWQiLAogICJjbGFpbXMiOiBbIuKApiBhZmlybWHDp8O1ZXMgZWxlbWVudGFyZXMg4oCmIl0KfQpgYGAKCkFzIGFmaXJtYcOnw7VlcyBlbGVtZW50YXJlcyAoYGNsYWltc2ApIHPDo28gaWRlbnRpZGFkZXMgY29uZmVyw612ZWlzIHPDswpjb20gYXJpdG3DqXRpY2EgcmFjaW9uYWw6IGBhcml0aGAgKGHiiJhiID0gciBwb3IgbXVsdGlwbGljYcOnw6NvIGNydXphZGEpLApgY29tcGFyZWAsIGBzcXVhcmVkRGlzdGFuY2VgIGUgcHJvZHV0b3MgYGRvdGAvYGNyb3NzYCByZWNvbXB1dGFkb3MgZG9zCnBvbnRvcyBkZWNsYXJhZG9zLCBgbGluZWAgKGNvZWZpY2llbnRlcyByZWNvbXB1dGFkb3MgZG9zIGRvaXMgcG9udG9zKSwKYHN1bWAgKHNvbWEgdGVybW8gYSB0ZXJtbyksIGBzcXJ0Qm91bmRzYCAobG8g4omkIOKImm4g4omkIGhpIGNvbSBsbyDiiaUgMCwKY29uZmVyaWRvIGVsZXZhbmRvIGFvIHF1YWRyYWRvKSwgYG5vdFNxdWFyZWAgKOKImihOL0QpIG7Do28gw6kgcmFjaW9uYWw6Ck7Ct0QgZXN0cml0YW1lbnRlIGVudHJlIGRvaXMgcXVhZHJhZG9zIGludGVpcm9zIGNvbnNlY3V0aXZvcyksCmByYWRpY2FsVGVybWAgKGZhdG9ywrLCt2Jhc2UgPSByYWRpY2FuZG8pIGUgYHNpZGVDbGFzc2AgKGlkZW0gcG9yIGxhZG8KZGUgcG9sw61nb25vLCBvdSBmYXRvcsKyID0gbGFkb8KyIHF1YW5kbyBvIGxhZG8gw6kgcmFjaW9uYWwpLiBQYXJhIGNhZGEKb3BlcmHDp8OjbyBjb2JlcnRhLCBvIHZlcmlmaWNhZG9yIHJlY29tcMO1ZSBhIGNvbmNsdXPDo28gYSBwYXJ0aXIgZGFzCmFmaXJtYcOnw7VlczogcmVjYWxjdWxhIGNvbnRhZ2VucyBkZSByYWRpY2FuZG9zLCBjb2VmaWNpZW50ZXMgcG9yIGNsYXNzZQpkZSByYXrDo28gcXVhZHJhZGEsIHRvdGFpcyByYWNpb25haXMgZSBpbnRlcnZhbG9zIGNvbXBvc3RvcywgZSBjb21wYXJhCmNvbSBvIHJlc3VsdGFkbyBkZWNsYXJhZG8uIFNlIHF1YWxxdWVyIGFmaXJtYcOnw6NvIGZvciBmYWxzYSwgZmFsdGFyLApzb2JyYXIgb3UgbsOjbyBzdXN0ZW50YXIgYSBjb25jbHVzw6NvLCBvIGNlcnRpZmljYWRvIMOpIGludsOhbGlkbwooYGZhbHNlX2NsYWltYCwgYGNsYWltX21pc21hdGNoYCwgYGluc3VmZmljaWVudF9jbGFpbXNgIG91CmBjb25jbHVzaW9uX21pc21hdGNoYCkuCgpDb2JlcnR1cmEgZG8gdjE6IGBhZGRgLCBgc3ViYCwgYG11bGAsIGBkaXZgLCBgY29tcGFyZWAsIGBweXRoYWdvcmFzYCwKYGRpc3RhbmNlYCAocmFjaW9uYWwgZSBmb3JtYSBgeyJzcXJ0Ijog4oCmfWApLCBgbGluZWAsIGB0cmlhbmdsZUFyZWFgLApgYW5nbGVgIChjbGFzc2UpLCBgY2lyY2xlQXJlYWAsIGBjaXJjbGVDaXJjdW1mZXJlbmNlYCwgYHBvbHlnb25BcmVhYCwKYHBvbHlnb25QZXJpbWV0ZXJgIChyYWNpb25hbCBlIHNvbWEgZGUgcmFkaWNhaXMpIGUKYGNvbXBhcmVSYWRpY2FsU3Vtc2AuIFPDsyByZWxhdMOzcmlvcyBgdmVyaWZpZWRgIGRlc3NhcyBvcGVyYcOnw7VlcyBnYW5oYW0KY2VydGlmaWNhZG86IGBjZXJ0aWZ5YCByZWN1c2Egb3MgZGVtYWlzIHN0YXR1cyBjb20KYHN0YXR1c19ub3RfY2VydGlmaWFibGVgIGUgYXMgb3BlcmHDp8O1ZXMgZm9yYSBkYSBjb2JlcnR1cmEgY29tCmBvcF9ub3RfY2VydGlmaWFibGVgIOKAlCB1bSBjZXJ0aWZpY2FkbyBhdGVzdGEgdW1hIGNvbmNsdXPDo28KdmVyaWZpY2FkYSwgbnVuY2EgdW0gc3RhdHVzLiBBbnRlcyBkZSBkZXZvbHZlciwgbyBwcsOzcHJpbyBgY2VydGlmeWAKcGFzc2EgbyBjZXJ0aWZpY2FkbyBwZWxvIHZlcmlmaWNhZG9yIGluZGVwZW5kZW50ZSBlIGxhbsOnYQpgdW5jZXJ0aWZpYWJsZV9yZXN1bHRgIHNlIGVsZSByZWplaXRhci4KCk8gcXVlIG8gdmVyaWZpY2Fkb3IgKipuw6NvKiogY29uZmVyZTogcXVlIGEgb3BlcmHDp8OjbyBwZWRpZGEgZXJhIGEKY2VydGEgcGFyYSBvIHByb2JsZW1hIGRlIHF1ZW0gcGVkaXUsIHF1ZSBhcyBlbnRyYWRhcyBkZXNjcmV2ZW0gbwpvYmpldG8gcmVhbCBxdWUgbyBzb2xpY2l0YW50ZSB0aW5oYSBlbSBtZW50ZSwgbmVtIHF1YWxxdWVyIGFmaXJtYcOnw6NvCmZvcmEgZG8gY2VydGlmaWNhZG8uIEVsZSB2YWxpZGEgZHVhcyBjb2lzYXMsIGUgc8OzOiBjYWRhIGFmaXJtYcOnw6NvCmVsZW1lbnRhciDDqSB2ZXJkYWRlaXJhLCBlIGEgY29uY2x1c8OjbyBkZWNsYXJhZGEgc2VndWUgZGVsYXMuCgpMYWN1bmFzIGRvIHYxLCByZWdpc3RyYWRhczogYGFuZ2xlTWVhc3VyZWAgZXN0w6EgZm9yYSDigJQgY2VydGlmaWNhciBhCm1lZGlkYSBleGlnaXJpYSBkbyB2ZXJpZmljYWRvciBjb25maWFyIG5vIHRlb3JlbWEgZG8gcmVzdG8gZGEgc8OpcmllCmFsdGVybmFkYSBkZSBUYXlsb3IgZSBuYSBpZGVudGlkYWRlIGRlIE1hY2hpbiBwYXJhIM+ALCBxdWUgbsOjbyBzw6NvCmlkZW50aWRhZGVzIHJhY2lvbmFpcyBlbGVtZW50YXJlcyBjb25mZXLDrXZlaXMgcG9yIG11bHRpcGxpY2HDp8OjbwpjcnV6YWRhOyBmb3LDp2FyIHNlcmlhIHRyb2NhciBwcm92YSBwb3IgY29uZmlhbsOnYS4gVGFtYsOpbSBmb3JhOgpgZGVjaWRlTnBjYCwgYHNpbXBsaWZ5YCwgYGVxdWl2YWxlbnRgLCBgaHlwb3RoZXNpc2AgZSBhcyBvcGVyYcOnw7VlcwozRC9mw61zaWNhIHJlZ2lzdHJhZGFzIGVtIHZlcmlmeSwgcXVlIG7Do28gdMOqbSBjb25qdW50byBkZSBhZmlybWHDp8O1ZXMKZWxlbWVudGFyZXMgZGVmaW5pZG8uIFNlbSBhc3NpbmF0dXJhIGNyaXB0b2dyw6FmaWNhOiBvIGNlcnRpZmljYWRvCnByb3ZhIGEgbWF0ZW3DoXRpY2EsIG7Do28gYSBhdXRvcmlhIOKAlCBhdXRlbnRpY2lkYWRlIGRlIG9yaWdlbSDDqSBvdXRybwpkZWdyYXUuCgojIyBSZWdpc3RybyBkZSByZXRvbWFkYQoKQmFzZSBtYWluIDE2YjVmOThjODBkYmYyYTU4NDM0NTgyM2VkYzg1MzU4ZTE0ODJiZGMuIE8gY2xvbmUgbG9jYWwgZmFsaG91CnBvciBjZXJ0aWZpY2FkbyBUTFMuIExlaXR1cmEgZSBlZGnDp8OjbyBwZWxvIGNvbmVjdG9yIEdpdEh1Yi4gQXJxdWl2b3MgZGVzdGUKaW5jcmVtZW50byBpbmNsdWVtIG9zIGNpbmNvIG3Ds2R1bG9zIGFjaW1hLCBSRUFETUUubWQsIGRvY3MvbnVjbGVvLm1kLAp0ZXN0L3JhdGlvbmFsLnRlc3QubWpzIGUgdGVzdC92ZXJpZnkudGVzdC5tanMuIEVtIE5vZGUgMjQuMjQuMCwgbmEgcmFpeiwKYG5vZGUgLS10ZXN0YCBwYXNzb3UgcHJpbWVpcm8gbm9zIDMgdGVzdGVzIGFyaXRtw6l0aWNvcyBlIGRlcG9pcyBub3MgMzcgZGEKc3XDrXRlIGNvbXBsZXRhLiBOYXZlZ2Fkb3IgYWluZGEgc2VtIHRlc3RlLiBQYXJhIGxvY2FsaXphciBhIHJldmlzw6NvIGVudHJlZ3VlLApleGVjdXRlIGBnaXQgbG9nIC0tb25lbGluZSAtLSBzcmMvdmVyaWZ5Lm1qc2AuCgpQcsOzeGltbyBpbmNyZW1lbnRvIHN1Z2VyaWRvOiB0ZXN0YXIgZW0gbmF2ZWdhZG9yIGUgYWRpY2lvbmFyIHNlZ21lbnRDb250YWlucwpjb20gYXJndW1lbnRvcyBBLCBCLCBQLiBWZXJpZmljYXIgY29saW5lYXJpZGFkZSBlIGxpbWl0ZXMgaW5jbHVzaXZvcyBjb20KZnJhw6fDtWVzLiBDb2JyaXIgZXh0cmVtb3MsIHBvbnRvIGV4dGVybm8gY29saW5lYXIsIHBvbnRvIGZvcmEgZGEgcmV0YSBlCnNlZ21lbnRvIGRlZ2VuZXJhZG8gKGFwZW5hcyBBIHBlcnRlbmNlIHF1YW5kbyBBPUIpLiBNYW50ZXIgbyBjb250cmF0byB2MS4KClBlc3F1aXNhIGF1dG9yaXphZGEgcG9zdGVyaW9ybWVudGU6IFtjYXTDoWxvZ29dKHBlc3F1aXNhL2NhdGFsb2dvLm1kKSBlIFtwcm9ibGVtYSAzM10ocGVzcXVpc2EvcHJvYmxlbWEtMzMubWQpLiBBIGludmVzdGlnYcOnw6NvIHVzYSBhIG1lc21hIGFyaXRtw6l0aWNhIGUgcHJlY2VkZSBhIHByw7N4aW1hIGV4cGFuc8OjbyBnZW9tw6l0cmljYS4KCiMjIEludGVncmHDp8OjbyBlbSBqb2dvcwoKTyBbbW90b3IgZGUgZGVjaXPDo28gZGUgTlBDXShqb2dvcy9kZWNpc2FvLW5wYy5tZCkgdXNhIGFzIG9wZXJhw6fDtWVzIGdlb23DqXRyaWNhcyBlIGEgY29tcGFyYcOnw6NvIGFkYXB0YXRpdmEgZG8gVE9QUCAzMy4gQSBwb2zDrXRpY2EgZGUgb2JqZXRpdm9zIGUgYSBidXNjYSBlbSBncmFmb3MgZmljYW0gc2VwYXJhZGFzIGRhIGFyaXRtw6l0aWNhLgoKQ29uc3VsdGUgYSBbZXh0ZW5zw6NvIGRlIGdlb21ldHJpYSAzRF0oZ2VvbWV0cmlhLTNkLm1kKSBwYXJhIG9wZXJhw6fDtWVzCnZldG9yaWFpcywgdm9sdW1lcywgc3VwZXJmw61jaWVzIHRyaWFuZ3VsYXJlcyBlIGxpbWl0ZXMgZGUgdHJpYWdlbS4KCkEgW2V4dGVuc8OjbyBkZSByaWcgZSBtYXBhc10ocmlnLW1hcHMtM2QubWQpIGluY2x1aSBvcGVyYcOnw7VlcyBkZSBwcm9qZcOnw6NvIGUgY29udmVyc8OjbyBkZSBjb29yZGVuYWRhcywgdGlsZXMvY2h1bmtzLCBhbHRpdHVkZSBiYXJpY8OqbnRyaWNhIGUgZGVmb3JtYcOnw6NvIGNvbnTDrW51YS4KCkEgW2NhbGN1bGFkb3JhIGRlIGbDrXNpY2EgZGUgcHJvasOpdGVpcyB2aXJ0dWFpc10oam9nb3MvcHJvamV0ZWlzLm1kKSB1c2EgY2luZW3DoXRpY2EgcmFjaW9uYWwsIHZlbnRvIHJlbGF0aXZvLCBhcnJhc3RvIGRpc2NyZXRpemFkbywgY29udGF0byBjb250w61udW8gZSByZWZsZXjDo28gZGUgdmVsb2NpZGFkZXMgZW0gam9nb3MuCgpPIFttb3RvciBkZSBjb250YXRvcyAzRF0oam9nb3MvY29udGF0b3MtZmlzaWNhLm1kKSBhbXBsaWEgYSBmw61zaWNhIGNvbSBlc2ZlcmFzLApzdXBlcmbDrWNpZXMgdHJpYW5ndWxhcmVzIGVtIHRyYW5zbGHDp8OjbyBlIHJlc3Bvc3RhIGEgbcO6bHRpcGxvcyBjb250YXRvcywKY29tIGVzdGFkb3MgZGUgcmV2aXPDo28gZXhwbMOtY2l0b3MgZSBpbnRlZ3Jhw6fDo28gY29tIGEgZmlsYSBkZXRlcm1pbsOtc3RpY2EuCgpBIFtkaW7Dom1pY2EgZGUgam9nb3NdKGpvZ29zL2RpbmFtaWNhLWZpc2ljYS5tZCkgYWNyZXNjZW50YSBjb3Jwb3MgcsOtZ2lkb3MgZXNmw6lyaWNvcywKZm9yw6dhcywgdG9ycXVlLCBhdHJpdG8sIHNhbHRvcyByYWNpb25haXMsIHZvbyBlIG1vbnRhbmhhLXJ1c3NhIHZpcnR1YWw7CmFzIHNpbXVsYcOnw7VlcyBudW3DqXJpY2FzIHPDo28gaWRlbnRpZmljYWRhcyBleHBsaWNpdGFtZW50ZSBjb21vIGFwcm94aW1hZGFzLgoKQSBbZ2VvbWV0cmlhIHByb2NlZHVyYWwgZGUgYXNzZXRzXShwcm9jZWR1cmFsLWFzc2V0cy5tZCkgb2ZlcmVjZSB1bSBuw7pjbGVvClRTIGUgQysrMTcgcGFyYSBsb2Z0cyBmZWNoYWRvcyBwb3IgcmVjZWl0YXMgaW50ZWlyYXMsIGdlcmHDp8OjbyBkZXRlcm1pbsOtc3RpY2EsCk9CSiBlIG1hbGhhcyBjb21wYXTDrXZlaXMgY29tIGEgdHJpYWdlbSBnZW9tw6l0cmljYSBleGlzdGVudGUuCg==
+# Geo Notebook • incremento 1
+
+Rodrigo Lopes (Softdown / Softload) · 27/12/2026 · [Licença](../LICENSE.md)
+
+## Decisão antes da implementação
+
+A fase solicitada reúne as três primeiras etapas do AGENTS.md e antecipa o
+contrato. Primeiro testar frações, depois reutilizá-las em expressões e
+construções, por fim validar pedidos de agentes. Sem interface nesta entrega.
+
+TypeScript permitiria checar variantes de pedidos durante o desenvolvimento,
+mas ainda exigiria validação de JSON em execução e emissão de JS para a web.
+Escolhemos módulos ECMAScript com JSDoc e BigInt, sem dependências ou build.
+O custo é ter menos garantias estáticas. Reavaliar TypeScript quando crescer
+o número de variantes. Só os testes dependem do Node.
+
+- src/rational.mjs mantém frações reduzidas com denominador positivo.
+- src/algebra.mjs e src/geometry.mjs dependem da aritmética e não conhecem agentes.
+- src/contract.mjs define o envelope e seus estados.
+- src/verify.mjs seleciona regras e registra etapas para o futuro caderno.
+
+Conhecimento clássico usado diretamente, sem consultar implementações externas.
+Referências conceituais em Euclides, Elementos, VII.2 (MDC), I.47 (Pitágoras)
+e XII.2 (proporção entre áreas de círculos e quadrados dos diâmetros).
+Também usamos distributividade, determinante plano e produto escalar.
+
+## Contrato JSON v1
+
+Exemplo executável na raiz com Node 24 ou em módulo web servido a partir da raiz.
+O transporte é livre. Passe JSON já decodificado.
+
+```js
+import {verify} from './src/verify.mjs'
+const request = {version: 1, op: 'distance', args: [['0','0'], ['3','4']]}
+console.log(verify(request))
+```
+
+```json
+{
+  "version": 1,
+  "request": {"version":1,"op":"distance","args":[["0","0"],["3","4"]]},
+  "status": "verified",
+  "rule": "segment_length",
+  "steps": [{"squaredLength":"25"}],
+  "result": "5",
+  "diagnostic": "ok"
+}
+```
+
+Exatamente três campos de entrada. A versão é o número 1. O nome começa com
+letra minúscula e aceita letras e dígitos ASCII até 48 caracteres no total. args é uma lista
+posicional. Cada escalar é uma string inteira ou fração como "-2/3", até
+128 dígitos por componente, sinal negativo opcional em ambos. Sem espaços,
+decimais, denominador zero ou conversão de números JSON. O limite vale para
+entrada. Resultados maiores podem excedê-lo. Pontos são pares [x,y].
+
+| op | Argumentos em ordem | result |
+| --- | --- | --- |
+| add, sub, mul, div | a, b | racional reduzido, b diferente de zero na divisão |
+| compare | a, b | número -1, 0 ou 1 conforme a seja menor, igual ou maior |
+| simplify | expressão | lista canônica |
+| equivalent | duas expressões | igualdade de formas canônicas |
+| distance | A, B | comprimento do segmento, racional ou {"sqrt":"2"} para √2 |
+| line | A, B distintos | [a,b,c] de ax+by+c=0, sem normalizar escala |
+| triangleArea | A, B, C não colineares | metade do valor absoluto do determinante de AB e AC |
+| angle | A, B, C | ângulo ABC em B, zero, acute, right, obtuse ou straight |
+| angleMeasure | A, B, C, bits | {"radians":{"lower","upper"},"degrees":{"lower","upper"}}: intervalo racional certificado da medida, largura ≤ 2^-bits em cada unidade |
+| circleArea | centro, raio positivo | {"piTimes":"9"} para 9π |
+| circleCircumference | centro, raio positivo | {"piTimes":"3"} para 3π (coeficiente racional de π, como em circleArea) |
+| polygonArea | lista de 3 a 4096 pontos | área exata: metade do módulo da soma de shoelace; a soma com sinal fica nas etapas |
+| polygonPerimeter | lista de 3 a 4096 pontos | racional quando todos os lados são racionais; senão {"radicalSum":[{"base","coefficient"}],"rational":...,"interval":{"lower","upper","bits":64}}, a soma formal exata Σ coeficiente·√base mais a parte racional, com intervalo certificado |
+| pythagoras | a, b, c positivos formando triângulo | booleano para a²+b²=c² na ordem dada |
+| compareRadicalSums | lista de radicandos, outra lista, bits | -1, 0, 1, ou null se inconclusivo; [contrato e certificados](pesquisa/problema-33.md) |
+| decideNpc | world, npc, maxBits | ação, destino, caminho e custo certificados ou null se inconclusivo; [contrato](jogos/decisao-npc.md) |
+| hypothesis | texto não vazio | null, enunciado apenas registrado no retorno |
+
+Uma expressão é uma soma de até 64 pares [coeficiente,nome]. Nome vazio
+indica constante. Variáveis começam com letra ASCII e aceitam letras, dígitos
+e sublinhado, até 32 caracteres, diferenciando maiúsculas. Por distributividade,
+somam-se coeficientes de mesmo nome, removem-se zeros e ordenam-se nomes por
+código ASCII. Lista vazia vale zero. Exemplo para 2x − x + 3 = x + 3:
+
+```json
+{"version":1,"op":"equivalent","args":[[["2","x"],["-1","x"],["3",""]],[["1","x"],["3",""]]]}
+```
+
+A equivalência vale para variáveis racionais independentes. Sem interpretação
+de texto livre, produtos de variáveis ou equações gerais. A geometria usa
+o plano cartesiano com unidades compatíveis. O ângulo é classificado sem
+medida aproximada; quando a medida é pedida, a op angleMeasure a devolve
+como intervalo racional certificado — séries alternadas de Taylor com
+arredondamento diádico externo, redução de meio-ângulo e π pela fórmula
+de Machin —, nunca um float apresentado como exato, e o intervalo pode
+ser refinado pedindo mais bits. O perímetro agrupa os lados pelas classes
+de razão quadrada da forma normal de compareRadicalSums (menor radicando
+da classe como base, sem fatoração em primos). A raiz é racional se numerador e denominador reduzidos
+forem quadrados perfeitos, caso contrário o radicando permanece intacto.
+
+- verified indica execução concluída com diagnóstico ok. Um resultado false
+  refuta a relação na entrada dada. Nenhum teste numérico prova um teorema geral.
+- hypothesis indica unproven. unsupported indica unknown_rule para operação
+  desconhecida em envelope válido.
+- inconclusive indica orçamento de precisão esgotado sem certificar o sinal
+  na comparação de somas de raízes. Ver [problema 33](pesquisa/problema-33.md).
+- invalid indica falha no formato ou domínio, por exemplo invalid_request,
+  wrong_arity, invalid_rational, zero_denominator ou division_by_zero.
+  A regra pode ser null antes da seleção e as etapas podem estar incompletas.
+  Fora de verified, result é null.
+
+O retorno inclui a entrada original. Antes de expor em rede, limitar tamanho
+e profundidade do JSON no transporte. Não há servidor, armazenamento, interface,
+modelo integrado ou demonstrador formal.
+
+## Certificados exportáveis
+
+Um relatório `verified` diz "confie no motor". O certificado exportável
+(`src/certificate.mjs`, função `certify`) muda o ônus: ele é um objeto
+JSON puro e autocontido que um verificador pequeno e independente
+confere sem reexecutar o motor. O verificador é
+`checkCertificate` em `src/certificate-check.mjs`, que importa
+**somente** `src/rational.mjs` — nada de geometry, radicals, roots,
+verify ou pipeline — e nunca lança exceção: devolve
+`{valid: true, op, result, diagnostic: 'ok'}` ou
+`{valid: false, diagnostic: <código>}`.
+
+```json
+{
+  "format": "geo-notebook-certificate",
+  "version": 1,
+  "op": "polygonPerimeter",
+  "args": [[["0","0"],["1","0"],["0","1"]]],
+  "result": {"radicalSum": [{"base": "2", "coefficient": "1"}],
+             "rational": "2",
+             "interval": {"lower": "…", "upper": "…", "bits": 64}},
+  "status": "verified",
+  "claims": ["… afirmações elementares …"]
+}
+```
+
+As afirmações elementares (`claims`) são identidades conferíveis só
+com aritmética racional: `arith` (a∘b = r por multiplicação cruzada),
+`compare`, `squaredDistance` e produtos `dot`/`cross` recomputados dos
+pontos declarados, `line` (coeficientes recomputados dos dois pontos),
+`sum` (soma termo a termo), `sqrtBounds` (lo ≤ √n ≤ hi com lo ≥ 0,
+conferido elevando ao quadrado), `notSquare` (√(N/D) não é racional:
+N·D estritamente entre dois quadrados inteiros consecutivos),
+`radicalTerm` (fator²·base = radicando) e `sideClass` (idem por lado
+de polígono, ou fator² = lado² quando o lado é racional). Para cada
+operação coberta, o verificador recompõe a conclusão a partir das
+afirmações: recalcula contagens de radicandos, coeficientes por classe
+de razão quadrada, totais racionais e intervalos compostos, e compara
+com o resultado declarado. Se qualquer afirmação for falsa, faltar,
+sobrar ou não sustentar a conclusão, o certificado é inválido
+(`false_claim`, `claim_mismatch`, `insufficient_claims` ou
+`conclusion_mismatch`).
+
+Cobertura do v1: `add`, `sub`, `mul`, `div`, `compare`, `pythagoras`,
+`distance` (racional e forma `{"sqrt": …}`), `line`, `triangleArea`,
+`angle` (classe), `circleArea`, `circleCircumference`, `polygonArea`,
+`polygonPerimeter` (racional e soma de radicais) e
+`compareRadicalSums`. Só relatórios `verified` dessas operações ganham
+certificado: `certify` recusa os demais status com
+`status_not_certifiable` e as operações fora da cobertura com
+`op_not_certifiable` — um certificado atesta uma conclusão
+verificada, nunca um status. Antes de devolver, o próprio `certify`
+passa o certificado pelo verificador independente e lança
+`uncertifiable_result` se ele rejeitar.
+
+O que o verificador **não** confere: que a operação pedida era a
+certa para o problema de quem pediu, que as entradas descrevem o
+objeto real que o solicitante tinha em mente, nem qualquer afirmação
+fora do certificado. Ele valida duas coisas, e só: cada afirmação
+elementar é verdadeira, e a conclusão declarada segue delas.
+
+Lacunas do v1, registradas: `angleMeasure` está fora — certificar a
+medida exigiria do verificador confiar no teorema do resto da série
+alternada de Taylor e na identidade de Machin para π, que não são
+identidades racionais elementares conferíveis por multiplicação
+cruzada; forçar seria trocar prova por confiança. Também fora:
+`decideNpc`, `simplify`, `equivalent`, `hypothesis` e as operações
+3D/física registradas em verify, que não têm conjunto de afirmações
+elementares definido. Sem assinatura criptográfica: o certificado
+prova a matemática, não a autoria — autenticidade de origem é outro
+degrau.
+
+## Registro de retomada
+
+Base main 16b5f98c80dbf2a584345823edc85358e1482bdc. O clone local falhou
+por certificado TLS. Leitura e edição pelo conector GitHub. Arquivos deste
+incremento incluem os cinco módulos acima, README.md, docs/nucleo.md,
+test/rational.test.mjs e test/verify.test.mjs. Em Node 24.24.0, na raiz,
+`node --test` passou primeiro nos 3 testes aritméticos e depois nos 37 da
+suíte completa. Navegador ainda sem teste. Para localizar a revisão entregue,
+execute `git log --oneline -- src/verify.mjs`.
+
+Próximo incremento sugerido: testar em navegador e adicionar segmentContains
+com argumentos A, B, P. Verificar colinearidade e limites inclusivos com
+frações. Cobrir extremos, ponto externo colinear, ponto fora da reta e
+segmento degenerado (apenas A pertence quando A=B). Manter o contrato v1.
+
+Pesquisa autorizada posteriormente: [catálogo](pesquisa/catalogo.md) e [problema 33](pesquisa/problema-33.md). A investigação usa a mesma aritmética e precede a próxima expansão geométrica.
+
+## Integração em jogos
+
+O [motor de decisão de NPC](jogos/decisao-npc.md) usa as operações geométricas e a comparação adaptativa do TOPP 33. A política de objetivos e a busca em grafos ficam separadas da aritmética.
+
+Consulte a [extensão de geometria 3D](geometria-3d.md) para operações
+vetoriais, volumes, superfícies triangulares e limites de triagem.
+
+A [extensão de rig e mapas](rig-maps-3d.md) inclui operações de projeção e conversão de coordenadas, tiles/chunks, altitude baricêntrica e deformação contínua.
+
+A [calculadora de física de projéteis virtuais](jogos/projeteis.md) usa cinemática racional, vento relativo, arrasto discretizado, contato contínuo e reflexão de velocidades em jogos.
+
+O [motor de contatos 3D](jogos/contatos-fisica.md) amplia a física com esferas,
+superfícies triangulares em translação e resposta a múltiplos contatos,
+com estados de revisão explícitos e integração com a fila determinística.
+
+A [dinâmica de jogos](jogos/dinamica-fisica.md) acrescenta corpos rígidos esféricos,
+forças, torque, atrito, saltos racionais, voo e montanha-russa virtual;
+as simulações numéricas são identificadas explicitamente como aproximadas.
+
+A [geometria procedural de assets](procedural-assets.md) oferece um núcleo
+TS e C++17 para lofts fechados por receitas inteiras, geração determinística,
+OBJ e malhas compatíveis com a triagem geométrica existente.

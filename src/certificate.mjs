@@ -1,1 +1,309 @@
-aW1wb3J0ICogYXMgcSBmcm9tICcuL3JhdGlvbmFsLm1qcycKaW1wb3J0IHtpbnRlZ2VyUm9vdH0gZnJvbSAnLi9yb290cy5tanMnCmltcG9ydCB7c3FydEludGVydmFsLCByZWFkUmFkaWNhbmRzLCByZWFkUHJlY2lzaW9ufSBmcm9tICcuL3JhZGljYWxzLm1qcycKaW1wb3J0IHtwb2ludCwgcmVhZFBvbHlnb24sIHNxdWFyZWREaXN0YW5jZX0gZnJvbSAnLi9nZW9tZXRyeS5tanMnCmltcG9ydCB7Y2hlY2tDZXJ0aWZpY2F0ZX0gZnJvbSAnLi9jZXJ0aWZpY2F0ZS1jaGVjay5tanMnCgpleHBvcnQge2NoZWNrQ2VydGlmaWNhdGV9CgovKioKICogQ2VydGlmaWNhZG8gZXhwb3J0w6F2ZWwgZG8gR2VvIE5vdGVib29rIChkZWdyYXUgMiBkbyByb3RlaXJvKS4KICoKICogYGNlcnRpZnkocmVwb3J0KWAgcmVjZWJlIHVtIHJlbGF0w7NyaW8gYHZlcmlmaWVkYCBkbyBjb250cmF0byB2MQogKiAoc2HDrWRhIGRlIGB2ZXJpZnlgKSBlIGRldm9sdmUgdW0gb2JqZXRvIEpTT04gcHVybyBlIGF1dG9jb250aWRvOgogKiB1bSB2ZXJpZmljYWRvciBpbmRlcGVuZGVudGUg4oCUIGBjaGVja0NlcnRpZmljYXRlYCwgZW0KICogc3JjL2NlcnRpZmljYXRlLWNoZWNrLm1qcywgcXVlIHPDsyBpbXBvcnRhIHJhdGlvbmFsLm1qcyDigJQgY29uZmVyZQogKiBjYWRhIGFmaXJtYcOnw6NvIGVsZW1lbnRhciBlIHJlY29tcMO1ZSBhIGNvbmNsdXPDo28gc2VtIHJlZXhlY3V0YXIgbwogKiBtb3RvciBuZW0gY29uZmlhciBuZWxlLgogKgogKiBTw7MgcmVsYXTDs3Jpb3MgYHZlcmlmaWVkYCBkZSBvcGVyYcOnw7VlcyBjb2JlcnRhcyBnYW5oYW0gY2VydGlmaWNhZG8uCiAqIFF1YWxxdWVyIG91dHJvIHN0YXR1cyDDqSByZWN1c2FkbyAoJ3N0YXR1c19ub3RfY2VydGlmaWFibGUnKSBlCiAqIG9wZXJhw6fDo28gZm9yYSBkYSBjb2JlcnR1cmEgdGFtYsOpbSAoJ29wX25vdF9jZXJ0aWZpYWJsZScpOiB1bQogKiBjZXJ0aWZpY2FkbyBhdGVzdGEgdW1hIGNvbmNsdXPDo28gdmVyaWZpY2FkYSwgbnVuY2EgdW0gc3RhdHVzLgogKiBgYW5nbGVNZWFzdXJlYCBmaWNvdSBmb3JhIGRvIHYxIGRlIHByb3DDs3NpdG86IGNlcnRpZmljYXIgYSBtZWRpZGEKICogZXhpZ2lyaWEgZG8gdmVyaWZpY2Fkb3IgY29uZmlhciBubyB0ZW9yZW1hIGRvIHJlc3RvIGRhIHPDqXJpZQogKiBhbHRlcm5hZGEgZSBuYSBpZGVudGlkYWRlIGRlIE1hY2hpbiwgcXVlIG7Do28gc8OjbyBpZGVudGlkYWRlcwogKiByYWNpb25haXMgZWxlbWVudGFyZXMuIFZlciBkb2NzL251Y2xlby5tZC4KICoKICogQW50ZXMgZGUgZGV2b2x2ZXIsIGBjZXJ0aWZ5YCBjb25mZXJlIG8gcHLDs3ByaW8gY2VydGlmaWNhZG8gY29tIG8KICogdmVyaWZpY2Fkb3IgaW5kZXBlbmRlbnRlOyBzZSBlbGUgcmVqZWl0YXIsIGxhbsOnYQogKiAndW5jZXJ0aWZpYWJsZV9yZXN1bHQnIGVtIHZleiBkZSBlbWl0aXIgY2VydGlmaWNhZG8gaW52w6FsaWRvLgogKi8KCmNvbnN0IEZPUk1BVCA9ICdnZW8tbm90ZWJvb2stY2VydGlmaWNhdGUnCmNvbnN0IFBFUklNRVRFUl9JTlRFUlZBTF9CSVRTID0gNjQKY29uc3QgY2xvbmUgPSB2YWx1ZSA9PiBKU09OLnBhcnNlKEpTT04uc3RyaW5naWZ5KHZhbHVlKSkKY29uc3QgYWJzb2x1dGUgPSB4ID0+IHgubiA8IDBuID8gcS5zdWIoe246IDBuLCBkOiAxbn0sIHgpIDogeAoKZnVuY3Rpb24gcmF0aW9uYWxSb290KHZhbHVlKSB7CiAgY29uc3QgbiA9IGludGVnZXJSb290KHZhbHVlLm4pLCBkID0gaW50ZWdlclJvb3QodmFsdWUuZCkKICByZXR1cm4gbiAqIG4gPT09IHZhbHVlLm4gJiYgZCAqIGQgPT09IHZhbHVlLmQgPyB7biwgZH0gOiBudWxsCn0KCmNvbnN0IGFyaXRoID0gKG9wLCBhLCBiLCByZXN1bHQpID0+ICh7a2luZDogJ2FyaXRoJywgb3AsIGEsIGIsIHJlc3VsdH0pCgpmdW5jdGlvbiBidWlsZEFyaXRoKG9wKSB7CiAgcmV0dXJuIChhcmdzLCByZXN1bHQpID0+IFthcml0aChvcCwgYXJnc1swXSwgYXJnc1sxXSwgcmVzdWx0KV0KfQoKZnVuY3Rpb24gYnVpbGRDb21wYXJlKGFyZ3MsIHJlc3VsdCkgewogIHJldHVybiBbe2tpbmQ6ICdjb21wYXJlJywgYTogYXJnc1swXSwgYjogYXJnc1sxXSwgc2lnbjogcmVzdWx0fV0KfQoKZnVuY3Rpb24gYnVpbGRQeXRoYWdvcmFzKGFyZ3MpIHsKICBjb25zdCBbYSwgYiwgY10gPSBhcmdzLm1hcCh4ID0+IHEucGFyc2UoeCkpCiAgY29uc3QgYTIgPSBxLm11bChhLCBhKSwgYjIgPSBxLm11bChiLCBiKSwgYzIgPSBxLm11bChjLCBjKQogIHJldHVybiBbCiAgICBhcml0aCgnbXVsJywgYXJnc1swXSwgYXJnc1swXSwgcS5mb3JtYXQoYTIpKSwKICAgIGFyaXRoKCdtdWwnLCBhcmdzWzFdLCBhcmdzWzFdLCBxLmZvcm1hdChiMikpLAogICAgYXJpdGgoJ211bCcsIGFyZ3NbMl0sIGFyZ3NbMl0sIHEuZm9ybWF0KGMyKSksCiAgICBhcml0aCgnYWRkJywgcS5mb3JtYXQoYTIpLCBxLmZvcm1hdChiMiksIHEuZm9ybWF0KHEuYWRkKGEyLCBiMikpKQogIF0KfQoKZnVuY3Rpb24gYnVpbGREaXN0YW5jZShhcmdzLCByZXN1bHQpIHsKICBjb25zdCBbYSwgYl0gPSBhcmdzLm1hcChwb2ludCkKICBjb25zdCBzcXVhcmVkID0gc3F1YXJlZERpc3RhbmNlKGEsIGIpCiAgY29uc3QgY2xhaW1zID0gW3traW5kOiAnc3F1YXJlZERpc3RhbmNlJywgZnJvbTogYXJnc1swXSwgdG86IGFyZ3NbMV0sIHZhbHVlOiBxLmZvcm1hdChzcXVhcmVkKX1dCiAgaWYgKHR5cGVvZiByZXN1bHQgPT09ICdzdHJpbmcnKSB7CiAgICBjbGFpbXMucHVzaChhcml0aCgnbXVsJywgcmVzdWx0LCByZXN1bHQsIHEuZm9ybWF0KHNxdWFyZWQpKSkKICB9IGVsc2UgewogICAgLy8gc3FydChOL0QpID0gc3FydChOKkQpL0Q6IG7Do28gw6kgcXVhZHJhZG8gcmFjaW9uYWwgZXhhdGFtZW50ZQogICAgLy8gcXVhbmRvIE4qRCBjYWkgZW50cmUgZG9pcyBxdWFkcmFkb3MgaW50ZWlyb3MgY29uc2VjdXRpdm9zLgogICAgY29uc3QgcHJvZHVjdCA9IHNxdWFyZWQubiAqIHNxdWFyZWQuZAogICAgY2xhaW1zLnB1c2goe2tpbmQ6ICdub3RTcXVhcmUnLCByYWRpY2FuZDogcmVzdWx0LnNxcnQsIGJlbG93OiBTdHJpbmcoaW50ZWdlclJvb3QocHJvZHVjdCkpfSkKICB9CiAgcmV0dXJuIGNsYWltcwp9CgpmdW5jdGlvbiBidWlsZExpbmUoYXJncywgcmVzdWx0KSB7CiAgcmV0dXJuIFt7a2luZDogJ2xpbmUnLCBmcm9tOiBhcmdzWzBdLCB0bzogYXJnc1sxXSwgY29lZmZpY2llbnRzOiByZXN1bHR9XQp9Cgpjb25zdCBkZXRPZiA9ICh2ZXJ0ZXgsIGEsIGMpID0+IHsKICBjb25zdCB1ID0gW3Euc3ViKGFbMF0sIHZlcnRleFswXSksIHEuc3ViKGFbMV0sIHZlcnRleFsxXSldCiAgY29uc3QgdiA9IFtxLnN1YihjWzBdLCB2ZXJ0ZXhbMF0pLCBxLnN1YihjWzFdLCB2ZXJ0ZXhbMV0pXQogIHJldHVybiBxLnN1YihxLm11bCh1WzBdLCB2WzFdKSwgcS5tdWwodVsxXSwgdlswXSkpCn0KCmZ1bmN0aW9uIGJ1aWxkVHJpYW5nbGVBcmVhKGFyZ3MpIHsKICBjb25zdCBbYSwgYiwgY10gPSBhcmdzLm1hcChwb2ludCkKICByZXR1cm4gW3traW5kOiAnY3Jvc3MnLCB2ZXJ0ZXg6IGFyZ3NbMF0sIGE6IGFyZ3NbMV0sIGM6IGFyZ3NbMl0sIHZhbHVlOiBxLmZvcm1hdChkZXRPZihhLCBiLCBjKSl9XQp9CgpmdW5jdGlvbiBidWlsZEFuZ2xlKGFyZ3MpIHsKICBjb25zdCBbYSwgYiwgY10gPSBhcmdzLm1hcChwb2ludCkKICBjb25zdCB1ID0gW3Euc3ViKGFbMF0sIGJbMF0pLCBxLnN1YihhWzFdLCBiWzFdKV0KICBjb25zdCB2ID0gW3Euc3ViKGNbMF0sIGJbMF0pLCBxLnN1YihjWzFdLCBiWzFdKV0KICBjb25zdCBwcm9kdWN0ID0gcS5hZGQocS5tdWwodVswXSwgdlswXSksIHEubXVsKHVbMV0sIHZbMV0pKQogIHJldHVybiBbCiAgICB7a2luZDogJ2RvdCcsIHZlcnRleDogYXJnc1sxXSwgYTogYXJnc1swXSwgYzogYXJnc1syXSwgdmFsdWU6IHEuZm9ybWF0KHByb2R1Y3QpfSwKICAgIHtraW5kOiAnY3Jvc3MnLCB2ZXJ0ZXg6IGFyZ3NbMV0sIGE6IGFyZ3NbMF0sIGM6IGFyZ3NbMl0sIHZhbHVlOiBxLmZvcm1hdChkZXRPZihiLCBhLCBjKSl9CiAgXQp9CgpmdW5jdGlvbiBidWlsZENpcmNsZUFyZWEoYXJncywgcmVzdWx0KSB7CiAgcmV0dXJuIFthcml0aCgnbXVsJywgYXJnc1sxXSwgYXJnc1sxXSwgcmVzdWx0LnBpVGltZXMpXQp9CgpmdW5jdGlvbiBidWlsZENpcmNsZUNpcmN1bWZlcmVuY2UoYXJncywgcmVzdWx0KSB7CiAgcmV0dXJuIFthcml0aCgnbXVsJywgJzInLCBhcmdzWzFdLCByZXN1bHQucGlUaW1lcyldCn0KCmZ1bmN0aW9uIGJ1aWxkUG9seWdvbkFyZWEoYXJncykgewogIGNvbnN0IHBvaW50cyA9IHJlYWRQb2x5Z29uKGFyZ3NbMF0pCiAgY29uc3QgY2xhaW1zID0gW10KICBjb25zdCB0ZXJtcyA9IFtdCiAgbGV0IHRvdGFsID0gcS5wYXJzZSgnMCcpCiAgZm9yIChsZXQgaSA9IDA7IGkgPCBwb2ludHMubGVuZ3RoOyBpKyspIHsKICAgIGNvbnN0IHRlcm0gPSBkZXRPZihbcS5wYXJzZSgnMCcpLCBxLnBhcnNlKCcwJyldLCBwb2ludHNbaV0sIHBvaW50c1soaSArIDEpICUgcG9pbnRzLmxlbmd0aF0pCiAgICB0ZXJtcy5wdXNoKHEuZm9ybWF0KHRlcm0pKQogICAgdG90YWwgPSBxLmFkZCh0b3RhbCwgdGVybSkKICAgIGNsYWltcy5wdXNoKHsKICAgICAga2luZDogJ2Nyb3NzJywgdmVydGV4OiBbJzAnLCAnMCddLCBhOiBhcmdzWzBdW2ldLAogICAgICBjOiBhcmdzWzBdWyhpICsgMSkgJSBwb2ludHMubGVuZ3RoXSwgdmFsdWU6IHEuZm9ybWF0KHRlcm0pCiAgICB9KQogIH0KICBjbGFpbXMucHVzaCh7a2luZDogJ3N1bScsIHRlcm1zLCB0b3RhbDogcS5mb3JtYXQodG90YWwpfSkKICByZXR1cm4gY2xhaW1zCn0KCi8vIEFncnVwYW1lbnRvIGlkw6pudGljbyBhbyBkZSBnZW9tZXRyeS5wb2x5Z29uUGVyaW1ldGVyOiBjb21wcmltZW50b3MKLy8gcXVhZHJhZG9zIG9yZGVuYWRvcywgbWVub3IgZGUgY2FkYSBjbGFzc2UgZGUgcmF6w6NvIHF1YWRyYWRhIGNvbW8KLy8gYmFzZSwgc2VtIGZhdG9yYcOnw6NvIGVtIHByaW1vcy4KZnVuY3Rpb24gZ3JvdXBTaWRlcyhzcXVhcmVkTGVuZ3RocykgewogIGNvbnN0IHNvcnRlZCA9IFsuLi5zcXVhcmVkTGVuZ3Roc10uc29ydChxLmNvbXBhcmUpCiAgY29uc3QgYXNzaWdubWVudCA9IG5ldyBNYXAoKQogIGNvbnN0IGdyb3VwcyA9IFtdCiAgZm9yIChjb25zdCBzaWRlIG9mIHNvcnRlZCkgewogICAgaWYgKCFzaWRlLm4gfHwgYXNzaWdubWVudC5oYXMocS5mb3JtYXQoc2lkZSkpKSBjb250aW51ZQogICAgY29uc3Qgcm9vdCA9IHJhdGlvbmFsUm9vdChzaWRlKQogICAgaWYgKHJvb3QpIHsKICAgICAgYXNzaWdubWVudC5zZXQocS5mb3JtYXQoc2lkZSksIHtiYXNlOiBudWxsLCBmYWN0b3I6IHJvb3R9KQogICAgICBjb250aW51ZQogICAgfQogICAgbGV0IGdyb3VwID0gbnVsbCwgZmFjdG9yID0gbnVsbAogICAgZm9yIChjb25zdCBjYW5kaWRhdGUgb2YgZ3JvdXBzKSB7CiAgICAgIGZhY3RvciA9IHJhdGlvbmFsUm9vdChxLmRpdihzaWRlLCBjYW5kaWRhdGUuYmFzZSkpCiAgICAgIGlmIChmYWN0b3IpIHsKICAgICAgICBncm91cCA9IGNhbmRpZGF0ZQogICAgICAgIGJyZWFrCiAgICAgIH0KICAgIH0KICAgIGlmICghZ3JvdXApIHsKICAgICAgZ3JvdXAgPSB7YmFzZTogc2lkZX0KICAgICAgZ3JvdXBzLnB1c2goZ3JvdXApCiAgICAgIGZhY3RvciA9IHEucGFyc2UoJzEnKQogICAgfQogICAgYXNzaWdubWVudC5zZXQocS5mb3JtYXQoc2lkZSksIHtiYXNlOiBncm91cC5iYXNlLCBmYWN0b3J9KQogIH0KICBncm91cHMuc29ydCgoYSwgYikgPT4gcS5jb21wYXJlKGEuYmFzZSwgYi5iYXNlKSkKICByZXR1cm4ge2Fzc2lnbm1lbnQsIGdyb3Vwc30KfQoKZnVuY3Rpb24gYnVpbGRQb2x5Z29uUGVyaW1ldGVyKGFyZ3MsIHJlc3VsdCkgewogIGNvbnN0IHBvaW50cyA9IHJlYWRQb2x5Z29uKGFyZ3NbMF0pCiAgY29uc3Qgc3F1YXJlZCA9IHBvaW50cy5tYXAoKHAsIGkpID0+IHNxdWFyZWREaXN0YW5jZShwLCBwb2ludHNbKGkgKyAxKSAlIHBvaW50cy5sZW5ndGhdKSkKICBjb25zdCBjbGFpbXMgPSBzcXVhcmVkLm1hcCgodmFsdWUsIGkpID0+ICh7CiAgICBraW5kOiAnc3F1YXJlZERpc3RhbmNlJywKICAgIGZyb206IGFyZ3NbMF1baV0sIHRvOiBhcmdzWzBdWyhpICsgMSkgJSBwb2ludHMubGVuZ3RoXSwKICAgIHZhbHVlOiBxLmZvcm1hdCh2YWx1ZSkKICB9KSkKICBpZiAodHlwZW9mIHJlc3VsdCA9PT0gJ3N0cmluZycpIHsKICAgIGNvbnN0IHNpZGVzID0gc3F1YXJlZC5tYXAodmFsdWUgPT4gewogICAgICBjb25zdCByb290ID0gcmF0aW9uYWxSb290KHZhbHVlKQogICAgICBxLnJlcXVpcmVJbnB1dChyb290ICE9PSBudWxsLCAndW5jZXJ0aWZpYWJsZV9yZXN1bHQnKQogICAgICByZXR1cm4gcm9vdAogICAgfSkKICAgIGZvciAobGV0IGkgPSAwOyBpIDwgc2lkZXMubGVuZ3RoOyBpKyspIHsKICAgICAgY2xhaW1zLnB1c2goYXJpdGgoJ211bCcsIHEuZm9ybWF0KHNpZGVzW2ldKSwgcS5mb3JtYXQoc2lkZXNbaV0pLCBxLmZvcm1hdChzcXVhcmVkW2ldKSkpCiAgICB9CiAgICBjbGFpbXMucHVzaCh7a2luZDogJ3N1bScsIHRlcm1zOiBzaWRlcy5tYXAocS5mb3JtYXQpLCB0b3RhbDogcmVzdWx0fSkKICAgIHJldHVybiBjbGFpbXMKICB9CiAgY29uc3Qge2Fzc2lnbm1lbnQsIGdyb3Vwc30gPSBncm91cFNpZGVzKHNxdWFyZWQpCiAgZm9yIChjb25zdCB2YWx1ZSBvZiBzcXVhcmVkKSB7CiAgICBpZiAoIXZhbHVlLm4pIGNvbnRpbnVlCiAgICBjb25zdCB7YmFzZSwgZmFjdG9yfSA9IGFzc2lnbm1lbnQuZ2V0KHEuZm9ybWF0KHZhbHVlKSkKICAgIGNsYWltcy5wdXNoKHsKICAgICAga2luZDogJ3NpZGVDbGFzcycsIHNxdWFyZWQ6IHEuZm9ybWF0KHZhbHVlKSwKICAgICAgYmFzZTogYmFzZSA9PT0gbnVsbCA/IG51bGwgOiBxLmZvcm1hdChiYXNlKSwgZmFjdG9yOiBxLmZvcm1hdChmYWN0b3IpCiAgICB9KQogIH0KICBmb3IgKGNvbnN0IHtiYXNlfSBvZiBncm91cHMpIHsKICAgIGNvbnN0IGJyYWNrZXQgPSBzcXJ0SW50ZXJ2YWwoYmFzZSwgUEVSSU1FVEVSX0lOVEVSVkFMX0JJVFMpCiAgICBjbGFpbXMucHVzaCh7CiAgICAgIGtpbmQ6ICdzcXJ0Qm91bmRzJywgcmFkaWNhbmQ6IHEuZm9ybWF0KGJhc2UpLAogICAgICBsb3dlcjogcS5mb3JtYXQoYnJhY2tldC5sb3dlciksIHVwcGVyOiBxLmZvcm1hdChicmFja2V0LnVwcGVyKQogICAgfSkKICB9CiAgcmV0dXJuIGNsYWltcwp9CgpmdW5jdGlvbiBidWlsZENvbXBhcmVSYWRpY2FsU3VtcyhhcmdzKSB7CiAgY29uc3QgbGVmdCA9IHJlYWRSYWRpY2FuZHMoYXJnc1swXSksIHJpZ2h0ID0gcmVhZFJhZGljYW5kcyhhcmdzWzFdKQogIGNvbnN0IG1heEJpdHMgPSByZWFkUHJlY2lzaW9uKGFyZ3NbMl0pCiAgY29uc3QgY291bnRzID0gbmV3IE1hcCgpCiAgZm9yIChjb25zdCBbdmFsdWVzLCBzaWduXSBvZiBbW2xlZnQsIDFuXSwgW3JpZ2h0LCAtMW5dXSkgewogICAgZm9yIChjb25zdCB2YWx1ZSBvZiB2YWx1ZXMpIHsKICAgICAgaWYgKCF2YWx1ZS5uKSBjb250aW51ZQogICAgICBjb25zdCBrZXkgPSBxLmZvcm1hdCh2YWx1ZSkKICAgICAgY29uc3Qgcm93ID0gY291bnRzLmdldChrZXkpID8/IHt2YWx1ZSwgY291bnQ6IDBufQogICAgICByb3cuY291bnQgKz0gc2lnbgogICAgICBjb3VudHMuc2V0KGtleSwgcm93KQogICAgfQogIH0KICBjb25zdCB0ZXJtcyA9IFsuLi5jb3VudHMudmFsdWVzKCldLmZpbHRlcih0ID0+IHQuY291bnQgIT09IDBuKQogICAgLnNvcnQoKGEsIGIpID0+IHEuY29tcGFyZShhLnZhbHVlLCBiLnZhbHVlKSkKICBjb25zdCBncm91cHMgPSBbXSwgYXNzaWdubWVudHMgPSBuZXcgTWFwKCkKICBmb3IgKGNvbnN0IHt2YWx1ZSwgY291bnR9IG9mIHRlcm1zKSB7CiAgICBsZXQgZ3JvdXAsIGZhY3RvcgogICAgZm9yIChjb25zdCBjYW5kaWRhdGUgb2YgZ3JvdXBzKSB7CiAgICAgIGZhY3RvciA9IHJhdGlvbmFsUm9vdChxLmRpdih2YWx1ZSwgY2FuZGlkYXRlLmJhc2UpKQogICAgICBpZiAoZmFjdG9yICE9PSBudWxsKSB7CiAgICAgICAgZ3JvdXAgPSBjYW5kaWRhdGUKICAgICAgICBicmVhawogICAgICB9CiAgICB9CiAgICBpZiAoIWdyb3VwKSB7CiAgICAgIGZhY3RvciA9IHEucGFyc2UoJzEnKQogICAgICBncm91cCA9IHtiYXNlOiB2YWx1ZSwgY29lZmZpY2llbnQ6IHEucGFyc2UoJzAnKX0KICAgICAgZ3JvdXBzLnB1c2goZ3JvdXApCiAgICB9CiAgICBncm91cC5jb2VmZmljaWVudCA9IHEuYWRkKGdyb3VwLmNvZWZmaWNpZW50LCBxLm11bCh7bjogY291bnQsIGQ6IDFufSwgZmFjdG9yKSkKICAgIGFzc2lnbm1lbnRzLnNldChxLmZvcm1hdCh2YWx1ZSksIHtiYXNlOiBncm91cC5iYXNlLCBmYWN0b3J9KQogIH0KICBjb25zdCBjbGFpbXMgPSB0ZXJtcy5tYXAoKHt2YWx1ZSwgY291bnR9KSA9PiB7CiAgICBjb25zdCB7YmFzZSwgZmFjdG9yfSA9IGFzc2lnbm1lbnRzLmdldChxLmZvcm1hdCh2YWx1ZSkpCiAgICByZXR1cm4gewogICAgICBraW5kOiAncmFkaWNhbFRlcm0nLCByYWRpY2FuZDogcS5mb3JtYXQodmFsdWUpLCBjb3VudDogU3RyaW5nKGNvdW50KSwKICAgICAgYmFzZTogcS5mb3JtYXQoYmFzZSksIGZhY3RvcjogcS5mb3JtYXQoZmFjdG9yKQogICAgfQogIH0pCiAgY29uc3QgYWN0aXZlID0gZ3JvdXBzLmZpbHRlcihnID0+IGcuY29lZmZpY2llbnQubiAhPT0gMG4pCiAgaWYgKCFhY3RpdmUubGVuZ3RoKSByZXR1cm4gY2xhaW1zCiAgbGV0IGJpdHMgPSBNYXRoLm1pbig4LCBtYXhCaXRzKQogIGZvciAoOzspIHsKICAgIGxldCBsb3dlciA9IHEucGFyc2UoJzAnKSwgdXBwZXIgPSBxLnBhcnNlKCcwJykKICAgIGNvbnN0IGJvdW5kcyA9IGFjdGl2ZS5tYXAoKHtiYXNlLCBjb2VmZmljaWVudH0pID0+IHsKICAgICAgY29uc3Qgc3F1YXJlZCA9IHEubXVsKGJhc2UsIHEubXVsKGNvZWZmaWNpZW50LCBjb2VmZmljaWVudCkpCiAgICAgIGNvbnN0IGJyYWNrZXQgPSBzcXJ0SW50ZXJ2YWwoc3F1YXJlZCwgYml0cykKICAgICAgaWYgKGNvZWZmaWNpZW50Lm4gPiAwbikgewogICAgICAgIGxvd2VyID0gcS5hZGQobG93ZXIsIGJyYWNrZXQubG93ZXIpCiAgICAgICAgdXBwZXIgPSBxLmFkZCh1cHBlciwgYnJhY2tldC51cHBlcikKICAgICAgfSBlbHNlIHsKICAgICAgICBsb3dlciA9IHEuc3ViKGxvd2VyLCBicmFja2V0LnVwcGVyKQogICAgICAgIHVwcGVyID0gcS5zdWIodXBwZXIsIGJyYWNrZXQubG93ZXIpCiAgICAgIH0KICAgICAgcmV0dXJuIHsKICAgICAgICBraW5kOiAnc3FydEJvdW5kcycsIHJhZGljYW5kOiBxLmZvcm1hdChzcXVhcmVkKSwKICAgICAgICBsb3dlcjogcS5mb3JtYXQoYnJhY2tldC5sb3dlciksIHVwcGVyOiBxLmZvcm1hdChicmFja2V0LnVwcGVyKQogICAgICB9CiAgICB9KQogICAgY29uc3QgZGVjaWRlZCA9IGxvd2VyLm4gPiAwbiB8fCB1cHBlci5uIDwgMG4KICAgICAgfHwgKGxvd2VyLm4gPT09IDBuICYmIHVwcGVyLm4gPT09IDBuKQogICAgaWYgKGRlY2lkZWQpIHJldHVybiBbLi4uY2xhaW1zLCAuLi5ib3VuZHNdCiAgICBxLnJlcXVpcmVJbnB1dChiaXRzIDwgbWF4Qml0cywgJ3VuY2VydGlmaWFibGVfcmVzdWx0JykKICAgIGJpdHMgPSBNYXRoLm1pbihiaXRzICogMiwgbWF4Qml0cykKICB9Cn0KCmNvbnN0IEJVSUxERVJTID0gewogIGFkZDogYnVpbGRBcml0aCgnYWRkJyksCiAgc3ViOiBidWlsZEFyaXRoKCdzdWInKSwKICBtdWw6IGJ1aWxkQXJpdGgoJ211bCcpLAogIGRpdjogYnVpbGRBcml0aCgnZGl2JyksCiAgY29tcGFyZTogYnVpbGRDb21wYXJlLAogIHB5dGhhZ29yYXM6IGJ1aWxkUHl0aGFnb3JhcywKICBkaXN0YW5jZTogYnVpbGREaXN0YW5jZSwKICBsaW5lOiBidWlsZExpbmUsCiAgdHJpYW5nbGVBcmVhOiBidWlsZFRyaWFuZ2xlQXJlYSwKICBhbmdsZTogYnVpbGRBbmdsZSwKICBjaXJjbGVBcmVhOiBidWlsZENpcmNsZUFyZWEsCiAgY2lyY2xlQ2lyY3VtZmVyZW5jZTogYnVpbGRDaXJjbGVDaXJjdW1mZXJlbmNlLAogIHBvbHlnb25BcmVhOiBidWlsZFBvbHlnb25BcmVhLAogIHBvbHlnb25QZXJpbWV0ZXI6IGJ1aWxkUG9seWdvblBlcmltZXRlciwKICBjb21wYXJlUmFkaWNhbFN1bXM6IGJ1aWxkQ29tcGFyZVJhZGljYWxTdW1zCn0KCi8qKiBFbWl0ZSBvIGNlcnRpZmljYWRvIGV4cG9ydMOhdmVsIGRlIHVtIHJlbGF0w7NyaW8gYHZlcmlmaWVkYC4gKi8KZXhwb3J0IGZ1bmN0aW9uIGNlcnRpZnkocmVwb3J0KSB7CiAgcS5yZXF1aXJlSW5wdXQoCiAgICByZXBvcnQgJiYgdHlwZW9mIHJlcG9ydCA9PT0gJ29iamVjdCcgJiYgIUFycmF5LmlzQXJyYXkocmVwb3J0KQogICAgICAmJiByZXBvcnQucmVxdWVzdCAmJiB0eXBlb2YgcmVwb3J0LnJlcXVlc3QgPT09ICdvYmplY3QnLAogICAgJ2ludmFsaWRfcmVwb3J0JykKICBxLnJlcXVpcmVJbnB1dChyZXBvcnQuc3RhdHVzID09PSAndmVyaWZpZWQnLCAnc3RhdHVzX25vdF9jZXJ0aWZpYWJsZScpCiAgY29uc3QgYnVpbGQgPSBCVUlMREVSU1tyZXBvcnQucmVxdWVzdC5vcF0KICBxLnJlcXVpcmVJbnB1dChCb29sZWFuKGJ1aWxkKSwgJ29wX25vdF9jZXJ0aWZpYWJsZScpCiAgY29uc3QgY2VydCA9IHsKICAgIGZvcm1hdDogRk9STUFULAogICAgdmVyc2lvbjogMSwKICAgIG9wOiByZXBvcnQucmVxdWVzdC5vcCwKICAgIGFyZ3M6IGNsb25lKHJlcG9ydC5yZXF1ZXN0LmFyZ3MpLAogICAgcmVzdWx0OiBjbG9uZShyZXBvcnQucmVzdWx0KSwKICAgIHN0YXR1czogJ3ZlcmlmaWVkJywKICAgIGNsYWltczogYnVpbGQocmVwb3J0LnJlcXVlc3QuYXJncywgcmVwb3J0LnJlc3VsdCkKICB9CiAgcS5yZXF1aXJlSW5wdXQoY2hlY2tDZXJ0aWZpY2F0ZShjZXJ0KS52YWxpZCwgJ3VuY2VydGlmaWFibGVfcmVzdWx0JykKICByZXR1cm4gY2VydAp9Cg==
+import * as q from './rational.mjs'
+import {integerRoot} from './roots.mjs'
+import {sqrtInterval, readRadicands, readPrecision} from './radicals.mjs'
+import {point, readPolygon, squaredDistance} from './geometry.mjs'
+import {checkCertificate} from './certificate-check.mjs'
+
+export {checkCertificate}
+
+/**
+ * Certificado exportável do Geo Notebook (degrau 2 do roteiro).
+ *
+ * `certify(report)` recebe um relatório `verified` do contrato v1
+ * (saída de `verify`) e devolve um objeto JSON puro e autocontido:
+ * um verificador independente — `checkCertificate`, em
+ * src/certificate-check.mjs, que só importa rational.mjs — confere
+ * cada afirmação elementar e recompõe a conclusão sem reexecutar o
+ * motor nem confiar nele.
+ *
+ * Só relatórios `verified` de operações cobertas ganham certificado.
+ * Qualquer outro status é recusado ('status_not_certifiable') e
+ * operação fora da cobertura também ('op_not_certifiable'): um
+ * certificado atesta uma conclusão verificada, nunca um status.
+ * `angleMeasure` ficou fora do v1 de propósito: certificar a medida
+ * exigiria do verificador confiar no teorema do resto da série
+ * alternada e na identidade de Machin, que não são identidades
+ * racionais elementares. Ver docs/nucleo.md.
+ *
+ * Antes de devolver, `certify` confere o próprio certificado com o
+ * verificador independente; se ele rejeitar, lança
+ * 'uncertifiable_result' em vez de emitir certificado inválido.
+ */
+
+const FORMAT = 'geo-notebook-certificate'
+const PERIMETER_INTERVAL_BITS = 64
+const clone = value => JSON.parse(JSON.stringify(value))
+const absolute = x => x.n < 0n ? q.sub({n: 0n, d: 1n}, x) : x
+
+function rationalRoot(value) {
+  const n = integerRoot(value.n), d = integerRoot(value.d)
+  return n * n === value.n && d * d === value.d ? {n, d} : null
+}
+
+const arith = (op, a, b, result) => ({kind: 'arith', op, a, b, result})
+
+function buildArith(op) {
+  return (args, result) => [arith(op, args[0], args[1], result)]
+}
+
+function buildCompare(args, result) {
+  return [{kind: 'compare', a: args[0], b: args[1], sign: result}]
+}
+
+function buildPythagoras(args) {
+  const [a, b, c] = args.map(x => q.parse(x))
+  const a2 = q.mul(a, a), b2 = q.mul(b, b), c2 = q.mul(c, c)
+  return [
+    arith('mul', args[0], args[0], q.format(a2)),
+    arith('mul', args[1], args[1], q.format(b2)),
+    arith('mul', args[2], args[2], q.format(c2)),
+    arith('add', q.format(a2), q.format(b2), q.format(q.add(a2, b2)))
+  ]
+}
+
+function buildDistance(args, result) {
+  const [a, b] = args.map(point)
+  const squared = squaredDistance(a, b)
+  const claims = [{kind: 'squaredDistance', from: args[0], to: args[1], value: q.format(squared)}]
+  if (typeof result === 'string') {
+    claims.push(arith('mul', result, result, q.format(squared)))
+  } else {
+    // sqrt(N/D) = sqrt(N*D)/D: não é quadrado racional exatamente
+    // quando N*D cai entre dois quadrados inteiros consecutivos.
+    const product = squared.n * squared.d
+    claims.push({kind: 'notSquare', radicand: result.sqrt, below: String(integerRoot(product))})
+  }
+  return claims
+}
+
+function buildLine(args, result) {
+  return [{kind: 'line', from: args[0], to: args[1], coefficients: result}]
+}
+
+const detOf = (vertex, a, c) => {
+  const u = [q.sub(a[0], vertex[0]), q.sub(a[1], vertex[1])]
+  const v = [q.sub(c[0], vertex[0]), q.sub(c[1], vertex[1])]
+  return q.sub(q.mul(u[0], v[1]), q.mul(u[1], v[0]))
+}
+
+function buildTriangleArea(args) {
+  const [a, b, c] = args.map(point)
+  return [{kind: 'cross', vertex: args[0], a: args[1], c: args[2], value: q.format(detOf(a, b, c))}]
+}
+
+function buildAngle(args) {
+  const [a, b, c] = args.map(point)
+  const u = [q.sub(a[0], b[0]), q.sub(a[1], b[1])]
+  const v = [q.sub(c[0], b[0]), q.sub(c[1], b[1])]
+  const product = q.add(q.mul(u[0], v[0]), q.mul(u[1], v[1]))
+  return [
+    {kind: 'dot', vertex: args[1], a: args[0], c: args[2], value: q.format(product)},
+    {kind: 'cross', vertex: args[1], a: args[0], c: args[2], value: q.format(detOf(b, a, c))}
+  ]
+}
+
+function buildCircleArea(args, result) {
+  return [arith('mul', args[1], args[1], result.piTimes)]
+}
+
+function buildCircleCircumference(args, result) {
+  return [arith('mul', '2', args[1], result.piTimes)]
+}
+
+function buildPolygonArea(args) {
+  const points = readPolygon(args[0])
+  const claims = []
+  const terms = []
+  let total = q.parse('0')
+  for (let i = 0; i < points.length; i++) {
+    const term = detOf([q.parse('0'), q.parse('0')], points[i], points[(i + 1) % points.length])
+    terms.push(q.format(term))
+    total = q.add(total, term)
+    claims.push({
+      kind: 'cross', vertex: ['0', '0'], a: args[0][i],
+      c: args[0][(i + 1) % points.length], value: q.format(term)
+    })
+  }
+  claims.push({kind: 'sum', terms, total: q.format(total)})
+  return claims
+}
+
+// Agrupamento idêntico ao de geometry.polygonPerimeter: comprimentos
+// quadrados ordenados, menor de cada classe de razão quadrada como
+// base, sem fatoração em primos.
+function groupSides(squaredLengths) {
+  const sorted = [...squaredLengths].sort(q.compare)
+  const assignment = new Map()
+  const groups = []
+  for (const side of sorted) {
+    if (!side.n || assignment.has(q.format(side))) continue
+    const root = rationalRoot(side)
+    if (root) {
+      assignment.set(q.format(side), {base: null, factor: root})
+      continue
+    }
+    let group = null, factor = null
+    for (const candidate of groups) {
+      factor = rationalRoot(q.div(side, candidate.base))
+      if (factor) {
+        group = candidate
+        break
+      }
+    }
+    if (!group) {
+      group = {base: side}
+      groups.push(group)
+      factor = q.parse('1')
+    }
+    assignment.set(q.format(side), {base: group.base, factor})
+  }
+  groups.sort((a, b) => q.compare(a.base, b.base))
+  return {assignment, groups}
+}
+
+function buildPolygonPerimeter(args, result) {
+  const points = readPolygon(args[0])
+  const squared = points.map((p, i) => squaredDistance(p, points[(i + 1) % points.length]))
+  const claims = squared.map((value, i) => ({
+    kind: 'squaredDistance',
+    from: args[0][i], to: args[0][(i + 1) % points.length],
+    value: q.format(value)
+  }))
+  if (typeof result === 'string') {
+    const sides = squared.map(value => {
+      const root = rationalRoot(value)
+      q.requireInput(root !== null, 'uncertifiable_result')
+      return root
+    })
+    for (let i = 0; i < sides.length; i++) {
+      claims.push(arith('mul', q.format(sides[i]), q.format(sides[i]), q.format(squared[i])))
+    }
+    claims.push({kind: 'sum', terms: sides.map(q.format), total: result})
+    return claims
+  }
+  const {assignment, groups} = groupSides(squared)
+  for (const value of squared) {
+    if (!value.n) continue
+    const {base, factor} = assignment.get(q.format(value))
+    claims.push({
+      kind: 'sideClass', squared: q.format(value),
+      base: base === null ? null : q.format(base), factor: q.format(factor)
+    })
+  }
+  for (const {base} of groups) {
+    const bracket = sqrtInterval(base, PERIMETER_INTERVAL_BITS)
+    claims.push({
+      kind: 'sqrtBounds', radicand: q.format(base),
+      lower: q.format(bracket.lower), upper: q.format(bracket.upper)
+    })
+  }
+  return claims
+}
+
+function buildCompareRadicalSums(args) {
+  const left = readRadicands(args[0]), right = readRadicands(args[1])
+  const maxBits = readPrecision(args[2])
+  const counts = new Map()
+  for (const [values, sign] of [[left, 1n], [right, -1n]]) {
+    for (const value of values) {
+      if (!value.n) continue
+      const key = q.format(value)
+      const row = counts.get(key) ?? {value, count: 0n}
+      row.count += sign
+      counts.set(key, row)
+    }
+  }
+  const terms = [...counts.values()].filter(t => t.count !== 0n)
+    .sort((a, b) => q.compare(a.value, b.value))
+  const groups = [], assignments = new Map()
+  for (const {value, count} of terms) {
+    let group, factor
+    for (const candidate of groups) {
+      factor = rationalRoot(q.div(value, candidate.base))
+      if (factor !== null) {
+        group = candidate
+        break
+      }
+    }
+    if (!group) {
+      factor = q.parse('1')
+      group = {base: value, coefficient: q.parse('0')}
+      groups.push(group)
+    }
+    group.coefficient = q.add(group.coefficient, q.mul({n: count, d: 1n}, factor))
+    assignments.set(q.format(value), {base: group.base, factor})
+  }
+  const claims = terms.map(({value, count}) => {
+    const {base, factor} = assignments.get(q.format(value))
+    return {
+      kind: 'radicalTerm', radicand: q.format(value), count: String(count),
+      base: q.format(base), factor: q.format(factor)
+    }
+  })
+  const active = groups.filter(g => g.coefficient.n !== 0n)
+  if (!active.length) return claims
+  let bits = Math.min(8, maxBits)
+  for (;;) {
+    let lower = q.parse('0'), upper = q.parse('0')
+    const bounds = active.map(({base, coefficient}) => {
+      const squared = q.mul(base, q.mul(coefficient, coefficient))
+      const bracket = sqrtInterval(squared, bits)
+      if (coefficient.n > 0n) {
+        lower = q.add(lower, bracket.lower)
+        upper = q.add(upper, bracket.upper)
+      } else {
+        lower = q.sub(lower, bracket.upper)
+        upper = q.sub(upper, bracket.lower)
+      }
+      return {
+        kind: 'sqrtBounds', radicand: q.format(squared),
+        lower: q.format(bracket.lower), upper: q.format(bracket.upper)
+      }
+    })
+    const decided = lower.n > 0n || upper.n < 0n
+      || (lower.n === 0n && upper.n === 0n)
+    if (decided) return [...claims, ...bounds]
+    q.requireInput(bits < maxBits, 'uncertifiable_result')
+    bits = Math.min(bits * 2, maxBits)
+  }
+}
+
+const BUILDERS = {
+  add: buildArith('add'),
+  sub: buildArith('sub'),
+  mul: buildArith('mul'),
+  div: buildArith('div'),
+  compare: buildCompare,
+  pythagoras: buildPythagoras,
+  distance: buildDistance,
+  line: buildLine,
+  triangleArea: buildTriangleArea,
+  angle: buildAngle,
+  circleArea: buildCircleArea,
+  circleCircumference: buildCircleCircumference,
+  polygonArea: buildPolygonArea,
+  polygonPerimeter: buildPolygonPerimeter,
+  compareRadicalSums: buildCompareRadicalSums
+}
+
+/** Emite o certificado exportável de um relatório `verified`. */
+export function certify(report) {
+  q.requireInput(
+    report && typeof report === 'object' && !Array.isArray(report)
+      && report.request && typeof report.request === 'object',
+    'invalid_report')
+  q.requireInput(report.status === 'verified', 'status_not_certifiable')
+  const build = BUILDERS[report.request.op]
+  q.requireInput(Boolean(build), 'op_not_certifiable')
+  const cert = {
+    format: FORMAT,
+    version: 1,
+    op: report.request.op,
+    args: clone(report.request.args),
+    result: clone(report.result),
+    status: 'verified',
+    claims: build(report.request.args, report.result)
+  }
+  q.requireInput(checkCertificate(cert).valid, 'uncertifiable_result')
+  return cert
+}

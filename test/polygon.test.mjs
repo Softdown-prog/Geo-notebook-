@@ -1,1 +1,116 @@
-aW1wb3J0IHRlc3QgZnJvbSAnbm9kZTp0ZXN0JwppbXBvcnQgYXNzZXJ0IGZyb20gJ25vZGU6YXNzZXJ0L3N0cmljdCcKaW1wb3J0IHt2ZXJpZnl9IGZyb20gJy4uL3NyYy92ZXJpZnkubWpzJwppbXBvcnQgKiBhcyBxIGZyb20gJy4uL3NyYy9yYXRpb25hbC5tanMnCgovLyBUZXN0ZXMgZGFzIG9wcyBwb2x5Z29uQXJlYSBlIHBvbHlnb25QZXJpbWV0ZXIgKHNyYy9nZW9tZXRyeS5tanMpLgovLyBPIHBlcsOtbWV0cm8gaXJyYWNpb25hbCDDqSBjb25mZXJpZG8gcG9yIHJlcHJvZHXDp8OjbyBpbmRlcGVuZGVudGU6Ci8vIGVsZXZhbmRvIGFvIHF1YWRyYWRvIG9zIGV4dHJlbW9zIGRvIGludGVydmFsbyBjZXJ0aWZpY2FkbyAodW0gw7puaWNvCi8vIHJhZGljYWwpIG91IGNvbXBhcmFuZG8gYSBzb21hIGRlIHJhZGljYWlzIGNvbSBvcyBleHRyZW1vcyB2aWEgYSBvcAovLyBjb21wYXJlUmFkaWNhbFN1bXMgZG8gcHLDs3ByaW8gY29udHJhdG8gKHbDoXJpb3MgcmFkaWNhaXMpLgoKY29uc3QgYXJlYSA9IHBvaW50cyA9PiB2ZXJpZnkoe3ZlcnNpb246IDEsIG9wOiAncG9seWdvbkFyZWEnLCBhcmdzOiBbcG9pbnRzXX0pCmNvbnN0IHBlcmltZXRlciA9IHBvaW50cyA9PiB2ZXJpZnkoe3ZlcnNpb246IDEsIG9wOiAncG9seWdvblBlcmltZXRlcicsIGFyZ3M6IFtwb2ludHNdfSkKY29uc3Qgc3F1YXJlID0geCA9PiBxLm11bCh4LCB4KQoKdGVzdCgnYXJlYTogcXVhZHJhZG8gZW0gb3JkZW0gaG9yw6FyaWEgdXNhIG8gbcOzZHVsbyBlIGV4cMO1ZSBhIHNvbWEgY29tIHNpbmFsJywgKCkgPT4gewogIGNvbnN0IHIgPSBhcmVhKFtbJzAnLCAnMCddLCBbJzAnLCAnMiddLCBbJzInLCAnMiddLCBbJzInLCAnMCddXSkKICBhc3NlcnQuZXF1YWwoci5zdGF0dXMsICd2ZXJpZmllZCcpCiAgYXNzZXJ0LmVxdWFsKHIucmVzdWx0LCAnNCcpCiAgYXNzZXJ0LmVxdWFsKHIuc3RlcHNbMF0uc2lnbmVkU3VtLCAnLTgnKQp9KQoKdGVzdCgnYXJlYTogcmV0w6JuZ3VsbyBmcmFjaW9uw6FyaW8gZSBwZW50w6Fnb25vIGNhc2EnLCAoKSA9PiB7CiAgYXNzZXJ0LmVxdWFsKGFyZWEoW1snMCcsICcwJ10sIFsnMy8yJywgJzAnXSwgWyczLzInLCAnMSddLCBbJzAnLCAnMSddXSkucmVzdWx0LCAnMy8yJykKICBhc3NlcnQuZXF1YWwoYXJlYShbWycwJywgJzAnXSwgWyc0JywgJzAnXSwgWyc0JywgJzMnXSwgWycyJywgJzUnXSwgWycwJywgJzMnXV0pLnJlc3VsdCwgJzE2JykKfSkKCnRlc3QoJ2FyZWE6IGVudHJhZGFzIGludsOhbGlkYXMgZSBwb2zDrWdvbm8gZGVnZW5lcmFkbycsICgpID0+IHsKICBmb3IgKGNvbnN0IFtwb2ludHMsIGNvZGVdIG9mIFsKICAgIFtbWycwJywgJzAnXSwgWycxJywgJzEnXV0sICdpbnZhbGlkX3BvbHlnb24nXSwKICAgIFsnbsOjby1saXN0YScsICdpbnZhbGlkX3BvbHlnb24nXSwKICAgIFtbWycwJywgJzAnXSwgWycxJywgJzEnXSwgWycyJywgJzInXV0sICdkZWdlbmVyYXRlX3BvbHlnb24nXSwKICAgIFtbWycwJywgJzAnXSwgWycxJywgJzEnXSwgJ3gnXSwgJ2ludmFsaWRfcG9pbnQnXSwKICAgIFtbWycwJywgJzAnXSwgWycxJywgJzEnXSwgWzEsIDJdXSwgJ2ludmFsaWRfcmF0aW9uYWwnXQogIF0pIHsKICAgIGNvbnN0IHIgPSBhcmVhKHBvaW50cykKICAgIGFzc2VydC5lcXVhbChyLnN0YXR1cywgJ2ludmFsaWQnKQogICAgYXNzZXJ0LmVxdWFsKHIuZGlhZ25vc3RpYywgY29kZSkKICAgIGFzc2VydC5lcXVhbChyLnJlc3VsdCwgbnVsbCkKICB9Cn0pCgp0ZXN0KCdwZXJpbWV0cm86IHRyacOibmd1bG8gMy00LTUgZSBxdWFkcmFkbyBjb2xhcHNhbSBwYXJhIHJhY2lvbmFsJywgKCkgPT4gewogIGFzc2VydC5lcXVhbChwZXJpbWV0ZXIoW1snMCcsICcwJ10sIFsnMycsICcwJ10sIFsnMCcsICc0J11dKS5yZXN1bHQsICcxMicpCiAgYXNzZXJ0LmVxdWFsKHBlcmltZXRlcihbWycwJywgJzAnXSwgWycyJywgJzAnXSwgWycyJywgJzInXSwgWycwJywgJzInXV0pLnJlc3VsdCwgJzgnKQp9KQoKdGVzdCgncGVyaW1ldHJvOiAyICsgc3FydCgyKSBjb21vIHNvbWEgZm9ybWFsLCBjb20gaW50ZXJ2YWxvIHJlcHJvZHV6w612ZWwnLCAoKSA9PiB7CiAgY29uc3QgciA9IHBlcmltZXRlcihbWycwJywgJzAnXSwgWycxJywgJzAnXSwgWycwJywgJzEnXV0pCiAgYXNzZXJ0LmVxdWFsKHIuc3RhdHVzLCAndmVyaWZpZWQnKQogIGFzc2VydC5lcXVhbChyLnJ1bGUsICdyYWRpY2FsX3N1bV9vZl9zaWRlcycpCiAgYXNzZXJ0LmRlZXBFcXVhbChyLnJlc3VsdC5yYWRpY2FsU3VtLCBbe2Jhc2U6ICcyJywgY29lZmZpY2llbnQ6ICcxJ31dKQogIGFzc2VydC5lcXVhbChyLnJlc3VsdC5yYXRpb25hbCwgJzInKQogIGFzc2VydC5lcXVhbChyLnJlc3VsdC5pbnRlcnZhbC5iaXRzLCA2NCkKICBjb25zdCBsb3dlciA9IHEuc3ViKHEucGFyc2Uoci5yZXN1bHQuaW50ZXJ2YWwubG93ZXIpLCBxLnBhcnNlKCcyJykpCiAgY29uc3QgdXBwZXIgPSBxLnN1YihxLnBhcnNlKHIucmVzdWx0LmludGVydmFsLnVwcGVyKSwgcS5wYXJzZSgnMicpKQogIGFzc2VydC5vayhsb3dlci5uID4gMG4gJiYgdXBwZXIubiA+IDBuKQogIGFzc2VydC5vayhxLmNvbXBhcmUoc3F1YXJlKGxvd2VyKSwgcS5wYXJzZSgnMicpKSA8IDApCiAgYXNzZXJ0Lm9rKHEuY29tcGFyZShzcXVhcmUodXBwZXIpLCBxLnBhcnNlKCcyJykpID4gMCkKICBhc3NlcnQub2socS5jb21wYXJlKHEuc3ViKHVwcGVyLCBsb3dlciksIHEucGFyc2UoJzEvMTAwMDAwMDAwMDAwMCcpKSA8IDApCiAgYXNzZXJ0LmRlZXBFcXVhbChKU09OLnBhcnNlKEpTT04uc3RyaW5naWZ5KHIpKSwgcikKfSkKCnRlc3QoJ3BlcmltZXRybzogbG9zYW5nbyBkZSBsYWRvcyBzcXJ0KDUpIHZpcmEgdW0gZ3J1cG8gc8OzLCBzZW0gcGFydGUgcmFjaW9uYWwnLCAoKSA9PiB7CiAgY29uc3QgciA9IHBlcmltZXRlcihbWycwJywgJzAnXSwgWycyJywgJzEnXSwgWyc0JywgJzAnXSwgWycyJywgJy0xJ11dKQogIGFzc2VydC5kZWVwRXF1YWwoci5yZXN1bHQucmFkaWNhbFN1bSwgW3tiYXNlOiAnNScsIGNvZWZmaWNpZW50OiAnNCd9XSkKICBhc3NlcnQuZXF1YWwoci5yZXN1bHQucmF0aW9uYWwsIHVuZGVmaW5lZCkKICBjb25zdCBsb3dlciA9IHEucGFyc2Uoci5yZXN1bHQuaW50ZXJ2YWwubG93ZXIpCiAgY29uc3QgdXBwZXIgPSBxLnBhcnNlKHIucmVzdWx0LmludGVydmFsLnVwcGVyKQogIGFzc2VydC5vayhxLmNvbXBhcmUoc3F1YXJlKGxvd2VyKSwgcS5wYXJzZSgnODAnKSkgPCAwKQogIGFzc2VydC5vayhxLmNvbXBhcmUoc3F1YXJlKHVwcGVyKSwgcS5wYXJzZSgnODAnKSkgPiAwKQp9KQoKdGVzdCgncGVyaW1ldHJvOiBjbGFzc2VzIGRlIHJhesOjbyBxdWFkcmFkYSBmdW5kZW0gc3FydCgyKSwgc3FydCg4KSBlIHNxcnQoMTgpJywgKCkgPT4gewogIGNvbnN0IHIgPSBwZXJpbWV0ZXIoW1snMCcsICcwJ10sIFsnMScsICcxJ10sIFsnMycsICczJ11dKQogIGFzc2VydC5kZWVwRXF1YWwoci5yZXN1bHQucmFkaWNhbFN1bSwgW3tiYXNlOiAnMicsIGNvZWZmaWNpZW50OiAnNid9XSkKICBjb25zdCBsb3dlciA9IHEucGFyc2Uoci5yZXN1bHQuaW50ZXJ2YWwubG93ZXIpCiAgY29uc3QgdXBwZXIgPSBxLnBhcnNlKHIucmVzdWx0LmludGVydmFsLnVwcGVyKQogIGFzc2VydC5vayhxLmNvbXBhcmUoc3F1YXJlKGxvd2VyKSwgcS5wYXJzZSgnNzInKSkgPCAwKQogIGFzc2VydC5vayhxLmNvbXBhcmUoc3F1YXJlKHVwcGVyKSwgcS5wYXJzZSgnNzInKSkgPiAwKQp9KQoKdGVzdCgncGVyaW1ldHJvOiBkb2lzIHJhZGljYWlzIGRpc3RpbnRvcyBjb25mZXJpZG9zIHBvciBjb21wYXJlUmFkaWNhbFN1bXMnLCAoKSA9PiB7CiAgY29uc3QgciA9IHBlcmltZXRlcihbWycwJywgJzAnXSwgWycxJywgJzEnXSwgWyczJywgJzAnXV0pCiAgYXNzZXJ0LmRlZXBFcXVhbChyLnJlc3VsdC5yYWRpY2FsU3VtLCBbCiAgICB7YmFzZTogJzInLCBjb2VmZmljaWVudDogJzEnfSwKICAgIHtiYXNlOiAnNScsIGNvZWZmaWNpZW50OiAnMSd9CiAgXSkKICBhc3NlcnQuZXF1YWwoci5yZXN1bHQucmF0aW9uYWwsICczJykKICAvLyB2YWx1ZSA9IDMgKyBzcXJ0KDIpICsgc3FydCg1KTsgdGhlIGludGVydmFsIG11c3Qgc2F0aXNmeQogIC8vIHNxcnQoMikgKyBzcXJ0KDUpIGJldHdlZW4gKGxvd2VyIC0gMykgYW5kICh1cHBlciAtIDMpLCBib3RoIHBvc2l0aXZlLgogIGNvbnN0IHNpZ24gPSAoYm91bmQsIG9mZnNldCkgPT4gewogICAgY29uc3QgcmVzdCA9IHEuc3ViKHEucGFyc2UoYm91bmQpLCBxLnBhcnNlKG9mZnNldCkpCiAgICBhc3NlcnQub2socmVzdC5uID4gMG4pCiAgICByZXR1cm4gdmVyaWZ5KHt2ZXJzaW9uOiAxLCBvcDogJ2NvbXBhcmVSYWRpY2FsU3VtcycsCiAgICAgIGFyZ3M6IFtbJzInLCAnNSddLCBbcS5mb3JtYXQoc3F1YXJlKHJlc3QpKV0sIDEyOF19KS5yZXN1bHQKICB9CiAgYXNzZXJ0LmVxdWFsKHNpZ24oci5yZXN1bHQuaW50ZXJ2YWwubG93ZXIsICczJyksIDEpCiAgYXNzZXJ0LmVxdWFsKHNpZ24oci5yZXN1bHQuaW50ZXJ2YWwudXBwZXIsICczJyksIC0xKQp9KQoKdGVzdCgncGVyaW1ldHJvOiB2w6lydGljZSByZXBldGlkbyBjb250cmlidWkgbGFkbyB6ZXJvIGUgbsOjbyBxdWVicmEgYSBzb21hJywgKCkgPT4gewogIC8vIE8gbGFkbyBpcnJhY2lvbmFsIMOpIHNxcnQoOCkgc296aW5obyBuYSBzdWEgY2xhc3NlOiBhIGZvcm1hIG5vcm1hbAogIC8vIGRvIG7DumNsZW8gKHJhZGljYWxzLm1qcykgbWFudMOpbSBvIHJhZGljYW5kbyBjb21vIGJhc2UsIHNlbQogIC8vIGZhdG9yYcOnw6NvIOKAlCAxKnNxcnQoOCksIGUgbsOjbyAyKnNxcnQoMikuCiAgY29uc3QgciA9IHBlcmltZXRlcihbWycwJywgJzAnXSwgWycyJywgJzAnXSwgWycyJywgJzAnXSwgWycwJywgJzInXV0pCiAgYXNzZXJ0LmVxdWFsKHIuc3RhdHVzLCAndmVyaWZpZWQnKQogIGFzc2VydC5kZWVwRXF1YWwoci5yZXN1bHQucmFkaWNhbFN1bSwgW3tiYXNlOiAnOCcsIGNvZWZmaWNpZW50OiAnMSd9XSkKICBhc3NlcnQuZXF1YWwoci5yZXN1bHQucmF0aW9uYWwsICc0JykKfSkKCnRlc3QoJ3BlcmltZXRybzogbWVub3MgZGUgdHLDqnMgdsOpcnRpY2VzIMOpIGludmFsaWQnLCAoKSA9PiB7CiAgY29uc3QgciA9IHBlcmltZXRlcihbWycwJywgJzAnXSwgWycxJywgJzEnXV0pCiAgYXNzZXJ0LmVxdWFsKHIuc3RhdHVzLCAnaW52YWxpZCcpCiAgYXNzZXJ0LmVxdWFsKHIuZGlhZ25vc3RpYywgJ2ludmFsaWRfcG9seWdvbicpCn0pCg==
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {verify} from '../src/verify.mjs'
+import * as q from '../src/rational.mjs'
+
+// Testes das ops polygonArea e polygonPerimeter (src/geometry.mjs).
+// O perímetro irracional é conferido por reprodução independente:
+// elevando ao quadrado os extremos do intervalo certificado (um único
+// radical) ou comparando a soma de radicais com os extremos via a op
+// compareRadicalSums do próprio contrato (vários radicais).
+
+const area = points => verify({version: 1, op: 'polygonArea', args: [points]})
+const perimeter = points => verify({version: 1, op: 'polygonPerimeter', args: [points]})
+const square = x => q.mul(x, x)
+
+test('area: quadrado em ordem horária usa o módulo e expõe a soma com sinal', () => {
+  const r = area([['0', '0'], ['0', '2'], ['2', '2'], ['2', '0']])
+  assert.equal(r.status, 'verified')
+  assert.equal(r.result, '4')
+  assert.equal(r.steps[0].signedSum, '-8')
+})
+
+test('area: retângulo fracionário e pentágono casa', () => {
+  assert.equal(area([['0', '0'], ['3/2', '0'], ['3/2', '1'], ['0', '1']]).result, '3/2')
+  assert.equal(area([['0', '0'], ['4', '0'], ['4', '3'], ['2', '5'], ['0', '3']]).result, '16')
+})
+
+test('area: entradas inválidas e polígono degenerado', () => {
+  for (const [points, code] of [
+    [[['0', '0'], ['1', '1']], 'invalid_polygon'],
+    ['não-lista', 'invalid_polygon'],
+    [[['0', '0'], ['1', '1'], ['2', '2']], 'degenerate_polygon'],
+    [[['0', '0'], ['1', '1'], 'x'], 'invalid_point'],
+    [[['0', '0'], ['1', '1'], [1, 2]], 'invalid_rational']
+  ]) {
+    const r = area(points)
+    assert.equal(r.status, 'invalid')
+    assert.equal(r.diagnostic, code)
+    assert.equal(r.result, null)
+  }
+})
+
+test('perimetro: triângulo 3-4-5 e quadrado colapsam para racional', () => {
+  assert.equal(perimeter([['0', '0'], ['3', '0'], ['0', '4']]).result, '12')
+  assert.equal(perimeter([['0', '0'], ['2', '0'], ['2', '2'], ['0', '2']]).result, '8')
+})
+
+test('perimetro: 2 + sqrt(2) como soma formal, com intervalo reproduzível', () => {
+  const r = perimeter([['0', '0'], ['1', '0'], ['0', '1']])
+  assert.equal(r.status, 'verified')
+  assert.equal(r.rule, 'radical_sum_of_sides')
+  assert.deepEqual(r.result.radicalSum, [{base: '2', coefficient: '1'}])
+  assert.equal(r.result.rational, '2')
+  assert.equal(r.result.interval.bits, 64)
+  const lower = q.sub(q.parse(r.result.interval.lower), q.parse('2'))
+  const upper = q.sub(q.parse(r.result.interval.upper), q.parse('2'))
+  assert.ok(lower.n > 0n && upper.n > 0n)
+  assert.ok(q.compare(square(lower), q.parse('2')) < 0)
+  assert.ok(q.compare(square(upper), q.parse('2')) > 0)
+  assert.ok(q.compare(q.sub(upper, lower), q.parse('1/1000000000000')) < 0)
+  assert.deepEqual(JSON.parse(JSON.stringify(r)), r)
+})
+
+test('perimetro: losango de lados sqrt(5) vira um grupo só, sem parte racional', () => {
+  const r = perimeter([['0', '0'], ['2', '1'], ['4', '0'], ['2', '-1']])
+  assert.deepEqual(r.result.radicalSum, [{base: '5', coefficient: '4'}])
+  assert.equal(r.result.rational, undefined)
+  const lower = q.parse(r.result.interval.lower)
+  const upper = q.parse(r.result.interval.upper)
+  assert.ok(q.compare(square(lower), q.parse('80')) < 0)
+  assert.ok(q.compare(square(upper), q.parse('80')) > 0)
+})
+
+test('perimetro: classes de razão quadrada fundem sqrt(2), sqrt(8) e sqrt(18)', () => {
+  const r = perimeter([['0', '0'], ['1', '1'], ['3', '3']])
+  assert.deepEqual(r.result.radicalSum, [{base: '2', coefficient: '6'}])
+  const lower = q.parse(r.result.interval.lower)
+  const upper = q.parse(r.result.interval.upper)
+  assert.ok(q.compare(square(lower), q.parse('72')) < 0)
+  assert.ok(q.compare(square(upper), q.parse('72')) > 0)
+})
+
+test('perimetro: dois radicais distintos conferidos por compareRadicalSums', () => {
+  const r = perimeter([['0', '0'], ['1', '1'], ['3', '0']])
+  assert.deepEqual(r.result.radicalSum, [
+    {base: '2', coefficient: '1'},
+    {base: '5', coefficient: '1'}
+  ])
+  assert.equal(r.result.rational, '3')
+  // value = 3 + sqrt(2) + sqrt(5); the interval must satisfy
+  // sqrt(2) + sqrt(5) between (lower - 3) and (upper - 3), both positive.
+  const sign = (bound, offset) => {
+    const rest = q.sub(q.parse(bound), q.parse(offset))
+    assert.ok(rest.n > 0n)
+    return verify({version: 1, op: 'compareRadicalSums',
+      args: [['2', '5'], [q.format(square(rest))], 128]}).result
+  }
+  assert.equal(sign(r.result.interval.lower, '3'), 1)
+  assert.equal(sign(r.result.interval.upper, '3'), -1)
+})
+
+test('perimetro: vértice repetido contribui lado zero e não quebra a soma', () => {
+  // O lado irracional é sqrt(8) sozinho na sua classe: a forma normal
+  // do núcleo (radicals.mjs) mantém o radicando como base, sem
+  // fatoração — 1*sqrt(8), e não 2*sqrt(2).
+  const r = perimeter([['0', '0'], ['2', '0'], ['2', '0'], ['0', '2']])
+  assert.equal(r.status, 'verified')
+  assert.deepEqual(r.result.radicalSum, [{base: '8', coefficient: '1'}])
+  assert.equal(r.result.rational, '4')
+})
+
+test('perimetro: menos de três vértices é invalid', () => {
+  const r = perimeter([['0', '0'], ['1', '1']])
+  assert.equal(r.status, 'invalid')
+  assert.equal(r.diagnostic, 'invalid_polygon')
+})
