@@ -50,3 +50,13 @@ Antes de realizar qualquer alteração, leia este arquivo, o [README.md](README.
 - Fase 5: pesquisa de demonstrações formais, após validação dos fundamentos.
 
 A ordem poderá evoluir mediante decisões documentadas do titular. O escopo inicial não presume que o Geo Notebook seja capaz de resolver teoremas matemáticos complexos.
+
+## Integração com o pipeline de renders da Softdown
+
+O Geo Notebook é a etapa de **Validação** do pipeline de produção de assets da Softdown, cuja ordem é: Estudo/Planta → Validação → Receita → Render → Crítica. A planta matemática de cada peça (proporções, inclinações, distâncias, áreas, ângulos e esquadros) é conferida pelo contrato JSON v1 antes de virar receita; scripts descartáveis e conferência manual não substituem essa etapa.
+
+- `src/pipeline.mjs` é o adaptador dessa etapa. Ele não implementa matemática nova nem altera o núcleo: compõe pedidos do contrato v1 sobre `verify` e devolve relatórios no envelope do contrato.
+- Checagens de planta prontas: proporção entre razões (`div` + `compare`), inclinação máxima contra teto racional (ex.: 8/100, os 8% da NBR 9050), distância entre pontos, área de triângulo, classe de ângulo e esquadro pitagórico. O perímetro de polígono soma os lados enquanto eles são racionais; um lado irracional degrada a checagem para `unsupported`, sem aproximação.
+- `gateReport` agrega as checagens da planta num relatório de portão. O agente monta as checagens com os valores da planta, chama `gateReport([{name, report}, ...])` e lê `status`, `result` e `diagnostic` do relatório. **Só `verified` com `result` verdadeiro libera a receita.** `verified` com `result` falso significa relação refutada (a mesma semântica do `pythagoras`); qualquer outro status bloqueia a planta, e o diagnóstico registra o motivo.
+- Expansões futuras, ainda não implementadas: medida numérica de ângulo (hoje `angle` só classifica), circunferência (há `circleArea`, não há operação de circunferência), área de polígono como operação única e perímetro exato com lados irracionais. Não registre nenhuma delas como disponível antes de existir no contrato.
+- O pacote de licenciamento da Softdown no Google Drive importa este repositório por versão (a cópia atual é a 0.1.24). A cópia do pacote não acompanha commits automaticamente: ela é atualizada quando uma nova versão do pacote é montada, com a revisão de origem registrada na proveniência.
