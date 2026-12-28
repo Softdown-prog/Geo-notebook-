@@ -28,6 +28,13 @@ O primeiro incremento reúne aritmética, expressões afins, geometria elementar
 
 Núcleo experimental v1. Execute `node --test` na raiz com Node 24, sem instalação de pacotes. Consulte [arquitetura, operações e próximos passos](docs/nucleo.md).
 
+## Geometria 3D e triagem de malhas
+
+[Operações, formatos e testes](docs/geometria-3d.md) cobrem vetores,
+determinantes, tetraedros e superfícies triangulares orientadas.
+Execute `node examples/mesh-check.mjs examples/meshes/box.obj examples/meshes/crystal.obj`
+para obter um relatório JSON por modelo antes do render.
+
 ## Laboratório de pesquisa matemática
 
 - [Catálogo de problemas acadêmicos em aberto e desafios de jogos](docs/pesquisa/catalogo.md)

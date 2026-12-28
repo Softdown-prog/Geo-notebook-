@@ -8,7 +8,7 @@ export function validate(request) {
     && ['version','op','args'].every(key => Object.hasOwn(request, key))
     && Object.keys(request).length === 3
     && request.version === 1 && typeof request.op === 'string'
-    && /^[a-z][a-zA-Z]{0,47}$/.test(request.op)
+    && /^[a-z][a-zA-Z0-9]{0,47}$/.test(request.op)
     && Array.isArray(request.args), 'invalid_request')
 }
 

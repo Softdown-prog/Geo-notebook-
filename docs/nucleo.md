@@ -48,7 +48,7 @@ console.log(verify(request))
 ```
 
 Exatamente três campos de entrada. A versão é o número 1. O nome começa com
-letra minúscula e aceita até 48 letras ASCII em camelCase. args é uma lista
+letra minúscula e aceita letras e dígitos ASCII até 48 caracteres no total. args é uma lista
 posicional. Cada escalar é uma string inteira ou fração como "-2/3", até
 128 dígitos por componente, sinal negativo opcional em ambos. Sem espaços,
 decimais, denominador zero ou conversão de números JSON. O limite vale para
@@ -121,3 +121,6 @@ Pesquisa autorizada posteriormente: [catálogo](pesquisa/catalogo.md) e [problem
 ## Integração em jogos
 
 O [motor de decisão de NPC](jogos/decisao-npc.md) usa as operações geométricas e a comparação adaptativa do TOPP 33. A política de objetivos e a busca em grafos ficam separadas da aritmética.
+
+Consulte a [extensão de geometria 3D](geometria-3d.md) para operações
+vetoriais, volumes, superfícies triangulares e limites de triagem.
