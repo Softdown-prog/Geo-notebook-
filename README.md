@@ -30,6 +30,8 @@ Núcleo experimental v1. Execute `node --test` na raiz com Node 24, sem instala�
 
 ## Geometria 3D e triagem de malhas
 
+[Matrizes 4×4, autointerseções e normais](docs/render-3d.md) integram a segunda etapa. A CLI usa renderCheck. Execute `node examples/surface-report.mjs` para reproduzir os testes com toros.
+
 [Operações, formatos e testes](docs/geometria-3d.md) cobrem vetores,
 determinantes, tetraedros e superfícies triangulares orientadas.
 Execute `node examples/mesh-check.mjs examples/meshes/box.obj examples/meshes/crystal.obj`

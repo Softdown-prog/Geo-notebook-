@@ -8,19 +8,25 @@ function decimal(s){
 }
 
 function obj(source){
-  const vertices=[],faces=[]
+  const vertices=[],faces=[],normals=[],refs=[]
   for(const [i,line] of source.split(/\r?\n/).entries()){
     const [tag,...args]=line.split('#')[0].trim().split(/\s+/)
-    if(['','vn','vt','s','g','o','usemtl','mtllib'].includes(tag))continue
-    if(tag==='v'&&args.length===3)vertices.push(args.map(decimal))
+    if(['','vt','s','g','o','usemtl','mtllib'].includes(tag))continue
+    if(tag==='vn'&&args.length===3)normals.push(args.map(decimal))
+    else if(tag==='v'&&args.length===3)vertices.push(args.map(decimal))
     else if(tag==='f'&&args.length===3)faces.push(args.map(token=>{
       if(!/^-?\d+(?:\/-?\d+|\/(?:-?\d+)?\/-?\d+)?$/.test(token))throw Error('invalid_obj_index')
-      const n=Number(token.split('/')[0])
+      const [position,,normal]=token.split('/')
+      const n=Number(position),k=Number(normal)
+      refs.push(normal===undefined?null:k<0?normals.length+k:k-1)
       return n<0?vertices.length+n:n-1
     }))
     else throw Error('unsupported_obj_line_'+(i+1))
   }
-  return {vertices,faces}
+  if(refs.every(i=>i===null))return {vertices,faces}
+  if(refs.some(i=>i===null||!normals[i]))throw Error('invalid_obj_normal_index')
+  const cornerNormals=faces.map((_,i)=>refs.slice(3*i,3*i+3).map(k=>normals[k]))
+  return {vertices,faces,cornerNormals}
 }
 
 if(process.argv.length===2){
@@ -32,7 +38,7 @@ for(const file of process.argv.slice(2)){
     if(statSync(file).size>16000000)throw Error('file_too_large')
     const source=readFileSync(file,'utf8')
     const mesh=/\.obj$/i.test(file)?obj(source):JSON.parse(source)
-    const {status,diagnostic,rule,steps,result}=verify({version:1,op:'meshVolume',args:[mesh]})
+    const {status,diagnostic,rule,steps,result}=verify({version:1,op:'renderCheck',args:[mesh]})
     const decision=result?.screening??'reject'
     console.log(JSON.stringify({file,decision,status,diagnostic,rule,steps,result}))
     if(decision!=='candidate')process.exitCode=1

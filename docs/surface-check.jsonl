@@ -1,0 +1,5 @@
+{"name":"torus","vertices":512,"faces":1024,"status":"verified","diagnostic":"ok","decision":"candidate","volume":"110081634556/3","contacts":{"status":"clear","comparisons":39588,"pairs":7024}}
+{"name":"pierced","vertices":512,"faces":1024,"status":"invalid","diagnostic":"self_intersection","decision":"reject","contacts":{"status":"intersection","faces":[0,15],"comparisons":49,"pairs":18}}
+{"name":"reversed","vertices":512,"faces":1024,"status":"verified","diagnostic":"ok","decision":"review","volume":"110081634556/3","contacts":{"status":"clear","comparisons":39588,"pairs":7024}}
+{"name":"dense","vertices":2048,"faces":4096,"status":"verified","diagnostic":"ok","decision":"candidate","volume":"112785241336/3","contacts":{"status":"clear","comparisons":174096,"pairs":27128}}
+{"name":"budget","vertices":4608,"faces":9216,"status":"verified","diagnostic":"ok","decision":"review","volume":"113307896284/3","contacts":{"status":"partial","comparisons":372697,"pairs":50000}}

@@ -1,3 +1,5 @@
+import {registerAffine} from './affine.mjs'
+import {readSurface,renderCheck} from './surface.mjs'
 import {register3D} from './geometry3d.mjs'
 import {readMesh,meshVolume} from './mesh3d.mjs'
 import * as q from './rational.mjs'
@@ -9,6 +11,8 @@ import {readWorld,readNpc,decideNpc} from './npc-decision.mjs'
 
 const rules = new Map()
 register3D(rules)
+registerAffine(rules,readSurface,meshVolume)
+rules.set('renderCheck',['surface_contacts_and_normals',[readSurface],renderCheck])
 rules.set('meshVolume',['oriented_triangle_sum_over_six',[readMesh],meshVolume])
 for (const [op, formula] of Object.entries({
   add: 'a+b', sub: 'a-b', mul: 'a*b', div: 'a/b', compare: 'sign(a-b)'

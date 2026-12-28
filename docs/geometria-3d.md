@@ -3,6 +3,8 @@
 Base Git 4438c821f5803bac8d1ac0e9b5f5d06cda06381d em 27/12/2026.
 Rodrigo Lopes (Softdown / Softload). Aplicam-se os termos de LICENSE.md.
 
+> Registro da etapa 1. A CLI atual usa [renderCheck da etapa 2](render-3d.md), incluindo normais OBJ e contatos entre faces.
+
 ## Decisões de arquitetura
 
 Reutilizar frações BigInt, ESM e o contrato v1. Separar álgebra vetorial,
