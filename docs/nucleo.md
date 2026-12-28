@@ -136,3 +136,7 @@ com estados de revisão explícitos e integração com a fila determinística.
 A [dinâmica de jogos](jogos/dinamica-fisica.md) acrescenta corpos rígidos esféricos,
 forças, torque, atrito, saltos racionais, voo e montanha-russa virtual;
 as simulações numéricas são identificadas explicitamente como aproximadas.
+
+A [geometria procedural de assets](procedural-assets.md) oferece um núcleo
+TS e C++17 para lofts fechados por receitas inteiras, geração determinística,
+OBJ e malhas compatíveis com a triagem geométrica existente.

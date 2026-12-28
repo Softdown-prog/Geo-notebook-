@@ -47,6 +47,12 @@ determinantes, tetraedros e superfícies triangulares orientadas.
 Execute `node examples/mesh-check.mjs examples/meshes/box.obj examples/meshes/crystal.obj`
 para obter um relatório JSON por modelo antes do render.
 
+## Geometria procedural de assets (TypeScript e C++17)
+
+[Receitas determinísticas, lofts fechados, contornos côncavos, perfis radiais e exportação JSON/OBJ](docs/procedural-assets.md).
+Exemplos de coluna, chifre orgânico e extrusão côncava em examples/procedural/.
+Execute `node examples/procedural/report.mjs` para ensaiar a paridade nativa e os workers.
+
 ## Laboratório de pesquisa matemática
 
 - [Catálogo de problemas acadêmicos em aberto e desafios de jogos](docs/pesquisa/catalogo.md)

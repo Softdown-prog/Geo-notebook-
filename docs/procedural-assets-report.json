@@ -1,0 +1,44 @@
+{
+  "node": "v24.24.0",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "fixtures": [
+    {
+      "name": "column",
+      "vertices": 24,
+      "triangles": 44,
+      "volume": "24887/15000",
+      "contacts": "clear"
+    },
+    {
+      "name": "horn",
+      "vertices": 384,
+      "triangles": 764,
+      "volume": "100982871/31250000",
+      "contacts": "clear"
+    },
+    {
+      "name": "concave",
+      "vertices": 18,
+      "triangles": 32,
+      "volume": "8687/12500",
+      "contacts": "clear"
+    }
+  ],
+  "campaign": {
+    "recipes": 96,
+    "vertices": 41896,
+    "triangles": 83408,
+    "volumeChecks": 16
+  },
+  "workers": {
+    "workers": 4,
+    "serialSeconds": 0.079,
+    "parallelSeconds": 0.193,
+    "identical": true
+  },
+  "native": {
+    "cases": 96,
+    "cliAndComparisonSeconds": 0.365,
+    "identical": true
+  }
+}
