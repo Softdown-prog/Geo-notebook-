@@ -30,7 +30,7 @@ penalidade não negativa. Delega ao seletor em `src/radical-selector.mjs`.
    Isso também permite provar empates entre raízes diferentes.
 3. Para janelas muito estreitas de radicandos inteiros grandes,
    tentar diretamente o algoritmo de momentos da
-   [etapa 3 do TOPP 33](../pesquisa/problema-33-etapa3.md).
+   [cancelamento adaptativo de momentos](../matematica/radicais-etapa3.md).
    O critério antecipado é cardinalidade residual igual, menor radicando
    pelo menos 2^32 e largura da janela no máximo um quarto da base.
 4. Nos demais casos, e quando a tentativa antecipada não resolve,
@@ -211,8 +211,7 @@ com orçamento variável, preserva os resultados certificados do comparador
 anterior e confronta os resultados com o comparador de orçamento alto.
 Os fundamentos matemáticos são monotonicidade da raiz não negativa,
 aritmética racional, limites por raiz inteira, classes quadradas,
-Dijkstra e Taylor (referências internas da etapa 3). Nenhuma nova
-solução geral do problema 33 é reivindicada.
+Dijkstra e Taylor (referências internas da etapa 3). A certificação respeita os domínios e orçamentos documentados.
 
 Próximo passo: perfilamento em jogos e hardware real, política de
 despacho serial/worker baseada em tamanho e carga (sem alterar a

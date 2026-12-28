@@ -22,6 +22,7 @@ Antes de realizar qualquer alteração, leia este arquivo, o [README.md](README.
 - Comece pelo núcleo independente de qualquer IA: aritmética exata, operações com inteiros e frações, álgebra elementar e geometria euclidiana.
 - Proponha e registre a linguagem e a arquitetura antes de expandir. TypeScript é uma opção inicial para uso em navegador e Node.js, não uma imposição.
 - Separe o núcleo matemático, o verificador, os contratos de integração e a interface do caderno.
+- Apresente o Geo Notebook como ferramenta de cálculo, geometria e validação: documente recursos, contratos, limites, certificados e exemplos reproduzíveis, sem organizar a documentação por desafios acadêmicos externos numerados. Preserve a proveniência das fórmulas e referências técnicas usadas.
 - O núcleo deve ser reproduzível, verificável e independente de serviços pagos ou de APIs de modelos para realizar cálculos.
 - Um agente pode formular hipóteses e solicitar operações; as regras do núcleo, não o modelo de IA, determinam a validade das operações suportadas.
 - Evite imprecisão de ponto flutuante em operações que exijam resultados exatos. Identifique explicitamente aproximações, tolerâncias e domínios de validade.

@@ -1,11 +1,11 @@
 // Reproduce the directed-moment research campaign without external packages.
-// Run node experiments/problem33-moment-report.mjs [--legacy]
+// Run node experiments/radical-separation-moment-report.mjs [--legacy]
 import {performance} from 'node:perf_hooks'
 import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {cpus} from 'node:os'
 import {compareMomentSigns} from '../src/moment-sign.mjs'
-import {dyadicReference} from './problem33-moment-reference.mjs'
+import {dyadicReference} from './radical-separation-moment-reference.mjs'
 
 const family=(base,a,b)=>[a,b].map(v=>v.map(x=>String(base+BigInt(x))))
 const pair=[[1,1,8,8,15,15],[0,3,5,11,13,16]]

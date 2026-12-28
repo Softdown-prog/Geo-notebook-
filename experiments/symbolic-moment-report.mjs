@@ -82,6 +82,6 @@ const example=call(finiteDifference(64,999999)).result
 const report={schema:'geo-notebook-symbolic-moments-v1',environment:{node:process.version,platform:process.platform,arch:process.arch,cpu:cpus()[0]?.model,availableParallelism:availableParallelism()},
   samples:3,groups,wideOffsets,direct,dispersed,verification:{certificates:certificates.length,accepted:verdicts.length,ms:checkerMs},
   example:{radicandDigits:1000000,order:64,requestBytes:bytes(example.certificate.args),certificateBytes:bytes(example.certificate),magnitude:example.magnitude},baseExpandedBySymbolic:false,rootsEvaluatedBySymbolic:0}
-writeFileSync(new URL('../docs/pesquisa/dados/problema-33-simbolico-certificado.json',import.meta.url),JSON.stringify(example.certificate)+'\n')
-writeFileSync(new URL('../docs/pesquisa/dados/problema-33-simbolico.json',import.meta.url),JSON.stringify(report,null,2)+'\n')
+writeFileSync(new URL('../docs/matematica/dados/radicais-simbolico-certificado.json',import.meta.url),JSON.stringify(example.certificate)+'\n')
+writeFileSync(new URL('../docs/matematica/dados/radicais-simbolico.json',import.meta.url),JSON.stringify(report,null,2)+'\n')
 console.log(JSON.stringify({groups:groups.length,finiteCases:groups.reduce((s,g)=>s+g.cases,0),wideOffsets:wideOffsets.length,direct,dispersed,verification:report.verification,example:report.example},null,2))

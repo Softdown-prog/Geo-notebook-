@@ -53,23 +53,23 @@ para obter um relatório JSON por modelo antes do render.
 Exemplos de coluna, chifre orgânico e extrusão côncava em examples/procedural/.
 Execute `node examples/procedural/report.mjs` para ensaiar a paridade nativa e os workers.
 
-## Laboratório de pesquisa matemática
+## Comparação exata e simbólica de radicais
 
-- [Catálogo de problemas acadêmicos em aberto e desafios de jogos](docs/pesquisa/catalogo.md)
-- [Problema 33 — comparação exata e separação de somas de raízes](docs/pesquisa/problema-33.md)
-- [Etapa 2 — padrões de momentos, busca em lote e limites algébricos](docs/pesquisa/problema-33-etapa2.md)
-- [Etapa 3 — cancelamento adaptativo de momentos, certificados portáveis e comparação de desempenho](docs/pesquisa/problema-33-etapa3.md)
-- [Etapa 4 — base decimal simbólica até um milhão de dígitos nos ensaios](docs/pesquisa/problema-33-etapa4.md)
-- [Etapa 5 — bases distintas, potências esparsas e escala de um trilhão de dígitos](docs/pesquisa/problema-33-etapa5.md)
-- [Etapa 6 — magnitude certificada da diferença multibase](docs/pesquisa/problema-33-etapa6.md)
+- [Guia de recursos matemáticos](docs/matematica/recursos.md)
+- [Comparação exata e separação de somas de raízes](docs/matematica/radicais.md)
+- [Etapa 2 — padrões de momentos, busca em lote e limites algébricos](docs/matematica/radicais-etapa2.md)
+- [Etapa 3 — cancelamento adaptativo de momentos, certificados portáveis e comparação de desempenho](docs/matematica/radicais-etapa3.md)
+- [Etapa 4 — base decimal simbólica até um milhão de dígitos nos ensaios](docs/matematica/radicais-etapa4.md)
+- [Etapa 5 — bases distintas, potências esparsas e escala de um trilhão de dígitos](docs/matematica/radicais-etapa5.md)
+- [Etapa 6 — magnitude certificada da diferença multibase](docs/matematica/radicais-etapa6.md)
 
-O primeiro experimento de pesquisa inclui certificados de sinal, orçamento
+O comparador inclui certificados de sinal, orçamento
 de precisão e busca exaustiva de separação mínima em domínios finitos.
-Execute `node experiments/problem33.mjs 20 3 128` para reproduzir a busca.
+Execute `node experiments/radical-separation.mjs 20 3 128` para reproduzir a busca.
 O segundo experimento amplia a busca para 400 mil multiconjuntos por instância.
-Execute `node experiments/problem33-report.mjs` para reproduzir os novos dados.
-A terceira etapa acrescenta cotas dirigidas e um verificador independente em Python; execute `node --test test/moment-sign.test.mjs` e `node experiments/problem33-moment-report.mjs` (Node 24 + Python 3).
-O problema matemático geral permanece em aberto.
+Execute `node experiments/radical-separation-report.mjs` para reproduzir os novos dados.
+A terceira etapa acrescenta cotas dirigidas e um verificador independente em Python; execute `node --test test/moment-sign.test.mjs` e `node experiments/radical-separation-moment-report.mjs` (Node 24 + Python 3).
+Os comparadores retornam um sinal certificado quando conseguem separar as cotas, ou `inconclusive` quando o orçamento não é suficiente. A forma simbólica é destinada a entradas estruturadas, sem materializar todos os dígitos.
 
 ## Física de projéteis virtuais
 
@@ -91,7 +91,7 @@ Execute `node examples/game-dynamics-report.mjs` para reproduzir os ensaios.
 ## Motor de decisão de NPC
 
 Protótipo com necessidades, intenções, orçamento e trajetórias verificadas
-pelo núcleo matemático, incluindo certificados do TOPP 33. Simulação
+pelo núcleo matemático, incluindo certificados de comparação de radicais. Simulação
 discreta de visitantes em um parque original.
 
 - [Contrato, regras e resultados](docs/jogos/decisao-npc.md)

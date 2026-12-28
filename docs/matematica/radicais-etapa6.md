@@ -3,7 +3,7 @@
 Geo Notebook / Rodrigo Lopes (Softdown / Softload), 28/12/2026.
 Base Git 480cade7400c13f925069b84f1544cde1105fe72.
 A operação multiBaseMagnitude aceita os mesmos argumentos e limites da
-[etapa 5](problema-33-etapa5.md). O comparador de sinal continua emitindo
+[etapa 5](radicais-etapa5.md). O comparador de sinal continua emitindo
 certificados v1. A nova operação em src/multibase-symbolic.mjs reutiliza
 as cotas dirigidas de Taylor e emite v2. Sem novas dependências.
 
@@ -53,7 +53,7 @@ Preserve o pedido original para detectar substituição por outro pedido válido
 ```sh
 node --test test/multibase-magnitude.test.mjs
 node experiments/multibase-magnitude-report.mjs
-python3 experiments/check-multibase-certificate.py < docs/pesquisa/dados/multibase-magnitude-certificado.json
+python3 experiments/check-multibase-certificate.py < docs/matematica/dados/multibase-magnitude-certificado.json
 node --test
 ```
 
@@ -80,5 +80,5 @@ No último caso, o certificado JSON compacto ocupou 10.608 bytes.
 Houve quatro comparações de limiar e o maior alinhamento foi de 64 casas.
 O relatório inclui tempos individuais de execução, sensíveis à carga e ao
 aquecimento do runtime. A escala corresponde à forma compacta a×10^E+offset.
-A pesquisa geral do TOPP 33 continua aberta. Próximo passo possível é
+Próximo passo possível é
 refinar seletivamente maxBits em intervalos que cruzam potências de dez.

@@ -70,10 +70,10 @@ entrada. Resultados maiores podem excedê-lo. Pontos são pares [x,y].
 | polygonArea | lista de 3 a 4096 pontos | área exata: metade do módulo da soma de shoelace; a soma com sinal fica nas etapas |
 | polygonPerimeter | lista de 3 a 4096 pontos | racional quando todos os lados são racionais; senão {"radicalSum":[{"base","coefficient"}],"rational":...,"interval":{"lower","upper","bits":64}}, a soma formal exata Σ coeficiente·√base mais a parte racional, com intervalo certificado |
 | pythagoras | a, b, c positivos formando triângulo | booleano para a²+b²=c² na ordem dada |
-| multiBaseMagnitude | mesmos argumentos de compareMultiBaseRadicalSums | sinal, intervalo de potência decimal e ordem única quando comprovada, [certificado v2](pesquisa/problema-33-etapa6.md) |
-| compareMultiBaseRadicalSums | objeto left,right,maxDegree,maxBits; cada termo mantissa,exponent,offset,count | sinal certificado por classes quadráticas e potências decimais esparsas; [contrato](pesquisa/problema-33-etapa5.md) |
-| compareSymbolicRadicalSums | objeto baseExponent,left,right,maxDegree | sinal certificado de radicais 10^E+offset com multiplicidades, magnitude opcional; [contrato](pesquisa/problema-33-etapa4.md) |
-| compareRadicalSums | lista de radicandos, outra lista, bits | -1, 0, 1, ou null se inconclusivo; [contrato e certificados](pesquisa/problema-33.md) |
+| multiBaseMagnitude | mesmos argumentos de compareMultiBaseRadicalSums | sinal, intervalo de potência decimal e ordem única quando comprovada, [certificado v2](matematica/radicais-etapa6.md) |
+| compareMultiBaseRadicalSums | objeto left,right,maxDegree,maxBits; cada termo mantissa,exponent,offset,count | sinal certificado por classes quadráticas e potências decimais esparsas; [contrato](matematica/radicais-etapa5.md) |
+| compareSymbolicRadicalSums | objeto baseExponent,left,right,maxDegree | sinal certificado de radicais 10^E+offset com multiplicidades, magnitude opcional; [contrato](matematica/radicais-etapa4.md) |
+| compareRadicalSums | lista de radicandos, outra lista, bits | -1, 0, 1, ou null se inconclusivo; [contrato e certificados](matematica/radicais.md) |
 | decideNpc | world, npc, maxBits | ação, destino, caminho e custo certificados ou null se inconclusivo; [contrato](jogos/decisao-npc.md) |
 | terrainErosion | objeto de alturas, talus, taxa e iterações | relaxamento térmico inteiro conservativo |
 | mapClipTriangle | objeto triangle,bounds | recorte racional XY com Z interpolado |
@@ -115,7 +115,7 @@ forem quadrados perfeitos, caso contrário o radicando permanece intacto.
 - hypothesis indica unproven. unsupported indica unknown_rule para operação
   desconhecida em envelope válido.
 - inconclusive indica orçamento de precisão esgotado sem certificar o sinal
-  na comparação de somas de raízes. Ver [problema 33](pesquisa/problema-33.md).
+  na comparação de somas de raízes. Ver [comparação de radicais](matematica/radicais.md).
 - invalid indica falha no formato ou domínio, por exemplo invalid_request,
   wrong_arity, invalid_rational, zero_denominator ou division_by_zero.
   A regra pode ser null antes da seleção e as etapas podem estar incompletas.
@@ -212,11 +212,11 @@ com argumentos A, B, P. Verificar colinearidade e limites inclusivos com
 frações. Cobrir extremos, ponto externo colinear, ponto fora da reta e
 segmento degenerado (apenas A pertence quando A=B). Manter o contrato v1.
 
-Pesquisa autorizada posteriormente: [catálogo](pesquisa/catalogo.md) e [problema 33](pesquisa/problema-33.md). A investigação usa a mesma aritmética e precede a próxima expansão geométrica.
+Veja o [guia de recursos matemáticos](matematica/recursos.md) e o [comparador de radicais](matematica/radicais.md) para contratos, limites e exemplos de integração.
 
 ## Integração em jogos
 
-O [motor de decisão de NPC](jogos/decisao-npc.md) usa as operações geométricas e a comparação adaptativa do TOPP 33. A política de objetivos e a busca em grafos ficam separadas da aritmética. O [seletor automático e a fila determinística de NPCs](jogos/npc-selector.md) preservam o contrato v1, combinando cancelamento exato, cotas diádicas, momentos dirigidos e fallback. Os certificados de momentos são exportáveis separadamente; o certificado geral v1 não certifica ainda a decisão completa de NPC.
+O [motor de decisão de NPC](jogos/decisao-npc.md) usa as operações geométricas e a comparação adaptativa de somas de raízes. A política de objetivos e a busca em grafos ficam separadas da aritmética. O [seletor automático e a fila determinística de NPCs](jogos/npc-selector.md) preservam o contrato v1, combinando cancelamento exato, cotas diádicas, momentos dirigidos e fallback. Os certificados de momentos são exportáveis separadamente; o certificado geral v1 não certifica ainda a decisão completa de NPC.
 
 Consulte a [extensão de geometria 3D](geometria-3d.md) para operações
 vetoriais, volumes, superfícies triangulares e limites de triagem.

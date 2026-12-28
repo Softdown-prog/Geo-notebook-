@@ -1,4 +1,4 @@
-# TOPP 33 — etapa 3: cancelamento de momentos com cotas dirigidas
+# Cancelamento adaptativo de momentos com cotas dirigidas
 
 Projeto Geo Notebook — Rodrigo Lopes (Softdown / Softload).
 28/12/2026 (Brasília). Base remota examinada: `c6bbefb1055a6d39f4c53b4651d6f60d5603f5c9`.
@@ -15,9 +15,9 @@ Não substitui o comparador público ou o formato de certificado anterior.
   importável no navegador (sem API de Node).
 - `experiments/check-moment-certificate.py`: verificador de outra linguagem,
   sem importar o motor; usa frações exatas da biblioteca padrão de Python.
-- `experiments/problem33-moment-reference.mjs`: comparador diádico independente
+- `experiments/radical-separation-moment-reference.mjs`: comparador diádico independente
   para referência experimental; agrupa apenas radicandos idênticos.
-- `experiments/problem33-moment-report.mjs`: campanha determinística de
+- `experiments/radical-separation-moment-report.mjs`: campanha determinística de
   desempenho e verificação cruzada.
 - `test/moment-sign.test.mjs`: testes da pesquisa com verificação Python.
 
@@ -76,10 +76,10 @@ não é uma prova formal mecanizada do teorema analítico.
 A estratégia evita a precisão absoluta extrema em janelas estreitas.
 O tamanho dos inteiros intermediários cresce com grau e dígitos de
 N; o número de passos é limitado pelo orçamento. Não demonstra um
-limite polinomial suficiente universal nem a resolução do TOPP 33.
+limite polinomial suficiente universal para comparação de radicais.
 Referências matemáticas: fórmula de Taylor com resto de Lagrange,
 coeficientes binomiais generalizados e recorrência de Catalan; consulte
-o contexto e referências da [etapa 2](problema-33-etapa2.md).
+o contexto e referências da [etapa 2](radicais-etapa2.md).
 O código e a campanha foram escritos para este projeto; não se reivindica
 novidade científica dessas identidades clássicas.
 
@@ -117,7 +117,7 @@ substituição completa por outro certificado válido é preciso vincular
 a entrada esperada separadamente.
 
 Exemplo integral (JSON numa linha, inclui os radicandos com base 10^60):
-[dados/problema-33-certificado-etapa3.json](dados/problema-33-certificado-etapa3.json).
+[dados/radicais-certificado-etapa3.json](dados/radicais-certificado-etapa3.json).
 Qualquer implementação que siga a especificação acima pode verificá-lo.
 O verificador fornecido aceita JSON Lines (um certificado por linha),
 responde um veredito por linha, retorna diagnóstico para dados inválidos,
@@ -129,18 +129,18 @@ Não foi projetado como serviço público hostil de produção.
 node --test test/moment-sign.test.mjs
 
 # Certificado salvo
-python3 experiments/check-moment-certificate.py < docs/pesquisa/dados/problema-33-certificado-etapa3.json
+python3 experiments/check-moment-certificate.py < docs/matematica/dados/radicais-certificado-etapa3.json
 
 # Campanha reproduzível; não depende dos módulos antigos
-node experiments/problem33-moment-report.mjs
+node experiments/radical-separation-moment-report.mjs
 
 # Comparação opcional com a implementação anterior em fonte JS válida
-node experiments/problem33-moment-report.mjs --legacy
+node experiments/radical-separation-moment-report.mjs --legacy
 ```
 
 ## Resultados registrados
 
-[Dados e certificado de amostra](dados/problema-33-etapa3.json).
+[Dados e certificado de amostra](dados/radicais-etapa3.json).
 Node 24.24.0 e Python 3.12.16 em Linux x86-64; 300 casos por grupo,
 uma rodada de aquecimento e mediana de cinco amostras, tempos totais por
 grupo em milissegundos. O cronômetro inclui parsing, cálculo e
@@ -193,8 +193,7 @@ decisão por quadro e memória em mapas reais, preservando o resultado
 inconclusivo quando nenhum certificado for possível. Investigar também
 cancelamento após normalização por classes quadradas ou raízes racionais.
 
-O laboratório não afirma a resolução geral do problema 33. Resolve
-classes de comparações particulares e oferece testemunhos verificáveis
+O comparador certifica classes de comparações particulares e oferece testemunhos verificáveis
 independentemente do motor.
 
 Validação local: `node --test test/moment-sign.test.mjs`: 8 testes
@@ -206,6 +205,6 @@ equivale a uma execução da main remota em seu estado anterior.
 
 ## Continuação
 
-A [etapa 4](problema-33-etapa4.md) acrescenta um contrato compacto separado
+A [etapa 4](radicais-etapa4.md) acrescenta um contrato compacto separado
 para radicandos 10^E+offset, sinal por primeiro momento sem expandir N e
 certificado que independe da representação dos dígitos de N.

@@ -1,5 +1,5 @@
 import {pathToFileURL} from 'node:url'
-import {canonicalTerms} from './problem33-batch.mjs'
+import {canonicalTerms} from './radical-separation-batch.mjs'
 import * as q from '../src/rational.mjs'
 
 const ceilLog2=n=>n<=1n?0n:BigInt((n-1n).toString(2).length)

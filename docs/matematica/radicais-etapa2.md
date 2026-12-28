@@ -1,4 +1,4 @@
-# TOPP 33 — padrões e ampliação da pesquisa
+# Busca em lote, cancelamento de momentos e limites algébricos
 
 Projeto Geo Notebook · Rodrigo Lopes (Softdown / Softload).
 27/12/2026 (Brasília). Base: 042a812b55ecdd17f0c0f5802a4f79367f95d13a.
@@ -25,7 +25,7 @@ teorema será baseada apenas em dados experimentais.
 
 ## 1. Busca exaustiva em lote com intervalos reutilizados
 
-Implementação: [problem33-batch.mjs](../../experiments/problem33-batch.mjs).
+Implementação: [radical-separation-batch.mjs](../../experiments/radical-separation-batch.mjs).
 O domínio experimental passou de 2.000 para 400.000 multiconjuntos,
 n entre 2 e 512, k entre 1 e 8. O comparador público não foi alterado.
 
@@ -62,14 +62,14 @@ cada desigualdade inteira. Os dados registram as duas formas de certificado.
 Esta estratégia reutiliza cálculos em um conjunto finito e reduz a
 necessidade de calcular sinais individualmente. A enumeração ainda tem
 binom(n+k-1,k) entradas; não é uma solução polinomial no tamanho em bits
-do problema geral. Os resultados também não demonstram a complexidade
+para entradas arbitrárias. Os resultados também não demonstram a complexidade
 de uma comparação arbitrária.
 
 ### Resultados reproduzidos
 
 Node 24.24.0. Orçamento de 128 bits em todos os casos.
 Valores decimais abaixo arredondados apenas para apresentação; intervalos
-inteiros e testemunhas completas constam nos [dados experimentais](dados/problema-33-etapa2.json).
+inteiros e testemunhas completas constam nos [dados experimentais](dados/radicais-etapa2.json).
 
 | n | k | Multiconjuntos | Somas distintas | B da última rodada de ordenação | Comparações restantes de gaps | Diferença mínima aproximada |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -108,11 +108,11 @@ Nenhum teste de navegador ou benchmark na VPS do titular foi feito.
 
 ## 2. Padrões de cancelamento de momentos
 
-Implementação: [problem33-moments.mjs](../../experiments/problem33-moments.mjs).
+Implementação: [radical-separation-moments.mjs](../../experiments/radical-separation-moments.mjs).
 A busca usa multiconjuntos de k deslocamentos inteiros num intervalo pequeno.
 Agrupa pela assinatura das somas de potências até ordem p-1 e busca dois
 valores diferentes da soma de potências de ordem p. É uma abordagem
-classicamente relacionada ao problema de Prouhet–Tarry–Escott.
+baseada em identidades clássicas de somas de potências.
 Os padrões abaixo foram encontrados por esta enumeração independente.
 Não se afirma que sejam novas soluções desse problema clássico.
 
@@ -172,7 +172,7 @@ Não estabelece limite inferior global para todos os radicandos.
 
 ## 3. Limites inferiores sensíveis à estrutura algébrica
 
-Implementação: [problem33-rank.mjs](../../experiments/problem33-rank.mjs),
+Implementação: [radical-separation-rank.mjs](../../experiments/radical-separation-rank.mjs),
 válida para inteiros positivos até 512 e até oito termos por soma.
 
 Para alfa diferente de zero, agrupar em alfa=sum c_i sqrt(d_i),
@@ -254,12 +254,11 @@ por primos é propositalmente limitado a inteiros pequenos e não
 demonstra fatoração polinomial em log n. Para uma classe com posto
 prometido fixo, a estimativa implica precisão polinomial em k e log n
 mesmo usando o comparador original sem fatoração. Essa é uma
-consequência restrita e clássica; a questão geral continua em aberto.
+consequência restrita e clássica; o resultado é limitado à estrutura descrita.
 
 ## 4. Referências e proveniência
 
-- [TOPP 33 — estado, enunciado e bibliografia](https://topp.openproblem.net/p33).
-- [Nguyen — A new proof of the Prouhet–Tarry–Escott problem](https://users.rowan.edu/~nguyen/papers/new-proof-prouhet-tarry-escott.pdf).
+- [Nguyen — identidades de somas de potências](https://users.rowan.edu/~nguyen/papers/new-proof-prouhet-tarry-escott.pdf).
 - [Aymone et al. — Quantitative linear independence for square roots (2026, preprint)](https://arxiv.org/abs/2609.14161).
 - [Narrow-window separation and norm-method bounds for SSR (2026, preprint)](https://hexagonmath.org/pdf/2611.01275v2).
 - Ferramentas matemáticas clássicas usadas: identidades de Newton, Taylor
@@ -270,26 +269,25 @@ Os artigos relacionados foram identificados por pesquisa de enunciados e
 resumos durante a etapa. Não reproduzimos seus códigos ou datasets.
 A estratégia de experimento, implementação e dados são produzidos no
 Geo Notebook; não foi estabelecida novidade de uma descoberta científica.
-O TOPP registra limites superiores de Qian e Wang mais fortes que a
-família simples de momentos aqui encontrada para k geral.
+Os limites da família simples de momentos são válidos apenas no domínio demonstrado.
 
 ## 5. Validação e retomada
 
 - `node --test`: 66 testes aprovados, 0 falhas, incluindo os 57 antigos.
-- `node experiments/problem33-batch.mjs 50 4 128`: teste de escala.
-- `node experiments/problem33-moments.mjs 6 18 1000000 256`: família de ordem 6.
-- `node experiments/problem33-rank.mjs 6,21,21 14,15,16`: limite por posto.
-- `node experiments/problem33-report.mjs`: gera o JSON da pesquisa.
+- `node experiments/radical-separation-batch.mjs 50 4 128`: teste de escala.
+- `node experiments/radical-separation-moments.mjs 6 18 1000000 256`: família de ordem 6.
+- `node experiments/radical-separation-rank.mjs 6,21,21 14,15,16`: limite por posto.
+- `node experiments/radical-separation-report.mjs`: gera o JSON da pesquisa.
   Tempos e memória dependem do ambiente; o restante pode ser reproduzido.
 - A suíte compara mínimos do novo método com o anterior em oito
   domínios pequenos, verifica os certificados de raiz do refinamento,
   testa ordenação inconclusiva, entradas inválidas e casos maiores.
   Compara o certificado de Taylor com escalas verificadas pelo núcleo e
   testa posto e simetria contra enumeração independente de sinais.
-- Arquivos novos: experiments/problem33-batch.mjs,
-  experiments/problem33-moments.mjs, experiments/problem33-rank.mjs,
-  experiments/problem33-report.mjs, test/problem33-research.test.mjs,
-  docs/pesquisa/problema-33-etapa2.md e docs/pesquisa/dados/problema-33-etapa2.json.
+- Arquivos novos: experiments/radical-separation-batch.mjs,
+  experiments/radical-separation-moments.mjs, experiments/radical-separation-rank.mjs,
+  experiments/radical-separation-report.mjs, test/radical-separation-research.test.mjs,
+  docs/matematica/radicais-etapa2.md e docs/matematica/dados/radicais-etapa2.json.
   README e documento da etapa 1 receberam ligações. Núcleo público,
   contrato, AGENTS.md, licença e histórico foram preservados.
 

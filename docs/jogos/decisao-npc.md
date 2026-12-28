@@ -28,8 +28,7 @@ pesoEspera * (trânsito acumulado + fila) + pesoPreço * preço.
 Os pesos convertem unidades distintas para uma única unidade de custo.
 Cada parcela é não negativa. A busca de Dijkstra pode comparar custos
 exatamente porque são somas de raízes de racionais não negativos
-(incluindo o quadrado do custo racional). Usar o comparador desenvolvido
-no problema 33, com certificado adaptativo por momentos quando a
+(incluindo o quadrado do custo racional). Usar o comparador de somas de raízes, com certificado adaptativo por momentos quando a
 aproximação diádica inicial for inconclusiva. Se nenhuma estratégia
 certificar uma comparação necessária, devolver estado inconclusivo,
 sem supor empate ou escolher rota mais curta.
@@ -200,7 +199,7 @@ geral de todas as somas de raízes.
 - Casos de necessidades, intenção explícita, custo e preço, fila,
   replanejamento, ruas fechadas/dirigidas, ciclo com aresta de custo zero,
   empates estáveis, débito previsto, imutabilidade, entradas inválidas,
-  falta de objetivo, orçamentos de precisão, caso TOPP 33 de ordem 6
+  falta de objetivo, orçamentos de precisão, caso de cancelamento de ordem 6
   e três simulações. A busca foi comparada com enumeração exaustiva
   de caminhos simples em 30 pequenos grafos determinísticos com
   custos inteiros.
@@ -217,12 +216,12 @@ geral de todas as somas de raízes.
   Simulator e teste de performance real ainda não foram realizados.
 - Arquivos: src/npc-decision.mjs, src/cost-comparison.mjs,
   src/radical-moments.mjs, src/geometry.mjs, src/verify.mjs,
-  experiments/problem33-moments.mjs, examples/npc-park.mjs,
+  experiments/radical-separation-moments.mjs, examples/npc-park.mjs,
   examples/npc-report.mjs, test/npc-decision.test.mjs,
   docs/jogos/decisao-npc.md, docs/jogos/dados/npc-estudo-1.json.
   README e docs/nucleo.md receberam ligações ao contrato.
-- Referências internas: [pesquisa TOPP 33, etapa 1](../pesquisa/problema-33.md),
-  [etapa 2](../pesquisa/problema-33-etapa2.md). Fundamentos clássicos:
+- Referências internas: [comparação exata de radicais](../matematica/radicais.md),
+  [etapa 2](../matematica/radicais-etapa2.md). Fundamentos clássicos:
   distância euclidiana, aritmética racional, algoritmos de caminhos
   mínimos de Dijkstra, Taylor e prova por intervalos. Código
   independente, nenhuma implementação externa consultada ou copiada.

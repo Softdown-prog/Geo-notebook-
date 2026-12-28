@@ -1,8 +1,8 @@
 # Despachante automático de NPCs — incremento de 28/12/2026
 
 Softdown / Geo Notebook. Base Git: b75dd29f0cda0c8dca20a301e12102e5cfc7c21f.
-O seletor matemático anterior continua responsável pela comparação de radicais
-(TOPP 33); o despachante agora escolhe **onde** executar a mesma regra.
+O seletor matemático anterior continua responsável pela comparação de radicais;
+o despachante agora escolhe **onde** executar a mesma regra.
 Não há modelo de IA, serviço externo nem dependência nova.
 
 ## Contrato e arquitetura

@@ -1,9 +1,9 @@
-# TOPP 33 — etapa 4: base decimal simbólica e sinal por primeiro momento
+# Base decimal simbólica e sinal por primeiro momento
 
 Geo Notebook / Rodrigo Lopes (Softdown / Softload), 28/12/2026.
 Base Git: b0e8e7ad4784326b35034902777e2e1a6e05b025.
 Implementação original incremental, baseada nas mesmas identidades clássicas
-de Taylor e coeficientes binomiais da [etapa 3](problema-33-etapa3.md).
+de Taylor e coeficientes binomiais da [etapa 3](radicais-etapa3.md).
 Sem dependências externas, serviços pagos ou alteração das licenças.
 
 ## Objetivo e decisão
@@ -11,8 +11,7 @@ Sem dependências externas, serviços pagos ou alteração das licenças.
 Investigar comparações com radicandos de 400, 1.000, 10.000 e 1.000.000 de
 dígitos, sem construir as raízes, a base gigantesca ou denominadores de
 Taylor proporcionais ao expoente. É uma **classe estruturada** de entradas,
-não um comparador geral de quaisquer números gigantes ou uma solução
-universal do problema TOPP 33.
+não um comparador geral de quaisquer números gigantes.
 
 O método anterior recebe radicandos inteiros explícitos até 128 dígitos;
 permanece inalterado. Esta etapa introduz **novo contrato** no verificador v1:
@@ -101,7 +100,7 @@ ordens superiores nesta versão: devolve inconclusive, não um palpite.
 As potências dos offsets são atualizadas incrementalmente. O tamanho
 dos BigInts intermediários depende dos dígitos dos offsets, pesos e
 grau; para um mesmo conjunto de termos não depende do tamanho de N.
-Não se deduz complexidade polinomial geral do TOPP 33: offsets dispersos,
+Não se deduz complexidade polinomial geral para comparação de radicais: offsets dispersos,
 limites insuficientes ou identidades não triviais podem exigir outras
 estratégias. Aumentar N também não resolve todas as famílias possíveis
 de entradas que variam com N.
@@ -153,7 +152,7 @@ k são testes controlados de escala, não descobertas de novas identidades.
 ```sh
 node --test test/symbolic-moments.test.mjs
 node experiments/symbolic-moment-report.mjs
-python3 experiments/check-symbolic-moment-certificate.py < docs/pesquisa/dados/problema-33-simbolico-certificado.json
+python3 experiments/check-symbolic-moment-certificate.py < docs/matematica/dados/radicais-simbolico-certificado.json
 node --test
 ```
 
@@ -166,8 +165,8 @@ milhão de dígitos.
 
 ## Resultados medidos
 
-[Relatório JSON](dados/problema-33-simbolico.json) e
-[certificado de um milhão de dígitos](dados/problema-33-simbolico-certificado.json).
+[Relatório JSON](dados/radicais-simbolico.json) e
+[certificado de um milhão de dígitos](dados/radicais-simbolico-certificado.json).
 Node 24.24.0, Linux x64, AMD EPYC 9V45, 9 CPUs disponíveis.
 Campanha de 28 grupos (4 tamanhos × ordens 1, 2, 6, 7, 16, 32 e 64),
 48 expressões por grupo, três medições por grupo. Varia deslocamento,
@@ -237,5 +236,5 @@ operações para presumir essa estrutura sem validação.
 
 ## Continuação
 
-A [etapa 5](problema-33-etapa5.md) generaliza a comparação para bases
+A [etapa 5](radicais-etapa5.md) generaliza a comparação para bases
 decimais distintas, com cancelamento de grupos e avaliação esparsa.

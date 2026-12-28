@@ -34,7 +34,7 @@ const verdicts=checker.stdout.trim().split('\n').map(x=>JSON.parse(x))
 assert.equal(verdicts.length,certs.length)
 assert.ok(verdicts.every((v,i)=>v.valid&&v.sign===certs[i].sign))
 const report={node:process.version,platform:process.platform,groups,replay:{cases:300,unique},accepted:verdicts.length}
-const dir=new URL('../docs/pesquisa/dados/',import.meta.url)
+const dir=new URL('../docs/matematica/dados/',import.meta.url)
 writeFileSync(new URL('multibase-magnitude.json',dir),JSON.stringify(report,null,2)+'\n')
 writeFileSync(new URL('multibase-magnitude-certificado.json',dir),JSON.stringify(example)+'\n')
 console.log(report.replay,report.accepted,groups.at(-1))

@@ -90,8 +90,7 @@ dois atendimentos já iniciados. Todos os visitantes foram atendidos.
 Nenhuma decisão inconclusiva nesses quatro cenários. Foram 2.906,
 5.850, 15.671 e 5.688 comparações respectivamente; não houve uso do
 atalho de momentos nestes casos. O resultado verifica os custos no
-domínio do contrato existente, não demonstra uma solução geral ao
-problema 33.
+domínio do contrato existente.
 
 Dados completos em [dados/parque-2d.json](dados/parque-2d.json).
 Os testes adicionais verificam determinismo, FIFO, intervalo de entrada,

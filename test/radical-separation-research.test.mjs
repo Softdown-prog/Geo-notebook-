@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {minimumSeparation} from '../experiments/problem33.mjs'
-import {minimumSeparationBatch,squareClass} from '../experiments/problem33-batch.mjs'
-import {findMomentPair,momentFamily} from '../experiments/problem33-moments.mjs'
-import {separationBound} from '../experiments/problem33-rank.mjs'
+import {minimumSeparation} from '../experiments/radical-separation.mjs'
+import {minimumSeparationBatch,squareClass} from '../experiments/radical-separation-batch.mjs'
+import {findMomentPair,momentFamily} from '../experiments/radical-separation-moments.mjs'
+import {separationBound} from '../experiments/radical-separation-rank.mjs'
 import {verify} from '../src/verify.mjs'
 
 const compare=(left,right,bits=128)=>verify({version:1,op:'compareRadicalSums',args:[left,right,bits]})

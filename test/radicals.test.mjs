@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {verify} from '../src/verify.mjs'
 import {integerRoot} from '../src/roots.mjs'
 import * as q from '../src/rational.mjs'
-import {minimumSeparation} from '../experiments/problem33.mjs'
+import {minimumSeparation} from '../experiments/radical-separation.mjs'
 
 const call = (left,right,bits=128) => verify({
   version:1, op:'compareRadicalSums',args:[left,right,bits]

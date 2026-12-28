@@ -1,8 +1,8 @@
 // Reproducible research fixture. Run from the repository root with Node 24.
-import {minimumSeparationBatch} from './problem33-batch.mjs'
-import {minimumSeparation} from './problem33.mjs'
-import {findMomentPair,momentFamily} from './problem33-moments.mjs'
-import {separationBound} from './problem33-rank.mjs'
+import {minimumSeparationBatch} from './radical-separation-batch.mjs'
+import {minimumSeparation} from './radical-separation.mjs'
+import {findMomentPair,momentFamily} from './radical-separation-moments.mjs'
+import {separationBound} from './radical-separation-rank.mjs'
 
 function benchmark(fn) {
   const elapsed=[]
@@ -40,5 +40,5 @@ const nearCancellation={
   lowBudget:momentFamily(pair.left,pair.right,largeBase,128),
   crossCheck:momentFamily(pair.left,pair.right,largeBase,2048)
 }
-console.log(JSON.stringify({schema:'geo-notebook-topp33-study-2',node:process.version,
+console.log(JSON.stringify({schema:'geo-notebook-radical-study-2',node:process.version,
   performance,batch,families,nearCancellation},null,2))

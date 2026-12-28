@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {compareMomentSigns} from '../src/moment-sign.mjs'
-import {dyadicReference} from '../experiments/problem33-moment-reference.mjs'
+import {dyadicReference} from '../experiments/radical-separation-moment-reference.mjs'
 
 const direct = (a,b,bits=4096) => dyadicReference(a,b,bits).result
 const family = (base,a,b) => [a,b].map(list=>list.map(x=>String(base+BigInt(x))))

@@ -2,7 +2,7 @@ import {pathToFileURL} from 'node:url'
 import {moments,momentCertificate} from '../src/radical-moments.mjs'
 import {verify} from '../src/verify.mjs'
 import {readPrecision} from '../src/radicals.mjs'
-import {combinationCount,multisets} from './problem33-batch.mjs'
+import {combinationCount,multisets} from './radical-separation-batch.mjs'
 
 // First pair whose moments up to p-1 agree but moment p differs.
 // This searches for a construction, not for an optimal pair.

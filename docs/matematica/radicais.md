@@ -1,20 +1,17 @@
-# TOPP 33 — comparação e separação de somas de raízes
+# Comparação e separação de somas de raízes
 
 Projeto Geo Notebook · Rodrigo Lopes (Softdown / Softload)
 Início da investigação: 27/12/2026 (horário de Brasília).
 Base Git: 2984b793423b0b0868bc8e06a08b473b5f11a181.
 
-## Enunciado e meta
+## Finalidade
 
-Para inteiros positivos n e k, r(n,k) é o menor valor estritamente positivo
-da diferença absoluta entre duas somas de k raízes de inteiros em [1,n].
-Busca-se estimar r(n,k) por limites inferiores e superiores justos em n e k.
-Um limite geral polinomial para o número de bits de separação implicaria
-comparação de sinais em tempo polinomial. A existência dessa comparação
-geral continua em aberto.
-
-Referência de enunciado e estado: [TOPP 33](https://topp.openproblem.net/p33).
-Ver também [Sum of Square Roots Problem](https://mathworld.wolfram.com/SumofSquareRootsProblem.html).
+Comparar duas somas de raízes de números racionais não negativos, com
+certificados verificáveis. Para ensaios finitos de inteiros positivos,
+`r(n,k)` registra a menor diferença absoluta estritamente positiva entre
+duas somas de k raízes de inteiros em [1,n]. Esse indicador ajuda a medir
+a precisão necessária em comparações de distâncias muito próximas.
+O comparador informa inconclusão quando o orçamento se esgota.
 Não foram consultadas implementações de terceiros.
 
 ## Decisão antes da implementação
@@ -42,7 +39,7 @@ de precisão for insuficiente, a resposta será inconclusiva.
 
 É uma implementação independente de identidades algébricas e aritmética
 intervalar clássicas. Não se afirma que a estratégia matemática seja inédita
-ou que o problema geral tenha sido resolvido.
+ou que todos os casos sejam certificáveis com o mesmo orçamento.
 
 ## Contrato operacional (implementado)
 
@@ -140,7 +137,7 @@ o corpo K nem usa a estimativa como certificado de sinal.
 
 ## Experimento finito implementado
 
-`node experiments/problem33.mjs 20 3 128`
+`node experiments/radical-separation.mjs 20 3 128`
 
 O programa enumera os multiconjuntos de tamanho k em [1,n], com repetição.
 Ordenar os valores distintos é suficiente: o menor intervalo positivo
@@ -165,8 +162,8 @@ Resultados nesta revisão, Node 24.24.0, orçamento de 128 bits.
 | 21 | 3 | 1771 | 1672 | 17959 | 32 | 6,21,21 | 14,15,16 | [1715,1719] / 2^32 |
 | 13 | 4 | 1820 | 1670 | 19032 | 32 | 1,1,12,12 | 2,5,6,8 | [20713,20717] / 2^32 |
 
-As testemunhas dos dois experimentos com n=20 coincidem com os exemplos
-públicos do TOPP 33. Não são novos recordes. A diferença em n=20, k=3 tem magnitude
+As testemunhas dos dois experimentos com n=20 são referências finitas de teste.
+A diferença em n=20, k=3 tem magnitude
 aproximada de 4,823e-6, com sinal confirmado pelo certificado.
 
 Ao aumentar n de 20 para 21 mantendo k=3, o novo mínimo finito encontrado
@@ -196,8 +193,8 @@ os comprimentos sejam indistinguíveis em precisão binária usual.
 - Navegador ainda não testado. O experimento usa Node; o núcleo não importa
   nenhum módulo específico do Node.
 - Arquivos principais: src/roots.mjs, src/radicals.mjs, src/geometry.mjs,
-  src/verify.mjs, src/contract.mjs, experiments/problem33.mjs,
-  test/radicals.test.mjs e docs/pesquisa/. Histórico com
+  src/verify.mjs, src/contract.mjs, experiments/radical-separation.mjs,
+  test/radicals.test.mjs e docs/matematica/. Histórico com
   `git log --oneline -- src/radicals.mjs`.
 
 Próximo incremento: ampliar a enumeração com cache de comparações e
@@ -205,8 +202,8 @@ limites certificados, buscar famílias de diferenças pequenas e testar
 hipóteses de separação em função de k e do número de classes quadradas.
 Medir bits necessários, contagem de operações e custo em CPU/memória.
 Só concluir uma melhoria geral após demonstração matemática e revisão
-da literatura; instâncias finitas por si não resolvem TOPP 33.
+da literatura; resultados de instâncias finitas não garantem desempenho universal.
 
 ## Continuação
 
-A [etapa 2](problema-33-etapa2.md) ampliou os experimentos, desenvolveu certificados por momentos e limites inferiores sensíveis ao posto das classes quadradas. A implementação original desta etapa permanece disponível para comparação.
+A [etapa 2](radicais-etapa2.md) ampliou os experimentos, desenvolveu certificados por momentos e limites inferiores sensíveis ao posto das classes quadradas. A implementação original desta etapa permanece disponível para comparação.

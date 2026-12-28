@@ -104,6 +104,6 @@ const example=call(opposingDifferences(64,999999999999,{mantissaA:2,mantissaB:3}
 const report={schema:'geo-notebook-multibase-v1',environment:{node:process.version,platform:process.platform,arch:process.arch,cpu:cpus()[0]?.model,availableParallelism:availableParallelism()},samples:3,
   replay,groups,identities,wideOffsets,direct,unresolved,verification:{certificates:certificates.length,accepted:verdicts.length,ms:verificationMs},
   example:{largestRadicandDigits:1000000000000,order:64,certificateBytes:bytes(example),sign:example.sign},giganticBaseExpanded:false}
-writeFileSync(new URL('../docs/pesquisa/dados/problema-33-multibase.json',import.meta.url),JSON.stringify(report,null,2)+'\n')
-writeFileSync(new URL('../docs/pesquisa/dados/problema-33-multibase-certificado.json',import.meta.url),JSON.stringify(example)+'\n')
+writeFileSync(new URL('../docs/matematica/dados/radicais-multibase.json',import.meta.url),JSON.stringify(report,null,2)+'\n')
+writeFileSync(new URL('../docs/matematica/dados/radicais-multibase-certificado.json',import.meta.url),JSON.stringify(example)+'\n')
 console.log(JSON.stringify({replay,groupCount:groups.length,groupCases:groups.reduce((s,g)=>s+g.cases,0),direct,unresolved,verification:report.verification,example:report.example},null,2))

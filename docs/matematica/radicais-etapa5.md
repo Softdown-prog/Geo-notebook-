@@ -1,12 +1,11 @@
-# TOPP 33 — etapa 5: comparação simbólica multibase e polinômios decimais esparsos
+# Comparação simbólica multibase e polinômios decimais esparsos
 
 Geo Notebook / Rodrigo Lopes (Softdown / Softload), 28/12/2026.
 Base Git examinada: 9bf2600eec56ffc98adaf40594dc937a545ed6b3.
 Implementação própria, modular, sem dependências novas, fundamentada em
 aritmética racional, classes quadráticas e resto de Taylor clássico,
-continuação da [etapa 4](problema-33-etapa4.md).
-Não reivindica descoberta das identidades matemáticas clássicas
-ou solução universal do problema TOPP 33.
+continuação da [etapa 4](radicais-etapa4.md).
+As identidades matemáticas clássicas não são reivindicadas como descoberta própria.
 
 ## Decisão e contrato
 
@@ -156,7 +155,7 @@ passaram todos nesse checker.
 ```sh
 node --test test/multibase-symbolic.test.mjs
 node experiments/multibase-report.mjs
-python3 experiments/check-multibase-certificate.py < docs/pesquisa/dados/problema-33-multibase-certificado.json
+python3 experiments/check-multibase-certificate.py < docs/matematica/dados/radicais-multibase-certificado.json
 node --test
 ```
 
@@ -176,8 +175,7 @@ todo número de um trilhão de dígitos: são expressões esparsas com
 mantissas e offsets limitados. O custo cresce com quantidade de termos,
 classes quadráticas, grau, dígitos dos coeficientes e precisão pequena.
 Não calcula a expansão das raízes gigantes nem sua primeira casa
-decimal divergente. A nova regra não dá cota geral polinomial para
-o TOPP 33. Os casos inconclusivos recuperados da etapa 4 são
+decimal divergente. A nova regra não dá cota geral polinomial para entradas arbitrárias. Os casos inconclusivos recuperados da etapa 4 são
 **aquela amostra** de bases pequenas, e a recuperação usa materialização
 finita + classes quadráticas + intervalos, não um milagre de Taylor.
 Outros casos podem permanecer inconclusivos, inclusive por precisão,
@@ -189,8 +187,8 @@ adversariais em diferentes escalas.
 
 ## Resultados registrados
 
-[Dados completos](dados/problema-33-multibase.json) e
-[certificado multibase de um trilhão de dígitos](dados/problema-33-multibase-certificado.json).
+[Dados completos](dados/radicais-multibase.json) e
+[certificado multibase de um trilhão de dígitos](dados/radicais-multibase-certificado.json).
 Node 24.24.0, Linux x64 AMD EPYC 9V45, 9 CPUs disponíveis.
 Medianas de três amostras, construção dos envelopes incluída,
 verificação Python medida separadamente. O ensaio contém 24 grupos de
