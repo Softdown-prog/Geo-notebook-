@@ -1,0 +1,446 @@
+{
+  "resume": {
+    "pausedAt": 7,
+    "total": 54,
+    "identical": true
+  },
+  "flexible": {
+    "bones": 3,
+    "vertices": 4610,
+    "triangles": 9216,
+    "blendedVertices": 2304,
+    "seconds": 13.111,
+    "rssSampleMaxMiB": 334,
+    "workerHeapSampleMaxMiB": 71,
+    "maxActiveWorkers": 2,
+    "result": {
+      "complete": true,
+      "total": 162,
+      "completed": 162,
+      "poses": [
+        {
+          "pose": 0,
+          "blocks": 18,
+          "pairs": 63552,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 1,
+          "blocks": 18,
+          "pairs": 63036,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 2,
+          "blocks": 18,
+          "pairs": 68969,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 3,
+          "blocks": 18,
+          "pairs": 75791,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 4,
+          "blocks": 18,
+          "pairs": 81665,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 5,
+          "blocks": 18,
+          "pairs": 68969,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 6,
+          "blocks": 18,
+          "pairs": 63552,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 7,
+          "blocks": 18,
+          "pairs": 67398,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 8,
+          "blocks": 18,
+          "pairs": 80556,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        }
+      ],
+      "rig": {
+        "method": "rational_half_angle_lbs",
+        "sampleDecision": "candidate",
+        "intervals": [
+          {
+            "from": 0,
+            "to": 1,
+            "decision": "review",
+            "reason": "continuous_skinning_not_certified"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "decision": "review",
+            "reason": "continuous_skinning_not_certified"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "decision": "review",
+            "reason": "continuous_skinning_not_certified"
+          },
+          {
+            "from": 3,
+            "to": 4,
+            "decision": "review",
+            "reason": "continuous_skinning_not_certified"
+          },
+          {
+            "from": 4,
+            "to": 5,
+            "decision": "review",
+            "reason": "continuous_skinning_not_certified"
+          },
+          {
+            "from": 5,
+            "to": 6,
+            "decision": "review",
+            "reason": "continuous_skinning_not_certified"
+          },
+          {
+            "from": 6,
+            "to": 7,
+            "decision": "review",
+            "reason": "continuous_skinning_not_certified"
+          },
+          {
+            "from": 7,
+            "to": 8,
+            "decision": "review",
+            "reason": "continuous_skinning_not_certified"
+          }
+        ]
+      },
+      "frames": [
+        {
+          "segment": 0,
+          "t": "0"
+        },
+        {
+          "segment": 0,
+          "t": "1/4"
+        },
+        {
+          "segment": 0,
+          "t": "1/2"
+        },
+        {
+          "segment": 0,
+          "t": "3/4"
+        },
+        {
+          "segment": 1,
+          "t": "0"
+        },
+        {
+          "segment": 1,
+          "t": "1/4"
+        },
+        {
+          "segment": 1,
+          "t": "1/2"
+        },
+        {
+          "segment": 1,
+          "t": "3/4"
+        },
+        {
+          "segment": 1,
+          "t": "1"
+        }
+      ],
+      "decision": "review"
+    }
+  },
+  "collision": {
+    "bones": 2,
+    "vertices": 316,
+    "triangles": 624,
+    "blendedVertices": 0,
+    "seconds": 0.211,
+    "rssSampleMaxMiB": 308,
+    "workerHeapSampleMaxMiB": 28,
+    "maxActiveWorkers": 2,
+    "result": {
+      "complete": true,
+      "total": 10,
+      "completed": 10,
+      "poses": [
+        {
+          "pose": 0,
+          "blocks": 2,
+          "pairs": 4426,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 1,
+          "blocks": 2,
+          "pairs": 4312,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 2,
+          "blocks": 2,
+          "pairs": 4435,
+          "contacts": [
+            {
+              "parts": [
+                "corpo",
+                "membro"
+              ],
+              "faces": [
+                0,
+                285
+              ],
+              "kind": "surface_contact"
+            }
+          ],
+          "review": [],
+          "pending": 0,
+          "decision": "reject"
+        },
+        {
+          "pose": 3,
+          "blocks": 2,
+          "pairs": 4312,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 4,
+          "blocks": 2,
+          "pairs": 4426,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        }
+      ],
+      "rig": {
+        "method": "rational_half_angle_lbs",
+        "sampleDecision": "reject",
+        "intervals": [
+          {
+            "from": 0,
+            "to": 1,
+            "decision": "review",
+            "reason": "continuous_skinning_not_certified"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "decision": "reject",
+            "reason": "sample_rejected"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "decision": "reject",
+            "reason": "sample_rejected"
+          },
+          {
+            "from": 3,
+            "to": 4,
+            "decision": "review",
+            "reason": "continuous_skinning_not_certified"
+          }
+        ]
+      },
+      "frames": [
+        {
+          "segment": 0,
+          "t": "0"
+        },
+        {
+          "segment": 0,
+          "t": "1/4"
+        },
+        {
+          "segment": 0,
+          "t": "1/2"
+        },
+        {
+          "segment": 0,
+          "t": "3/4"
+        },
+        {
+          "segment": 0,
+          "t": "1"
+        }
+      ],
+      "decision": "reject"
+    }
+  },
+  "rigid": {
+    "bones": 1,
+    "vertices": 146,
+    "triangles": 288,
+    "blendedVertices": 0,
+    "seconds": 0.171,
+    "rssSampleMaxMiB": 301,
+    "workerHeapSampleMaxMiB": 24,
+    "maxActiveWorkers": 1,
+    "result": {
+      "complete": true,
+      "total": 5,
+      "completed": 5,
+      "poses": [
+        {
+          "pose": 0,
+          "blocks": 1,
+          "pairs": 2040,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 1,
+          "blocks": 1,
+          "pairs": 2112,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 2,
+          "blocks": 1,
+          "pairs": 2040,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 3,
+          "blocks": 1,
+          "pairs": 2112,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        },
+        {
+          "pose": 4,
+          "blocks": 1,
+          "pairs": 2040,
+          "contacts": [],
+          "review": [],
+          "pending": 0,
+          "decision": "candidate"
+        }
+      ],
+      "rig": {
+        "method": "rational_half_angle_lbs",
+        "sampleDecision": "candidate",
+        "intervals": [
+          {
+            "from": 0,
+            "to": 1,
+            "decision": "candidate",
+            "reason": "shared_rigid_arc"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "decision": "candidate",
+            "reason": "shared_rigid_arc"
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "decision": "candidate",
+            "reason": "shared_rigid_arc"
+          },
+          {
+            "from": 3,
+            "to": 4,
+            "decision": "candidate",
+            "reason": "shared_rigid_arc"
+          }
+        ]
+      },
+      "frames": [
+        {
+          "segment": 0,
+          "t": "0"
+        },
+        {
+          "segment": 0,
+          "t": "1/4"
+        },
+        {
+          "segment": 0,
+          "t": "1/2"
+        },
+        {
+          "segment": 0,
+          "t": "3/4"
+        },
+        {
+          "segment": 0,
+          "t": "1"
+        }
+      ],
+      "decision": "candidate"
+    }
+  },
+  "exported": {
+    "frame": 2,
+    "faces": 768,
+    "decision": "candidate",
+    "quantization": "decimal_9"
+  }
+}

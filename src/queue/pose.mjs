@@ -19,11 +19,14 @@ export function worldMatrices(job,pose){
   return world
 }
 export function prepare(job,pose){
-  const world=worldMatrices(job,pose),all=[],parts=[]
+  const world=worldMatrices(job,pose)
+  return prepareMeshes(job.parts,(part,id)=>checked('transformMesh3',world[id],part.mesh))
+}
+export function prepareMeshes(meshes,convert=x=>x){
+  const all=[],parts=[]
   let offset=0
-  for(const [id,part] of job.parts.entries()){
-    const matrix=world[id]
-    const mesh=readSurface(checked('transformMesh3',matrix,part.mesh))
+  for(const [id,raw] of meshes.entries()){
+    const mesh=readSurface(convert(raw,id))
     const {result,triangles,normals}=prepareSurface(mesh,[])
     for(const t of triangles){
       t.ids=t.ids.map(i=>i+offset)

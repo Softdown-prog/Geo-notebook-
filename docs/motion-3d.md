@@ -15,6 +15,8 @@ a classificação a partir dos workers; o agente só ordena tarefas.
 Orçamento de memória local estima a concorrência e limita heap dos
 workers, sem pretensão de garantia estrita de RSS.
 
+> A [etapa de arcos e skinning](skinning-3d.md) adiciona um contrato de rig separado. A análise contínua worldLinear permanece válida para o modelo afim descrito aqui.
+
 ## Formato de trabalho e limites das articulações
 
 A entrada continua sendo o objeto job da [fila 3D](queue-3d.md).

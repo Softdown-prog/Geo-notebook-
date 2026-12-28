@@ -1,4 +1,5 @@
 import {Worker} from 'node:worker_threads'
+import {compileRigJob,rigCoverage} from './rig-job.mjs'
 import {validateSkeleton} from './skeleton.mjs'
 import {memoryPlan,memorySample} from './memory.mjs'
 import {createHash,randomUUID} from 'node:crypto'
@@ -19,7 +20,7 @@ function tasksFor(job,size){
     check(Array.isArray(p.mesh?.faces)&&integer(p.mesh.faces.length,4,100000),'invalid_faces')
   }
   for(const [pose,matrices] of job.poses.entries()){
-    check(Array.isArray(matrices)&&matrices.length===job.parts.length,'invalid_pose')
+    check(job.rig||Array.isArray(matrices)&&matrices.length===job.parts.length,'invalid_pose')
     for(const [part,p] of job.parts.entries()){
       const count=p.mesh.faces.length
       for(let start=0;start<count;start+=size){
@@ -87,6 +88,7 @@ function report(job,tasks,done){
     const r=done[t.id],p=(t.motion?intervals:poses)[t.pose]
     if(!r){p.pending++;continue}
     p.blocks++;p.pairs+=r.pairs
+    if(r.invalid)(p.invalid??=[]).push({block:t.id,diagnostic:r.invalid})
     for(const hit of r.contacts){
       const key=[Boolean(t.motion),t.pose,...hit.parts,hit.kind].join('/')
       if(!seen.has(key)){
@@ -96,12 +98,14 @@ function report(job,tasks,done){
     }
     if(r.partial||r.uncertain.length||r.nonUnit||r.orientation==='negative')p.review.push(t.id)
   }
-  for(const p of [...poses,...intervals])p.decision=p.contacts.length?'reject':p.pending||p.review.length?'review':'candidate'
+  for(const p of [...poses,...intervals])p.decision=p.contacts.length||p.invalid?.length?'reject':p.pending||p.review.length?'review':'candidate'
+  const coverage=job.rig?rigCoverage(job,poses):null
+  const decisions=[...poses,...intervals,...(coverage?.intervals??[])]
   const complete=tasks.every(t=>done[t.id])
   return {complete,total:tasks.length,completed:Object.keys(done).length,poses,
-    ...(job.motion?{intervals}:{}),...(job.skeleton?{skeleton:'keyframes_validated'}:{}),
-    decision:[...poses,...intervals].some(p=>p.decision==='reject')?'reject':
-      [...poses,...intervals].every(p=>p.decision==='candidate')?'candidate':'review'}
+    ...(job.motion?{intervals}:{}),...(coverage?{rig:coverage,frames:job.poses}:{}),...(job.skeleton?{skeleton:'keyframes_validated'}:{}),
+    decision:decisions.some(p=>p.decision==='reject')?'reject':
+      decisions.every(p=>p.decision==='candidate')?'candidate':'review'}
 }
 
 function request(worker,task){
@@ -118,20 +122,20 @@ async function execute(input,{workers=2,blockSize=512,checkpoint,agent=localAgen
   memoryBudgetMB=2048,onMemory=()=>{}}={}){
   check(integer(workers,1,8)&&integer(blockSize,1,8192)&&
     (maxBlocks===Infinity||integer(maxBlocks,0,50000))&&integer(memoryBudgetMB,128,65536)&&typeof onMemory==='function','invalid_limits')
-  const job=structuredClone(input),tasks=tasksFor(job,blockSize)
-  const key=digest([job.motion||job.skeleton?'geo-queue-v2':'geo-queue-v1',job,blockSize])
+  const job=compileRigJob(structuredClone(input)),tasks=tasksFor(job,blockSize)
+  const key=digest([job.rig?'geo-queue-rig-v1':job.motion||job.skeleton?'geo-queue-v2':'geo-queue-v1',job,blockSize])
   const done=await restore(checkpoint,key,tasks.length),pool=[]
   const faces=job.parts.reduce((n,p)=>n+p.mesh.faces.length,0)
   let remaining=maxBlocks
   const planMemory=()=>{
     const sample=memorySample()
-    return {...sample,...memoryPlan({...sample,requested:workers,faces,motion:Boolean(job.motion),budgetMB:memoryBudgetMB,active:pool.length})}
+    return {...sample,...memoryPlan({...sample,requested:workers,faces,motion:Boolean(job.motion||job.rig),budgetMB:memoryBudgetMB,active:pool.length})}
   }
   try{
     while(remaining>0){
       const pending=tasks.filter(t=>!done[t.id])
       if(!pending.length)break
-      const history=tasks.filter(t=>done[t.id]).map(t=>({...t,risk:done[t.id].contacts.length?2:done[t.id].partial?1:0}))
+      const history=tasks.filter(t=>done[t.id]).map(t=>({...t,risk:done[t.id].invalid||done[t.id].contacts.length?2:done[t.id].partial?1:0}))
       const plan=await agent(structuredClone({pending,history,parts:job.parts.map(p=>p.name)}))
       if(plan?.pause===true)break
       check(Array.isArray(plan?.ids)&&integer(plan.ids.length,1,64)&&new Set(plan.ids).size===plan.ids.length&&

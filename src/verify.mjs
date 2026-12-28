@@ -1,3 +1,4 @@
+import {registerRig} from './rig.mjs'
 import {registerAffine} from './affine.mjs'
 import {readSurface,renderCheck} from './surface.mjs'
 import {register3D} from './geometry3d.mjs'
@@ -11,6 +12,7 @@ import {readWorld,readNpc,decideNpc} from './npc-decision.mjs'
 
 const rules = new Map()
 register3D(rules)
+registerRig(rules)
 registerAffine(rules,readSurface,meshVolume)
 rules.set('renderCheck',['surface_contacts_and_normals',[readSurface],renderCheck])
 rules.set('meshVolume',['oriented_triangle_sum_over_six',[readMesh],meshVolume])

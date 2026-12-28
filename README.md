@@ -30,6 +30,8 @@ Núcleo experimental v1. Execute `node --test` na raiz com Node 24, sem instala�
 
 ## Geometria 3D e triagem de malhas
 
+[Arcos e skinning](docs/skinning-3d.md) adicionam deformação por pesos dos ossos, amostras articuladas, exportação JSON/OBJ e triagem pelo worker. Execute `node examples/rig-report.mjs` para reproduzir os novos ensaios.
+
 [Movimento contínuo, esqueletos e memória](docs/motion-3d.md) integra testes de colisão entre quadros, articulações e admissão de workers. Execute `node examples/motion-report.mjs` para os ensaios de 100 mil triângulos.
 
 [Fila 3D por blocos](docs/queue-3d.md) com workers determinísticos, agente local, checkpoints e colisões entre peças. Execute `node examples/organic-report.mjs` para reproduzir o ensaio articulado.
