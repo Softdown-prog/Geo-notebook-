@@ -58,12 +58,14 @@ Execute `node examples/procedural/report.mjs` para ensaiar a paridade nativa e o
 - [Catálogo de problemas acadêmicos em aberto e desafios de jogos](docs/pesquisa/catalogo.md)
 - [Problema 33 — comparação exata e separação de somas de raízes](docs/pesquisa/problema-33.md)
 - [Etapa 2 — padrões de momentos, busca em lote e limites algébricos](docs/pesquisa/problema-33-etapa2.md)
+- [Etapa 3 — cancelamento adaptativo de momentos, certificados portáveis e comparação de desempenho](docs/pesquisa/problema-33-etapa3.md)
 
 O primeiro experimento de pesquisa inclui certificados de sinal, orçamento
 de precisão e busca exaustiva de separação mínima em domínios finitos.
 Execute `node experiments/problem33.mjs 20 3 128` para reproduzir a busca.
 O segundo experimento amplia a busca para 400 mil multiconjuntos por instância.
 Execute `node experiments/problem33-report.mjs` para reproduzir os novos dados.
+A terceira etapa acrescenta cotas dirigidas e um verificador independente em Python; execute `node --test test/moment-sign.test.mjs` e `node experiments/problem33-moment-report.mjs` (Node 24 + Python 3).
 O problema matemático geral permanece em aberto.
 
 ## Física de projéteis virtuais
