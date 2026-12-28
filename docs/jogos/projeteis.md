@@ -259,3 +259,9 @@ src/queue/{projectile-batch,projectile-worker}.mjs,
 examples/projectile-report.mjs, examples/projectile-lab/,
 examples/build-standalone.mjs, empacotamento do parque e
 test/{projectile,projectile-ui,projectile-batch}.test.mjs.
+
+## Expansão posterior
+
+O [motor de contatos 3D](contatos-fisica.md) acrescenta colisões contínuas de
+esferas e triângulos em translação e impulsos simultâneos. A trajetória
+acelerada de projectileTrace continua independente neste incremento.

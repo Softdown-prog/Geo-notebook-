@@ -232,7 +232,7 @@ function register3D(rules){
 
 return {vector,format3,add3,sub3,scale3,dot3,cross3,det3,volumes,register3D};
 })();
-const __module7=(()=>{
+const __module8=(()=>{
 // Integer square root by descending integer Newton iterations.
 // Start at a power of two above sqrt(n), determined from its bit length.
 function integerRoot(n) {
@@ -248,10 +248,426 @@ function integerRoot(n) {
 
 return {integerRoot};
 })();
-const __module4=(()=>{
+const __module7=(()=>{
+// Exact rational continuous geometry for translating virtual spheres/triangles.
+const q=__module5;
+const {vector,format3,add3,sub3,scale3,dot3,cross3}=__module6;
+const {integerRoot}=__module8;
+const check=q.requireInput,zero=q.parse('0'),one=q.parse('1'),half=q.parse('1/2')
+const neg=x=>q.sub(zero,x)
+const min=(a,b)=>q.compare(a,b)<=0?a:b
+const max=(a,b)=>q.compare(a,b)>=0?a:b
+const clamp=(x,a,b)=>max(a,min(b,x))
+const norm2=v=>dot3(v,v)
+const origin=()=>[zero,zero,zero]
+const at=(p,v,t)=>add3(p,scale3(v,t))
+const inRange=(x,a,b)=>q.compare(x,a)>=0&&q.compare(x,b)<=0
+
+function readNonnegative(raw){
+  const x=q.parse(raw);check(x.n>=0n,'negative_physics_parameter');return x
+}
+function readRestitution(raw){
+  const x=readNonnegative(raw);check(q.compare(x,one)<=0,'invalid_restitution');return x
+}
+function readSphere(raw){
+  check(raw&&typeof raw==='object'&&!Array.isArray(raw),'invalid_sphere')
+  const radius=q.parse(raw.radius);check(radius.n>0n,'invalid_sphere_radius')
+  return {type:'sphere',position:vector(raw.position),velocity:raw.velocity===undefined?origin():vector(raw.velocity),radius}
+}
+function readTriangle(raw){
+  check(raw&&Array.isArray(raw.vertices)&&raw.vertices.length===3,'invalid_triangle')
+  const vertices=Array.from(raw.vertices,vector)
+  check(norm2(cross3(sub3(vertices[1],vertices[0]),sub3(vertices[2],vertices[0]))).n>0n,'degenerate_physics_triangle')
+  return {type:'triangle',vertices,velocity:raw.velocity===undefined?origin():vector(raw.velocity)}
+}
+function readShape(raw){
+  check(raw&&(raw.type==='sphere'||raw.type==='triangle'),'invalid_physics_shape')
+  return raw.type==='sphere'?readSphere(raw):readTriangle(raw)
+}
+function readSweepBits(raw){
+  check(Number.isSafeInteger(raw)&&raw>=0&&raw<=40,'invalid_sweep_bits');return raw
+}
+
+// A clipped feature domain is l<=t<=h and alpha+beta*t>=0.
+function clip(range,alpha,beta){
+  if(!range)return null
+  if(!beta.n)return alpha.n>=0n?range:null
+  const t=q.div(neg(alpha),beta)
+  const l=beta.n>0n?max(range[0],t):range[0]
+  const h=beta.n<0n?min(range[1],t):range[1]
+  return q.compare(l,h)<=0?[l,h]:null
+}
+function barycentric(w,u,v,uu,uv,vv,den){
+  const wu=dot3(w,u),wv=dot3(w,v)
+  return [q.div(q.sub(q.mul(wu,vv),q.mul(wv,uv)),den),
+    q.div(q.sub(q.mul(wv,uu),q.mul(wu,uv)),den)]
+}
+// Each feature supplies residual d(t)=d0+dv*t for the projection onto it,
+// and a closed interval on which that projection lies in the feature.
+function triangleFeatures(p,v,vertices,h){
+  const features=[]
+  for(let i=0;i<3;i++)features.push({id:'vertex_'+i,d0:sub3(p,vertices[i]),dv:v,range:[zero,h]})
+  for(const [i,j] of [[0,1],[1,2],[2,0]]){
+    const e=sub3(vertices[j],vertices[i]),w=sub3(p,vertices[i]),e2=norm2(e)
+    const k=q.div(dot3(w,e),e2),dk=q.div(dot3(v,e),e2)
+    const range=clip(clip([zero,h],k,dk),q.sub(one,k),neg(dk))
+    if(range)features.push({id:'edge_'+i+'_'+j,d0:sub3(w,scale3(e,k)),dv:sub3(v,scale3(e,dk)),range})
+  }
+  const [a,b,c]=vertices,u=sub3(b,a),w=sub3(c,a),n=cross3(u,w),n2=norm2(n)
+  const uu=norm2(u),uv=dot3(u,w),vv=norm2(w),r=sub3(p,a)
+  const [s,t]=barycentric(r,u,w,uu,uv,vv,n2),[ds,dt]=barycentric(v,u,w,uu,uv,vv,n2)
+  const range=clip(clip(clip([zero,h],s,ds),t,dt),q.sub(one,q.add(s,t)),neg(q.add(ds,dt)))
+  if(range)features.push({id:'face',d0:scale3(n,q.div(dot3(r,n),n2)),dv:scale3(n,q.div(dot3(v,n),n2)),range})
+  return features
+}
+function exactSqrt(x){
+  if(x.n<0n)return null
+  const a=integerRoot(x.n),b=integerRoot(x.d)
+  return a*a===x.n&&b*b===x.d?{n:a,d:b}:null
+}
+// Minimize a convex quadratic over one exact feature domain. For a
+// nonrational entry, the left endpoint is strictly outside and the right
+// endpoint is a rational contact witness. Tangencies have rational minima.
+function featureEntry(f,radius2,bits){
+  const [l,h]=f.range,a=norm2(f.dv),b=dot3(f.d0,f.dv),c=q.sub(norm2(f.d0),radius2)
+  const value=t=>q.add(q.mul(q.add(q.mul(a,t),q.add(b,b)),t),c)
+  if(value(l).n<=0n)return {lo:l,hi:l,feature:f.id}
+  if(!a.n)return null
+  const t=clamp(q.div(neg(b),a),l,h),m=value(t)
+  if(m.n>0n)return null
+  if(!m.n)return {lo:t,hi:t,feature:f.id}
+  const disc=q.sub(q.mul(b,b),q.mul(a,c)),root=exactSqrt(disc)
+  if(root){
+    const r=q.div(q.sub(neg(b),root),a)
+    check(inRange(r,l,t),'internal_sweep_root')
+    return {lo:r,hi:r,feature:f.id}
+  }
+  let lo=l,hi=t
+  for(let i=0;i<bits;i++){
+    const mid=q.mul(half,q.add(lo,hi))
+    if(value(mid).n>0n)lo=mid;else hi=mid
+  }
+  return {lo,hi,feature:f.id}
+}
+function moveShape(s,t){
+  return s.type==='sphere'?{...s,position:at(s.position,s.velocity,t)}:
+    {...s,vertices:s.vertices.map(p=>at(p,s.velocity,t))}
+}
+// Exact nearest point at a particular instant. The normalized direction is
+// deliberately not computed: every response formula accepts any nonzero n.
+function sphereContact(a,b){
+  let normal,point,feature,radius
+  if(b.type==='sphere'){
+    normal=sub3(a.position,b.position);radius=q.add(a.radius,b.radius);feature='sphere'
+    point=q.compare(norm2(normal),q.mul(radius,radius))===0?add3(b.position,scale3(normal,q.div(b.radius,radius))):null
+  }else{
+    const features=triangleFeatures(a.position,origin(),b.vertices,zero)
+    let best=features[0],d2=norm2(best.d0)
+    for(const f of features.slice(1)){
+      const d=norm2(f.d0)
+      if(q.compare(d,d2)<0){best=f;d2=d}
+    }
+    normal=best.d0;point=sub3(a.position,normal);feature=best.id;radius=a.radius
+  }
+  const distanceSquared=norm2(normal),radiusSquared=q.mul(radius,radius)
+  const cmp=q.compare(distanceSquared,radiusSquared)
+  return {state:cmp<0?'overlap':cmp===0?'touching':'separate',normal,point,feature,distanceSquared,radiusSquared,
+    relativeNormalVelocity:dot3(sub3(a.velocity,b.velocity),normal)}
+}
+// Merge intervals for different geometric features by minimum lower and
+// minimum upper. Each upper is a witness; earliest actual entry lies in
+// this merged interval. Exact only if lower and upper coincide.
+function sweepSphere(a,b,h,bits=24,ignoreSeparating=false){
+  const relative=sub3(a.velocity,b.velocity),radius=b.type==='sphere'?q.add(a.radius,b.radius):a.radius
+  // Swept center bounds against the closed expanded bounds of the shape in
+  // its translating frame. This only rejects; exact feature tests decide.
+  const vertices=b.type==='sphere'?[b.position]:b.vertices
+  const end=at(a.position,relative,h)
+  if(a.position.some((p,i)=>q.compare(max(p,end[i]),q.sub(vertices.map(v=>v[i]).reduce(min),radius))<0||
+    q.compare(min(p,end[i]),q.add(vertices.map(v=>v[i]).reduce(max),radius))>0))
+    return {status:'clear',checked:0,broadPhase:true}
+  if(ignoreSeparating){
+    const c=sphereContact(a,b)
+    if(c.state==='touching'&&c.relativeNormalVelocity.n>=0n)return {status:'clear',checked:0,ignoredInitialTouch:true}
+  }
+  const features=b.type==='sphere'?[{id:'sphere',d0:sub3(a.position,b.position),dv:relative,range:[zero,h]}]:
+    triangleFeatures(a.position,relative,b.vertices,h)
+  const entries=features.map(f=>featureEntry(f,q.mul(radius,radius),bits)).filter(Boolean)
+  if(!entries.length)return {status:'clear',checked:features.length}
+  const lo=entries.map(x=>x.lo).reduce(min),hi=entries.map(x=>x.hi).reduce(min)
+  const contact=sphereContact(moveShape(a,hi),moveShape(b,hi))
+  check(contact.state!=='separate','internal_sweep_witness')
+  return {status:'hit',lo,hi,contact,checked:features.length,features:entries.filter(e=>q.compare(e.lo,hi)<=0).map(e=>e.feature)}
+}
+function showContact(c){
+  return {state:c.state,normal:format3(c.normal),point:c.point?format3(c.point):null,feature:c.feature,
+    distanceSquared:q.format(c.distanceSquared),radiusSquared:q.format(c.radiusSquared),
+    relativeNormalVelocity:q.format(c.relativeNormalVelocity)}
+}
+function showSweep(r){
+  if(r.status==='clear')return {status:'clear',checked:r.checked,...(r.broadPhase?{broadPhase:true}:{})}
+  return {status:'hit',range:[q.format(r.lo),q.format(r.hi)],exact:q.compare(r.lo,r.hi)===0,
+    witness:{time:q.format(r.hi),...showContact(r.contact)},features:r.features,checked:r.checked}
+}
+
+return {readNonnegative,readRestitution,readSphere,readTriangle,readShape,readSweepBits,moveShape,sphereContact,sweepSphere,showContact,showSweep};
+})();
+const __module9=(()=>{
+// Frictionless normal impulses for a finite set of simultaneous contacts.
 const q=__module5;
 const {vector,format3,add3,sub3,scale3,dot3}=__module6;
-const {integerRoot}=__module7;
+const {readNonnegative,readRestitution}=__module7;
+const check=q.requireInput,zero=q.parse('0'),one=q.parse('1')
+const neg=x=>q.sub(zero,x)
+const norm2=v=>dot3(v,v)
+const maxZero=x=>x.n>=0n?x:zero
+const compareId=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0
+const rationalFits=x=>q.format(x).split('/').every(s=>s.replace('-','').length<=128)
+const fitsList=a=>a.every(rationalFits)
+const validId=id=>typeof id==='string'&&id.length>0&&id.length<=64
+function readPhysicsId(id){check(validId(id),'invalid_physics_id');return id}
+function readImpulseBodies(raw){
+  check(Array.isArray(raw)&&raw.length>=1&&raw.length<=64,'invalid_impulse_bodies')
+  const seen=new Set()
+  return Array.from(raw,b=>{
+    check(b&&validId(b.id)&&!seen.has(b.id),'invalid_physics_id');seen.add(b.id)
+    return {id:b.id,velocity:vector(b.velocity),inverseMass:readNonnegative(b.inverseMass)}
+  }).sort(compareId)
+}
+function readContacts(raw){
+  check(Array.isArray(raw)&&raw.length<=64,'invalid_physics_contacts')
+  const seen=new Set()
+  return Array.from(raw,c=>{
+    check(c&&validId(c.id)&&!seen.has(c.id),'invalid_contact_id');seen.add(c.id)
+    check(validId(c.a)&&validId(c.b)&&c.a!==c.b,'invalid_contact_bodies')
+    const normal=vector(c.normal);check(norm2(normal).n>0n,'zero_contact_normal')
+    return {id:c.id,a:c.a,b:c.b,normal,restitution:readRestitution(c.restitution??'0')}
+  }).sort(compareId)
+}
+function readIterations(raw){
+  check(Number.isSafeInteger(raw)&&raw>=1&&raw<=128,'invalid_contact_iterations');return raw
+}
+// Gaussian elimination on an active principal submatrix. Singular bases
+// are skipped; no division by a zero pivot or float tolerance is used.
+function linearSolve(A,b){
+  const n=b.length,M=A.map((r,i)=>[...r,b[i]])
+  for(let j=0;j<n;j++){
+    const pivot=M.findIndex((r,i)=>i>=j&&r[j].n!==0n)
+    if(pivot<0)return null
+    ;[M[pivot],M[j]]=[M[j],M[pivot]]
+    const d=M[j][j]
+    M[j]=M[j].map(x=>q.div(x,d));if(!fitsList(M[j]))return null
+    for(let i=0;i<n;i++)if(i!==j&&M[i][j].n){
+      const f=M[i][j]
+      M[i]=M[i].map((x,k)=>q.sub(x,q.mul(f,M[j][k])))
+      if(!fitsList(M[i]))return null
+    }
+  }
+  return M.map(r=>r[n])
+}
+const product=(A,x)=>A.map(row=>row.reduce((s,v,j)=>q.add(s,q.mul(v,x[j])),zero))
+function complement(A,b,x){
+  const residual=product(A,x).map((a,i)=>q.sub(a,b[i]))
+  return x.every((a,i)=>a.n>=0n&&residual[i].n>=0n&&(!a.n||!residual[i].n))
+}
+function exactActiveSet(A,b){
+  const n=b.length
+  for(let mask=0;mask<2**n;mask++){
+    const ids=Array.from({length:n},(_,i)=>i).filter(i=>mask&(1<<i))
+    const x=Array(n).fill(zero)
+    if(ids.length){
+      const y=linearSolve(ids.map(i=>ids.map(j=>A[i][j])),ids.map(i=>b[i]))
+      if(!y||y.some(v=>v.n<0n))continue
+      ids.forEach((id,i)=>{x[id]=y[i]})
+    }
+    if(complement(A,b,x))return {x,work:mask+1}
+  }
+  return null
+}
+function iterate(A,b,count){
+  const x=b.map(()=>zero)
+  for(let k=0;k<count;k++){
+    for(let i=0;i<x.length;i++){
+      const residual=q.sub(b[i],A[i].reduce((s,a,j)=>q.add(s,q.mul(a,x[j])),zero))
+      x[i]=maxZero(q.add(x[i],q.div(residual,A[i][i])))
+      if(!rationalFits(x[i]))return {diagnostic:'impulse_precision_budget',work:k+1}
+    }
+    if(complement(A,b,x))return {x,work:k+1}
+  }
+  return {diagnostic:'contact_iteration_budget',work:count}
+}
+function relativeVelocity(bodies,c){
+  return dot3(sub3(bodies.get(c.a).velocity,bodies.get(c.b).velocity),c.normal)
+}
+function massCoefficient(bodies,a,b){
+  let coefficient=zero
+  for(const [id,sign] of [[a.a,1],[a.b,-1]]){
+    const s=(id===b.a?1:id===b.b?-1:0)*sign
+    if(s)coefficient=q.add(coefficient,s>0?bodies.get(id).inverseMass:neg(bodies.get(id).inverseMass))
+  }
+  return q.mul(coefficient,dot3(a.normal,b.normal))
+}
+function showBodies(bodies){
+  return [...bodies.values()].sort(compareId).map(b=>({id:b.id,velocity:format3(b.velocity),inverseMass:q.format(b.inverseMass)}))
+}
+// A contact normal points from B to A. Normal target is fixed from the
+// initial relative velocity, not recomputed after each impulse.
+function resolveContacts(input,rawContacts,iterations=64){
+  const bodies=new Map(input.map(b=>[b.id,{...b}]))
+  const contacts=rawContacts.slice().sort(compareId)
+  for(const c of contacts){
+    check(bodies.has(c.a)&&bodies.has(c.b),'unknown_contact_body')
+    check(q.add(bodies.get(c.a).inverseMass,bodies.get(c.b).inverseMass).n>0n,'immovable_contact_pair')
+  }
+  const before=contacts.map(c=>relativeVelocity(bodies,c))
+  const targets=contacts.map((c,i)=>before[i].n<0n?q.mul(neg(before[i]),c.restitution):zero)
+  const b=targets.map((x,i)=>q.sub(x,before[i]))
+  const A=contacts.map(c=>contacts.map(d=>massCoefficient(bodies,c,d)))
+  const review=(diagnostic,method,work)=>({status:'review',diagnostic,method,work,bodies:showBodies(bodies),contacts:[]})
+  // Enumeration is bounded at 8 contacts; projected iteration is used
+  // for larger systems and is accepted only after an exact residual test.
+  let solution,method
+  if(contacts.length<=8){
+    method='active_set_exact';solution=exactActiveSet(A,b)
+    if(!solution)return review('no_certified_active_set',method,2**contacts.length)
+  }else{
+    method='projected_iterations_exact';solution=iterate(A,b,iterations)
+    if(!solution.x)return review(solution.diagnostic,method,solution.work)
+  }
+  const updated=new Map([...bodies].map(([id,body])=>[id,{...body}]))
+  const impulses=contacts.map((c,i)=>scale3(c.normal,solution.x[i]))
+  for(let i=0;i<contacts.length;i++){
+    const c=contacts[i],a=updated.get(c.a),b=updated.get(c.b),p=impulses[i]
+    a.velocity=add3(a.velocity,scale3(p,a.inverseMass))
+    b.velocity=sub3(b.velocity,scale3(p,b.inverseMass))
+  }
+  if(![...updated.values()].every(b=>fitsList(b.velocity))||!impulses.every(fitsList))
+    return review('impulse_precision_budget',method,solution.work)
+  // Independently verify the actual updated velocity and the complementarity
+  // constraints instead of trusting the linear solver's internal solution.
+  const after=contacts.map(c=>relativeVelocity(updated,c))
+  check(after.every((v,i)=>q.compare(v,targets[i])>=0&&
+    (!solution.x[i].n||q.compare(v,targets[i])===0)),'internal_impulse_certificate')
+  return {status:'resolved',method,work:solution.work,bodies:showBodies(updated),
+    contacts:contacts.map((c,i)=>({id:c.id,a:c.a,b:c.b,normal:format3(c.normal),
+      before:q.format(before[i]),target:q.format(targets[i]),after:q.format(after[i]),
+      multiplier:q.format(solution.x[i]),impulse:format3(impulses[i])}))}
+}
+
+return {rationalFits,readPhysicsId,readImpulseBodies,readContacts,readIterations,resolveContacts};
+})();
+const __module4=(()=>{
+// Event-based linear translation of a bounded scene of virtual bodies.
+const q=__module5;
+const {format3,vector}=__module6;
+const {readSphere,readTriangle,readNonnegative,readRestitution,readShape,readSweepBits,moveShape,sweepSphere,sphereContact,showContact,showSweep}=__module7;
+const {readPhysicsId,readImpulseBodies,readContacts,readIterations,resolveContacts,rationalFits}=__module9;
+const check=q.requireInput,zero=q.parse('0')
+const min=(a,b)=>q.compare(a,b)<=0?a:b
+const compareId=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0
+function readScene(raw){
+  check(raw&&Array.isArray(raw.spheres)&&raw.spheres.length>=1&&raw.spheres.length<=16&&
+    Array.isArray(raw.triangles??[])&&(raw.triangles??[]).length<=32,'invalid_physics_scene')
+  const ids=new Set()
+  const id=b=>{const x=readPhysicsId(b?.id);check(!ids.has(x),'duplicate_physics_id');ids.add(x);return x}
+  const spheres=Array.from(raw.spheres,b=>({id:id(b),...readSphere(b),
+    inverseMass:readNonnegative(b.inverseMass??'1'),restitution:readRestitution(b.restitution??'0')})).sort(compareId)
+  const triangles=Array.from(raw.triangles??[],b=>({id:id(b),...readTriangle(b),
+    inverseMass:zero,restitution:readRestitution(b.restitution??'0')})).sort(compareId)
+  const maxEvents=raw.maxEvents??16,iterations=readIterations(raw.iterations??64)
+  check(Number.isSafeInteger(maxEvents)&&maxEvents>=1&&maxEvents<=32,'invalid_physics_event_budget')
+  return {spheres,triangles,maxEvents,iterations}
+}
+function pairs(scene){
+  const out=[]
+  for(let i=0;i<scene.spheres.length;i++){
+    const a=scene.spheres[i]
+    for(const b of [...scene.spheres.slice(i+1),...scene.triangles]){
+      if(a.inverseMass.n||b.inverseMass.n)out.push({a,b,id:'pair_'+out.length})
+    }
+  }
+  return out
+}
+function moveScene(scene,t){
+  return {...scene,spheres:scene.spheres.map(s=>moveShape(s,t)),triangles:scene.triangles.map(s=>moveShape(s,t))}
+}
+const shapes=scene=>[...scene.spheres,...scene.triangles]
+function fitsScene(scene){
+  return shapes(scene).every(s=>[...s.velocity,...(s.type==='sphere'?s.position:s.vertices.flat())].every(rationalFits))
+}
+function showScene(scene){
+  return {spheres:scene.spheres.map(s=>({id:s.id,position:format3(s.position),velocity:format3(s.velocity),
+    radius:q.format(s.radius),inverseMass:q.format(s.inverseMass),restitution:q.format(s.restitution)})),
+    triangles:scene.triangles.map(s=>({id:s.id,vertices:s.vertices.map(format3),velocity:format3(s.velocity),restitution:q.format(s.restitution)}))}
+}
+const describePair=(pair,contact)=>({a:pair.a.id,b:pair.b.id,...showContact(contact)})
+// Each event is solved at an exact rational instant. A bounded algebraic
+// time is useful for detection, but is not automatically used to integrate.
+function stepScene(initial,duration,bits){
+  let scene=initial,time=zero,remaining=duration,checked=0
+  const events=[]
+  const result=(status,diagnostic,extra={})=>({status,...(diagnostic?{diagnostic}:{}),
+    time:q.format(time),remaining:q.format(remaining),scene:showScene(scene),events,checked,...extra})
+  while(true){
+    const all=pairs(scene)
+    const initialContacts=all.map(pair=>({pair,c:sphereContact(pair.a,pair.b)}))
+    const overlap=initialContacts.find(x=>x.c.state==='overlap')
+    if(overlap)return result('review','initial_overlap',{contact:describePair(overlap.pair,overlap.c)})
+    const hits=[]
+    for(const pair of all){
+      const r=sweepSphere(pair.a,pair.b,remaining,bits,true)
+      checked+=r.checked;if(r.status==='hit')hits.push({pair,r})
+    }
+    if(!hits.length){
+      const next=moveScene(scene,remaining)
+      if(!fitsScene(next)||!rationalFits(q.add(time,remaining)))return result('review','scene_precision_budget')
+      scene=next;time=q.add(time,remaining);remaining=zero;return result('complete')
+    }
+    const lo=hits.map(x=>x.r.lo).reduce(min),hi=hits.map(x=>x.r.hi).reduce(min)
+    if(q.compare(lo,hi)!==0)return result('review','nonrational_contact_time',{
+      range:[q.format(q.add(time,lo)),q.format(q.add(time,hi))],
+      candidates:hits.filter(x=>q.compare(x.r.lo,hi)<=0).map(x=>({a:x.pair.a.id,b:x.pair.b.id}))})
+    if(events.length>=scene.maxEvents)return result('review','scene_event_budget')
+    const next=moveScene(scene,hi)
+    if(!fitsScene(next)||!rationalFits(q.add(time,hi))||!rationalFits(q.sub(remaining,hi)))return result('review','scene_precision_budget')
+    const contacts=pairs(next).map(pair=>({pair,c:sphereContact(pair.a,pair.b)}))
+    const invalid=contacts.find(x=>x.c.state==='overlap')
+    if(invalid)return result('review','event_overlap',{contact:describePair(invalid.pair,invalid.c)})
+    scene=next;time=q.add(time,hi);remaining=q.sub(remaining,hi)
+    const active=contacts.filter(x=>x.c.state==='touching')
+    check(active.length>0,'internal_scene_event')
+    const constraints=active.map(({pair,c})=>({id:pair.id,a:pair.a.id,b:pair.b.id,
+      normal:c.normal,restitution:min(pair.a.restitution,pair.b.restitution)}))
+    if(constraints.length>64)return result('review','scene_contact_budget')
+    const response=resolveContacts(shapes(scene),constraints,scene.iterations)
+    if(response.status!=='resolved')return result('review','scene_contact_response',{response,contacts:active.map(x=>describePair(x.pair,x.c))})
+    // The solver validates the rational output limit before serialization.
+    const velocities=new Map(response.bodies.map(b=>[b.id,vector(b.velocity)]))
+    scene={...scene,spheres:scene.spheres.map(s=>({...s,velocity:velocities.get(s.id)}))}
+    events.push({time:q.format(time),contacts:active.map(x=>describePair(x.pair,x.c)),response})
+    if(!remaining.n)return result('complete')
+  }
+}
+function registerPhysics(rules){
+  rules.set('physicsSphereSweep',['continuous_relative_sphere_features',[readSphere,readShape,readNonnegative,readSweepBits],(a,b,h,bits,steps)=>{
+    const r=sweepSphere(a,b,h,bits)
+    steps.push({featuresChecked:r.checked,refinementBits:bits,trajectory:'linear_translation'})
+    return showSweep(r)
+  }])
+  rules.set('physicsResolveContacts',['unilateral_normal_impulse_complementarity',[readImpulseBodies,readContacts,readIterations],(b,c,it,steps)=>{
+    const r=resolveContacts(b,c,it);steps.push({contacts:c.length,method:r.method,work:r.work});return r
+  }])
+  rules.set('physicsSceneStep',['bounded_exact_contact_events',[readScene,readNonnegative,readSweepBits],(scene,h,bits,steps)=>{
+    const r=stepScene(scene,h,bits);steps.push({events:r.events.length,featuresChecked:r.checked,trajectory:'linear_translation'});return r
+  }])
+}
+
+return {stepScene,registerPhysics};
+})();
+const __module10=(()=>{
+const q=__module5;
+const {vector,format3,add3,sub3,scale3,dot3}=__module6;
+const {integerRoot}=__module8;
 const check=q.requireInput,zero=q.parse('0'),one=q.parse('1'),two=q.parse('2'),half=q.parse('1/2')
 const axes=[0,1,2]
 const origin=()=>[zero,zero,zero]
@@ -524,9 +940,9 @@ function registerProjectile(rules){
 
 return {readProjectileState,readProjectileEnvironment,projectileAt,projectileImpact,projectileTrace,registerProjectile};
 })();
-const __module9=(()=>{
+const __module12=(()=>{
 const {parse, add, sub, mul, compare, format, requireInput}=__module5;
-const {integerRoot}=__module7;
+const {integerRoot}=__module8;
 const square = x => mul(x, x)
 const vector = (a, b) => [sub(b[0], a[0]), sub(b[1], a[1])]
 const dot = (u, v) => add(mul(u[0], v[0]), mul(u[1], v[1]))
@@ -595,9 +1011,9 @@ function pythagoras(a, b, c, steps) {
 
 return {point,squaredDistance,distance,line,triangle,angle,circle,pythagoras};
 })();
-const __module8=(()=>{
+const __module11=(()=>{
 const q=__module5;
-const {point}=__module9;
+const {point}=__module12;
 const {vector,sub3,add3,scale3,cross3,dot3,format3}=__module6;
 const check=q.requireInput,zero=q.parse('0'),one=q.parse('1'),half=q.parse('1/2'),third=q.parse('1/3')
 const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max
@@ -817,9 +1233,9 @@ function registerTerrain(rules){
 
 return {readTerrain,countChunkReferences,chunkBlock,mergeChunkBlocks,indexTerrain,terrainAt,routeTerrain,advanceTerrainPath,terrainSummary,registerTerrain};
 })();
-const __module10=(()=>{
+const __module13=(()=>{
 const q=__module5;
-const {point}=__module9;
+const {point}=__module12;
 const {vector}=__module6;
 const zero=q.parse('0'),one=q.parse('1'),check=q.requireInput
 const add=(a,b)=>a.map((x,i)=>q.add(x,b[i]))
@@ -876,7 +1292,7 @@ function registerMaps(rules){
 
 return {registerMaps};
 })();
-const __module12=(()=>{
+const __module15=(()=>{
 const q=__module5;
 const {vector,format3,sub3,dot3,cross3,volumes}=__module6;
 const check=q.requireInput
@@ -969,11 +1385,11 @@ function meshVolume({vertices,faces},steps){
 
 return {readMesh,meshVolume};
 })();
-const __module11=(()=>{
+const __module14=(()=>{
 const q=__module5;
 const {vector,add3,sub3,cross3,dot3,format3}=__module6;
-const {readMesh,meshVolume}=__module12;
-const {integerRoot}=__module7;
+const {readMesh,meshVolume}=__module15;
+const {integerRoot}=__module8;
 const zero=q.parse('0')
 function smoothDirections(mesh){
   // Area-weighted sum on the deformed geometry (not a blend of bind normals).
@@ -1013,11 +1429,11 @@ function registerSmooth(rules){
 
 return {smoothDirections,unitNormal9,registerSmooth};
 })();
-const __module13=(()=>{
+const __module16=(()=>{
 const q=__module5;
 const {vector,format3,add3,sub3,scale3,dot3,det3}=__module6;
-const {readMesh,meshVolume}=__module12;
-const {smoothDirections}=__module11;
+const {readMesh,meshVolume}=__module15;
+const {smoothDirections}=__module14;
 const zero=q.parse('0'),one=q.parse('1'),two=q.parse('2')
 const check=q.requireInput
 const axes=[0,1,2]
@@ -1189,7 +1605,7 @@ function registerRig(rules){
 
 return {bindingMatrices,readRig,readSkin,rigFrames,bonePose,skinMesh,registerRig};
 })();
-const __module14=(()=>{
+const __module17=(()=>{
 const q=__module5;
 const {vector,format3,det3,cross3,dot3}=__module6;
 function readMatrix(rows){
@@ -1258,10 +1674,10 @@ function axis(value){
 
 return {registerAffine};
 })();
-const __module15=(()=>{
+const __module18=(()=>{
 const q=__module5;
 const {vector,sub3,cross3,dot3}=__module6;
-const {readMesh,meshVolume}=__module12;
+const {readMesh,meshVolume}=__module15;
 const zero=q.parse('0'),one=q.parse('1')
 const axes=[0,1,2]
 function triangle(vertices,ids,index){
@@ -1389,7 +1805,7 @@ function renderCheck(mesh,steps){
 
 return {conflict,tree,overlaps,scan,readSurface,prepareSurface,renderCheck};
 })();
-const __module16=(()=>{
+const __module19=(()=>{
 const {parse, add, format, requireInput}=__module5;
 // Each term is [coefficient, variable]. The empty name denotes a constant.
 function simplify(expression) {
@@ -1408,9 +1824,9 @@ function simplify(expression) {
 
 return {simplify};
 })();
-const __module17=(()=>{
+const __module20=(()=>{
 const q=__module5;
-const {integerRoot}=__module7;
+const {integerRoot}=__module8;
 function readRadicands(input) {
   q.requireInput(Array.isArray(input) && input.length <= 64, 'invalid_radical_list')
   return Array.from(input, value => {
@@ -1521,7 +1937,7 @@ function compareRadicalSums(left, right, maxBits, steps = []) {
 
 return {readRadicands,readPrecision,compareRadicalSums};
 })();
-const __module18=(()=>{
+const __module21=(()=>{
 const {requireInput}=__module5;
 /** @typedef {{version: 1, op: string, args: unknown[]}} Request */
 /** @typedef {'verified'|'hypothesis'|'invalid'|'unsupported'|'inconclusive'} Status */
@@ -1542,7 +1958,7 @@ function report(request, status, rule, steps, result, diagnostic) {
 
 return {validate,report};
 })();
-const __module21=(()=>{
+const __module24=(()=>{
 const q=__module5;
 const moments=(a,p)=>a.reduce((sum,x)=>sum+BigInt(x)**BigInt(p),0n)
 const asQ=n=>({n,d:1n})
@@ -1607,9 +2023,9 @@ function tryMomentComparison(left,right) {
 
 return {moments,momentCertificate,tryMomentComparison};
 })();
-const __module20=(()=>{
-const {compareRadicalSums}=__module17;
-const {tryMomentComparison}=__module21;
+const __module23=(()=>{
+const {compareRadicalSums}=__module20;
+const {tryMomentComparison}=__module24;
 const {format,mul}=__module5;
 function costTerms(cost) {
   const terms=cost.radicals.slice()
@@ -1637,10 +2053,10 @@ function compareCosts(a,b,maxBits) {
 
 return {costTerms,compareCosts};
 })();
-const __module19=(()=>{
+const __module22=(()=>{
 const q=__module5;
-const {point,squaredDistance}=__module9;
-const {compareCosts}=__module20;
+const {point,squaredDistance}=__module12;
+const {compareCosts}=__module23;
 const needs=['food','drink','fun']
 const zero=()=>({n:0n,d:1n})
 const one=()=>({n:1n,d:1n})
@@ -1824,27 +2240,29 @@ function decideNpc(world,npc,maxBits,steps=[]) {
 return {readWorld,readNpc,decideNpc};
 })();
 const __module3=(()=>{
-const {registerProjectile}=__module4;
-const {registerTerrain}=__module8;
-const {registerMaps}=__module10;
-const {registerSmooth}=__module11;
-const {registerRig}=__module13;
-const {registerAffine}=__module14;
-const {readSurface,renderCheck}=__module15;
+const {registerPhysics}=__module4;
+const {registerProjectile}=__module10;
+const {registerTerrain}=__module11;
+const {registerMaps}=__module13;
+const {registerSmooth}=__module14;
+const {registerRig}=__module16;
+const {registerAffine}=__module17;
+const {readSurface,renderCheck}=__module18;
 const {register3D}=__module6;
-const {readMesh,meshVolume}=__module12;
+const {readMesh,meshVolume}=__module15;
 const q=__module5;
-const geo=__module9;
-const {simplify}=__module16;
-const {readRadicands,readPrecision,compareRadicalSums}=__module17;
-const {validate, report}=__module18;
-const {readWorld,readNpc,decideNpc}=__module19;
+const geo=__module12;
+const {simplify}=__module19;
+const {readRadicands,readPrecision,compareRadicalSums}=__module20;
+const {validate, report}=__module21;
+const {readWorld,readNpc,decideNpc}=__module22;
 const rules = new Map()
 register3D(rules)
 registerRig(rules)
 registerMaps(rules)
 registerTerrain(rules)
 registerProjectile(rules)
+registerPhysics(rules)
 registerSmooth(rules)
 registerAffine(rules,readSurface,meshVolume)
 rules.set('renderCheck',['surface_contacts_and_normals',[readSurface],renderCheck])
@@ -2212,7 +2630,7 @@ class ParkSimulation {
 
 return {HZ,SPEED,MAX_VISITORS,parkLayout,predictedWait,ParkSimulation};
 })();
-const __module22=(()=>{
+const __module25=(()=>{
 const WIDTH=960
 const HEIGHT=600
 const COLORS={food:'#e78a28',drink:'#247fc4',fun:'#8b5cc7'}
@@ -2426,7 +2844,7 @@ return {WIDTH,HEIGHT,COLORS,ParkRenderer};
 })();
 const __module0=(()=>{
 const {ParkSimulation,HZ,MAX_VISITORS}=__module1;
-const {ParkRenderer}=__module22;
+const {ParkRenderer}=__module25;
 const $=id=>document.getElementById(id)
 const canvas=$('park'),renderer=new ParkRenderer(canvas)
 let sim=new ParkSimulation({count:Number($('population').value),dynamic:$('mode').value!=='single'})

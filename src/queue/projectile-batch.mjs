@@ -2,7 +2,7 @@ import {Worker} from 'node:worker_threads'
 import {verify} from '../verify.mjs'
 import {requireInput as check} from '../rational.mjs'
 
-const ops=new Set(['projectileVelocity','projectileAt','projectileStep','projectileImpact','projectileTrace','projectileBounce'])
+const ops=new Set(['projectileVelocity','projectileAt','projectileStep','projectileImpact','projectileTrace','projectileBounce','physicsSphereSweep','physicsResolveContacts','physicsSceneStep'])
 function evaluate(requests){
   return new Promise((resolve,reject)=>{
     const w=new Worker(new URL('./projectile-worker.mjs',import.meta.url),{
@@ -25,6 +25,7 @@ export async function projectileBatch(input,{workers=2}={}){
   const requests=structuredClone(input)
   const total=requests.reduce((n,r)=>{
     const steps=r.args?.[3]
+    if(r.op==='physicsSceneStep'){const events=r.args?.[0]?.maxEvents??16;return n+(Number.isSafeInteger(events)&&events>=1&&events<=32?events+1:1)}
     return n+(r.op==='projectileTrace'&&Number.isSafeInteger(steps)&&steps>=1&&steps<=512?steps:1)
   },0)
   check(total<=8192,'projectile_batch_step_budget')

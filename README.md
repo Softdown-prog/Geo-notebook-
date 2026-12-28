@@ -64,6 +64,13 @@ O problema matemático geral permanece em aberto.
 
 [Calculadora de trajetórias, vento, arrasto, rebote e contatos contínuos](docs/jogos/projeteis.md). Abra o [laboratório 2D autônomo](examples/projectile-lab/standalone.html) no navegador ou execute node examples/projectile-report.mjs. O núcleo também oferece processamento determinístico em lote para cálculos independentes.
 
+## Motor de física de contatos 3D
+
+[Colisões contínuas de esferas e superfícies triangulares móveis,
+impulsos simultâneos e avanço de cenas por eventos](docs/jogos/contatos-fisica.md).
+Cálculos determinísticos com frações e certificados; execute
+`node examples/physics-contacts-report.mjs` para reproduzir os experimentos.
+
 ## Motor de decisão de NPC
 
 Protótipo com necessidades, intenções, orçamento e trajetórias verificadas

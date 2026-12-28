@@ -1,0 +1,43 @@
+{
+  "node": "v24.24.0",
+  "cases": {
+    "movingSphere": 512,
+    "movingTriangle": 512,
+    "symmetricThreeSphereScenes": 128,
+    "eventCount": 128
+  },
+  "seconds": {
+    "sphere": 0.021,
+    "triangle": 0.043,
+    "simultaneous": 0.023,
+    "largeScene": 0.048
+  },
+  "largeScene": {
+    "spheres": 16,
+    "triangles": 32,
+    "events": 1,
+    "contacts": 16,
+    "eventTime": "1/2",
+    "method": "projected_iterations_exact",
+    "featuresChecked": 112,
+    "status": "complete"
+  },
+  "reviews": {
+    "irrational": {
+      "range": [
+        "3426693/4194304",
+        "13706773/16777216"
+      ],
+      "time": "0",
+      "diagnostic": "nonrational_contact_time"
+    },
+    "overlap": "initial_overlap"
+  },
+  "workers": {
+    "requests": 1024,
+    "workers": 4,
+    "serialSeconds": 0.043,
+    "parallelSeconds": 0.133,
+    "identical": true
+  }
+}
