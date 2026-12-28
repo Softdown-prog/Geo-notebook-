@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geo Notebook — Física de projéteis virtuais</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true">G</span><span>Geo Notebook <small>Softdown</small></span></div>
+  <div class="header-label">Laboratório de física</div>
+</header>
+<main>
+  <section class="intro"><h1>Calculadora de trajetórias</h1><p>Experimente uma bola virtual em 2D. Altere velocidade, gravidade e vento em unidades de jogo.</p></section>
+  <div class="workspace">
+    <aside class="panel">
+      <form id="controls">
+        <h2>Condições iniciais</h2>
+        <div class="fields">
+          <label>Velocidade X<input id="vx" value="12" maxlength="32"></label>
+          <label>Velocidade Y<input id="vy" value="7" maxlength="32"></label>
+          <label>Gravidade Y<input id="gravity" value="-5" maxlength="32"></label>
+          <label>Vento X<input id="wind" value="3" maxlength="32"></label>
+          <label>Arrasto<input id="drag" value="1/4" maxlength="32"></label>
+          <label>Passo de tempo<input id="dt" value="1/12" maxlength="32"></label>
+          <label>Nº de passos<input id="count" type="number" min="1" max="512" value="48"></label>
+          <label>Cenário<select id="scene"><option value="wall">Parede e piso</option><option value="floor">Só piso</option><option value="none">Área livre</option></select></label>
+        </div>
+        <p class="hint">Aceita inteiros e frações, como 1/4. Y positivo aponta para cima. Vento relativo atua quando o arrasto é maior que zero.</p>
+        <button type="submit" class="primary">Calcular trajetória</button>
+        <div class="presets"><button type="button" id="free">Arco livre</button><button type="button" id="windy">Com vento</button><button type="button" id="thin">Parede fina</button></div>
+      </form>
+    </aside>
+    <section class="panel results" aria-label="Resultados">
+      <div class="result-head"><h2>Trajetória calculada</h2><span id="status" role="status" class="status">Calculando</span></div>
+      <canvas id="plot" width="880" height="470" aria-label="Gráfico da trajetória de uma bola virtual"></canvas>
+      <div class="legend"><span><i class="line"></i> Trajetória</span><span><i class="wall"></i> Obstáculo</span><span><i class="dot"></i> Testemunha de contato</span></div>
+      <div class="metrics">
+        <div><span>Tempo</span><strong id="time">—</strong></div>
+        <div><span>Posição (X, Y)</span><strong id="position">—</strong></div>
+        <div><span>Velocidade</span><strong id="speed">—</strong></div>
+        <div><span>Passos livres</span><strong id="completed">—</strong></div>
+      </div>
+      <p id="diagnostic" class="diagnostic" aria-live="polite"></p>
+      <details><summary>Resultado estruturado (JSON)</summary><pre id="json"></pre></details>
+    </section>
+  </div>
+</main>
+<footer>Física de jogo em unidades arbitrárias · Núcleo racional Geo Notebook · Sem serviços externos</footer>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

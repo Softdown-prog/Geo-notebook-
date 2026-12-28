@@ -1,0 +1,1970 @@
+<!doctype html>
+<!--
+# Termos de uso e licenciamento — Geo Notebook
+
+**Versão inicial:** 1.0 — 27 de dezembro de 2026  
+**Titular:** Rodrigo Lopes (Softdown / Softload)  
+**Copyright © 2026 Rodrigo Lopes. Todos os direitos reservados.**
+
+## 1. Escopo
+
+Estes termos regulam o código-fonte, a documentação, as implementações, os exemplos, os dados e os demais materiais originais do Geo Notebook disponibilizados neste repositório, na medida em que sejam protegidos por direitos de propriedade intelectual e estejam sob a titularidade de Rodrigo Lopes.
+
+Conceitos matemáticos, axiomas, teoremas clássicos, fórmulas e conhecimentos de domínio público não são apropriados exclusivamente por esta licença.
+
+## 2. Permissão de avaliação
+
+É permitida a leitura pública do repositório e a obtenção de uma cópia para estudo, testes pessoais e avaliação não comercial, com preservação dos créditos e destes termos. A visibilidade pública não equivale a uma licença de código aberto para qualquer finalidade.
+
+As funcionalidades normais de visualização e fork da plataforma GitHub permanecem sujeitas aos termos aplicáveis dessa plataforma. Isso não concede autorização adicional de exploração comercial.
+
+## 3. Licenciamento comercial
+
+O uso em produtos, serviços, sistemas de terceiros, atividades empresariais, distribuição comercial, oferta de acesso, sublicenciamento ou integração comercial depende de autorização expressa e escrita do titular, por contrato específico.
+
+A redistribuição externa dos materiais, a comercialização de cópias e a utilização do código ou dos materiais protegidos para composição de datasets ou treinamento de modelos de IA fora da avaliação pessoal exigem autorização específica, ressalvadas as permissões legais e os direitos concedidos pela plataforma.
+
+## 4. Autoria e alterações
+
+Os avisos de autoria, os créditos e os termos devem ser preservados nas cópias autorizadas. Nenhuma autorização para usar a marca Softdown, Softload ou Geo Notebook é concedida por estes termos.
+
+## 5. Estado do projeto
+
+Trata-se de projeto em pesquisa e desenvolvimento. Os materiais são disponibilizados para avaliação no estado em que se encontram, sem garantia de funcionamento, correção matemática universal ou adequação a uma aplicação específica, respeitados os direitos legais aplicáveis.
+
+## 6. Contato
+
+Solicitações de licenciamento e permissões adicionais: **softloady@gmail.com**.
+
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geo Notebook — Física de projéteis virtuais</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5f8;--white:#fff;--ink:#182331;--muted:#56667a;--line:#d8e0ea;--blue:#215ab0;--teal:#087f87;--orange:#b35426;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:15px}
+header{background:#15273f;color:white;padding:17px max(20px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:700;white-space:nowrap}.mark{display:grid;place-items:center;background:#e0f3f1;color:#10494c;width:36px;height:36px;border-radius:9px}.brand small{display:block;font-size:11px;color:#b5c6d7;font-weight:500}.header-label{font-size:13px;color:#cbd7e6}
+main{max-width:1200px;margin:0 auto;padding:26px 20px 36px}.intro{margin-bottom:22px}h1{margin:0 0 7px;font-size:clamp(25px,4vw,34px);letter-spacing:-.035em}p{line-height:1.55;color:var(--muted);margin:0}.workspace{display:grid;grid-template-columns:minmax(255px,320px) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 2px 5px #18233108}h2{font-size:17px;margin:0 0 18px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+label{display:flex;flex-direction:column;font-weight:600;gap:6px;font-size:12.5px;min-width:0}input,select{border:1px solid #bac8d7;border-radius:7px;padding:10px 9px;background:#fff;color:var(--ink);font:inherit;font-size:14px;min-width:0;width:100%}input:focus,select:focus,button:focus-visible{outline:2px solid #87b6f1;outline-offset:2px}.hint{font-size:12px;margin:16px 0}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:9px}button:hover{background:#eef3f9}.primary{width:100%;background:var(--blue);color:white;border-color:var(--blue);padding:12px}.primary:hover{background:#194b98}.presets{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}.presets button{font-size:11px;flex:1;white-space:nowrap}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.result-head h2{margin:0}.status{font-size:12px;font-weight:700;padding:6px 9px;border-radius:999px;background:#e6edf4;color:#39495d;white-space:nowrap}.status[data-state="hit"]{color:#923c16;background:#fff0df}.status[data-state="clear"]{background:#e1f4e9;color:#185d35}.status[data-state="review"],.status[data-state="invalid"]{background:#fff3d3;color:#795316}
+canvas{display:block;width:100%;height:auto;border-radius:9px;background:#f7fafc;border:1px solid #e1e8ef}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:12px}.legend span{display:flex;align-items:center;gap:7px}.legend i{display:inline-block}.line{width:17px;height:3px;background:var(--teal)}.wall{width:13px;height:10px;background:#f3bb86;border:1px solid var(--orange)}.dot{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.metrics>div{background:#f4f7fb;border:1px solid #e2e9f1;border-radius:8px;padding:11px 9px}.metrics span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.metrics strong{display:block;font-size:15px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.diagnostic{font-size:13px;min-height:40px;margin-bottom:12px}details{border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--muted)}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;word-break:break-word;overflow:auto;max-height:250px;background:#f4f7fb;border-radius:8px;padding:10px;font-size:11px}footer{text-align:center;color:var(--muted);padding:0 18px 24px;font-size:12px}
+@media(max-width:740px){header{padding:14px 18px}.header-label{display:none}main{padding:22px 12px}.workspace{grid-template-columns:1fr}.panel{padding:15px}.metrics{grid-template-columns:1fr 1fr}.intro{margin:0 4px 20px}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true">G</span><span>Geo Notebook <small>Softdown</small></span></div>
+  <div class="header-label">Laboratório de física</div>
+</header>
+<main>
+  <section class="intro"><h1>Calculadora de trajetórias</h1><p>Experimente uma bola virtual em 2D. Altere velocidade, gravidade e vento em unidades de jogo.</p></section>
+  <div class="workspace">
+    <aside class="panel">
+      <form id="controls">
+        <h2>Condições iniciais</h2>
+        <div class="fields">
+          <label>Velocidade X<input id="vx" value="12" maxlength="32"></label>
+          <label>Velocidade Y<input id="vy" value="7" maxlength="32"></label>
+          <label>Gravidade Y<input id="gravity" value="-5" maxlength="32"></label>
+          <label>Vento X<input id="wind" value="3" maxlength="32"></label>
+          <label>Arrasto<input id="drag" value="1/4" maxlength="32"></label>
+          <label>Passo de tempo<input id="dt" value="1/12" maxlength="32"></label>
+          <label>Nº de passos<input id="count" type="number" min="1" max="512" value="48"></label>
+          <label>Cenário<select id="scene"><option value="wall">Parede e piso</option><option value="floor">Só piso</option><option value="none">Área livre</option></select></label>
+        </div>
+        <p class="hint">Aceita inteiros e frações, como 1/4. Y positivo aponta para cima. Vento relativo atua quando o arrasto é maior que zero.</p>
+        <button type="submit" class="primary">Calcular trajetória</button>
+        <div class="presets"><button type="button" id="free">Arco livre</button><button type="button" id="windy">Com vento</button><button type="button" id="thin">Parede fina</button></div>
+      </form>
+    </aside>
+    <section class="panel results" aria-label="Resultados">
+      <div class="result-head"><h2>Trajetória calculada</h2><span id="status" role="status" class="status">Calculando</span></div>
+      <canvas id="plot" width="880" height="470" aria-label="Gráfico da trajetória de uma bola virtual"></canvas>
+      <div class="legend"><span><i class="line"></i> Trajetória</span><span><i class="wall"></i> Obstáculo</span><span><i class="dot"></i> Testemunha de contato</span></div>
+      <div class="metrics">
+        <div><span>Tempo</span><strong id="time">—</strong></div>
+        <div><span>Posição (X, Y)</span><strong id="position">—</strong></div>
+        <div><span>Velocidade</span><strong id="speed">—</strong></div>
+        <div><span>Passos livres</span><strong id="completed">—</strong></div>
+      </div>
+      <p id="diagnostic" class="diagnostic" aria-live="polite"></p>
+      <details><summary>Resultado estruturado (JSON)</summary><pre id="json"></pre></details>
+    </section>
+  </div>
+</main>
+<footer>Física de jogo em unidades arbitrárias · Núcleo racional Geo Notebook · Sem serviços externos</footer>
+<script>
+"use strict";
+const __module3=(()=>{
+/** @typedef {{n: bigint, d: bigint}} Rational */
+
+/** @param {unknown} ok @returns {asserts ok} */
+function requireInput(ok, code = 'invalid_input') {
+  if (!ok) throw new RangeError(code)
+}
+
+/** @returns {Rational} */
+function reduce(n, d) {
+  requireInput(d !== 0n, 'zero_denominator')
+  if (d < 0n) return reduce(-n, -d)
+  let a = n < 0n ? -n : n
+  let b = d
+  while (b) [a, b] = [b, a % b]
+  return { n: n / a, d: d / a }
+}
+
+/** @param {unknown} input */
+function parse(input) {
+  requireInput(typeof input === 'string' && /^-?[0-9]{1,128}(\/-?[0-9]{1,128})?$/.test(input), 'invalid_rational')
+  const [n, d = '1'] = input.split('/')
+  return reduce(BigInt(n), BigInt(d))
+}
+
+/** @param {Rational} a */
+const format = a => a.d === 1n ? String(a.n) : a.n + '/' + a.d
+const add = (a, b) => reduce(a.n * b.d + b.n * a.d, a.d * b.d)
+const sub = (a, b) => reduce(a.n * b.d - b.n * a.d, a.d * b.d)
+const mul = (a, b) => reduce(a.n * b.n, a.d * b.d)
+function div(a, b) {
+  requireInput(b.n !== 0n, 'division_by_zero')
+  return reduce(a.n * b.d, a.d * b.n)
+}
+function compare(a, b) {
+  const delta = a.n * b.d - b.n * a.d
+  return delta === 0n ? 0 : delta < 0n ? -1 : 1
+}
+
+return {requireInput,parse,format,add,sub,mul,div,compare};
+})();
+const __module4=(()=>{
+const q=__module3;
+function vector(input){
+  q.requireInput(Array.isArray(input)&&input.length===3,'invalid_vector3')
+  return Array.from(input,q.parse)
+}
+const format3=v=>v.map(q.format)
+const add3=(a,b)=>a.map((x,i)=>q.add(x,b[i]))
+const sub3=(a,b)=>a.map((x,i)=>q.sub(x,b[i]))
+const scale3=(a,k)=>a.map(x=>q.mul(x,k))
+function dot3(a,b){
+  return a.reduce((sum,x,i)=>q.add(sum,q.mul(x,b[i])),q.parse('0'))
+}
+function cross3(a,b){
+  return [0,1,2].map(i=>{
+    const j=(i+1)%3,k=(i+2)%3
+    return q.sub(q.mul(a[j],b[k]),q.mul(a[k],b[j]))
+  })
+}
+function det3(a,b,c){
+  return dot3(a,cross3(b,c))
+}
+function volumes(det){
+  const signed=q.div(det,q.parse('6'))
+  return {signedVolume:q.format(signed),volume:q.format({...signed,n:signed.n<0n?-signed.n:signed.n})}
+}
+function register3D(rules){
+  for(const [name,op,read] of [
+    ['vectorAdd3',add3,vector],['vectorSub3',sub3,vector],
+    ['vectorScale3',scale3,q.parse],['cross3',cross3,vector],['dot3',dot3,vector]
+  ]){
+    rules.set(name,[name,[vector,read],(a,b,steps)=>{
+      steps.push({a:format3(a),b:read===vector?format3(b):q.format(b)})
+      const result=op(a,b)
+      return Array.isArray(result)?format3(result):q.format(result)
+    }])
+  }
+  rules.set('determinant3',['scalar_triple_product',[vector,vector,vector],(a,b,c,steps)=>{
+    const normal=cross3(b,c)
+    steps.push({cross:format3(normal),first:format3(a)})
+    return q.format(dot3(a,normal))
+  }])
+  rules.set('tetrahedronVolume',['det_edges_over_six',[vector,vector,vector,vector],(a,b,c,d,steps)=>{
+    const edges=[b,c,d].map(p=>sub3(p,a))
+    const det=det3(...edges)
+    steps.push({edges:edges.map(format3),determinant:q.format(det)})
+    return {...volumes(det),coplanar:det.n===0n}
+  }])
+}
+
+return {vector,format3,add3,sub3,scale3,dot3,cross3,det3,volumes,register3D};
+})();
+const __module5=(()=>{
+// Integer square root by descending integer Newton iterations.
+// Start at a power of two above sqrt(n), determined from its bit length.
+function integerRoot(n) {
+  if (n < 0n) throw new RangeError('negative_radicand')
+  if (n < 2n) return n
+  let x = 1n << BigInt(Math.ceil(n.toString(2).length / 2))
+  for (;;) {
+    const y = (x + n / x) / 2n
+    if (y >= x) return x
+    x = y
+  }
+}
+
+return {integerRoot};
+})();
+const __module2=(()=>{
+const q=__module3;
+const {vector,format3,add3,sub3,scale3,dot3}=__module4;
+const {integerRoot}=__module5;
+const check=q.requireInput,zero=q.parse('0'),one=q.parse('1'),two=q.parse('2'),half=q.parse('1/2')
+const axes=[0,1,2]
+const origin=()=>[zero,zero,zero]
+const isZero=v=>v.every(x=>x.n===0n)
+const neg=x=>q.sub(zero,x)
+const min=(a,b)=>q.compare(a,b)<=0?a:b
+const max=(a,b)=>q.compare(a,b)>=0?a:b
+const between=(x,a,b)=>q.compare(x,a)>=0&&q.compare(x,b)<=0
+const integer=(n,a,b)=>Number.isSafeInteger(n)&&n>=a&&n<=b
+const fits=x=>q.format(x).split('/').every(s=>s.replace('-','').length<=128)
+const computed=x=>{const [n,d='1']=x.split('/');return {n:BigInt(n),d:BigInt(d)}}
+const stateFits=s=>[...s.position,...s.velocity].every(fits)
+function nonnegative(raw){
+  const x=q.parse(raw);check(x.n>=0n,'negative_game_parameter');return x
+}
+function positive(raw){
+  const x=q.parse(raw);check(x.n>0n,'invalid_time_step');return x
+}
+function fraction(raw){
+  const x=nonnegative(raw);check(q.compare(x,one)<=0,'coefficient_out_of_range');return x
+}
+function duration(raw){
+  const x=nonnegative(raw);return x
+}
+function stepsCount(n){
+  check(integer(n,1,512),'invalid_projectile_steps');return n
+}
+function speed(v){
+  const s=dot3(v,v),a=integerRoot(s.n),b=integerRoot(s.d)
+  return {speedSquared:q.format(s),speed:a*a===s.n&&b*b===s.d?q.format({n:a,d:b}):{sqrt:q.format(s)}}
+}
+function readProjectileState(raw){
+  check(raw&&typeof raw==='object'&&!Array.isArray(raw),'invalid_projectile_state')
+  return {position:vector(raw.position),velocity:vector(raw.velocity)}
+}
+function showState(s){
+  return {position:format3(s.position),velocity:format3(s.velocity),...speed(s.velocity)}
+}
+function readProjectileEnvironment(raw){
+  check(raw&&typeof raw==='object'&&!Array.isArray(raw),'invalid_projectile_environment')
+  const v=k=>raw[k]===undefined?origin():vector(raw[k])
+  return {gravity:v('gravity'),wind:v('wind'),windAcceleration:v('windAcceleration'),
+    drag:raw.drag===undefined?zero:nonnegative(raw.drag)}
+}
+function environments(raw){
+  check(Array.isArray(raw)&&integer(raw.length,1,512),'invalid_projectile_environments')
+  return Array.from(raw,readProjectileEnvironment)
+}
+function acceleration(s,env,h){
+  // The explicit update for relative wind speed is non-oscillating
+  // without other forces when 0 <= drag*h <= 1.
+  check(q.compare(q.mul(env.drag,h),one)<=0,'drag_step_too_large')
+  return add3(add3(env.gravity,env.windAcceleration),scale3(sub3(env.wind,s.velocity),env.drag))
+}
+// Exact constant-acceleration arc in arbitrary game units.
+function projectileAt(s,a,t){
+  return {position:add3(add3(s.position,scale3(s.velocity,t)),scale3(a,q.mul(half,q.mul(t,t)))),
+    velocity:add3(s.velocity,scale3(a,t))}
+}
+function readColliders(raw){
+  check(Array.isArray(raw)&&raw.length<=64,'invalid_projectile_colliders')
+  const ids=new Set()
+  return Array.from(raw,b=>{
+    check(b&&typeof b.id==='string'&&b.id.length>0&&b.id.length<=64&&!ids.has(b.id),'invalid_collider_id')
+    const lo=vector(b.min),hi=vector(b.max)
+    check(axes.every(i=>q.compare(lo[i],hi[i])<=0),'invalid_collider_bounds')
+    ids.add(b.id);return {id:b.id,lo,hi}
+  })
+}
+function readCollisionOptions(raw){
+  check(raw&&typeof raw==='object'&&!Array.isArray(raw),'invalid_collision_options')
+  const depth=raw.depth??18
+  check(integer(depth,0,24),'invalid_collision_depth')
+  return {boxes:readColliders(raw.boxes),depth}
+}
+const inside=(p,b)=>axes.every(i=>between(p[i],b.lo[i],b.hi[i]))
+function hitAt(s,a,t,boxes){
+  const state=projectileAt(s,a,t),hits=boxes.filter(b=>inside(state.position,b))
+  if(!hits.length)return null
+  return {time:q.format(t),state:showState(state),obstacles:hits.map(b=>b.id),
+    boundaries:hits.map(b=>({id:b.id,normals:axes.flatMap(i=>{
+      const out=[]
+      for(const [edge,sign] of [[b.lo[i],'-1'],[b.hi[i],'1']]){
+        if(q.compare(state.position[i],edge)===0)out.push(axes.map(j=>j===i?sign:'0'))
+      }
+      return out
+    })}))}
+}
+function exactHit(witness,visited){
+  return {status:'hit',method:'rational_contact',range:[witness.time,witness.time],
+    candidates:witness.obstacles,witness,visited}
+}
+// Linear segment versus closed AABBs. A point on an edge counts as contact.
+function linearImpact(s,a,h,boxes){
+  let first=null
+  for(const b of boxes){
+    let lo=zero,hi=h
+    for(const i of axes){
+      const v=s.velocity[i],p=s.position[i]
+      if(!v.n){if(!between(p,b.lo[i],b.hi[i])){lo=one;hi=zero;break}continue}
+      const r=q.div(q.sub(b.lo[i],p),v),t=q.div(q.sub(b.hi[i],p),v)
+      lo=max(lo,min(r,t));hi=min(hi,max(r,t))
+      if(q.compare(lo,hi)>0)break
+    }
+    if(q.compare(lo,hi)<=0&&(first===null||q.compare(lo,first)<0))first=lo
+  }
+  return first===null?{status:'clear',method:'linear_slabs',visited:boxes.length}:
+    {...exactHit(hitAt(s,a,first,boxes),boxes.length),method:'linear_slabs'}
+}
+function coordinate(p,v,a,t){
+  return q.add(q.add(p,q.mul(v,t)),q.mul(a,q.mul(half,q.mul(t,t))))
+}
+// Every extreme of a scalar quadratic is at an endpoint or its critical time.
+function sweptBounds(s,a,l,h){
+  return axes.map(i=>{
+    const p=s.position[i],v=s.velocity[i],acc=a[i]
+    const x=coordinate(p,v,acc,l),y=coordinate(p,v,acc,h)
+    let lo=min(x,y),hi=max(x,y)
+    if(acc.n){
+      const t=q.div(neg(v),acc)
+      if(between(t,l,h)){
+        const z=coordinate(p,v,acc,t);lo=min(lo,z);hi=max(hi,z)
+      }
+    }
+    return [lo,hi]
+  })
+}
+const overlaps=(bounds,b)=>axes.every(i=>q.compare(bounds[i][0],b.hi[i])<=0&&q.compare(bounds[i][1],b.lo[i])>=0)
+function rationalRoots(p,v,a,boundary){
+  const c=q.sub(p,boundary)
+  if(!a.n)return v.n?[q.div(neg(c),v)]:[]
+  // a*t^2/2 + v*t + c = 0, discriminant v^2-2*a*c.
+  const disc=q.sub(q.mul(v,v),q.mul(two,q.mul(a,c)))
+  if(disc.n<0n)return []
+  const n=integerRoot(disc.n),d=integerRoot(disc.d)
+  if(n*n!==disc.n||d*d!==disc.d)return null
+  const r={n,d}
+  return [q.div(q.sub(neg(v),r),a),q.div(q.add(neg(v),r),a)]
+}
+function terminalWitness(s,a,l,h,boxes){
+  const times=new Map()
+  const add=t=>{if(between(t,l,h))times.set(q.format(t),t)}
+  add(q.mul(half,q.add(l,h)));add(h)
+  // Exact rational plane roots include isolated grazing/contact with a
+  // zero-thickness virtual wall even when no sampled endpoint is inside.
+  for(const b of boxes)for(const i of axes)for(const plane of [b.lo[i],b.hi[i]]){
+    for(const t of rationalRoots(s.position[i],s.velocity[i],a[i],plane)??[])add(t)
+  }
+  for(const t of [...times.values()].sort(q.compare)){
+    const witness=hitAt(s,a,t,boxes)
+    if(witness)return witness
+  }
+  return null
+}
+// If every reachable box boundary has only rational roots (or is
+// constant), the first contact of a continuous arc with a closed box
+// must be at t=0 or one of those roots. No subdivision is necessary.
+function rationalBoundaryImpact(s,a,h,boxes){
+  const bounds=sweptBounds(s,a,zero,h)
+  let first=null,visited=0
+  for(const b of boxes){
+    if(!overlaps(bounds,b))continue
+    const times=new Map([['0',zero]])
+    for(const i of axes)for(const plane of [b.lo[i],b.hi[i]]){
+      if(!between(plane,...bounds[i]))continue
+      const roots=rationalRoots(s.position[i],s.velocity[i],a[i],plane)
+      if(roots===null)return null
+      for(const t of roots)if(between(t,zero,h))times.set(q.format(t),t)
+    }
+    for(const t of [...times.values()].sort(q.compare)){
+      visited++
+      if(inside(projectileAt(s,a,t).position,b)){
+        if(first===null||q.compare(t,first)<0)first=t
+        break
+      }
+    }
+  }
+  return first===null?{status:'clear',method:'rational_boundary_roots',visited}:
+    {...exactHit(hitAt(s,a,first,boxes),visited),method:'rational_boundary_roots'}
+}
+// Chronological branch-and-bound: every earlier returned-clear interval
+// is certified disjoint. A bracket is never presented as an exact TOI.
+function projectileImpact(s,a,h,{boxes,depth}){
+  if(!boxes.length)return {status:'clear',method:'empty_scene',visited:0}
+  if(isZero(a))return linearImpact(s,a,h,boxes)
+  const exact=rationalBoundaryImpact(s,a,h,boxes)
+  if(exact)return exact
+  const stack=[[zero,h,0,boxes]]
+  let visited=0
+  while(stack.length){
+    const [l,r,level,possible]=stack.pop()
+    if(++visited>8192)return {status:'review',method:'quadratic_interval',
+      range:[q.format(l),q.format(r)],candidates:possible.map(b=>b.id),witness:null,visited:visited-1,diagnostic:'collision_visit_budget'}
+    const bounds=sweptBounds(s,a,l,r),candidates=possible.filter(b=>overlaps(bounds,b))
+    if(!candidates.length)continue
+    const start=hitAt(s,a,l,candidates)
+    if(start)return exactHit(start,visited)
+    if(level===depth||q.compare(l,r)===0){
+      const witness=terminalWitness(s,a,l,r,candidates)
+      return {status:witness?'hit':'review',method:'quadratic_interval',
+        range:[q.format(l),witness?.time??q.format(r)],candidates:candidates.map(b=>b.id),
+        witness,visited,...(!witness?{diagnostic:'collision_depth_budget'}:{})}
+    }
+    const m=q.mul(half,q.add(l,r))
+    stack.push([m,r,level+1,candidates],[l,m,level+1,candidates])
+  }
+  return {status:'clear',method:'quadratic_interval',visited}
+}
+function launch(direction,magnitude,steps){
+  check(q.compare(dot3(direction,direction),one)===0,'direction_not_unit')
+  steps.push({unitDirection:format3(direction),magnitude:q.format(magnitude)})
+  const velocity=scale3(direction,magnitude)
+  return {velocity:format3(velocity),...speed(velocity)}
+}
+function bounce(v,n,restitution,tangent,steps){
+  const n2=dot3(n,n);check(n2.n>0n,'zero_contact_normal')
+  const dot=dot3(v,n)
+  if(dot.n>=0n){steps.push({incoming:false});return {velocity:format3(v),...speed(v),bounced:false}}
+  const normal=scale3(n,q.div(dot,n2)),parallel=sub3(v,normal)
+  const out=sub3(scale3(parallel,tangent),scale3(normal,restitution))
+  steps.push({incoming:true,normalComponent:format3(normal),tangentComponent:format3(parallel)})
+  return {velocity:format3(out),...speed(out),bounced:true}
+}
+function projectileTrace(initial,envs,h,count,options){
+  check(envs.length===1||envs.length===count,'environment_count_mismatch')
+  // Validate every time step up front, even when a collision ends the trace early.
+  check(envs.every(e=>q.compare(q.mul(e.drag,h),one)<=0),'drag_step_too_large')
+  let s=initial,time=zero
+  const samples=[{time:'0',...showState(s)}]
+  let visited=0,completed=0
+  for(let i=0;i<count;i++){
+    const a=acceleration(s,envs.length===1?envs[0]:envs[i],h)
+    const next=projectileAt(s,a,h)
+    if(!a.every(fits)||!stateFits(next))return {status:'review',diagnostic:'projectile_precision_budget',completed,samples,visited,impact:null}
+    const impact=projectileImpact(s,a,h,options);visited+=impact.visited
+    if(impact.status!=='clear'){
+      const globalRange=impact.range.map(t=>q.format(q.add(time,computed(t))))
+      const witness=impact.witness?{...impact.witness,time:q.format(q.add(time,computed(impact.witness.time)))}:null
+      // Do not accept a guessed endpoint as an authoritative post-contact state.
+      return {status:impact.status,completed,samples,visited,impact:{...impact,range:globalRange,witness,step:i}}
+    }
+    if(visited>65536)return {status:'review',diagnostic:'collision_trace_budget',completed,samples,visited,impact:null}
+    s=next;time=q.add(time,h);completed++
+    samples.push({time:q.format(time),...showState(s)})
+  }
+  return {status:'clear',completed,samples,visited,impact:null}
+}
+function registerProjectile(rules){
+  rules.set('projectileVelocity',['rational_unit_direction_speed',[vector,nonnegative],launch])
+  rules.set('projectileAt',['constant_acceleration_arc',[readProjectileState,vector,duration],(s,a,t,steps)=>{
+    steps.push({acceleration:format3(a),time:q.format(t)})
+    return showState(projectileAt(s,a,t))
+  }])
+  rules.set('projectileStep',['frozen_relative_wind_acceleration',[readProjectileState,readProjectileEnvironment,positive],(s,e,h,steps)=>{
+    const a=acceleration(s,e,h)
+    steps.push({step:q.format(h),acceleration:format3(a),drag:q.format(e.drag)})
+    return {...showState(projectileAt(s,a,h)),acceleration:format3(a),model:e.drag.n?'frozen_drag':'constant_acceleration'}
+  }])
+  rules.set('projectileImpact',['continuous_aabb_point_arc',[readProjectileState,vector,duration,readCollisionOptions],(s,a,h,o,steps)=>{
+    const r=projectileImpact(s,a,h,o);steps.push({method:r.method,visited:r.visited,depth:o.depth})
+    return r
+  }])
+  rules.set('projectileTrace',['deterministic_fixed_step_arc_trace',[readProjectileState,environments,positive,stepsCount,readCollisionOptions],(s,e,h,n,o,steps)=>{
+    const r=projectileTrace(s,e,h,n,o);steps.push({step:q.format(h),requested:n,completed:r.completed,
+      model:e.some(x=>x.drag.n)?'frozen_drag':'piecewise_constant_acceleration',visited:r.visited})
+    return r
+  }])
+  rules.set('projectileBounce',['normal_tangent_reflection',[vector,vector,fraction,fraction],bounce])
+}
+
+return {readProjectileState,readProjectileEnvironment,projectileAt,projectileImpact,projectileTrace,registerProjectile};
+})();
+const __module7=(()=>{
+const {parse, add, sub, mul, compare, format, requireInput}=__module3;
+const {integerRoot}=__module5;
+const square = x => mul(x, x)
+const vector = (a, b) => [sub(b[0], a[0]), sub(b[1], a[1])]
+const dot = (u, v) => add(mul(u[0], v[0]), mul(u[1], v[1]))
+const absolute = x => x.n < 0n ? sub(parse('0'), x) : x
+
+function point(pair) {
+  requireInput(Array.isArray(pair) && pair.length === 2, 'invalid_point')
+  return [parse(pair[0]), parse(pair[1])]
+}
+
+function squaredDistance(a, b) {
+  const delta = vector(a, b)
+  return dot(delta, delta)
+}
+
+function distance(a, b, steps) {
+  const q = squaredDistance(a,b)
+  steps.push({squaredLength: format(q)})
+  const n = integerRoot(q.n), d = integerRoot(q.d)
+  return n*n === q.n && d*d === q.d ? format({n,d}) : {sqrt: format(q)}
+}
+
+// Ax + By + C = 0
+function line(a, b, steps) {
+  const A = sub(a[1], b[1]), B = sub(b[0], a[0])
+  requireInput(A.n !== 0n || B.n !== 0n, 'coincident_points')
+  const C = sub(mul(a[0], b[1]), mul(b[0], a[1]))
+  steps.push({normal: [format(A), format(B)]})
+  return [A,B,C].map(format)
+}
+
+function triangle(a, b, c, steps) {
+  const u = vector(a,b), v = vector(a,c)
+  const det = sub(mul(u[0],v[1]), mul(u[1],v[0]))
+  steps.push({determinant: format(det)})
+  requireInput(det.n !== 0n, 'degenerate_triangle')
+  return format(mul(absolute(det), parse('1/2')))
+}
+
+function angle(a, b, c, steps) {
+  const u = vector(b,a), v = vector(b,c)
+  requireInput(dot(u,u).n > 0n && dot(v,v).n > 0n, 'zero_vector')
+  const product = dot(u,v)
+  steps.push({dot: format(product)})
+  if (product.n === 0n) return 'right'
+  const parallel = compare(mul(u[0],v[1]), mul(u[1],v[0])) === 0
+  if (product.n > 0n) return parallel ? 'zero' : 'acute'
+  return parallel ? 'straight' : 'obtuse'
+}
+
+function circle(center, radius, steps) {
+  requireInput(radius.n > 0n, 'invalid_radius')
+  const factor = format(square(radius))
+  steps.push({center: center.map(format), radiusSquared: factor})
+  return {piTimes: factor}
+}
+
+function pythagoras(a, b, c, steps) {
+  requireInput([a,b,c].every(x => x.n > 0n), 'invalid_length')
+  const sides = [a,b,c].sort(compare)
+  requireInput(compare(add(sides[0],sides[1]), sides[2]) > 0, 'degenerate_triangle')
+  const left = add(square(a), square(b)), right = square(c)
+  steps.push({sumOfSquares: format(left), candidateSquared: format(right)})
+  return compare(left,right) === 0
+}
+
+return {point,squaredDistance,distance,line,triangle,angle,circle,pythagoras};
+})();
+const __module6=(()=>{
+const q=__module3;
+const {point}=__module7;
+const {vector,sub3,add3,scale3,cross3,dot3,format3}=__module4;
+const check=q.requireInput,zero=q.parse('0'),one=q.parse('1'),half=q.parse('1/2'),third=q.parse('1/3')
+const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max
+const abs=x=>x.n<0n?q.sub(zero,x):x
+const floor=a=>a.n/a.d-(a.n<0n&&a.n%a.d!==0n?1n:0n)
+const floorChunk=(p,origin,size)=>p.map((v,i)=>floor(q.div(q.sub(v,origin[i]),size[i])))
+const key=p=>p.map(String).join(',')
+const min=a=>a.reduce((x,y)=>q.compare(x,y)<=0?x:y)
+const max=a=>a.reduce((x,y)=>q.compare(x,y)>=0?x:y)
+const det2=(a,b)=>q.sub(q.mul(a[0],b[1]),q.mul(a[1],b[0]))
+const delta2=(a,b)=>[q.sub(a[0],b[0]),q.sub(a[1],b[1])]
+const edgeKey=(a,b)=>a<b?a+':'+b:b+':'+a
+const length1=(a,b)=>sub3(a,b).reduce((s,x)=>q.add(s,abs(x)),zero)
+const center=p=>scale3(p.reduce(add3),third)
+const portal=(a,b)=>scale3(add3(a,b),half)
+
+// Terrain is an open, indexed surface. Distinct triangles sharing exactly
+// two vertex IDs are adjacent. Layers may project onto the same XY point.
+function readTerrain(raw){
+  check(raw&&Array.isArray(raw.vertices)&&Array.isArray(raw.faces)&&
+    integer(raw.vertices.length,3,100000)&&integer(raw.faces.length,1,100000),'invalid_terrain')
+  const origin=point(raw.origin??['0','0']),size=point(raw.chunkSize)
+  check(size.every(v=>v.n>0n),'invalid_chunk_size')
+  const vertices=Array.from(raw.vertices,vector),faces=[],seen=new Set(),edges=new Map()
+  for(const [id,face] of raw.faces.entries()){
+    check(Array.isArray(face)&&face.length===3&&new Set(face).size===3&&Array.from(face).every(i=>integer(i,0,vertices.length-1)),'invalid_terrain_face')
+    const k=face.slice().sort((a,b)=>a-b).join(',')
+    check(!seen.has(k),'duplicate_terrain_face');seen.add(k)
+    const p=face.map(i=>vertices[i]),n=cross3(sub3(p[1],p[0]),sub3(p[2],p[0]))
+    check(n[2].n!==0n,'degenerate_terrain_projection')
+    const neighbors=[]
+    faces.push({ids:face.slice(),p,n,center:center(p),neighbors})
+    for(let j=0;j<3;j++){
+      const a=face[j],b=face[(j+1)%3],edge=edgeKey(a,b)
+      const uses=edges.get(edge)??[]
+      check(uses.length<2,'nonmanifold_terrain_edge')
+      if(uses.length){
+        const other=uses[0],mid=portal(vertices[a],vertices[b])
+        const cost=q.add(length1(faces[other].center,mid),length1(faces[id].center,mid))
+        neighbors.push({face:other,mid,cost});faces[other].neighbors.push({face:id,mid,cost})
+      }
+      uses.push(id);edges.set(edge,uses)
+    }
+  }
+  for(const f of faces)f.neighbors.sort((a,b)=>a.face-b.face)
+  const blocked=raw.blocked??[]
+  check(Array.isArray(blocked)&&new Set(blocked).size===blocked.length&&Array.from(blocked).every(i=>integer(i,0,faces.length-1)),'invalid_blocked_faces')
+  return {vertices,faces,origin,size,blocked:new Set(blocked)}
+}
+
+// Each face is indexed in every chunk touched by its closed XY AABB.
+// False positive entries are allowed; height query uses exact barycentrics.
+// Limits bound index amplification before materializing any large loop.
+function chunkRange(terrain,f){
+  const lo=floorChunk([min(f.p.map(v=>v[0])),min(f.p.map(v=>v[1]))],terrain.origin,terrain.size)
+  const hi=floorChunk([max(f.p.map(v=>v[0])),max(f.p.map(v=>v[1]))],terrain.origin,terrain.size)
+  const count=(hi[0]-lo[0]+1n)*(hi[1]-lo[1]+1n)
+  check(count<=4096n,'face_chunk_limit')
+  return {lo,hi,count:Number(count)}
+}
+function countChunkReferences(terrain){
+  let total=0
+  for(const f of terrain.faces){
+    total+=chunkRange(terrain,f).count
+    check(total<=1000000,'chunk_reference_limit')
+  }
+  return total
+}
+function chunkBlock(terrain,start,end){
+  let references=0
+  const entries=new Map()
+  for(let i=start;i<end;i++){
+    const {lo,hi,count}=chunkRange(terrain,terrain.faces[i])
+    references+=count;check(references<=1000000,'chunk_reference_limit')
+    for(let x=lo[0];x<=hi[0];x++)for(let y=lo[1];y<=hi[1];y++){
+      const k=key([x,y]),row=entries.get(k)??[]
+      row.push(i);entries.set(k,row)
+    }
+  }
+  return {entries:[...entries],references}
+}
+function mergeChunkBlocks(blocks){
+  let references=0
+  const chunks=new Map()
+  for(const b of blocks){
+    references+=b.references;check(references<=1000000,'chunk_reference_limit')
+    for(const [k,ids] of b.entries){
+      const row=chunks.get(k)??[]
+      for(const id of ids)row.push(id)
+      chunks.set(k,row)
+    }
+  }
+  return {chunks:new Map([...chunks].sort(([a],[b])=>a<b?-1:a>b?1:0)),references}
+}
+function indexTerrain(terrain){
+  countChunkReferences(terrain)
+  return mergeChunkBlocks([chunkBlock(terrain,0,terrain.faces.length)])
+}
+function height(face,xy){
+  const [a,b,c]=face.p,u=delta2(b,a),v=delta2(c,a),r=delta2(xy,a)
+  const d=det2(u,v),wb=q.div(det2(r,v),d),wc=q.div(det2(u,r),d),wa=q.sub(one,q.add(wb,wc))
+  if([wa,wb,wc].some(w=>w.n<0n))return null
+  return [xy[0],xy[1],q.add(q.add(q.mul(wa,a[2]),q.mul(wb,b[2])),q.mul(wc,c[2]))]
+}
+function terrainAt(terrain,index,xy){
+  const chunk=key(floorChunk(xy,terrain.origin,terrain.size)),ids=index.chunks.get(chunk)??[]
+  const hits=[]
+  for(const id of ids){
+    const p=height(terrain.faces[id],xy)
+    if(p)hits.push({face:id,point:p,blocked:terrain.blocked.has(id)})
+  }
+  // Highest first, face ID tie-break. Return all layers, never silently pick.
+  hits.sort((a,b)=>q.compare(b.point[2],a.point[2])||a.face-b.face)
+  return {chunk,checked:ids.length,hits}
+}
+function readLocation(raw){
+  check(raw&&Number.isSafeInteger(raw.face)&&raw.face>=0,'invalid_terrain_location')
+  return {face:raw.face,xy:point(raw.xy)}
+}
+function readSlope(x){
+  const r=q.parse(x);check(r.n>=0n,'invalid_max_slope');return r
+}
+function walkable(terrain,id,maxSlope2){
+  const f=terrain.faces[id],n=f.n
+  return !terrain.blocked.has(id)&&q.compare(q.add(q.mul(n[0],n[0]),q.mul(n[1],n[1])),q.mul(maxSlope2,q.mul(n[2],n[2])))<=0
+}
+class Heap{
+  constructor(){this.data=[]}
+  less(a,b){return q.compare(a.cost,b.cost)<0||(q.compare(a.cost,b.cost)===0&&a.id<b.id)}
+  push(v){
+    const a=this.data;a.push(v);let i=a.length-1
+    while(i){const p=(i-1)>>1;if(!this.less(v,a[p]))break;a[i]=a[p];i=p}a[i]=v
+  }
+  pop(){
+    const a=this.data,top=a[0],v=a.pop()
+    if(a.length){let i=0;while(2*i+1<a.length){let j=2*i+1;if(j+1<a.length&&this.less(a[j+1],a[j]))j++;if(!this.less(a[j],v))break;a[i]=a[j];i=j}a[i]=v}
+    return top
+  }
+}
+// Shortest path in the explicit centroid/portal graph. The polyline stays
+// inside its selected triangular faces, even on slopes. No radius clearance.
+function routeTerrain(terrain,start,end,maxSlope){
+  check(start.face<terrain.faces.length&&end.face<terrain.faces.length,'invalid_terrain_location')
+  const a=height(terrain.faces[start.face],start.xy),b=height(terrain.faces[end.face],end.xy)
+  check(a&&b,'point_outside_face')
+  const slope2=q.mul(maxSlope,maxSlope)
+  if(!walkable(terrain,start.face,slope2)||!walkable(terrain,end.face,slope2))return {status:'blocked_endpoint',visited:0}
+  if(start.face===end.face)return {status:'found',faces:[start.face],points:[format3(a),format3(b)],segmentFaces:[start.face],cost:q.format(length1(a,b)),visited:1}
+  const dist=new Map([[start.face,length1(a,terrain.faces[start.face].center)]]),prev=new Map(),done=new Set()
+  const heap=new Heap();heap.push({id:start.face,cost:dist.get(start.face)})
+  while(heap.data.length){
+    const {id,cost}=heap.pop()
+    if(done.has(id))continue
+    done.add(id)
+    if(id===end.face)break
+    for(const edge of terrain.faces[id].neighbors){
+      if(done.has(edge.face)||!walkable(terrain,edge.face,slope2))continue
+      const next=q.add(cost,edge.cost),old=dist.get(edge.face)
+      if(old===undefined||q.compare(next,old)<0){
+        dist.set(edge.face,next);prev.set(edge.face,{id,mid:edge.mid});heap.push({id:edge.face,cost:next})
+      }
+    }
+  }
+  if(!done.has(end.face))return {status:'unreachable',visited:done.size}
+  const ids=[end.face],mids=[]
+  while(ids.at(-1)!==start.face){const p=prev.get(ids.at(-1));ids.push(p.id);mids.push(p.mid)}
+  ids.reverse();mids.reverse()
+  const points=[format3(a),format3(terrain.faces[ids[0]].center)],segmentFaces=[ids[0]]
+  for(let i=1;i<ids.length;i++){
+    points.push(format3(mids[i-1]),format3(terrain.faces[ids[i]].center));segmentFaces.push(ids[i-1],ids[i])
+  }
+  points.push(format3(b));segmentFaces.push(end.face)
+  return {status:'found',faces:ids,points,segmentFaces,cost:q.format(q.add(dist.get(end.face),length1(terrain.faces[end.face].center,b))),visited:done.size}
+}
+function readPath(raw){
+  check(Array.isArray(raw)&&integer(raw.length,2,200002),'invalid_terrain_path')
+  return Array.from(raw,vector)
+}
+// Advances along the supplied polyline using exact L1 distance; the
+// terrainRoute segmentFaces field supplies surface membership separately.
+function advanceTerrainPath(path,distance){
+  check(distance.n>=0n,'negative_travel_distance')
+  let total=zero,segment=path.length-2,position=path.at(-1),found=false
+  for(let i=0;i+1<path.length;i++){
+    const len=length1(path[i],path[i+1]),next=q.add(total,len)
+    if(!found&&len.n&&q.compare(distance,next)<0){
+      const t=q.div(q.sub(distance,total),len)
+      position=add3(path[i],scale3(sub3(path[i+1],path[i]),t));segment=i;found=true
+    }
+    total=next
+  }
+  const arrived=q.compare(distance,total)>=0,traveled=arrived?total:distance
+  return {point:format3(position),segment,traveled:q.format(traveled),remaining:q.format(q.sub(total,traveled)),arrived}
+}
+function terrainSummary(terrain,index){
+  return {faces:terrain.faces.length,chunks:index.chunks.size,references:index.references,
+    entries:[...index.chunks].map(([chunk,faces])=>({chunk:chunk.split(','),faces}))}
+}
+function registerTerrain(rules){
+  rules.set('terrainChunks',['closed_aabb_chunk_index',[readTerrain],(terrain,steps)=>{
+    const index=indexTerrain(terrain);steps.push({faces:terrain.faces.length,references:index.references})
+    return terrainSummary(terrain,index)
+  }])
+  rules.set('terrainAt',['chunk_and_barycentric_layers',[readTerrain,point],(terrain,xy,steps)=>{
+    const r=terrainAt(terrain,indexTerrain(terrain),xy)
+    steps.push({chunk:r.chunk,checked:r.checked})
+    return {...r,hits:r.hits.map(h=>({...h,point:format3(h.point)}))}
+  }])
+  rules.set('terrainAdvance',['polyline_l1_travel',[readPath,q.parse],(path,distance,steps)=>{
+    const r=advanceTerrainPath(path,distance);steps.push({segment:r.segment,metric:'L1'});return r
+  }])
+  rules.set('terrainRoute',['centroid_portal_dijkstra_l1',[readTerrain,readLocation,readLocation,readSlope],(terrain,a,b,slope,steps)=>{
+    const r=routeTerrain(terrain,a,b,slope);steps.push({visited:r.visited,costMetric:'L1',maxSlope:q.format(slope)})
+    return r
+  }])
+}
+
+return {readTerrain,countChunkReferences,chunkBlock,mergeChunkBlocks,indexTerrain,terrainAt,routeTerrain,advanceTerrainPath,terrainSummary,registerTerrain};
+})();
+const __module8=(()=>{
+const q=__module3;
+const {point}=__module7;
+const {vector}=__module4;
+const zero=q.parse('0'),one=q.parse('1'),check=q.requireInput
+const add=(a,b)=>a.map((x,i)=>q.add(x,b[i]))
+const sub=(a,b)=>a.map((x,i)=>q.sub(x,b[i]))
+const scale=(a,s)=>a.map(x=>q.mul(x,s))
+const det=(a,b)=>q.sub(q.mul(a[0],b[1]),q.mul(a[1],b[0]))
+const show=a=>a.map(q.format)
+function basis(raw){
+  check(raw&&typeof raw==='object','invalid_map_basis')
+  const origin=point(raw.origin),x=point(raw.x),y=point(raw.y),z=point(raw.z??['0','0'])
+  const d=det(x,y)
+  check(d.n!==0n,'singular_map_basis')
+  return {origin,x,y,z,d}
+}
+function floor(a){return a.n/a.d-(a.n<0n&&a.n%a.d!==0n?1n:0n)}
+function grid(raw){
+  check(raw&&typeof raw==='object','invalid_map_grid')
+  const origin=point(raw.origin),size=point(raw.tileSize),chunk=point(raw.chunkSize)
+  check(size.every(x=>x.n>0n),'invalid_tile_size')
+  check(chunk.every(x=>x.n>0n&&x.d===1n),'invalid_chunk_size')
+  return {origin,size,chunk}
+}
+function registerMaps(rules){
+  rules.set('mapProject',['affine_map_projection',[basis,vector],(b,p,steps)=>{
+    steps.push({determinant:q.format(b.d)})
+    return show(add(b.origin,add(add(scale(b.x,p[0]),scale(b.y,p[1])),scale(b.z,p[2]))))
+  }])
+  rules.set('mapUnproject',['inverse_map_at_known_height',[basis,point,q.parse],(b,p,z,steps)=>{
+    const v=sub(sub(p,b.origin),scale(b.z,z))
+    steps.push({determinant:q.format(b.d),height:q.format(z)})
+    return show([q.div(det(v,b.y),b.d),q.div(det(b.x,v),b.d),z])
+  }])
+  rules.set('mapCell',['euclidean_tile_chunk_index',[grid,point],(g,p,steps)=>{
+    const local=sub(p,g.origin).map((x,i)=>q.div(x,g.size[i]))
+    const tile=local.map(floor),chunk=tile.map((x,i)=>floor(q.div({n:x,d:1n},g.chunk[i])))
+    const inChunk=tile.map((x,i)=>x-chunk[i]*g.chunk[i].n)
+    const fraction=local.map((x,i)=>q.sub(x,{n:tile[i],d:1n}))
+    const tileOrigin=add(g.origin,tile.map((x,i)=>q.mul({n:x,d:1n},g.size[i])))
+    steps.push({continuousTile:show(local)})
+    return {tile:tile.map(String),chunk:chunk.map(String),inChunk:inChunk.map(String),
+      fraction:show(fraction),tileOrigin:show(tileOrigin)}
+  }])
+  rules.set('mapHeightAt',['barycentric_xy_terrain_height',[vector,vector,vector,point],(a,b,c,p,steps)=>{
+    const x=a.slice(0,2),u=sub(b.slice(0,2),x),v=sub(c.slice(0,2),x),r=sub(p,x)
+    const d=det(u,v)
+    check(d.n!==0n,'degenerate_terrain_projection')
+    const wb=q.div(det(r,v),d),wc=q.div(det(u,r),d),wa=q.sub(one,q.add(wb,wc))
+    const weights=[wa,wb,wc],inside=weights.every(w=>q.compare(w,zero)>=0)
+    steps.push({determinant:q.format(d)})
+    const height=inside?weights.reduce((s,w,i)=>q.add(s,q.mul(w,[a,b,c][i][2])),zero):null
+    return {inside,weights:show(weights),height:height===null?null:q.format(height)}
+  }])
+}
+
+return {registerMaps};
+})();
+const __module10=(()=>{
+const q=__module3;
+const {vector,format3,sub3,dot3,cross3,volumes}=__module4;
+const check=q.requireInput
+function readMesh(input){
+  check(input&&typeof input==='object'&&Object.keys(input).length===2
+    &&Array.isArray(input.vertices)&&Array.isArray(input.faces),'invalid_mesh')
+  check(input.vertices.length>=4&&input.faces.length>=4,'mesh_too_small')
+  check(input.vertices.length<=50000&&input.faces.length<=100000,'mesh_too_large')
+  const vertices=Array.from(input.vertices,vector)
+  const unique=new Set(vertices.map(v=>format3(v).join(',')))
+  check(unique.size===vertices.length,'duplicate_vertex')
+  return {vertices,faces:input.faces}
+}
+
+function connected(ids,neighbors){
+  const seen=new Set([ids[0]])
+  for(const id of seen)for(const next of neighbors(id))seen.add(next)
+  return seen.size===ids.length
+}
+
+function meshVolume({vertices,faces},steps){
+  const edges=new Map(),unique=new Set()
+  const incident=vertices.map(()=>[]),adjacent=faces.map(()=>[])
+  const planes=[]
+  const min=vertices[0].slice(),max=min.slice()
+  for(const v of vertices)for(let i=0;i<3;i++){
+    if(q.compare(v[i],min[i])<0)min[i]=v[i]
+    if(q.compare(v[i],max[i])>0)max[i]=v[i]
+  }
+  const progress={vertices:vertices.length,faces:faces.length}
+  steps.push(progress)
+  let sum=q.parse('0')
+  for(const [index,face] of faces.entries()){
+    progress.face=index
+    check(Array.isArray(face)&&face.length===3,'non_triangular_face')
+    const ids=Array.from(face)
+    check(ids.every(i=>Number.isSafeInteger(i)&&i>=0&&i<vertices.length),'invalid_vertex_index')
+    check(new Set(ids).size===3,'repeated_index')
+    const key=ids.slice().sort((a,b)=>a-b).join(',')
+    check(!unique.has(key),'duplicate_face')
+    unique.add(key)
+    const [a,b,c]=ids.map(i=>vertices[i])
+    const normal=cross3(sub3(b,a),sub3(c,a))
+    check(normal.some(x=>x.n!==0n),'degenerate_face')
+    const offset=dot3(normal,a)
+    sum=q.add(sum,offset)
+    // Bound growth for unrelated rational denominators.
+    check(sum.d.toString(2).length<=8192,'mesh_precision_limit')
+    if(vertices.length*faces.length<=100000)planes.push({normal,offset})
+    for(let j=0;j<3;j++){
+      const u=ids[j],v=ids[(j+1)%3]
+      incident[u].push(index)
+      const id=Math.min(u,v)+','+Math.max(u,v)
+      const edge=edges.get(id)
+      if(!edge)edges.set(id,{u,index,paired:false})
+      else{
+        check(!edge.paired,'non_manifold_edge')
+        edge.paired=true
+        edge.conflict=edge.u===u
+        adjacent[index].push(edge.index)
+        adjacent[edge.index].push(index)
+      }
+    }
+  }
+  delete progress.face
+  for(const [key,e] of edges){
+    progress.edge=key
+    check(e.paired,'open_edge')
+    check(!e.conflict,'inconsistent_winding')
+  }
+  delete progress.edge
+  check(connected([...faces.keys()],i=>adjacent[i]),'disconnected_shells')
+  for(const [v,fan] of incident.entries()){
+    progress.vertex=v
+    check(fan.length>0,'unused_vertex')
+    check(connected(fan,i=>adjacent[i].filter(j=>faces[j].includes(v))),'non_manifold_vertex')
+  }
+  delete progress.vertex
+  steps.push({edges:edges.size,sumOfDeterminants:q.format(sum)})
+  check(sum.n!==0n,'zero_signed_volume')
+  const outward=sum.n>0n
+  // Conservative support-plane screen. No triangle intersection solver.
+  const support=planes.length===0?'skipped':planes.every(({normal,offset})=>
+    vertices.every(v=>q.compare(dot3(normal,v),offset)*(outward?1:-1)<=0))?'passed':'failed'
+  const euler=vertices.length-edges.size+faces.length
+  const screening=outward&&support==='passed'&&euler===2?'candidate':'review'
+  return {...volumes(sum),orientation:outward?'positive':'negative',support,euler,screening,
+    bounds:{min:format3(min),max:format3(max),size:format3(sub3(max,min))}}
+}
+
+return {readMesh,meshVolume};
+})();
+const __module9=(()=>{
+const q=__module3;
+const {vector,add3,sub3,cross3,dot3,format3}=__module4;
+const {readMesh,meshVolume}=__module10;
+const {integerRoot}=__module5;
+const zero=q.parse('0')
+function smoothDirections(mesh){
+  // Area-weighted sum on the deformed geometry (not a blend of bind normals).
+  const sums=mesh.vertices.map(()=>[zero,zero,zero])
+  const normals=mesh.faces.map(ids=>{
+    const [a,b,c]=ids.map(i=>mesh.vertices[i])
+    const n=cross3(sub3(b,a),sub3(c,a))
+    for(const i of ids)sums[i]=add3(sums[i],n)
+    return n
+  })
+  const zeroVertices=[],misalignedCorners=[]
+  for(const [i,n] of sums.entries())if(n.every(x=>!x.n))zeroVertices.push(i)
+  for(const [i,face] of mesh.faces.entries())for(const [corner,v] of face.entries()){
+    if(dot3(sums[v],normals[i]).n<=0n)misalignedCorners.push([i,corner])
+  }
+  // Preserve exact directions; unit lengths generally require square roots.
+  return {directions:sums.map(format3),zeroVertices,misalignedCorners,
+    decision:zeroVertices.length||misalignedCorners.length?'review':'candidate'}
+}
+
+// Component-wise truncation toward zero, with absolute error < 10^-9.
+function unitNormal9(raw){
+  const n=vector(raw),length2=dot3(n,n),factor=1000000000n
+  q.requireInput(length2.n>0n,'zero_normal')
+  return n.map(x=>{
+    const scaled2=q.div(q.mul(x,x),length2)
+    const k=integerRoot(scaled2.n*factor*factor/scaled2.d)
+    return (x.n<0n&&k?'-':'')+String(k/factor)+'.'+String(k%factor).padStart(9,'0')
+  })
+}
+function registerSmooth(rules){
+  rules.set('smoothNormals3',['area_weighted_vertex_directions',[readMesh],(mesh,steps)=>{
+    meshVolume(mesh,steps)
+    return smoothDirections(mesh)
+  }])
+}
+
+return {smoothDirections,unitNormal9,registerSmooth};
+})();
+const __module11=(()=>{
+const q=__module3;
+const {vector,format3,add3,sub3,scale3,dot3,det3}=__module4;
+const {readMesh,meshVolume}=__module10;
+const {smoothDirections}=__module9;
+const zero=q.parse('0'),one=q.parse('1'),two=q.parse('2')
+const check=q.requireInput
+const axes=[0,1,2]
+const identity=()=>axes.map(i=>axes.map(j=>i===j?one:zero))
+const eq=(a,b)=>q.compare(a,b)===0
+const lerp=(a,b,t)=>q.add(a,q.mul(q.sub(b,a),t))
+const mv=(m,v)=>m.map(row=>dot3(row,v))
+const mm=(a,b)=>a.map(row=>axes.map(i=>dot3(row,b.map(r=>r[i]))))
+const transpose=m=>axes.map(i=>m.map(r=>r[i]))
+const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max
+
+function axis(value){
+  const k=['x','y','z'].indexOf(value)
+  check(k>=0,'invalid_arc_axis');return k
+}
+function parameter(v){
+  const x=q.parse(v)
+  check(q.compare(x,q.parse('-4'))>=0&&q.compare(x,q.parse('4'))<=0,'arc_parameter_out_of_range')
+  return x
+}
+function fraction(v){
+  const x=q.parse(v)
+  check(q.compare(x,zero)>=0&&q.compare(x,one)<=0,'invalid_arc_time')
+  return x
+}
+function rotation(k,u){
+  const u2=q.mul(u,u),d=q.add(one,u2)
+  const c=q.div(q.sub(one,u2),d),s=q.div(q.mul(two,u),d)
+  const r=identity(),i=(k+1)%3,j=(k+2)%3
+  r[i][i]=r[j][j]=c;r[i][j]=q.sub(zero,s);r[j][i]=s
+  return r
+}
+function matrix4(r,p){
+  return [...r.map((row,i)=>[...row,p[i]].map(q.format)),['0','0','0','1']]
+}
+
+function readRotation(rows){
+  check(Array.isArray(rows)&&rows.length===3,'invalid_bind_rotation')
+  const m=Array.from(rows,vector)
+  check(m.every((row,i)=>m.every((other,j)=>eq(dot3(row,other),i===j?one:zero)))
+    &&eq(det3(...m),one),'invalid_bind_rotation')
+  return m
+}
+
+function bindingMatrices(rig){
+  return rig.bindings.map(({R,p,inverse},i)=>({name:rig.bones[i].name,
+    bind:matrix4(R,p),inverseBind:matrix4(inverse,scale3(mv(inverse,p),q.parse('-1')))}))
+}
+
+function readRig(input){
+  check(input&&Array.isArray(input.bones)&&integer(input.bones.length,1,64)
+    &&Array.isArray(input.keys)&&integer(input.keys.length,1,32)
+    &&integer(input.steps,1,32),'invalid_rig')
+  check((input.keys.length-1)*input.steps+1<=256,'too_many_rig_frames')
+  const names=new Set(),bind=[],bindings=[]
+  const bones=Array.from(input.bones,(b,i)=>{
+    check(b&&typeof b.name==='string'&&b.name.length>0&&b.name.length<=128&&!names.has(b.name),'invalid_bone_name')
+    names.add(b.name)
+    check(i===0?b.parent==null:integer(b.parent,0,i-1),'invalid_bone_parent')
+    const offset=vector(b.offset)
+    const k=b.axis===undefined?null:axis(b.axis)
+    const lo=k===null?zero:parameter(b.min),hi=k===null?zero:parameter(b.max)
+    check(q.compare(lo,zero)<=0&&q.compare(hi,zero)>=0,'bind_outside_joint_limits')
+    const rest=b.bindRotation===undefined?identity():readRotation(b.bindRotation)
+    const parent=i===0?null:bindings[b.parent]
+    const R=parent?mm(parent.R,rest):rest
+    const p=parent?add3(parent.p,mv(parent.R,offset)):offset
+    bind.push(p);bindings.push({R,p,inverse:transpose(R)})
+    return {name:b.name,parent:b.parent??null,offset,k,lo,hi,rest}
+  })
+  const keys=Array.from(input.keys,key=>{
+    check(key&&Array.isArray(key.angles)&&key.angles.length===bones.length,'invalid_rig_key')
+    const angles=Array.from(key.angles,(v,i)=>{
+      const x=parameter(v),b=bones[i]
+      check(q.compare(x,b.lo)>=0&&q.compare(x,b.hi)<=0,'rig_joint_limit')
+      return x
+    })
+    return {angles,root:vector(key.root)}
+  })
+  return {bones,bind,bindings,keys,steps:input.steps}
+}
+
+function readSkin(part,boneCount){
+  check(part&&part.mesh&&part.mesh.cornerNormals===undefined,'skinning_requires_geometric_normals')
+  const mesh=readMesh(part.mesh)
+  check(Array.isArray(part.weights)&&part.weights.length===mesh.vertices.length,'invalid_skin_weights')
+  const weights=Array.from(part.weights,row=>{
+    check(Array.isArray(row)&&integer(row.length,1,4),'invalid_skin_influences')
+    const seen=new Set();let sum=zero
+    const r=Array.from(row,pair=>{
+      check(Array.isArray(pair)&&pair.length===2&&integer(pair[0],0,boneCount-1)&&!seen.has(pair[0]),'invalid_weight_bone')
+      const w=q.parse(pair[1])
+      check(w.n>0n,'nonpositive_skin_weight')
+      seen.add(pair[0]);sum=q.add(sum,w)
+      return {bone:pair[0],w}
+    })
+    check(eq(sum,one),'skin_weights_not_one')
+    return r
+  })
+  check(part.smooth===undefined||typeof part.smooth==='boolean','invalid_smooth_flag')
+  return {...mesh,weights,smooth:part.smooth===true}
+}
+
+// An endpoint at a key appears only once in the sample list.
+function rigFrames(rig){
+  const frames=[]
+  if(rig.keys.length===1)return [{segment:0,t:'0'}]
+  for(let i=0;i+1<rig.keys.length;i++)for(let j=0;j<rig.steps;j++){
+    frames.push({segment:i,t:q.format(q.div(q.parse(String(j)),q.parse(String(rig.steps))))})
+  }
+  frames.push({segment:rig.keys.length-2,t:'1'})
+  return frames
+}
+
+function bonePose(rig,frame){
+  check(frame&&integer(frame.segment,0,Math.max(0,rig.keys.length-2)),'invalid_rig_segment')
+  const t=fraction(frame.t)
+  const a=rig.keys[frame.segment],b=rig.keys[frame.segment+1]??a
+  const root=a.root.map((x,i)=>lerp(x,b.root[i],t)),world=[]
+  for(const [i,bone] of rig.bones.entries()){
+    const u=lerp(a.angles[i],b.angles[i],t)
+    const R=mm(bone.rest,bone.k===null?identity():rotation(bone.k,u))
+    if(bone.parent===null)world.push({R,p:add3(root,bone.offset)})
+    else{
+      const parent=world[bone.parent]
+      world.push({R:mm(parent.R,R),p:add3(parent.p,mv(parent.R,bone.offset))})
+    }
+  }
+  return world
+}
+
+function skinMesh(rig,skin,world){
+  // G_i B_i^-1, with an orthogonal (possibly oriented) bind frame.
+  const vertices=skin.vertices.map((p,i)=>{
+    let v=[zero,zero,zero]
+    for(const {bone,w} of skin.weights[i]){
+      const g=world[bone]
+      v=add3(v,scale3(add3(g.p,mv(g.R,mv(rig.bindings[bone].inverse,sub3(p,rig.bind[bone])))),w))
+    }
+    const result=format3(v)
+    // Keep downstream rational parsing and checkpoint contracts valid.
+    result.forEach(q.parse)
+    return result
+  })
+  const mesh={vertices,faces:skin.faces}
+  if(skin.smooth){
+    const parsed=readMesh(mesh);meshVolume(parsed,[])
+    mesh.smoothNormals=smoothDirections(parsed)
+  }
+  return mesh
+}
+
+function registerRig(rules){
+  rules.set('boneBindings',['orthogonal_bind_and_inverse',[readRig],(rig,steps)=>{
+    steps.push({bones:rig.bones.length})
+    return bindingMatrices(rig)
+  }])
+  rules.set('arcRotation4',['rational_circle_arc',[axis,parameter,parameter,fraction],(k,a,b,t,steps)=>{
+    const u=lerp(a,b,t)
+    steps.push({parameter:q.format(u),time:q.format(t)})
+    return matrix4(rotation(k,u),[zero,zero,zero])
+  }])
+  rules.set('skinFrame',['hierarchical_weighted_skin',[readRig,x=>x,x=>x],(rig,part,frame,steps)=>{
+    const skin=readSkin(part,rig.bones.length),world=bonePose(rig,frame)
+    steps.push({bones:rig.bones.length,vertices:skin.vertices.length,frame})
+    return skinMesh(rig,skin,world)
+  }])
+}
+
+return {bindingMatrices,readRig,readSkin,rigFrames,bonePose,skinMesh,registerRig};
+})();
+const __module12=(()=>{
+const q=__module3;
+const {vector,format3,det3,cross3,dot3}=__module4;
+function readMatrix(rows){
+  q.requireInput(Array.isArray(rows)&&rows.length===4,'invalid_matrix4')
+  const m=Array.from(rows,row=>{
+    q.requireInput(Array.isArray(row)&&row.length===4,'invalid_matrix4')
+    return Array.from(row,q.parse)
+  })
+  q.requireInput(m[3].map(q.format).join(',')==='0,0,0,1','not_affine')
+  return m
+}
+const show=m=>m.map(row=>row.map(q.format))
+const product=(row,v)=>row.reduce((s,x,i)=>q.add(s,q.mul(x,v[i])),q.parse('0'))
+const linear=m=>m.slice(0,3).map(r=>r.slice(0,3))
+function normalMap(m,steps){
+  const rows=linear(m),det=det3(...rows)
+  steps.push({determinant:q.format(det),reverseWinding:det.n<0n})
+  q.requireInput(det.n!==0n,'singular_linear_part')
+  const cofactors=rows.map((_,i)=>cross3(rows[(i+1)%3],rows[(i+2)%3]))
+  return n=>{
+    q.requireInput(n.some(x=>x.n!==0n),'zero_normal')
+    return format3(cofactors.map(row=>q.div(dot3(row,n),det)))
+  }
+}
+function registerAffine(rules,readSurface,meshVolume){
+  rules.set('compose4',['A_times_B',[readMatrix,readMatrix],(a,b,steps)=>{
+    steps.push({order:['B','A']})
+    const columns=b.map((_,i)=>b.map(row=>row[i]))
+    return show(a.map(row=>columns.map(col=>product(row,col))))
+  }])
+  for(const [op,w] of [['transformPoint3','1'],['transformVector3','0']]){
+    rules.set(op,['homogeneous_product',[readMatrix,vector],(m,v,steps)=>{
+      steps.push({w})
+      return format3(m.slice(0,3).map(row=>product(row,[...v,q.parse(w)])))
+    }])
+  }
+  rules.set('transformNormal3',['inverse_transpose',[readMatrix,vector],(m,n,steps)=>{
+    return normalMap(m,steps)(n)
+  }])
+  rules.set('transformMesh3',['affine_mesh',[readMatrix,readSurface],(m,mesh,steps)=>{
+    meshVolume(mesh,steps)
+    const normal=normalMap(m,steps)
+    const reverse=steps.at(-1).reverseWinding
+    const order=row=>reverse?[row[0],row[2],row[1]]:row.slice()
+    const vertices=mesh.vertices.map(v=>format3(m.slice(0,3).map(row=>product(row,[...v,q.parse('1')]))))
+    const result={vertices,faces:mesh.faces.map(order)}
+    if(mesh.normals)result.cornerNormals=mesh.normals.map(row=>order(row.map(normal)))
+    // Keep the result readable under the same rational input limits.
+    readSurface(result)
+    return result
+  }])
+  rules.set('rotation4',['rational_axis_rotation',[axis,q.parse,q.parse],(i,c,s,steps)=>{
+    q.requireInput(q.format(q.add(q.mul(c,c),q.mul(s,s)))==='1','invalid_rotation')
+    const m=Array.from({length:4},(_,r)=>Array.from({length:4},(_,k)=>q.parse(r===k?'1':'0')))
+    const j=(i+1)%3,k=(i+2)%3
+    m[j][j]=m[k][k]=c;m[j][k]=q.sub(q.parse('0'),s);m[k][j]=s
+    steps.push({axis:'xyz'[i],cos:q.format(c),sin:q.format(s)})
+    return show(m)
+  }])
+}
+function axis(value){
+  const i=['x','y','z'].indexOf(value)
+  q.requireInput(i>=0,'invalid_axis')
+  return i
+}
+
+return {registerAffine};
+})();
+const __module13=(()=>{
+const q=__module3;
+const {vector,sub3,cross3,dot3}=__module4;
+const {readMesh,meshVolume}=__module10;
+const zero=q.parse('0'),one=q.parse('1')
+const axes=[0,1,2]
+function triangle(vertices,ids,index){
+  const p=ids.map(i=>vertices[i])
+  const n=cross3(sub3(p[1],p[0]),sub3(p[2],p[0]))
+  const min=p[0].slice(),max=min.slice()
+  for(const v of p)for(const k of axes){
+    if(q.compare(v[k],min[k])<0)min[k]=v[k]
+    if(q.compare(v[k],max[k])>0)max[k]=v[k]
+  }
+  return {p,n,min,max,ids,index}
+}
+
+// Clip a segment parameter against the plane equality and three inward
+// half-spaces. Keeping a closed interval includes coplanar tangencies.
+function intersects(a,b,t){
+  let lo=zero,hi=one
+  function clip(x,y){
+    if(x.n<0n&&y.n<0n)return false
+    if(x.n>=0n&&y.n>=0n)return true
+    const root=q.div(x,q.sub(x,y))
+    if(x.n<0n&&q.compare(root,lo)>0)lo=root
+    if(y.n<0n&&q.compare(root,hi)<0)hi=root
+    return q.compare(lo,hi)<=0
+  }
+  const x=dot3(t.n,sub3(a,t.p[0])),y=dot3(t.n,sub3(b,t.p[0]))
+  if(!clip(x,y)||!clip(q.sub(zero,x),q.sub(zero,y)))return false
+  for(const i of axes){
+    const v=t.p[i],edge=sub3(t.p[(i+1)%3],v)
+    const inward=cross3(t.n,edge)
+    if(!clip(dot3(inward,sub3(a,v)),dot3(inward,sub3(b,v))))return false
+  }
+  return true
+}
+function conflict(a,b){
+  const shared=a.ids.filter(i=>b.ids.includes(i))
+  if(shared.length===2){
+    // Noncoplanar neighbors share only their edge. In the same plane,
+    // consistently wound triangles overlap iff their normals oppose.
+    const third=b.p[b.ids.findIndex(i=>!shared.includes(i))]
+    return dot3(a.n,sub3(third,a.p[0])).n===0n&&dot3(a.n,b.n).n<0n
+  }
+  // Beyond a common vertex, any extra overlap reaches an opposite edge.
+  for(const [s,t] of [[a,b],[b,a]])for(const i of axes){
+    const j=(i+1)%3
+    if(shared.includes(s.ids[i])||shared.includes(s.ids[j]))continue
+    if(intersects(s.p[i],s.p[j],t))return true
+  }
+  return false
+}
+function tree(items){
+  const min=items[0].min.slice(),max=items[0].max.slice()
+  for(const t of items)for(const k of axes){
+    if(q.compare(t.min[k],min[k])<0)min[k]=t.min[k]
+    if(q.compare(t.max[k],max[k])>0)max[k]=t.max[k]
+  }
+  if(items.length<=4)return {min,max,items}
+  const extent=sub3(max,min)
+  const k=axes.reduce((best,i)=>q.compare(extent[i],extent[best])>0?i:best,0)
+  items.sort((a,b)=>q.compare(a.min[k],b.min[k]))
+  const mid=Math.floor(items.length/2)
+  return {min,max,left:tree(items.slice(0,mid)),right:tree(items.slice(mid))}
+}
+function overlaps(a,b){
+  return axes.every(k=>q.compare(a.min[k],b.max[k])<=0&&q.compare(b.min[k],a.max[k])<=0)
+}
+function scan(tris,limit=500000){
+  const root=tree(tris.slice())
+  let comparisons=0,pairs=0
+  for(const a of tris){
+    const stack=[root]
+    while(stack.length){
+      const node=stack.pop()
+      if(comparisons>=limit)return {status:'partial',comparisons,pairs}
+      comparisons++
+      if(!overlaps(a,node))continue
+      if(!node.items){stack.push(node.right,node.left);continue}
+      for(const b of node.items){
+        if(b.index<=a.index||!overlaps(a,b))continue
+        if(pairs>=50000)return {status:'partial',comparisons,pairs}
+        pairs++
+        if(conflict(a,b))return {status:'intersection',faces:[a.index,b.index],comparisons,pairs}
+      }
+    }
+  }
+  return {status:'clear',comparisons,pairs}
+}
+function readSurface(input){
+  q.requireInput(input&&typeof input==='object'&&Object.keys(input).every(k=>['vertices','faces','cornerNormals'].includes(k)),'invalid_mesh')
+  const {vertices,faces,cornerNormals}=input
+  const mesh=readMesh({vertices,faces})
+  if(cornerNormals!==undefined){
+    q.requireInput(Array.isArray(cornerNormals)&&cornerNormals.length===faces.length,'invalid_normals')
+    mesh.normals=Array.from(cornerNormals,row=>{
+      q.requireInput(Array.isArray(row)&&row.length===3,'invalid_normals')
+      return Array.from(row,vector)
+    })
+  }
+  return mesh
+}
+function prepareSurface(mesh,steps){
+  const result=meshVolume(mesh,steps)
+  const triangles=mesh.faces.map((ids,i)=>triangle(mesh.vertices,ids,i))
+  let nonUnit=0
+  if(mesh.normals)for(const t of triangles)for(const j of axes){
+    const n=mesh.normals[t.index][j],length=dot3(n,n)
+    if(!length.n||dot3(n,t.n).n<=0n){
+      steps.push({face:t.index,corner:j})
+      throw new RangeError(!length.n?'zero_normal':'misaligned_normal')
+    }
+    if(q.compare(length,one)!==0)nonUnit++
+  }
+  const normals={source:mesh.normals?'provided':'geometric',nonUnit}
+  return {result,triangles,normals}
+}
+function renderCheck(mesh,steps){
+  const {result,triangles,normals}=prepareSurface(mesh,steps)
+  const contacts=scan(triangles)
+  steps.push({normals,contacts})
+  q.requireInput(contacts.status!=='intersection','self_intersection')
+  // Closed connected oriented manifolds may be concave or have handles.
+  const screening=contacts.status==='clear'&&result.orientation==='positive'&&!normals.nonUnit?'candidate':'review'
+  return {...result,normals,contacts,screening}
+}
+
+return {conflict,tree,overlaps,scan,readSurface,prepareSurface,renderCheck};
+})();
+const __module14=(()=>{
+const {parse, add, format, requireInput}=__module3;
+// Each term is [coefficient, variable]. The empty name denotes a constant.
+function simplify(expression) {
+  requireInput(Array.isArray(expression) && expression.length <= 64, 'invalid_expression')
+  const sums = new Map()
+  for (const term of expression) {
+    requireInput(Array.isArray(term) && term.length === 2, 'invalid_term')
+    const [coefficient, name] = term
+    requireInput(typeof name === 'string' && /^(?:[a-zA-Z][a-zA-Z0-9_]{0,31})?$/.test(name), 'invalid_variable')
+    const value = add(sums.get(name) ?? parse('0'), parse(coefficient))
+    if (value.n === 0n) sums.delete(name)
+    else sums.set(name, value)
+  }
+  return [...sums.keys()].sort().map(name => [format(sums.get(name)), name])
+}
+
+return {simplify};
+})();
+const __module15=(()=>{
+const q=__module3;
+const {integerRoot}=__module5;
+function readRadicands(input) {
+  q.requireInput(Array.isArray(input) && input.length <= 64, 'invalid_radical_list')
+  return Array.from(input, value => {
+    const radicand = q.parse(value)
+    q.requireInput(radicand.n >= 0n, 'negative_radicand')
+    return radicand
+  })
+}
+
+function readPrecision(bits) {
+  q.requireInput(Number.isInteger(bits) && bits >= 1 && bits <= 4096, 'invalid_precision_budget')
+  return bits
+}
+
+function rationalRoot(value) {
+  const n = integerRoot(value.n), d = integerRoot(value.d)
+  return n*n === value.n && d*d === value.d ? {n,d} : null
+}
+
+// Collapse identical radicands first, then group the remaining ones
+// by rational-square ratios. No prime factorization is needed.
+function normalForm(left, right, steps) {
+  const counts = new Map()
+  for (const [values, sign] of [[left,1n],[right,-1n]]) {
+    for (const value of values) {
+      if (!value.n) continue
+      const key = q.format(value)
+      const row = counts.get(key) ?? {value,count:0n}
+      row.count += sign
+      counts.set(key,row)
+    }
+  }
+  const terms = [...counts.values()].filter(t => t.count !== 0n)
+    .sort((a,b) => q.compare(a.value,b.value))
+  const groups = [], assignments = []
+  for (const {value,count} of terms) {
+    let group, factor
+    for (const candidate of groups) {
+      factor = rationalRoot(q.div(value,candidate.base))
+      if (factor !== null) {
+        group = candidate
+        break
+      }
+    }
+    if (!group) {
+      factor = {n:1n,d:1n}
+      group = {base:value,coefficient:{n:0n,d:1n}}
+      groups.push(group)
+    }
+    const signedCount = {n:count,d:1n}
+    group.coefficient = q.add(group.coefficient,q.mul(signedCount,factor))
+    assignments.push({
+      radicand:q.format(value), count:String(count),
+      base:q.format(group.base), factor:q.format(factor)
+    })
+  }
+  const active = groups.filter(g => g.coefficient.n !== 0n)
+  steps.push({assignments, normalForm:active.map(g => ({
+    base:q.format(g.base), coefficient:q.format(g.coefficient)
+  }))})
+  return active
+}
+
+// A positive component sqrt(value) is bracketed by consecutive
+// multiples of 2^-bits, unless it lies exactly on the dyadic grid.
+function bracket(value, bits) {
+  const numerator = value.n << BigInt(2*bits)
+  const floor = integerRoot(numerator / value.d)
+  const exact = floor*floor*value.d === numerator
+  return {floor, ceiling:exact ? floor : floor+1n}
+}
+
+/**
+ * Compare two arrays of parsed nonnegative rationals under square roots.
+ * maxBits must be validated with readPrecision before calling.
+ * Returns -1, 0, 1, or null when the interval still contains zero.
+ * steps records the identities and integer inequalities to replay the result.
+ */
+function compareRadicalSums(left, right, maxBits, steps = []) {
+  const groups = normalForm(left,right,steps)
+  if (!groups.length) return 0
+  const components = groups.map(({base,coefficient}) => ({
+    sign:coefficient.n < 0n ? -1 : 1,
+    squared:q.mul(base,q.mul(coefficient,coefficient))
+  }))
+  let bits = Math.min(8,maxBits)
+  for (;;) {
+    let lower = 0n, upper = 0n
+    const bounds = components.map(({sign,squared}) => {
+      const {floor,ceiling} = bracket(squared,bits)
+      if (sign > 0) {
+        lower += floor
+        upper += ceiling
+      } else {
+        lower -= ceiling
+        upper -= floor
+      }
+      return {sign, squared:q.format(squared), floor:String(floor), ceiling:String(ceiling)}
+    })
+    steps.push({bits, lower:String(lower), upper:String(upper), bounds})
+    if (lower > 0n) return 1
+    if (upper < 0n) return -1
+    if (lower === 0n && upper === 0n) return 0
+    if (bits === maxBits) return null
+    bits = Math.min(bits*2,maxBits)
+  }
+}
+
+return {readRadicands,readPrecision,compareRadicalSums};
+})();
+const __module16=(()=>{
+const {requireInput}=__module3;
+/** @typedef {{version: 1, op: string, args: unknown[]}} Request */
+/** @typedef {'verified'|'hypothesis'|'invalid'|'unsupported'|'inconclusive'} Status */
+
+function validate(request) {
+  requireInput(request && typeof request === 'object' && !Array.isArray(request)
+    && ['version','op','args'].every(key => Object.hasOwn(request, key))
+    && Object.keys(request).length === 3
+    && request.version === 1 && typeof request.op === 'string'
+    && /^[a-z][a-zA-Z0-9]{0,47}$/.test(request.op)
+    && Array.isArray(request.args), 'invalid_request')
+}
+
+/** @param {Status} status */
+function report(request, status, rule, steps, result, diagnostic) {
+  return {version: 1, request: request ?? null, status, rule, steps, result, diagnostic}
+}
+
+return {validate,report};
+})();
+const __module19=(()=>{
+const q=__module3;
+const moments=(a,p)=>a.reduce((sum,x)=>sum+BigInt(x)**BigInt(p),0n)
+const asQ=n=>({n,d:1n})
+const abs=x=>x.n<0n?{n:-x.n,d:x.d}:x
+function binomialHalf(p) {
+  let c=asQ(1n)
+  for(let j=1;j<=p;j++) c=q.mul(c,{n:1n-2n*BigInt(j-1),d:2n*BigInt(j)})
+  return c
+}
+
+// Inputs: equal nonempty arrays of at most eight nonnegative integer
+// offsets, N>0. Bounds are rational multipliers of sqrt(N).
+function momentCertificate(left,right,N) {
+  let p=1,delta=0n
+  const differences=[]
+  for(;p<=left.length;p++){
+    delta=moments(left,p)-moments(right,p)
+    differences.push(String(delta))
+    if(delta!==0n) break
+  }
+  if(delta===0n) return {order:null,momentDifferences:differences,status:'identical',sign:0}
+  const coefficient=q.mul(binomialHalf(p),asQ(delta))
+  const leading=q.div(coefficient,asQ(N**BigInt(p)))
+  const remainder=q.div(q.mul(abs(binomialHalf(p+1)),
+    asQ(moments(left,p+1)+moments(right,p+1))),asQ(N**BigInt(p+1)))
+  const lower=q.sub(leading,remainder),upper=q.add(leading,remainder)
+  const sign=lower.n>0n?1:upper.n<0n?-1:null
+  return {order:p,momentDifferences:differences,
+    leadingCoefficient:q.format(coefficient),
+    lowerMultiplier:q.format(lower),upperMultiplier:q.format(upper),
+    relativeRemainder:q.format(q.div(remainder,abs(leading))),
+    status:sign===null?'inconclusive':'verified',sign}
+}
+
+/** Find a small integer window after cancelling common terms. */
+function tryMomentComparison(left,right) {
+  const counts=new Map()
+  for(const [terms,sign] of [[left,1],[right,-1]]) for(const v of terms) {
+    if(!v.n) continue
+    const key=q.format(v),item=counts.get(key)??{value:v,count:0}
+    item.count+=sign
+    counts.set(key,item)
+  }
+  const a=[],b=[]
+  for(const {value,count} of counts.values()) {
+    if(!count) continue
+    if(value.d!==1n||value.n<=0n) return null
+    const target=count>0?a:b
+    for(let i=0;i<Math.abs(count);i++) target.push(value.n)
+  }
+  if(!a.length||a.length!==b.length||a.length>8) return null
+  let N=a[0],max=a[0]
+  for(const v of [...a,...b]) {
+    if(v<N) N=v
+    if(v>max) max=v
+  }
+  if(max-N>512n) return null
+  const offsets=v=>v.map(x=>Number(x-N))
+  const l=offsets(a),r=offsets(b)
+  return {base:String(N),left:l,right:r,...momentCertificate(l,r,N)}
+}
+
+return {moments,momentCertificate,tryMomentComparison};
+})();
+const __module18=(()=>{
+const {compareRadicalSums}=__module15;
+const {tryMomentComparison}=__module19;
+const {format,mul}=__module3;
+function costTerms(cost) {
+  const terms=cost.radicals.slice()
+  if(cost.penalty.n) terms.push(mul(cost.penalty,cost.penalty))
+  return terms
+}
+
+/** Nonnegative route cost represented by sum(sqrt(radicals)) + penalty. */
+function compareCosts(a,b,maxBits) {
+  const left=costTerms(a),right=costTerms(b)
+  const args=[left.map(format),right.map(format)]
+  const proof=[]
+  const initialBits=Math.min(32,maxBits)
+  let result=compareRadicalSums(left,right,initialBits,proof)
+  if(result!==null) return {result,strategy:'radical_dyadic',args,proof}
+  const moment=tryMomentComparison(left,right)
+  if(moment&&moment.sign!==null) return {result:moment.sign,strategy:'radical_moments',args,proof,moment}
+  if(maxBits>initialBits) {
+    const refined=[]
+    result=compareRadicalSums(left,right,maxBits,refined)
+    return {result,strategy:'radical_refined',args,proof:refined,moment}
+  }
+  return {result:null,strategy:'inconclusive',args,proof,moment}
+}
+
+return {costTerms,compareCosts};
+})();
+const __module17=(()=>{
+const q=__module3;
+const {point,squaredDistance}=__module7;
+const {compareCosts}=__module18;
+const needs=['food','drink','fun']
+const zero=()=>({n:0n,d:1n})
+const one=()=>({n:1n,d:1n})
+const byId=(a,b)=>a<b?-1:a>b?1:0
+const square=x=>q.mul(x,x)
+const optional=(obj,key,fallback)=>Object.hasOwn(obj,key)?obj[key]:fallback
+function fields(value,required,optional,code) {
+  q.requireInput(value!==null&&typeof value==='object'&&!Array.isArray(value)&&
+    required.every(key=>Object.hasOwn(value,key))&&
+    Object.keys(value).every(key=>required.includes(key)||optional.includes(key)),code)
+}
+function id(value) {
+  q.requireInput(typeof value==='string'&&/^[A-Za-z0-9_-]{1,48}$/.test(value),'invalid_id')
+  return value
+}
+function amount(value) {
+  const x=q.parse(value)
+  q.requireInput(x.n>=0n,'negative_cost')
+  return x
+}
+function flag(value) {
+  q.requireInput(typeof value==='boolean','invalid_flag')
+  return value
+}
+function kind(value) {
+  q.requireInput(needs.includes(value),'invalid_intention')
+  return value
+}
+function list(value,max,code) {
+  q.requireInput(Array.isArray(value)&&value.length<=max,code)
+  return Array.from(value)
+}
+
+function readWorld(input) {
+  fields(input,['nodes','edges','facilities'],[],'invalid_world')
+  const nodes=new Map()
+  for(const node of list(input.nodes,32,'invalid_nodes')) {
+    fields(node,['id','point'],[],'invalid_node')
+    const key=id(node.id)
+    q.requireInput(!nodes.has(key),'duplicate_node')
+    nodes.set(key,point(node.point))
+  }
+  q.requireInput(nodes.size>0,'invalid_nodes')
+  const edges=[],seen=new Set()
+  for(const edge of list(input.edges,160,'invalid_edges')) {
+    fields(edge,['from','to'],['traffic','closed'],'invalid_edge')
+    const from=id(edge.from),to=id(edge.to)
+    q.requireInput(from!==to&&nodes.has(from)&&nodes.has(to),'invalid_edge_endpoint')
+    const key=from+'/'+to
+    q.requireInput(!seen.has(key),'duplicate_edge')
+    seen.add(key)
+    edges.push({from,to,traffic:amount(optional(edge,'traffic','0')),
+      closed:flag(optional(edge,'closed',false)),squared:squaredDistance(nodes.get(from),nodes.get(to))})
+  }
+  edges.sort((a,b)=>byId(a.from,b.from)||byId(a.to,b.to))
+  const facilities=[],facilityIds=new Set()
+  for(const f of list(input.facilities,32,'invalid_facilities')) {
+    fields(f,['id','node','kind','price'],['queue','open'],'invalid_facility')
+    const key=id(f.id),node=id(f.node)
+    q.requireInput(nodes.has(node),'invalid_facility_node')
+    q.requireInput(!facilityIds.has(key),'duplicate_facility')
+    facilityIds.add(key)
+    facilities.push({id:key,node,kind:kind(f.kind),price:amount(f.price),
+      queue:amount(optional(f,'queue','0')),open:flag(optional(f,'open',true))})
+  }
+  facilities.sort((a,b)=>byId(a.id,b.id))
+  return {nodes,edges,facilities}
+}
+function readNpc(input) {
+  fields(input,['start','needs','budget'],['intent','weights'],'invalid_npc')
+  fields(input.needs,needs,[],'invalid_needs')
+  const urgency=Object.fromEntries(needs.map(k=>{
+    const n=amount(input.needs[k])
+    q.requireInput(q.compare(n,q.parse('100'))<=0,'need_out_of_range')
+    return [k,n]
+  }))
+  let weights={distance:one(),wait:one(),price:zero()}
+  if(Object.hasOwn(input,'weights')) {
+    fields(input.weights,['distance','wait','price'],[],'invalid_weights')
+    weights=Object.fromEntries(Object.entries(input.weights).map(([k,v])=>[k,amount(v)]))
+  }
+  return {start:id(input.start),needs:urgency,budget:amount(input.budget),
+    intent:input.intent==null?null:kind(input.intent),weights}
+}
+function reach(start,edges,reverse=false) {
+  const reached=new Set([start]),queue=[start]
+  for(let i=0;i<queue.length;i++) for(const e of edges) {
+    const from=reverse?e.to:e.from,to=reverse?e.from:e.to
+    if(from===queue[i]&&!reached.has(to)) {reached.add(to);queue.push(to)}
+  }
+  return reached
+}
+function plusEdge(label,e,npc) {
+  const squared=q.mul(e.squared,square(npc.weights.distance))
+  return {path:[...label.path,e.to],
+    radicals:squared.n?[...label.radicals,squared]:label.radicals,
+    penalty:q.add(label.penalty,q.mul(e.traffic,npc.weights.wait))}
+}
+function idle(reason) {
+  return {action:'idle',reason,target:null,intention:null,nextNode:null,path:[],cost:null}
+}
+class Unresolved extends Error {}
+
+/**
+ * Deterministic target selection and directed shortest paths. Inputs already
+ * validated by readWorld/readNpc. Returns null if exact ordering is undecided.
+ */
+function decideNpc(world,npc,maxBits,steps=[]) {
+  q.requireInput(world.nodes.has(npc.start),'unknown_start')
+  const openEdges=world.edges.filter(e=>!e.closed)
+  const reachable=reach(npc.start,openEdges)
+  const eligibility=world.facilities.map(f=>{
+    let reason=null
+    if(!f.open) reason='closed'
+    else if(!reachable.has(f.node)) reason='unreachable'
+    else if(q.compare(f.price,npc.budget)>0) reason='unaffordable'
+    else if(npc.intent!==null&&f.kind!==npc.intent) reason='different_intention'
+    else if(npc.intent===null&&!npc.needs[f.kind].n) reason='no_need'
+    return {id:f.id,kind:f.kind,priority:q.format(npc.needs[f.kind]),reason}
+  })
+  steps.push({phase:'eligibility',start:npc.start,reachable:[...reachable].sort(byId),facilities:eligibility})
+  const eligible=world.facilities.filter((_,i)=>eligibility[i].reason===null)
+  if(!eligible.length) return idle('no_eligible_destination')
+  const highest=eligible.reduce((best,f)=>q.compare(npc.needs[f.kind],best)>0?npc.needs[f.kind]:best,zero())
+  const targets=eligible.filter(f=>npc.intent!==null||q.compare(npc.needs[f.kind],highest)===0)
+  steps.push({phase:'priority',intention:npc.intent,highestNeed:q.format(highest),targets:targets.map(f=>f.id)})
+  // Ignore dead ends that cannot lead to any equally urgent destination.
+  const relevant=new Set()
+  for(const t of targets) for(const node of reach(t.node,openEdges,true)) relevant.add(node)
+  const edges=openEdges.filter(e=>relevant.has(e.from)&&relevant.has(e.to))
+  const labels=new Map([[npc.start,{path:[npc.start],radicals:[],penalty:zero()}]])
+  const settled=new Set()
+  const pending=new Set(targets.map(f=>f.node))
+  function order(a,b,phase,first,second) {
+    const result=compareCosts(a,b,maxBits)
+    steps.push({phase,first,second,...result})
+    if(result.result===null) throw new Unresolved()
+    return result.result
+  }
+  try {
+    while(pending.size) {
+      let node=null,label=null
+      for(const key of [...labels.keys()].sort(byId)) {
+        if(settled.has(key)) continue
+        const current=labels.get(key)
+        if(node===null||order(current,label,'frontier',key,node)<0) {node=key;label=current}
+      }
+      if(node===null) throw new Error('reachable_target_without_label')
+      settled.add(node)
+      pending.delete(node)
+      steps.push({phase:'settled',node,path:label.path})
+      if(!pending.size) break
+      for(const e of edges) {
+        if(e.from!==node||settled.has(e.to)) continue
+        const next=plusEdge(label,e,npc),old=labels.get(e.to)
+        if(!old||order(next,old,'relaxation',next.path,old.path)<0) labels.set(e.to,next)
+      }
+    }
+    let chosen=null,chosenCost=null
+    for(const f of targets) {
+      const route=labels.get(f.node)
+      const cost={...route,penalty:q.add(route.penalty,
+        q.add(q.mul(npc.weights.wait,f.queue),q.mul(npc.weights.price,f.price)))}
+      if(chosen===null||order(cost,chosenCost,'destination',f.id,chosen.id)<0) {
+        chosen=f;chosenCost=cost
+      }
+    }
+    const path=chosenCost.path
+    const result={action:path.length===1?'arrived':'go',reason:'minimum_cost_at_priority',
+      target:chosen.id,intention:chosen.kind,nextNode:path[1]??null,path,
+      cost:{radicands:chosenCost.radicals.map(q.format),penalty:q.format(chosenCost.penalty)},
+      price:q.format(chosen.price),remainingBudget:q.format(q.sub(npc.budget,chosen.price))}
+    steps.push({phase:'decision',target:chosen.id,path,settledNodes:settled.size})
+    return result
+  } catch(error) {
+    if(error instanceof Unresolved) return null
+    throw error
+  }
+}
+
+return {readWorld,readNpc,decideNpc};
+})();
+const __module1=(()=>{
+const {registerProjectile}=__module2;
+const {registerTerrain}=__module6;
+const {registerMaps}=__module8;
+const {registerSmooth}=__module9;
+const {registerRig}=__module11;
+const {registerAffine}=__module12;
+const {readSurface,renderCheck}=__module13;
+const {register3D}=__module4;
+const {readMesh,meshVolume}=__module10;
+const q=__module3;
+const geo=__module7;
+const {simplify}=__module14;
+const {readRadicands,readPrecision,compareRadicalSums}=__module15;
+const {validate, report}=__module16;
+const {readWorld,readNpc,decideNpc}=__module17;
+const rules = new Map()
+register3D(rules)
+registerRig(rules)
+registerMaps(rules)
+registerTerrain(rules)
+registerProjectile(rules)
+registerSmooth(rules)
+registerAffine(rules,readSurface,meshVolume)
+rules.set('renderCheck',['surface_contacts_and_normals',[readSurface],renderCheck])
+rules.set('meshVolume',['oriented_triangle_sum_over_six',[readMesh],meshVolume])
+for (const [op, formula] of Object.entries({
+  add: 'a+b', sub: 'a-b', mul: 'a*b', div: 'a/b', compare: 'sign(a-b)'
+})) {
+  rules.set(op, [formula, [q.parse,q.parse], (a,b,steps) => {
+    steps.push({reduced: [q.format(a),q.format(b)]})
+    const value = q[op](a,b)
+    return op === 'compare' ? value : q.format(value)
+  }])
+}
+
+rules.set('simplify', ['collect_like_terms', [simplify], (terms,steps) => {
+  steps.push({normalForm: terms})
+  return terms
+}])
+rules.set('equivalent', ['equal_coefficients', [simplify,simplify], (a,b,steps) => {
+  steps.push({normalForms: [a,b]})
+  return JSON.stringify(a) === JSON.stringify(b)
+}])
+
+rules.set('compareRadicalSums', ['radical_square_classes_and_dyadic_bounds',
+  [readRadicands,readRadicands,readPrecision], compareRadicalSums])
+
+rules.set('decideNpc', ['npc_priority_and_exact_cost_routes',
+  [readWorld,readNpc,readPrecision], decideNpc])
+
+const p = geo.point
+rules.set('distance', ['segment_length', [p,p], geo.distance])
+rules.set('line', ['line_through_points', [p,p], geo.line])
+rules.set('triangleArea', ['abs(det)/2', [p,p,p], geo.triangle])
+rules.set('angle', ['dot_and_collinearity', [p,p,p], geo.angle])
+rules.set('circleArea', ['pi*r^2', [p,q.parse], geo.circle])
+rules.set('pythagoras', ['a^2+b^2=c^2', [q.parse,q.parse,q.parse], geo.pythagoras])
+
+/** Public entry point for decoded JSON. */
+function verify(request) {
+  const steps = []
+  let rule = null
+  try {
+    validate(request)
+    const {op,args} = request
+    if (op === 'hypothesis') {
+      q.requireInput(args.length === 1 && typeof args[0] === 'string' && args[0].trim(), 'invalid_statement')
+      return report(request, 'hypothesis', null, steps, null, 'unproven')
+    }
+    const definition = rules.get(op)
+    if (!definition) return report(request, 'unsupported', null, steps, null, 'unknown_rule')
+    const [name, readers, calculate] = definition
+    q.requireInput(args.length === readers.length, 'wrong_arity')
+    const values = readers.map((read,i) => read(args[i]))
+    rule = name
+    const result = calculate(...values, steps)
+    if (['compareRadicalSums','decideNpc'].includes(op) && result === null) {
+      return report(request, 'inconclusive', rule, steps, null, 'precision_budget_exhausted')
+    }
+    return report(request, 'verified', rule, steps, result, 'ok')
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error
+    return report(request, 'invalid', rule, steps, null, error.message)
+  }
+}
+
+return {verify};
+})();
+const __module0=(()=>{
+const {verify}=__module1;
+const el=id=>document.getElementById(id)
+const canvas=el('plot'),ctx=canvas.getContext('2d')
+const rationalNumber=x=>{
+  const [n,d='1']=String(x).split('/'),a=Number(n),b=Number(d)
+  if(Number.isFinite(a)&&Number.isFinite(b))return a/b
+  // Approximate a large rational for display without Infinity/Infinity.
+  const parts=t=>{const s=t.replace('-','');return [Number(s.slice(0,15))/10**(Math.min(15,s.length)-1),s.length-1]}
+  const [an,ae]=parts(n),[bn,be]=parts(d)
+  return (n.startsWith('-')!==d.startsWith('-')?-1:1)*(an/bn)*10**(ae-be)
+}
+const pretty=x=>{
+  const n=rationalNumber(x)
+  return Number.isFinite(n)?n.toLocaleString('pt-BR',{maximumFractionDigits:4}):String(x)
+}
+function scene(){
+  const mode=el('scene').value,boxes=[]
+  if(mode!=='none')boxes.push({id:'piso',min:['-50','-1','-1'],max:['70','0','1']})
+  if(mode==='wall')boxes.push({id:'parede',min:['15','0','-1'],max:['15','8','1']})
+  return boxes
+}
+function draw(points,boxes,witness){
+  const W=canvas.width,H=canvas.height,pad=38
+  const path=points.map(s=>s.position.slice(0,2).map(rationalNumber))
+  const wall=boxes.find(b=>b.id==='parede')
+  const xs=[0,1,...path.map(p=>p[0]),...(wall?[15]:[])]
+  const ys=[0,1,...path.map(p=>p[1]),...(wall?[8]:[])]
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys)
+  const dx=Math.max(1,x1-x0),dy=Math.max(1,y1-y0)
+  const scale=Math.min((W-2*pad)/(dx*1.12),(H-2*pad)/(dy*1.12))
+  const X=x=>W/2+(x-(x0+x1)/2)*scale,Y=y=>H/2-(y-(y0+y1)/2)*scale
+  ctx.clearRect(0,0,W,H);ctx.fillStyle='#f7fafc';ctx.fillRect(0,0,W,H)
+  ctx.strokeStyle='#e1e8ef';ctx.lineWidth=1
+  for(let i=0;i<=10;i++){
+    const x=pad+(W-2*pad)*i/10,y=pad+(H-2*pad)*i/10
+    ctx.beginPath();ctx.moveTo(x,pad);ctx.lineTo(x,H-pad);ctx.stroke()
+    ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke()
+  }
+  ctx.strokeStyle='#8fa3b7';ctx.beginPath();ctx.moveTo(pad,Y(0));ctx.lineTo(W-pad,Y(0));ctx.stroke()
+  ctx.beginPath();ctx.moveTo(X(0),pad);ctx.lineTo(X(0),H-pad);ctx.stroke()
+  ctx.fillStyle='#64768a';ctx.font='12px system-ui'
+  ctx.fillText('X',W-pad+10,Y(0)+4);ctx.fillText('Y',X(0)+4,pad-9)
+  ctx.fillText(`X: ${pretty(x0)} … ${pretty(x1)}  |  Y: ${pretty(y0)} … ${pretty(y1)}`,pad,H-10)
+  if(boxes.some(b=>b.id==='piso')){
+    const left=Math.max(pad,X(-50)),right=Math.min(W-pad,X(70)),height=Math.max(0,Math.min(7,H-pad-Y(0)))
+    if(right>left){ctx.fillStyle='#e8cfad';ctx.fillRect(left,Y(0),right-left,height)}
+  }
+  if(wall){ctx.strokeStyle='#b35426';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(X(15),Y(0));ctx.lineTo(X(15),Y(8));ctx.stroke()}
+  if(path.length){
+    ctx.strokeStyle='#087f87';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(path[0][0]),Y(path[0][1]))
+    for(const p of path.slice(1))ctx.lineTo(X(p[0]),Y(p[1]));ctx.stroke()
+    ctx.fillStyle='#087f87';const p=path.at(-1);ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),5,0,2*Math.PI);ctx.fill()
+    if(witness){ctx.fillStyle='#b35426';ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),7,0,2*Math.PI);ctx.fill()}
+  }
+}
+function calculate(){
+  const boxes=scene(),s={position:['0','1','0'],velocity:[el('vx').value.trim(),el('vy').value.trim(),'0']},
+    env={gravity:['0',el('gravity').value.trim(),'0'],wind:[el('wind').value.trim(),'0','0'],drag:el('drag').value.trim()}
+  const report=verify({version:1,op:'projectileTrace',args:[s,[env],el('dt').value.trim(),Number(el('count').value),{boxes,depth:18}]})
+  el('json').textContent=JSON.stringify(report,null,2)
+  const status=el('status')
+  if(report.status!=='verified'){
+    status.textContent='Entrada inválida';status.dataset.state='invalid'
+    for(const id of ['time','position','speed','completed'])el(id).textContent='—'
+    el('diagnostic').textContent=report.diagnostic;draw([],boxes,false);return
+  }
+  const r=report.result,w=r.impact?.witness,end=w?.state??r.samples.at(-1)
+  status.dataset.state=r.status
+  status.textContent={clear:'Trajetória livre',hit:'Contato detectado',review:'Revisão necessária'}[r.status]
+  el('time').textContent=w?pretty(w.time):pretty(r.samples.at(-1).time)
+  el('position').textContent=end.position.slice(0,2).map(pretty).join(', ')
+  el('speed').textContent=typeof end.speed==='string'?pretty(end.speed):pretty(Math.sqrt(rationalNumber(end.speed.sqrt)))
+  el('completed').textContent=String(r.completed)
+  if(r.impact){
+    const [a,b]=r.impact.range
+    const bracket=a===b?'Tempo exato: '+a:'Faixa de tempo: '+a+' a '+b
+    el('diagnostic').textContent=(w?'Contato com '+w.obstacles.join(', ')+'. ':'Possível contato; não avançar sem revisão. ')+bracket+'.'
+  }else el('diagnostic').textContent=r.status==='review'?(r.diagnostic==='collision_trace_budget'?'Limite de trabalho de colisões atingido; diminua a duração.':'Orçamento de precisão atingido; diminua a duração ou use frações menores.'):'Nenhum contato no intervalo calculado. O gráfico é uma prévia em ponto flutuante; os dados JSON são racionais.'
+  draw(w?[...r.samples,w.state]:r.samples,boxes,Boolean(w))
+}
+el('controls').addEventListener('submit',e=>{e.preventDefault();calculate()})
+function preset(values){for(const [id,value] of Object.entries(values))el(id).value=String(value);calculate()}
+el('free').addEventListener('click',()=>preset({vx:8,vy:6,gravity:-4,wind:0,drag:0,dt:'1/12',count:48,scene:'none'}))
+el('windy').addEventListener('click',()=>preset({vx:12,vy:7,gravity:-5,wind:3,drag:'1/4',dt:'1/12',count:48,scene:'wall'}))
+el('thin').addEventListener('click',()=>preset({vx:30,vy:0,gravity:0,wind:0,drag:0,dt:1,count:1,scene:'wall'}))
+calculate()
+
+return {};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+{
+  "node": "v24.24.0",
+  "cases": {
+    "arcs": 1024,
+    "walls": 1024,
+    "windCases": 256,
+    "arcSteps": 8192,
+    "windTrajectories": 512
+  },
+  "seconds": {
+    "arcs": 0.085,
+    "walls": 0.018,
+    "wind": 0.338
+  },
+  "workers": {
+    "requests": 1024,
+    "workers": 4,
+    "serialSeconds": 0.025,
+    "parallelSeconds": 0.117,
+    "identical": true
+  },
+  "examples": {
+    "curvedContact": {
+      "status": "hit",
+      "method": "quadratic_interval",
+      "range": [
+        "185363/131072",
+        "46341/32768"
+      ],
+      "candidates": [
+        "zone"
+      ],
+      "witness": {
+        "time": "46341/32768",
+        "state": {
+          "position": [
+            "0",
+            "2147488281/1073741824",
+            "0"
+          ],
+          "velocity": [
+            "0",
+            "46341/16384",
+            "0"
+          ],
+          "speedSquared": "2147488281/268435456",
+          "speed": "46341/16384"
+        },
+        "obstacles": [
+          "zone"
+        ],
+        "boundaries": [
+          {
+            "id": "zone",
+            "normals": []
+          }
+        ]
+      },
+      "visited": 27
+    },
+    "uncertainContact": {
+      "status": "review",
+      "method": "quadratic_interval",
+      "range": [
+        "185363/131072",
+        "46341/32768"
+      ],
+      "candidates": [
+        "plane"
+      ],
+      "witness": null,
+      "visited": 27,
+      "diagnostic": "collision_depth_budget"
+    },
+    "bounce": {
+      "velocity": [
+        "3",
+        "3/2",
+        "0"
+      ],
+      "speedSquared": "45/4",
+      "speed": {
+        "sqrt": "45/4"
+      },
+      "bounced": true
+    },
+    "windStep": {
+      "position": [
+        "7/4",
+        "1/8",
+        "0"
+      ],
+      "velocity": [
+        "3",
+        "1/2",
+        "0"
+      ],
+      "speedSquared": "37/4",
+      "speed": {
+        "sqrt": "37/4"
+      },
+      "acceleration": [
+        "-2",
+        "1",
+        "0"
+      ],
+      "model": "frozen_drag"
+    }
+  }
+}

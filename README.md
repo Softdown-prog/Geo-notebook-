@@ -60,6 +60,10 @@ O segundo experimento amplia a busca para 400 mil multiconjuntos por instância.
 Execute `node experiments/problem33-report.mjs` para reproduzir os novos dados.
 O problema matemático geral permanece em aberto.
 
+## Física de projéteis virtuais
+
+[Calculadora de trajetórias, vento, arrasto, rebote e contatos contínuos](docs/jogos/projeteis.md). Abra o [laboratório 2D autônomo](examples/projectile-lab/standalone.html) no navegador ou execute node examples/projectile-report.mjs. O núcleo também oferece processamento determinístico em lote para cálculos independentes.
+
 ## Motor de decisão de NPC
 
 Protótipo com necessidades, intenções, orçamento e trajetórias verificadas

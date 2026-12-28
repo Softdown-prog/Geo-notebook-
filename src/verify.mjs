@@ -1,3 +1,4 @@
+import {registerProjectile} from './projectile.mjs'
 import {registerTerrain} from './terrain.mjs'
 import {registerMaps} from './maps.mjs'
 import {registerSmooth} from './smooth.mjs'
@@ -18,6 +19,7 @@ register3D(rules)
 registerRig(rules)
 registerMaps(rules)
 registerTerrain(rules)
+registerProjectile(rules)
 registerSmooth(rules)
 registerAffine(rules,readSurface,meshVolume)
 rules.set('renderCheck',['surface_contacts_and_normals',[readSurface],renderCheck])

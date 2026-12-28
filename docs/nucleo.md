@@ -126,3 +126,5 @@ Consulte a [extensão de geometria 3D](geometria-3d.md) para operações
 vetoriais, volumes, superfícies triangulares e limites de triagem.
 
 A [extensão de rig e mapas](rig-maps-3d.md) inclui operações de projeção e conversão de coordenadas, tiles/chunks, altitude baricêntrica e deformação contínua.
+
+A [calculadora de física de projéteis virtuais](jogos/projeteis.md) usa cinemática racional, vento relativo, arrasto discretizado, contato contínuo e reflexão de velocidades em jogos.
