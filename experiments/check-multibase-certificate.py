@@ -119,14 +119,14 @@ def build(args,p):
         for e,w in amp.items():bound[rep][e+shift]+=w*factor
     return lower,upper
 
-def bound_sign(poly,upper,bits):
+def bound_sign(poly,upper,bits,endpoint=None):
     entries=[]
     for rep,terms in poly.items():
         s=sparse_sign(terms)
         if s:entries.append((rep,terms,s))
     if not entries:return 0
-    if all(s>0 for _,_,s in entries):return 1
-    if all(s<0 for _,_,s in entries):return -1
+    if endpoint is None and all(s>0 for _,_,s in entries):return 1
+    if endpoint is None and all(s<0 for _,_,s in entries):return -1
     total=defaultdict(F)
     for rep,terms,s in entries:
         n=rep<<(2*bits)
@@ -134,13 +134,36 @@ def bound_sign(poly,upper,bits):
         ceil=floor if floor*floor==n else floor+1
         c=F(ceil if upper==(s>0) else floor,1<<bits)
         for e,r in terms.items():total[e]+=c*r
+    if endpoint is not None:endpoint.update(total)
     return sparse_sign(total)
+
+def proves_decade(poly,sign,e):
+    # Check each adjacent decimal threshold directly by ascending carry.
+    delta=defaultdict(F,{k:sign*v for k,v in poly.items()})
+    delta[e]-=1
+    if sparse_sign(delta)<0:return False
+    delta[e]+=1
+    delta[e+1]-=1
+    return sparse_sign(delta)<0
+
+def magnitude_ok(m,s,low,high):
+    if not s:return m is None
+    if type(m) is not dict or set(m)!={"lowerPower10","upperPower10Exclusive","order"}:return False
+    a,u=m["lowerPower10"],m["upperPower10Exclusive"]
+    if not bounded(a,-10**15,10**15) or not bounded(u,a+1,10**15):return False
+    if u==a+1:
+        if not bounded(m["order"],a,a):return False
+    elif m["order"] is not None:return False
+    if s<0:low,high=high,low
+    return proves_decade(low,s,a) and proves_decade(high,s,u-1)
 
 def check(cert):
     try:
         fields={"format","version","args","method","degree","sign","lowerBoundSign","upperBoundSign"}
+        v2=type(cert) is dict and cert.get("version")==2
+        if v2:fields.add("magnitude")
         if (type(cert) is not dict or set(cert)!=fields or cert["format"]!=FORMAT
-                or not bounded(cert["version"],1,1) or cert["method"]!="sparse-directed-taylor"):
+                or not bounded(cert["version"],1,2) or cert["method"]!="sparse-directed-taylor"):
             return fail("invalid_format")
         a=cert["args"]
         if (type(a) is not dict or set(a)!={"left","right","maxDegree","maxBits"}
@@ -150,11 +173,15 @@ def check(cert):
                 or not all(bounded(cert[f],-1,1) for f in ("sign","lowerBoundSign","upperBoundSign"))):
             return fail("invalid_arguments")
         lower,upper=build(a,cert["degree"])
-        L=bound_sign(lower,False,a["maxBits"]);U=bound_sign(upper,True,a["maxBits"])
+        low,high=({}, {}) if v2 else (None,None)
+        L=bound_sign(lower,False,a["maxBits"],low)
+        U=bound_sign(upper,True,a["maxBits"],high)
         expected=1 if L>0 else -1 if U<0 else 0 if L==U==0 else None
         if (L!=cert["lowerBoundSign"] or U!=cert["upperBoundSign"] or expected is None
                 or expected!=cert["sign"]):
             return fail("sign_or_bound_mismatch")
+        if v2 and not magnitude_ok(cert["magnitude"],expected,low,high):
+            return fail("magnitude_mismatch")
         return {"valid":True,"diagnostic":"ok","sign":expected}
     except (TypeError,ValueError,KeyError,ArithmeticError,OverflowError):
         return fail("malformed_or_checker_budget")

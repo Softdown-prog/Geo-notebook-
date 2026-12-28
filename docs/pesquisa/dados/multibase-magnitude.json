@@ -1,0 +1,347 @@
+{
+  "node": "v24.24.0",
+  "platform": "linux",
+  "groups": [
+    {
+      "digits": 400,
+      "k": 6,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -2185,
+        "upperPower10Exclusive": -2184,
+        "order": -2185
+      },
+      "ms": 21.931,
+      "bytes": 1090,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 6
+    },
+    {
+      "digits": 400,
+      "k": 16,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -6150,
+        "upperPower10Exclusive": -6149,
+        "order": -6150
+      },
+      "ms": 31.924,
+      "bytes": 2320,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 15
+    },
+    {
+      "digits": 400,
+      "k": 32,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -12488,
+        "upperPower10Exclusive": -12487,
+        "order": -12488
+      },
+      "ms": 131.655,
+      "bytes": 4463,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 32
+    },
+    {
+      "digits": 400,
+      "k": 64,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -25154,
+        "upperPower10Exclusive": -25153,
+        "order": -25154
+      },
+      "ms": 570.404,
+      "bytes": 9411,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 64
+    },
+    {
+      "digits": 1000,
+      "k": 6,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -5485,
+        "upperPower10Exclusive": -5484,
+        "order": -5485
+      },
+      "ms": 6.396,
+      "bytes": 1090,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 6
+    },
+    {
+      "digits": 1000,
+      "k": 16,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -15450,
+        "upperPower10Exclusive": -15449,
+        "order": -15450
+      },
+      "ms": 17.721,
+      "bytes": 2323,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 15
+    },
+    {
+      "digits": 1000,
+      "k": 32,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -31388,
+        "upperPower10Exclusive": -31387,
+        "order": -31388
+      },
+      "ms": 141.302,
+      "bytes": 4463,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 32
+    },
+    {
+      "digits": 1000,
+      "k": 64,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -63254,
+        "upperPower10Exclusive": -63253,
+        "order": -63254
+      },
+      "ms": 577.333,
+      "bytes": 9411,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 64
+    },
+    {
+      "digits": 1000000,
+      "k": 6,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -5499985,
+        "upperPower10Exclusive": -5499984,
+        "order": -5499985
+      },
+      "ms": 6.959,
+      "bytes": 1141,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 6
+    },
+    {
+      "digits": 1000000,
+      "k": 16,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -15499950,
+        "upperPower10Exclusive": -15499949,
+        "order": -15499950
+      },
+      "ms": 18.859,
+      "bytes": 2434,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 15
+    },
+    {
+      "digits": 1000000,
+      "k": 32,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -31499888,
+        "upperPower10Exclusive": -31499887,
+        "order": -31499888
+      },
+      "ms": 113.022,
+      "bytes": 4670,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 32
+    },
+    {
+      "digits": 1000000,
+      "k": 64,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -63499754,
+        "upperPower10Exclusive": -63499753,
+        "order": -63499754
+      },
+      "ms": 567.417,
+      "bytes": 9810,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 64
+    },
+    {
+      "digits": 1000000000,
+      "k": 6,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -5499999985,
+        "upperPower10Exclusive": -5499999984,
+        "order": -5499999985
+      },
+      "ms": 5.789,
+      "bytes": 1192,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 6
+    },
+    {
+      "digits": 1000000000,
+      "k": 16,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -15499999950,
+        "upperPower10Exclusive": -15499999949,
+        "order": -15499999950
+      },
+      "ms": 17.806,
+      "bytes": 2545,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 15
+    },
+    {
+      "digits": 1000000000,
+      "k": 32,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -31499999888,
+        "upperPower10Exclusive": -31499999887,
+        "order": -31499999888
+      },
+      "ms": 119.053,
+      "bytes": 4877,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 32
+    },
+    {
+      "digits": 1000000000,
+      "k": 64,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -63499999754,
+        "upperPower10Exclusive": -63499999753,
+        "order": -63499999754
+      },
+      "ms": 562.004,
+      "bytes": 10209,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 64
+    },
+    {
+      "digits": 10000000000,
+      "k": 6,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -54999999985,
+        "upperPower10Exclusive": -54999999984,
+        "order": -54999999985
+      },
+      "ms": 5.968,
+      "bytes": 1209,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 6
+    },
+    {
+      "digits": 10000000000,
+      "k": 16,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -154999999950,
+        "upperPower10Exclusive": -154999999949,
+        "order": -154999999950
+      },
+      "ms": 17.791,
+      "bytes": 2582,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 15
+    },
+    {
+      "digits": 10000000000,
+      "k": 32,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -314999999888,
+        "upperPower10Exclusive": -314999999887,
+        "order": -314999999888
+      },
+      "ms": 165.694,
+      "bytes": 4946,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 32
+    },
+    {
+      "digits": 10000000000,
+      "k": 64,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -634999999754,
+        "upperPower10Exclusive": -634999999753,
+        "order": -634999999754
+      },
+      "ms": 565.216,
+      "bytes": 10342,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 64
+    },
+    {
+      "digits": 1000000000000,
+      "k": 6,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -5499999999985,
+        "upperPower10Exclusive": -5499999999984,
+        "order": -5499999999985
+      },
+      "ms": 8.573,
+      "bytes": 1243,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 6
+    },
+    {
+      "digits": 1000000000000,
+      "k": 16,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -15499999999950,
+        "upperPower10Exclusive": -15499999999949,
+        "order": -15499999999950
+      },
+      "ms": 20.961,
+      "bytes": 2656,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 15
+    },
+    {
+      "digits": 1000000000000,
+      "k": 32,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -31499999999888,
+        "upperPower10Exclusive": -31499999999887,
+        "order": -31499999999888
+      },
+      "ms": 125.891,
+      "bytes": 5084,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 32
+    },
+    {
+      "digits": 1000000000000,
+      "k": 64,
+      "sign": 1,
+      "magnitude": {
+        "lowerPower10": -63499999999754,
+        "upperPower10Exclusive": -63499999999753,
+        "order": -63499999999754
+      },
+      "ms": 594.197,
+      "bytes": 10608,
+      "thresholdChecks": 4,
+      "maxAlignmentShift": 64
+    }
+  ],
+  "replay": {
+    "cases": 300,
+    "unique": 300
+  },
+  "accepted": 324
+}

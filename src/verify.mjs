@@ -99,7 +99,7 @@ function runVerification(request,npcCompare) {
     const values = readers.map((read,i) => read(args[i]))
     rule = name
     const result = op==='decideNpc'&&npcCompare ? calculate(...values, steps,npcCompare) : calculate(...values, steps)
-    if((op==='compareSymbolicRadicalSums'||op==='compareMultiBaseRadicalSums')&&result===null)
+    if((op==='compareSymbolicRadicalSums'||op==='compareMultiBaseRadicalSums'||op==='multiBaseMagnitude')&&result===null)
       return report(request,'inconclusive',rule,steps,null,steps.at(-1)?.diagnostic??'symbolic_bound_inconclusive')
     if (['compareRadicalSums','decideNpc'].includes(op) && result === null) {
       return report(request, 'inconclusive', rule, steps, null, 'precision_budget_exhausted')

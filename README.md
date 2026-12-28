@@ -61,6 +61,7 @@ Execute `node examples/procedural/report.mjs` para ensaiar a paridade nativa e o
 - [Etapa 3 — cancelamento adaptativo de momentos, certificados portáveis e comparação de desempenho](docs/pesquisa/problema-33-etapa3.md)
 - [Etapa 4 — base decimal simbólica até um milhão de dígitos nos ensaios](docs/pesquisa/problema-33-etapa4.md)
 - [Etapa 5 — bases distintas, potências esparsas e escala de um trilhão de dígitos](docs/pesquisa/problema-33-etapa5.md)
+- [Etapa 6 — magnitude certificada da diferença multibase](docs/pesquisa/problema-33-etapa6.md)
 
 O primeiro experimento de pesquisa inclui certificados de sinal, orçamento
 de precisão e busca exaustiva de separação mínima em domínios finitos.
