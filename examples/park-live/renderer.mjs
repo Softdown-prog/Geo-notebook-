@@ -121,10 +121,10 @@ function building(c,f){
   text(c,f.serving.length+'/'+f.capacity+' serviço',x,y+43,10,'#42664b','700')
 }
 function queuePosition(f,index){
-  const a=ART[f.id],row=Math.floor(index/7),column=index%7
-  // Fit up to all 128 visitors within a visibly bounded queue field.
-  const visualRow=Math.min(row,17),x=a.x-47+(row%2?6-column:column)*15
-  return {x,y:a.queueY+5+visualRow*Math.min(17,62/Math.max(1,Math.ceil(f.queue.length/7)-1))}
+  const a=ART[f.id],cols=f.queue.length>28?12:7
+  const row=Math.floor(index/cols),column=index%cols
+  const spacing=Math.min(17,52/Math.max(1,Math.ceil(f.queue.length/cols)-1))
+  return {x:a.x-49+(row%2?cols-1-column:column)*98/(cols-1),y:a.queueY+1+row*spacing}
 }
 function servicePosition(f,index){
   const a=ART[f.id];return {x:a.x+(index-(f.serving.length-1)/2)*14,y:a.y+13}
@@ -187,7 +187,14 @@ export class ParkRenderer{
       this.smoothed.set(n.id,v);this.positions.set(n.id,v);active.push({n,p:v})
     }
     active.sort((a,b)=>a.p.y-b.p.y)
-    for(const {n,p} of active)person(c,n,p,n.id===selected,sim.tick+alpha)
+    for(const {n,p} of active){
+      const size=n.status==='queued'?sim.facilities.get(n.facility).queue.length:0
+      if(size>28){
+        const radius=Math.min(3.4,24/(Math.ceil(size/12)-1))
+        if(n.id===selected)circle(c,p.x,p.y,radius+2,'#173e38')
+        circle(c,p.x,p.y,radius,COLORS[n.kind])
+      }else person(c,n,p,n.id===selected,sim.tick+alpha)
+    }
   }
   hit(event){
     const r=this.canvas.getBoundingClientRect(),x=(event.clientX-r.left)*WIDTH/r.width,y=(event.clientY-r.top)*HEIGHT/r.height

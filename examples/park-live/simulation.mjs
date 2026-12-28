@@ -1,3 +1,4 @@
+import {initNeeds,growNeeds,priorities} from './needs.mjs'
 import {verify} from '../../src/verify.mjs'
 import * as q from '../../src/rational.mjs'
 
@@ -75,9 +76,13 @@ export function predictedWait(f,tick){
 }
 
 export class ParkSimulation {
-  constructor({count=48,maxBits=128}={}){
+  constructor({count=48,maxBits=128,dynamic=false}={}){
     requireInt(count,1,MAX_VISITORS,'visitor_count')
     requireInt(maxBits,1,4096,'precision')
+    if(typeof dynamic!=='boolean')throw new TypeError('dynamic')
+    this.dynamic=dynamic
+    this.finished=0
+    this.changes=0
     const layout=parkLayout()
     this.nodes=new Map(layout.nodes.map(n=>[n.id,n]))
     this.roads=layout.roads
@@ -100,7 +105,12 @@ export class ParkSimulation {
     const n=Math.min(count,available)
     const last=this.visitors.at(-1)?.releaseTick??0
     const start=Math.max(this.tick+1,last+2)
-    for(let i=0;i<n;i++)this.visitors.push(makeVisitor(this.visitors.length,start+i*2))
+    for(let i=0;i<n;i++){
+      const index=this.visitors.length
+      const visitor=makeVisitor(index,start+i*2)
+      if(this.dynamic)initNeeds(visitor,index)
+      this.visitors.push(visitor)
+    }
     if(n)this.log('spawn',n+' novos visitantes')
     return n
   }
@@ -158,6 +168,10 @@ export class ParkSimulation {
         n.budget=q.format(q.sub(q.parse(n.budget),q.parse(service.price)))
         n.needs[f.kind]='0';n.status='done';n.waitSince=null
         n.visited.push(f.id);f.served++;this.stats.served++
+        if(this.dynamic&&n.visited.length<3&&q.compare(q.parse(n.budget),q.parse('2'))>=0){
+          n.status='node';n.readyAt=this.tick;n.facility=null
+          n.previous=null;n.plan=null
+        }else this.finished++
         f.revenue=q.format(q.add(q.parse(f.revenue),q.parse(service.price)))
         this.stats.spent=q.format(q.add(q.parse(this.stats.spent),q.parse(service.price)))
         this.log('served',n.id+' atendido em '+f.label,n.id,{facility:f.id})
@@ -195,7 +209,7 @@ export class ParkSimulation {
   }
   decide(n,world){
     const response=verify({version:1,op:'decideNpc',args:[world,{
-      start:n.node,needs:n.needs,budget:n.budget,intent:n.kind
+      start:n.node,needs:this.dynamic?priorities(n):n.needs,budget:n.budget,intent:this.dynamic?null:n.kind
     },this.maxBits]})
     n.decisions++;this.stats.decisions++
     for(const s of response.steps)if(s.strategy){
@@ -210,7 +224,14 @@ export class ParkSimulation {
     if(response.status!=='verified')throw new Error('park_decision:'+response.diagnostic)
     this.stats.verified++
     const r=response.result
-    if(r.action==='idle'){n.plan=null;return}
+    if(r.action==='idle'){n.plan=null;n.previous=null;return}
+    if(this.dynamic&&n.kind!==r.intention){
+      this.changes++;n.changes++
+      const names={food:'fome',drink:'sede',fun:'diversão'}
+      this.log('need',n.id+' · '+names[n.kind]+' → '+names[r.intention],n.id,
+        {from:n.kind,to:r.intention,at:n.node,needs:{...n.needs}})
+      n.kind=r.intention
+    }
     if(n.previous){
       const index=n.previous.path.indexOf(n.node)
       const expected=index>=0?n.previous.path[index+1]:null
@@ -239,6 +260,9 @@ export class ParkSimulation {
   }
   step(){
     this.tick++
+    if(this.dynamic)for(const n of this.visitors){
+      if(n.status!=='pending'&&n.status!=='done'&&(this.tick-n.releaseTick)%HZ===0)growNeeds(n)
+    }
     this.completeServices()
     for(const n of this.visitors){
       if(n.status==='pending'&&n.releaseTick<=this.tick){n.status='node';n.readyAt=this.tick}
@@ -264,7 +288,7 @@ export class ParkSimulation {
     return result
   }
   snapshot(){
-    return {tick:this.tick,counts:this.counts(),stats:{...this.stats},
+    return {...(this.dynamic?{finished:this.finished,changes:this.changes}:{}),tick:this.tick,counts:this.counts(),stats:{...this.stats},
       facilities:[...this.facilities.values()].map(f=>({id:f.id,open:f.open,capacity:f.capacity,
         queue:f.queue.map(n=>n.id),serving:f.serving.map(s=>s.npc.id),served:f.served,
         revenue:f.revenue,maxQueue:f.maxQueue,waitTicks:predictedWait(f,this.tick)}))}

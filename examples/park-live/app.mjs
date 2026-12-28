@@ -3,8 +3,8 @@ import {ParkRenderer} from './renderer.mjs'
 
 const $=id=>document.getElementById(id)
 const canvas=$('park'),renderer=new ParkRenderer(canvas)
-let sim=new ParkSimulation({count:Number($('population').value)})
-let selected=null,running=true,speed=Number($('speed').value),accumulator=0,last=null
+let sim=new ParkSimulation({count:Number($('population').value),dynamic:$('mode').value!=='single'})
+let selected=sim.visitors[0].id,running=true,speed=Number($('speed').value),accumulator=0,last=null
 let uiTime=0
 const tickMs=1000/HZ
 const kindName={food:'Fome',drink:'Sede',fun:'Diversão'}
@@ -38,7 +38,7 @@ function facilityRow(f){
   const meter=el('div','queue-meter'),bar=el('div')
   bar.style.width=Math.min(100,f.queue.length*10)+'%';meter.append(bar)
   const footer=el('div','facility-details')
-  footer.append(el('span','',f.served+' atendidos'),el('span','','R$ '+f.revenue))
+  footer.append(el('span','',f.served+' atendimentos'),el('span','','R$ '+f.revenue))
   wrap.append(top,detail,meter,footer);return wrap
 }
 function updateInspector(){
@@ -48,10 +48,18 @@ function updateInspector(){
   const values=[['ID',n.id],['Intenção',kindName[n.kind]],['Estado',stateName[n.status]],
     ['Destino',target?.label??'—'],['Orçamento','R$ '+n.budget],
     ['Decisões',n.decisions],['Rotas alteradas',n.reroutes]]
+  if(sim.dynamic)values.push(['Compras',n.visited.length+' / 3'],['Trocas de intenção',n.changes])
   if(n.status==='queued'){const f=sim.facilities.get(n.facility);values.push(['Posição na fila',f.queue.indexOf(n)+1])}
   $('inspector').replaceChildren(...values.map(([k,v])=>{let row=el('div','inspect-line');row.append(el('span','',k),el('b','',String(v)));return row}))
+  if(sim.dynamic)for(const [key,value] of Object.entries(n.needs)){
+    const label=el('label','need',kindName[key]+' '+value)
+    const bar=el('progress',key)
+    bar.max=100;bar.value=Number(value)
+    label.append(bar);$('inspector').append(label)
+  }
 }
 function update(){
+  $('summary').textContent=sim.finished+' de '+sim.visitors.length+' visitas concluídas'+(sim.dynamic?' · '+sim.changes+' trocas de intenção':'')
   const counts=sim.counts(),s=sim.stats
   $('clock').textContent=formatClock(sim.tick)
   $('active').textContent=String(counts.node+counts.walking+counts.queued+counts.service)
@@ -71,18 +79,20 @@ function update(){
   $('events').replaceChildren(...sim.events.slice(-12).reverse().map(e=>{
     const row=el('div','event '+e.type);row.append(el('time','',formatClock(e.tick)),el('span','',e.text));return row
   }))
-  const completed=sim.stats.served===sim.visitors.length
+  const completed=sim.finished===sim.visitors.length
   $('status-text').textContent=completed?'Visita concluída':running?'Simulação em andamento':'Simulação pausada'
   $('status-dot').classList.toggle('paused',!running||completed)
   $('play').textContent=running?'Pausar':'Continuar'
 }
 function reset(){
-  sim=new ParkSimulation({count:Number($('population').value)})
-  renderer.smoothed.clear();selected=null;accumulator=0;last=null;running=true
+  sim=new ParkSimulation({count:Number($('population').value),dynamic:$('mode').value!=='single'})
+  renderer.smoothed.clear();selected=sim.visitors[0].id;accumulator=0;last=null;running=true
   populate();update();renderer.draw(sim,0,selected)
 }
 $('play').addEventListener('click',()=>{running=!running;accumulator=0;update()})
 $('speed').addEventListener('change',e=>{speed=Number(e.target.value)})
+$('mode').addEventListener('change',reset)
+$('population').addEventListener('change',reset)
 $('reset').addEventListener('click',reset)
 $('spawn').addEventListener('click',()=>{sim.addVisitors(12);update()})
 $('step').addEventListener('click',()=>{running=false;accumulator=0;sim.run(HZ);update();renderer.draw(sim,0,selected)})
@@ -99,7 +109,7 @@ canvas.addEventListener('pointerdown',e=>{selected=renderer.hit(e);updateInspect
 function frame(now){
   if(last===null)last=now
   const elapsed=Math.min(250,Math.max(0,now-last));last=now
-  if(running&&sim.stats.served<sim.visitors.length){
+  if(running&&sim.finished<sim.visitors.length){
     accumulator+=elapsed*speed
     let iterations=0
     // A bounded catch-up budget keeps interaction responsive even after a suspended tab.

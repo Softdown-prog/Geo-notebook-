@@ -1,0 +1,480 @@
+{
+  "ticksPerSecond": 10,
+  "scenarios": [
+    {
+      "count": 24,
+      "intervention": "baseline",
+      "peakWaiting": 11,
+      "released": 0,
+      "firstSwitch": {
+        "tick": 60,
+        "type": "need",
+        "text": "NPC-001 · fome → sede",
+        "npc": "NPC-001",
+        "from": "food",
+        "to": "drink",
+        "at": "top",
+        "needs": {
+          "food": "82",
+          "drink": "95",
+          "fun": "51"
+        }
+      },
+      "purchases": [
+        0,
+        0,
+        4,
+        20
+      ],
+      "finished": 24,
+      "changes": 48,
+      "tick": 815,
+      "counts": {
+        "pending": 0,
+        "node": 0,
+        "walking": 0,
+        "queued": 0,
+        "service": 0,
+        "done": 24
+      },
+      "stats": {
+        "decisions": 378,
+        "verified": 378,
+        "inconclusive": 0,
+        "reroutes": 38,
+        "destinationChanges": 17,
+        "served": 68,
+        "maxQueue": 11,
+        "comparisons": 9268,
+        "momentCertificates": 0,
+        "spent": "255"
+      },
+      "facilities": [
+        {
+          "id": "bistro",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 13,
+          "revenue": "65",
+          "maxQueue": 2,
+          "waitTicks": 0
+        },
+        {
+          "id": "snack",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 15,
+          "revenue": "30",
+          "maxQueue": 3,
+          "waitTicks": 0
+        },
+        {
+          "id": "water",
+          "open": true,
+          "capacity": 1,
+          "queue": [],
+          "serving": [],
+          "served": 24,
+          "revenue": "48",
+          "maxQueue": 11,
+          "waitTicks": 0
+        },
+        {
+          "id": "ride",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 16,
+          "revenue": "112",
+          "maxQueue": 2,
+          "waitTicks": 0
+        }
+      ]
+    },
+    {
+      "count": 48,
+      "intervention": "baseline",
+      "peakWaiting": 31,
+      "released": 0,
+      "firstSwitch": {
+        "tick": 60,
+        "type": "need",
+        "text": "NPC-001 · fome → sede",
+        "npc": "NPC-001",
+        "from": "food",
+        "to": "drink",
+        "at": "top",
+        "needs": {
+          "food": "82",
+          "drink": "95",
+          "fun": "51"
+        }
+      },
+      "purchases": [
+        0,
+        0,
+        6,
+        42
+      ],
+      "finished": 48,
+      "changes": 98,
+      "tick": 1512,
+      "counts": {
+        "pending": 0,
+        "node": 0,
+        "walking": 0,
+        "queued": 0,
+        "service": 0,
+        "done": 48
+      },
+      "stats": {
+        "decisions": 786,
+        "verified": 786,
+        "inconclusive": 0,
+        "reroutes": 87,
+        "destinationChanges": 35,
+        "served": 138,
+        "maxQueue": 31,
+        "comparisons": 19383,
+        "momentCertificates": 0,
+        "spent": "532"
+      },
+      "facilities": [
+        {
+          "id": "bistro",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 32,
+          "revenue": "160",
+          "maxQueue": 4,
+          "waitTicks": 0
+        },
+        {
+          "id": "snack",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 26,
+          "revenue": "52",
+          "maxQueue": 6,
+          "waitTicks": 0
+        },
+        {
+          "id": "water",
+          "open": true,
+          "capacity": 1,
+          "queue": [],
+          "serving": [],
+          "served": 48,
+          "revenue": "96",
+          "maxQueue": 31,
+          "waitTicks": 0
+        },
+        {
+          "id": "ride",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 32,
+          "revenue": "224",
+          "maxQueue": 4,
+          "waitTicks": 0
+        }
+      ]
+    },
+    {
+      "count": 128,
+      "intervention": "baseline",
+      "peakWaiting": 104,
+      "released": 0,
+      "firstSwitch": {
+        "tick": 60,
+        "type": "need",
+        "text": "NPC-001 · fome → sede",
+        "npc": "NPC-001",
+        "from": "food",
+        "to": "drink",
+        "at": "top",
+        "needs": {
+          "food": "82",
+          "drink": "95",
+          "fun": "51"
+        }
+      },
+      "purchases": [
+        0,
+        0,
+        15,
+        113
+      ],
+      "finished": 128,
+      "changes": 263,
+      "tick": 3492,
+      "counts": {
+        "pending": 0,
+        "node": 0,
+        "walking": 0,
+        "queued": 0,
+        "service": 0,
+        "done": 128
+      },
+      "stats": {
+        "decisions": 2153,
+        "verified": 2153,
+        "inconclusive": 0,
+        "reroutes": 247,
+        "destinationChanges": 87,
+        "served": 369,
+        "maxQueue": 81,
+        "comparisons": 53200,
+        "momentCertificates": 0,
+        "spent": "1435"
+      },
+      "facilities": [
+        {
+          "id": "bistro",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 84,
+          "revenue": "420",
+          "maxQueue": 13,
+          "waitTicks": 0
+        },
+        {
+          "id": "snack",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 82,
+          "revenue": "164",
+          "maxQueue": 15,
+          "waitTicks": 0
+        },
+        {
+          "id": "water",
+          "open": true,
+          "capacity": 1,
+          "queue": [],
+          "serving": [],
+          "served": 114,
+          "revenue": "228",
+          "maxQueue": 81,
+          "waitTicks": 0
+        },
+        {
+          "id": "ride",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 89,
+          "revenue": "623",
+          "maxQueue": 18,
+          "waitTicks": 0
+        }
+      ]
+    },
+    {
+      "count": 48,
+      "intervention": "closure",
+      "peakWaiting": 22,
+      "released": 11,
+      "firstSwitch": {
+        "tick": 60,
+        "type": "need",
+        "text": "NPC-001 · fome → sede",
+        "npc": "NPC-001",
+        "from": "food",
+        "to": "drink",
+        "at": "top",
+        "needs": {
+          "food": "82",
+          "drink": "95",
+          "fun": "51"
+        }
+      },
+      "purchases": [
+        0,
+        0,
+        6,
+        42
+      ],
+      "finished": 48,
+      "changes": 123,
+      "tick": 1030,
+      "counts": {
+        "pending": 0,
+        "node": 0,
+        "walking": 0,
+        "queued": 0,
+        "service": 0,
+        "done": 48
+      },
+      "stats": {
+        "decisions": 1102,
+        "verified": 1102,
+        "inconclusive": 0,
+        "reroutes": 102,
+        "destinationChanges": 58,
+        "served": 138,
+        "maxQueue": 14,
+        "comparisons": 20872,
+        "momentCertificates": 0,
+        "spent": "508"
+      },
+      "facilities": [
+        {
+          "id": "bistro",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 19,
+          "revenue": "95",
+          "maxQueue": 8,
+          "waitTicks": 0
+        },
+        {
+          "id": "snack",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 37,
+          "revenue": "74",
+          "maxQueue": 6,
+          "waitTicks": 0
+        },
+        {
+          "id": "water",
+          "open": true,
+          "capacity": 3,
+          "queue": [],
+          "serving": [],
+          "served": 47,
+          "revenue": "94",
+          "maxQueue": 14,
+          "waitTicks": 0
+        },
+        {
+          "id": "ride",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 35,
+          "revenue": "245",
+          "maxQueue": 14,
+          "waitTicks": 0
+        }
+      ]
+    },
+    {
+      "count": 48,
+      "intervention": "capacity",
+      "peakWaiting": 24,
+      "released": 0,
+      "firstSwitch": {
+        "tick": 60,
+        "type": "need",
+        "text": "NPC-001 · fome → sede",
+        "npc": "NPC-001",
+        "from": "food",
+        "to": "drink",
+        "at": "top",
+        "needs": {
+          "food": "82",
+          "drink": "95",
+          "fun": "51"
+        }
+      },
+      "purchases": [
+        0,
+        0,
+        6,
+        42
+      ],
+      "finished": 48,
+      "changes": 98,
+      "tick": 888,
+      "counts": {
+        "pending": 0,
+        "node": 0,
+        "walking": 0,
+        "queued": 0,
+        "service": 0,
+        "done": 48
+      },
+      "stats": {
+        "decisions": 788,
+        "verified": 788,
+        "inconclusive": 0,
+        "reroutes": 90,
+        "destinationChanges": 38,
+        "served": 138,
+        "maxQueue": 22,
+        "comparisons": 19506,
+        "momentCertificates": 0,
+        "spent": "512"
+      },
+      "facilities": [
+        {
+          "id": "bistro",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 27,
+          "revenue": "135",
+          "maxQueue": 4,
+          "waitTicks": 0
+        },
+        {
+          "id": "snack",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 31,
+          "revenue": "62",
+          "maxQueue": 6,
+          "waitTicks": 0
+        },
+        {
+          "id": "water",
+          "open": true,
+          "capacity": 3,
+          "queue": [],
+          "serving": [],
+          "served": 49,
+          "revenue": "98",
+          "maxQueue": 22,
+          "waitTicks": 0
+        },
+        {
+          "id": "ride",
+          "open": true,
+          "capacity": 2,
+          "queue": [],
+          "serving": [],
+          "served": 31,
+          "revenue": "217",
+          "maxQueue": 4,
+          "waitTicks": 0
+        }
+      ]
+    }
+  ]
+}

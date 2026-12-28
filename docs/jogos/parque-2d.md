@@ -3,6 +3,8 @@
 Rodrigo Lopes (Softdown / Softload), 27/12/2026. Base Git
 46de7694b6021439e4247c113e5178b48238c326.
 
+Este documento descreve o modo Única. O modo padrão da interface agora usa [necessidades dinâmicas](necessidades.md).
+
 ## Decisão de arquitetura
 
 Incrementar o motor de NPC existente sem alterar o contrato decideNpc.

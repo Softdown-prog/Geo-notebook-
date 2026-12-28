@@ -144,4 +144,13 @@ test('parque: HTML autônomo executa desenho e controles com DOM e Canvas simula
   click('play');click('play')
   callbacks.shift()(0);callbacks.shift()(200)
   assert.ok(callbacks.length>0)
+  const bars=()=>nodes.get('inspector').children.filter(row=>row.tag==='label')
+  assert.equal(bars().length,3)
+  const initial=bars()[1].children[0].value
+  click('step')
+  assert.ok(bars()[1].children[0].value>initial)
+  nodes.get('mode').value='single'
+  nodes.get('mode').handlers.change()
+  assert.equal(bars().length,0)
+  assert.equal(nodes.get('clock').textContent,'00:00')
 })

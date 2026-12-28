@@ -16,18 +16,20 @@
     <section class="metrics" aria-label="Indicadores">
       <div class="metric"><span>Visitantes ativos</span><strong id="active">0</strong><small id="pending">0 aguardando entrada</small></div>
       <div class="metric"><span>Em filas</span><strong id="waiting">0</strong><small id="serving">0 em atendimento</small></div>
-      <div class="metric"><span>Atendidos</span><strong id="served">0</strong><small id="revenue">R$ 0 em vendas</small></div>
-      <div class="metric"><span>Rotas recalculadas</span><strong id="reroutes">0</strong><small id="switches">0 trocas de destino</small></div>
+      <div class="metric"><span>Atendimentos</span><strong id="served">0</strong><small id="revenue">R$ 0 em vendas</small></div>
+      <div class="metric"><span>Mudanças de rota</span><strong id="reroutes">0</strong><small id="switches">0 trocas de destino</small></div>
       <div class="metric"><span>Decisões certificadas</span><strong id="verified">0</strong><small id="uncertain">0 inconclusivas</small></div>
     </section>
     <div class="layout">
       <section class="map-card">
-        <div class="map-heading"><div><h2>Mapa do parque</h2><p>Toque em um visitante para seguir suas decisões.</p></div><div class="tag" id="roadTag">17 vias abertas</div></div>
+        <div class="map-heading"><div><h2>Mapa do parque</h2><p>Toque em um visitante para acompanhar suas necessidades.</p></div><div class="tag" id="roadTag">17 vias abertas</div></div>
         <div class="stage"><canvas id="park" width="960" height="600" aria-label="Mapa interativo do parque com visitantes em movimento"></canvas></div>
         <div class="map-footer"><div class="legend"><span><i style="--c:#e78a28"></i> Fome</span><span><i style="--c:#247fc4"></i> Sede</span><span><i style="--c:#8b5cc7"></i> Diversão</span><span><i style="--c:#b44336"></i> Via interditada</span></div><small>Mapa esquemático · movimento por segmentos</small></div>
+        <div class="tracker"><div id="summary"></div><div id="inspector" class="inspector"></div></div>
         <section class="controls transport" aria-label="Controles de tempo">
           <button id="play" class="primary" type="button">Pausar</button>
           <label>Velocidade <select id="speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+          <label>Visita <select id="mode"><option value="dynamic" selected>Dinâmica</option><option value="single">Única</option></select></label>
           <label>Visitantes <select id="population"><option value="24">24</option><option value="48" selected>48</option><option value="96">96</option><option value="128">128</option></select></label>
           <button type="button" id="reset">Reiniciar</button>
           <button type="button" id="spawn">+ 12 visitantes</button>
@@ -43,7 +45,7 @@
           <label for="capacity">Vagas de atendimento</label><div class="row"><select id="capacity"><option value="1">1 vaga</option><option value="2">2 vagas</option><option value="3">3 vagas</option><option value="4">4 vagas</option></select><button id="capacity-apply" type="button">Aplicar</button></div>
         </section>
         <section class="side-card"><h2>Instalações</h2><div id="facilities" class="facility-list"></div></section>
-        <section class="side-card" aria-live="polite"><h2>Visitante selecionado</h2><div id="inspector" class="inspector">Nenhum selecionado.</div></section>
+        
         <section class="side-card"><h2>Eventos recentes</h2><div id="events" class="events"></div></section>
       </aside>
     </div>

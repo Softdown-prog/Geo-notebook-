@@ -59,6 +59,10 @@ Mapa Canvas 2D original com até 128 NPCs, decisões nos cruzamentos,
 filas FIFO, vagas de atendimento, orçamento e reação a mudanças nas vias
 e instalações. Sem bibliotecas externas e sem IA para decidir rotas.
 
+O modo Dinâmica atualiza fome, sede e diversão ao longo da visita.
+O modo Única reproduz o primeiro experimento com uma compra por pessoa.
+
+- [Necessidades dinâmicas e cinco experimentos](docs/jogos/necessidades.md)
 - [HTML autônomo](examples/park-live/standalone.html) — baixar e abrir no navegador.
 - [Arquitetura, instruções e resultados](docs/jogos/parque-2d.md).
 - [Dados reproduzíveis](docs/jogos/dados/parque-2d.json).
