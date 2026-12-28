@@ -1946,6 +1946,330 @@ function registerTerrainEffects(rules) {
 return {thermalErosion,clipMapTriangle,registerTerrainEffects};
 })();
 const __module18=(()=>{
+// Geo Notebook / Softdown — integer conservative visual terrain hydrology.
+// Height, water and sediment are scaled integer volume units per equal-area cell.
+const q=__module5;
+const check=q.requireInput
+const zero=q.parse('0'),one=q.parse('1'),sixteen=q.parse('16')
+const min=(a,b)=>a<b?a:b
+const sum=a=>a.reduce((s,v)=>s+v,0n)
+const fields=(o,keys,code)=>check(o&&typeof o==='object'&&!Array.isArray(o)&&
+  Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k)),code)
+const integer=(v,nonnegative=false)=>{
+  check(typeof v==='string'&&/^-?(0|[1-9][0-9]{0,31})(?![\s\S])/.test(v),'invalid_hydrology_integer')
+  const n=BigInt(v)
+  check(!nonnegative||n>=0n,'negative_hydrology_material')
+  return n
+}
+const rate=(v,upper=one)=>{
+  const r=q.parse(v)
+  check(q.compare(r,zero)>=0&&q.compare(r,upper)<=0,'invalid_hydrology_rate')
+  return r
+}
+const scaled=(v,r)=>v*r.n/r.d
+const bounded=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max
+function sizeOf(rows){
+  check(Array.isArray(rows)&&bounded(rows.length,1,128)&&Array.isArray(rows[0])&&bounded(rows[0].length,1,128),'invalid_hydrology_grid')
+  return {width:rows[0].length,height:rows.length}
+}
+function grid(rows,{width,height},nonnegative=false){
+  check(Array.isArray(rows)&&rows.length===height&&Array.from(rows).every(r=>Array.isArray(r)&&r.length===width),'invalid_hydrology_grid')
+  return rows.flatMap(r=>Array.from(r,v=>integer(v,nonnegative)))
+}
+const reshape=(a,{width,height})=>Array.from({length:height},(_,y)=>a.slice(y*width,(y+1)*width).map(String))
+function neighbors(i,width,height){
+  const x=i%width,y=Math.floor(i/width)
+  return [y>0?i-width:-1,x+1<width?i+1:-1,y+1<height?i+width:-1,x>0?i-1:-1]
+}
+// Apportion an integer amount by cumulative weights. Exact total, with a
+// deterministic rounding convention (north, east, south, west).
+function allocate(amount,weights,total){
+  let prefix=0n,previous=0n
+  return weights.map(w=>{
+    prefix+=w
+    const current=amount*prefix/total,part=current-previous
+    previous=current
+    return part
+  })
+}
+/** A synchronous, closed-domain conservative transport step. All fluxes
+ * depend only on the pre-step state; incoming water cannot flow onward
+ * within the same step. Sediment travels with the outgoing water. */
+function transport(heights,water,sediment,{width,height},flowRate){
+  const surface=heights.map((v,i)=>v+water[i])
+  const dw=water.map(()=>0n),ds=sediment.map(()=>0n),activity=water.map(()=>0n)
+  let waterMoved=0n,sedimentMoved=0n
+  for(let i=0;i<water.length;i++){
+    if(!water[i])continue
+    const ns=neighbors(i,width,height)
+    const drops=ns.map(j=>j>=0&&surface[i]>surface[j]?surface[i]-surface[j]:0n)
+    const total=sum(drops)
+    if(!total)continue
+    const outgoing=min(water[i],total*flowRate.n/(4n*flowRate.d))
+    if(!outgoing)continue
+    const volumes=allocate(outgoing,drops,total)
+    const load=sediment[i]*outgoing/water[i],loads=allocate(load,volumes,outgoing)
+    dw[i]-=outgoing;ds[i]-=load;activity[i]+=outgoing
+    waterMoved+=outgoing;sedimentMoved+=load
+    for(let k=0;k<4;k++)if(volumes[k]){
+      const j=ns[k]
+      dw[j]+=volumes[k];ds[j]+=loads[k];activity[j]+=volumes[k]
+    }
+  }
+  return {water:water.map((v,i)=>v+dw[i]),sediment:sediment.map((v,i)=>v+ds[i]),
+    activity,waterMoved,sedimentMoved}
+}
+
+function sedimentTransport(raw,steps=[]){
+  fields(raw,['heights','water','sediment','flowRate'],'invalid_sediment_transport')
+  const shape=sizeOf(raw.heights),heights=grid(raw.heights,shape),water=grid(raw.water,shape,true),sediment=grid(raw.sediment,shape,true)
+  const beforeWater=sum(water),beforeSediment=sum(sediment),r=transport(heights,water,sediment,shape,rate(raw.flowRate))
+  const afterWater=sum(r.water),afterSediment=sum(r.sediment)
+  if(beforeWater!==afterWater||beforeSediment!==afterSediment||r.water.some(v=>v<0n)||r.sediment.some(v=>v<0n))
+    throw new Error('sediment_conservation_failure')
+  steps.push({waterBefore:String(beforeWater),waterAfter:String(afterWater),sedimentBefore:String(beforeSediment),sedimentAfter:String(afterSediment)})
+  return {...shape,water:reshape(r.water,shape),sediment:reshape(r.sediment,shape),
+    waterMoved:String(r.waterMoved),sedimentMoved:String(r.sedimentMoved),waterTotal:String(afterWater),sedimentTotal:String(afterSediment),
+    exact:true,model:'integer_conservative_sediment_advection'}
+}
+
+function hydraulicErosion(raw,steps=[]){
+  fields(raw,['heights','bedrock','water','sediment','rain','evaporation','flowRate','capacity','erosionRate','depositionRate','iterations'],'invalid_hydraulic_erosion')
+  const shape=sizeOf(raw.heights),rock=grid(raw.bedrock,shape)
+  let heights=grid(raw.heights,shape),water=grid(raw.water,shape,true),sediment=grid(raw.sediment,shape,true)
+  check(rock.every((v,i)=>v<=heights[i]),'bedrock_above_terrain')
+  check(bounded(raw.iterations,0,64),'invalid_hydrology_iterations')
+  const rain=integer(raw.rain,true),evaporation=rate(raw.evaporation),flowRate=rate(raw.flowRate),
+    capacity=rate(raw.capacity,sixteen),erosionRate=rate(raw.erosionRate),depositionRate=rate(raw.depositionRate)
+  const initialWater=sum(water),initialTerrain=sum(heights),initialSediment=sum(sediment),initialSolid=initialTerrain+initialSediment
+  let rainfall=0n,evaporated=0n,eroded=0n,deposited=0n,waterMoved=0n,sedimentMoved=0n
+  for(let k=0;k<raw.iterations;k++){
+    water=water.map(v=>v+rain)
+    const added=rain*BigInt(water.length);rainfall+=added
+    const r=transport(heights,water,sediment,shape,flowRate)
+    water=r.water;sediment=r.sediment
+    waterMoved+=r.waterMoved;sedimentMoved+=r.sedimentMoved
+    let loss=0n,erosion=0n,deposition=0n
+    for(let i=0;i<water.length;i++){
+      const e=scaled(water[i],evaporation);water[i]-=e;loss+=e
+      // Empirical carrying capacity: transported water volume (in+out)
+      // times a tunable solid/water ratio. Dry cells deposit all sediment.
+      const target=water[i]?scaled(r.activity[i],capacity):0n
+      if(sediment[i]>target){
+        const d=water[i]?scaled(sediment[i]-target,depositionRate):sediment[i]
+        heights[i]+=d;sediment[i]-=d;deposition+=d
+      }else if(sediment[i]<target&&water[i]){
+        const d=min(heights[i]-rock[i],scaled(target-sediment[i],erosionRate))
+        heights[i]-=d;sediment[i]+=d;erosion+=d
+      }
+    }
+    evaporated+=loss;eroded+=erosion;deposited+=deposition
+    const waterTotal=sum(water),solidTotal=sum(heights)+sum(sediment)
+    if(waterTotal!==initialWater+rainfall-evaporated||solidTotal!==initialSolid||
+       water.some(v=>v<0n)||sediment.some(v=>v<0n)||heights.some((v,i)=>v<rock[i]))
+      throw new Error('hydraulic_conservation_failure')
+    steps.push({iteration:k+1,rain:String(added),evaporated:String(loss),eroded:String(erosion),deposited:String(deposition),
+      waterMoved:String(r.waterMoved),sedimentMoved:String(r.sedimentMoved),waterTotal:String(waterTotal),solidTotal:String(solidTotal)})
+  }
+  return {...shape,heights:reshape(heights,shape),water:reshape(water,shape),sediment:reshape(sediment,shape),
+    balance:{waterBefore:String(initialWater),rain:String(rainfall),evaporated:String(evaporated),waterAfter:String(sum(water)),
+      terrainBefore:String(initialTerrain),sedimentBefore:String(initialSediment),terrainAfter:String(sum(heights)),sedimentAfter:String(sum(sediment)),
+      solidBefore:String(initialSolid),solidAfter:String(sum(heights)+sum(sediment)),eroded:String(eroded),deposited:String(deposited),
+      waterMoved:String(waterMoved),sedimentMoved:String(sedimentMoved)},iterations:raw.iterations,
+    exact:true,model:'integer_closed_grid_hydraulic_erosion'}
+}
+function registerHydrology(rules){
+  const identity=x=>x
+  rules.set('sedimentTransport',['integer_conservative_sediment_advection',[identity],sedimentTransport])
+  rules.set('hydraulicErosion',['integer_closed_grid_water_solid_balance',[identity],hydraulicErosion])
+}
+
+return {sedimentTransport,hydraulicErosion,registerHydrology};
+})();
+const __module19=(()=>{
+// Geo Notebook / Softdown — deterministic global-coordinate heightfield tiles.
+const {requireInput}=__module5;
+const check=requireInput
+const bounded=(v,lo,hi)=>Number.isSafeInteger(v)&&v>=lo&&v<=hi
+const fields=(o,keys,code)=>check(o&&typeof o==='object'&&!Array.isArray(o)&&
+  Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k)),code)
+function height(v,positive=false){
+  check(typeof v==='string'&&/^-?(0|[1-9][0-9]{0,23})(?![\s\S])/.test(v),'invalid_procedural_height')
+  const n=BigInt(v)
+  check(!positive||n>=0n,'negative_terrain_amplitude')
+  return n
+}
+// A stateless, non-cryptographic uint32 coordinate mixer. Math.imul and
+// bitwise shifts specify modulo-2^32 operations independent of tile order.
+function hash(seed,x,y,octave){
+  let v=(seed+Math.imul(x,1597334677)+Math.imul(y,3812015801)+Math.imul(octave+1,3266489917))>>>0
+  v=Math.imul(v^(v>>>16),27644437)>>>0
+  v=Math.imul(v^(v>>>13),668265263)>>>0
+  return (v^(v>>>15))>>>0
+}
+const floorDiv=(a,b)=>a>=0n?a/b:-((-a+b-1n)/b)
+const sample=(seed,x,y,o,a)=>BigInt(hash(seed,x,y,o))*(2n*a)/4294967295n-a
+function octaveHeight(seed,x,y,index,{period,amplitude}){
+  const ix=Math.floor(x/period),iy=Math.floor(y/period),u=BigInt(x-ix*period),v=BigInt(y-iy*period),p=BigInt(period)
+  // Cubic smoothstep on each lattice axis, evaluated as a rational.
+  const den=p*p*p,fx=u*u*(3n*p-2n*u),fy=v*v*(3n*p-2n*v)
+  const a=sample(seed,ix,iy,index,amplitude),b=sample(seed,ix+1,iy,index,amplitude),
+    c=sample(seed,ix,iy+1,index,amplitude),d=sample(seed,ix+1,iy+1,index,amplitude)
+  return floorDiv((a*(den-fx)+b*fx)*(den-fy)+(c*(den-fx)+d*fx)*fy,den*den)
+}
+function terrainChunk(raw,steps=[]){
+  fields(raw,['seed','chunkX','chunkY','size','baseHeight','octaves','mesh'],'invalid_terrain_chunk')
+  const {seed,chunkX,chunkY,size}=raw
+  check(bounded(seed,0,4294967295)&&bounded(chunkX,-1000000,1000000)&&bounded(chunkY,-1000000,1000000)&&bounded(size,1,64)&&typeof raw.mesh==='boolean','invalid_terrain_chunk_coordinates')
+  check(Array.isArray(raw.octaves)&&bounded(raw.octaves.length,1,8),'invalid_terrain_octaves')
+  const base=height(raw.baseHeight),octaves=Array.from(raw.octaves,o=>{
+    fields(o,['period','amplitude'],'invalid_terrain_octave')
+    check(bounded(o.period,1,1024),'invalid_terrain_period')
+    return {period:o.period,amplitude:height(o.amplitude,true)}
+  })
+  const origin=[chunkX*size,chunkY*size],width=size+1,heights=[],vertices=[],triangles=[]
+  let lowest=null,highest=null
+  for(let y=0;y<width;y++){
+    const row=[]
+    for(let x=0;x<width;x++){
+      const wx=origin[0]+x,wy=origin[1]+y
+      let z=base
+      for(let i=0;i<octaves.length;i++)z+=octaveHeight(seed,wx,wy,i,octaves[i])
+      const value=String(z);row.push(value)
+      if(raw.mesh)vertices.push([String(wx),String(wy),value])
+      if(lowest===null||z<lowest)lowest=z
+      if(highest===null||z>highest)highest=z
+      if(raw.mesh&&x<size&&y<size){
+        const a=y*width+x,b=a+1,c=a+width,d=c+1
+        // CCW on XY, consistent diagonal and orientation across all tiles.
+        triangles.push([a,b,d],[a,d,c])
+      }
+    }
+    heights.push(row)
+  }
+  steps.push({seed,globalOrigin:origin,octaves:octaves.length,cells:size*size,samples:width*width,rounding:'floor_per_octave'})
+  return {origin,size,width,height:width,heights,minHeight:String(lowest),maxHeight:String(highest),
+    mesh:raw.mesh?{vertices,triangles}:null,exact:true,model:'global_integer_lattice_heightfield'}
+}
+function registerProceduralTerrain(rules){
+  rules.set('terrainChunk',['global_coordinate_integer_smooth_lattice',[x=>x],terrainChunk])
+}
+
+return {terrainChunk,registerProceduralTerrain};
+})();
+const __module20=(()=>{
+// Geo Notebook / Softdown — bounded numerical Mie series for nonabsorbing spheres.
+// Classical Riccati–Bessel identities; original implementation, no external code.
+const q=__module5;
+const check=q.requireInput
+function number(v,lo,hi,code){
+  if(typeof v==='string'){const r=q.parse(v);v=Number(r.n)/Number(r.d)}
+  check(typeof v==='number'&&Number.isFinite(v)&&v>=lo&&v<=hi,code)
+  return v===0?0:v
+}
+function list(v,lo,hi,max,code){
+  check(Array.isArray(v)&&v.length>=1&&v.length<=max,code)
+  return Array.from(v,x=>number(x,lo,hi,code))
+}
+// Miller downward recurrence for psi_n(z)=z*j_n(z). The n=0/1 pair
+// fixes normalization without dividing by a near-zero sine at resonances.
+function regular(z,n){
+  const top=Math.max(n+32,Math.ceil(z)+48),v=Array(top+2).fill(0)
+  v[top]=1
+  for(let k=top;k>0;k--){
+    v[k-1]=(2*k+1)*v[k]/z-v[k+1]
+    if(Math.abs(v[k-1])>1e140)for(let j=k-1;j<=top+1;j++)v[j]*=1e-140
+  }
+  const p0=Math.sin(z),p1=p0/z-Math.cos(z)
+  const scale=Math.abs(p0)>=Math.abs(p1)?p0/v[0]:p1/v[1]
+  return v.slice(0,n+1).map(a=>a*scale)
+}
+// chi_n=-z*y_n(z), growing solution. Recurrence upward is stable here.
+function irregular(z,n){
+  const v=[Math.cos(z),Math.cos(z)/z+Math.sin(z)]
+  for(let k=1;k<n;k++)v.push((2*k+1)*v[k]/z-v[k-1])
+  return v
+}
+// With xi=psi+i*chi, the real numerator is the real denominator.
+// Scale by hypot before squaring to avoid avoidable overflow.
+function coefficient(real,imag){
+  const d=Math.hypot(real,imag)
+  check(Number.isFinite(d)&&d>0,'mie_numerical_failure')
+  const r=real/d
+  return [r*r,-r*(imag/d)]
+}
+const abs2=a=>a[0]*a[0]+a[1]*a[1]
+const inner=(a,b)=>a[0]*b[0]+a[1]*b[1]
+function series(x,m){
+  const order=Math.ceil(x+4*Math.cbrt(x)+2)+8
+  const p=regular(x,order),c=irregular(x,order),s=regular(m*x,order)
+  const a=[],b=[]
+  let sca=0,ext=0,tail=0
+  for(let n=1;n<=order;n++){
+    const dp=p[n-1]-n*p[n]/x,dc=c[n-1]-n*c[n]/x,ds=s[n-1]-n*s[n]/(m*x)
+    const an=coefficient(m*s[n]*dp-p[n]*ds,m*s[n]*dc-c[n]*ds)
+    const bn=coefficient(s[n]*dp-m*p[n]*ds,s[n]*dc-m*c[n]*ds)
+    a.push(an);b.push(bn)
+    const term=(2*n+1)*(abs2(an)+abs2(bn))
+    sca+=term;ext+=(2*n+1)*(an[0]+bn[0])
+    if(n>order-4)tail+=term
+  }
+  const qSca=2*sca/(x*x),qExt=2*ext/(x*x)
+  check(Number.isFinite(qSca)&&qSca>0&&Number.isFinite(qExt)&&Math.abs(qExt-qSca)<=1e-10*Math.max(qExt,qSca)&&tail/sca<=1e-8,'mie_numerical_failure')
+  let moment=0
+  for(let i=0;i<order;i++){
+    const n=i+1
+    moment+=(2*n+1)/(n*(n+1))*inner(a[i],b[i])
+    if(i+1<order)moment+=n*(n+2)/(n+1)*(inner(a[i],a[i+1])+inner(b[i],b[i+1]))
+  }
+  const asymmetry=4*moment/(x*x*qSca)
+  check(Number.isFinite(asymmetry)&&Math.abs(asymmetry)<=1+1e-10,'mie_numerical_failure')
+  return {a,b,order,qSca,qExt,tailFraction:tail/sca,asymmetry}
+}
+function phase(x,{a,b,qSca},mu){
+  let previous=0,current=1
+  const s1=[0,0],s2=[0,0]
+  for(let i=0;i<a.length;i++){
+    const n=i+1,tau=n*mu*current-(n+1)*previous,k=(2*n+1)/(n*(n+1))
+    for(let j=0;j<2;j++){
+      s1[j]+=k*(a[i][j]*current+b[i][j]*tau)
+      s2[j]+=k*(a[i][j]*tau+b[i][j]*current)
+    }
+    const next=((2*n+1)*mu*current-(n+1)*previous)/n
+    previous=current;current=next
+  }
+  // Normalized unpolarized phase function per steradian.
+  return (abs2(s1)+abs2(s2))/(2*Math.PI*x*x*qSca)
+}
+function mieScatter(raw,steps=[]){
+  const keys=['wavelengthsNm','radiusNm','relativeIndex','cosTheta','numberDensity','pathLength']
+  check(raw&&typeof raw==='object'&&!Array.isArray(raw)&&Object.keys(raw).length===keys.length&&keys.every(k=>Object.hasOwn(raw,k)),'invalid_mie_input')
+  const waves=list(raw.wavelengthsNm,200,2000,32,'invalid_mie_wavelength'),
+    radius=number(raw.radiusNm,1,10000,'invalid_mie_radius'),
+    m=number(raw.relativeIndex,1.01,2.5,'invalid_mie_relative_index'),
+    angles=list(raw.cosTheta,-1,1,64,'invalid_mie_cosine'),
+    density=number(raw.numberDensity,0,1e18,'invalid_mie_density'),
+    path=number(raw.pathLength,0,1e6,'invalid_mie_path')
+  const area=Math.PI*(radius*1e-9)**2
+  const channels=waves.map(wavelengthNm=>{
+    const x=2*Math.PI*radius/wavelengthNm
+    check(x>=.05&&x<=20,'mie_size_parameter_out_of_range')
+    const s=series(x,m),crossSectionM2=area*s.qSca,betaPerMeter=density*crossSectionM2
+    const phaseSamples=angles.map(cosTheta=>({cosTheta,phasePerSteradian:phase(x,s,cosTheta)}))
+    check(phaseSamples.every(p=>Number.isFinite(p.phasePerSteradian)&&p.phasePerSteradian>=0),'mie_numerical_failure')
+    steps.push({wavelengthNm,sizeParameter:x,terms:s.order,tailFraction:s.tailFraction,energyRelativeResidual:Math.abs(s.qExt-s.qSca)/s.qSca})
+    return {wavelengthNm,sizeParameter:x,scatteringEfficiency:s.qSca,extinctionEfficiency:s.qExt,
+      crossSectionM2,betaPerMeter,opticalDepth:betaPerMeter*path,asymmetry:s.asymmetry,phaseSamples,terms:s.order,tailFraction:s.tailFraction}
+  })
+  return {channels,approximate:true,model:'mie_series_nonabsorbing_sphere',relativeIndex:m}
+}
+function registerMie(rules){
+  rules.set('mieScatter',['approx_mie_spherical_partial_wave_series',[x=>x],mieScatter])
+}
+
+return {mieScatter,registerMie};
+})();
+const __module21=(()=>{
 // Geo Notebook / Softdown. Exact parameter algebra and explicitly numerical
 // reference integrators for graphics. No external renderer or image decoder.
 const q=__module5;
@@ -2083,7 +2407,7 @@ function registerRenderEffects(rules) {
 
 return {blendTextureLayers,rayleighCoefficients,vaporCone,imageBasedLighting,integrateCrepuscularRay,registerRenderEffects};
 })();
-const __module19=(()=>{
+const __module22=(()=>{
 const q=__module5;
 const {point}=__module15;
 const {vector}=__module8;
@@ -2142,7 +2466,7 @@ function registerMaps(rules){
 
 return {registerMaps};
 })();
-const __module21=(()=>{
+const __module24=(()=>{
 const q=__module5;
 const {vector,format3,sub3,dot3,cross3,volumes}=__module8;
 const check=q.requireInput
@@ -2235,10 +2559,10 @@ function meshVolume({vertices,faces},steps){
 
 return {readMesh,meshVolume};
 })();
-const __module20=(()=>{
+const __module23=(()=>{
 const q=__module5;
 const {vector,add3,sub3,cross3,dot3,format3}=__module8;
-const {readMesh,meshVolume}=__module21;
+const {readMesh,meshVolume}=__module24;
 const {integerRoot}=__module11;
 const zero=q.parse('0')
 function smoothDirections(mesh){
@@ -2279,11 +2603,11 @@ function registerSmooth(rules){
 
 return {smoothDirections,unitNormal9,registerSmooth};
 })();
-const __module22=(()=>{
+const __module25=(()=>{
 const q=__module5;
 const {vector,format3,add3,sub3,scale3,dot3,det3}=__module8;
-const {readMesh,meshVolume}=__module21;
-const {smoothDirections}=__module20;
+const {readMesh,meshVolume}=__module24;
+const {smoothDirections}=__module23;
 const zero=q.parse('0'),one=q.parse('1'),two=q.parse('2')
 const check=q.requireInput
 const axes=[0,1,2]
@@ -2455,7 +2779,7 @@ function registerRig(rules){
 
 return {bindingMatrices,readRig,readSkin,rigFrames,bonePose,skinMesh,registerRig};
 })();
-const __module23=(()=>{
+const __module26=(()=>{
 const q=__module5;
 const {vector,format3,det3,cross3,dot3}=__module8;
 function readMatrix(rows){
@@ -2524,10 +2848,10 @@ function axis(value){
 
 return {registerAffine};
 })();
-const __module24=(()=>{
+const __module27=(()=>{
 const q=__module5;
 const {vector,sub3,cross3,dot3}=__module8;
-const {readMesh,meshVolume}=__module21;
+const {readMesh,meshVolume}=__module24;
 const zero=q.parse('0'),one=q.parse('1')
 const axes=[0,1,2]
 function triangle(vertices,ids,index){
@@ -2655,7 +2979,7 @@ function renderCheck(mesh,steps){
 
 return {conflict,tree,overlaps,scan,readSurface,prepareSurface,renderCheck};
 })();
-const __module25=(()=>{
+const __module28=(()=>{
 const {parse, add, format, requireInput}=__module5;
 // Each term is [coefficient, variable]. The empty name denotes a constant.
 function simplify(expression) {
@@ -2674,7 +2998,7 @@ function simplify(expression) {
 
 return {simplify};
 })();
-const __module26=(()=>{
+const __module29=(()=>{
 const q=__module5;
 const {sqrtInterval}=__module16;
 /**
@@ -2845,7 +3169,7 @@ function angleMeasure(a, b, c, bits, steps) {
 
 return {piInterval,atanInterval,angleMeasure};
 })();
-const __module27=(()=>{
+const __module30=(()=>{
 const {requireInput}=__module5;
 /** @typedef {{version: 1, op: string, args: unknown[]}} Request */
 /** @typedef {'verified'|'hypothesis'|'invalid'|'unsupported'|'inconclusive'} Status */
@@ -2866,7 +3190,7 @@ function report(request, status, rule, steps, result, diagnostic) {
 
 return {validate,report};
 })();
-const __module31=(()=>{
+const __module34=(()=>{
 // Geo Notebook — Rodrigo Lopes (Softdown / Softload). See LICENSE.md.
 // Experimental sign comparison via directed Taylor bounds. No external dependencies.
 const MAX_TERMS = 64
@@ -2949,7 +3273,7 @@ function compareMomentSigns(left, right, maxDegree = 12) {
 
 return {compareMomentSigns};
 })();
-const __module32=(()=>{
+const __module35=(()=>{
 const q=__module5;
 const moments=(a,p)=>a.reduce((sum,x)=>sum+BigInt(x)**BigInt(p),0n)
 const asQ=n=>({n,d:1n})
@@ -3014,14 +3338,14 @@ function tryMomentComparison(left,right) {
 
 return {moments,momentCertificate,tryMomentComparison};
 })();
-const __module30=(()=>{
+const __module33=(()=>{
 // Geo Notebook — Rodrigo Lopes (Softdown / Softload). See LICENSE.md.
 // Strategy selection is deterministic; heuristics never establish a sign.
 const {format,compare,mul}=__module5;
 const {integerRoot}=__module11;
 const {compareRadicalSums,readPrecision}=__module16;
-const {compareMomentSigns}=__module31;
-const {tryMomentComparison}=__module32;
+const {compareMomentSigns}=__module34;
+const {tryMomentComparison}=__module35;
 function residual(left,right,args) {
   const map=new Map()
   for(const [values,keys,sign] of [[left,args[0],1n],[right,args[1],-1n]]) {
@@ -3142,8 +3466,8 @@ function selectRadicalComparison(left,right,maxBits) {
 
 return {selectRadicalComparison};
 })();
-const __module29=(()=>{
-const {selectRadicalComparison}=__module30;
+const __module32=(()=>{
+const {selectRadicalComparison}=__module33;
 const {mul}=__module5;
 function costTerms(cost) {
   const terms=cost.radicals.slice()
@@ -3158,10 +3482,10 @@ function compareCosts(a,b,maxBits) {
 
 return {costTerms,compareCosts};
 })();
-const __module28=(()=>{
+const __module31=(()=>{
 const q=__module5;
 const {point,squaredDistance}=__module15;
-const {compareCosts}=__module29;
+const {compareCosts}=__module32;
 const needs=['food','drink','fun']
 const zero=()=>({n:0n,d:1n})
 const one=()=>({n:1n,d:1n})
@@ -3351,27 +3675,33 @@ const {registerPhysics}=__module9;
 const {registerProjectile}=__module13;
 const {registerTerrain}=__module14;
 const {registerTerrainEffects}=__module17;
-const {registerRenderEffects}=__module18;
-const {registerMaps}=__module19;
-const {registerSmooth}=__module20;
-const {registerRig}=__module22;
-const {registerAffine}=__module23;
-const {readSurface,renderCheck}=__module24;
+const {registerHydrology}=__module18;
+const {registerProceduralTerrain}=__module19;
+const {registerMie}=__module20;
+const {registerRenderEffects}=__module21;
+const {registerMaps}=__module22;
+const {registerSmooth}=__module23;
+const {registerRig}=__module25;
+const {registerAffine}=__module26;
+const {readSurface,renderCheck}=__module27;
 const {register3D}=__module8;
-const {readMesh,meshVolume}=__module21;
+const {readMesh,meshVolume}=__module24;
 const q=__module5;
 const geo=__module15;
-const {simplify}=__module25;
+const {simplify}=__module28;
 const {readRadicands,readPrecision,compareRadicalSums}=__module16;
-const {angleMeasure}=__module26;
-const {validate, report}=__module27;
-const {readWorld,readNpc,decideNpc}=__module28;
+const {angleMeasure}=__module29;
+const {validate, report}=__module30;
+const {readWorld,readNpc,decideNpc}=__module31;
 const rules = new Map()
 register3D(rules)
 registerRig(rules)
 registerMaps(rules)
 registerTerrain(rules)
 registerTerrainEffects(rules)
+registerHydrology(rules)
+registerProceduralTerrain(rules)
+registerMie(rules)
 registerRenderEffects(rules)
 registerProjectile(rules)
 registerPhysics(rules)
@@ -3441,6 +3771,8 @@ function runVerification(request,npcCompare) {
     return report(request, 'verified', rule, steps, result, 'ok')
   } catch (error) {
     if (!(error instanceof RangeError)) throw error
+    if(request?.op==='mieScatter'&&error.message==='mie_numerical_failure')
+      return report(request,'inconclusive',rule,steps,null,error.message)
     return report(request, 'invalid', rule, steps, null, error.message)
   }
 }
@@ -3755,7 +4087,7 @@ class ParkSimulation {
 
 return {HZ,SPEED,MAX_VISITORS,parkLayout,predictedWait,ParkSimulation};
 })();
-const __module33=(()=>{
+const __module36=(()=>{
 const WIDTH=960
 const HEIGHT=600
 const COLORS={food:'#e78a28',drink:'#247fc4',fun:'#8b5cc7'}
@@ -3969,7 +4301,7 @@ return {WIDTH,HEIGHT,COLORS,ParkRenderer};
 })();
 const __module0=(()=>{
 const {ParkSimulation,HZ,MAX_VISITORS}=__module1;
-const {ParkRenderer}=__module33;
+const {ParkRenderer}=__module36;
 const $=id=>document.getElementById(id)
 const canvas=$('park'),renderer=new ParkRenderer(canvas)
 let sim=new ParkSimulation({count:Number($('population').value),dynamic:$('mode').value!=='single'})

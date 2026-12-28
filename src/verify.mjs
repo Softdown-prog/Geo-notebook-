@@ -4,6 +4,9 @@ import {registerPhysics} from './physics-scene.mjs'
 import {registerProjectile} from './projectile.mjs'
 import {registerTerrain} from './terrain.mjs'
 import {registerTerrainEffects} from './terrain-effects.mjs'
+import {registerHydrology} from './hydrology.mjs'
+import {registerProceduralTerrain} from './procedural-terrain.mjs'
+import {registerMie} from './mie-scattering.mjs'
 import {registerRenderEffects} from './render-effects.mjs'
 import {registerMaps} from './maps.mjs'
 import {registerSmooth} from './smooth.mjs'
@@ -26,6 +29,9 @@ registerRig(rules)
 registerMaps(rules)
 registerTerrain(rules)
 registerTerrainEffects(rules)
+registerHydrology(rules)
+registerProceduralTerrain(rules)
+registerMie(rules)
 registerRenderEffects(rules)
 registerProjectile(rules)
 registerPhysics(rules)
@@ -95,6 +101,8 @@ function runVerification(request,npcCompare) {
     return report(request, 'verified', rule, steps, result, 'ok')
   } catch (error) {
     if (!(error instanceof RangeError)) throw error
+    if(request?.op==='mieScatter'&&error.message==='mie_numerical_failure')
+      return report(request,'inconclusive',rule,steps,null,error.message)
     return report(request, 'invalid', rule, steps, null, error.message)
   }
 }

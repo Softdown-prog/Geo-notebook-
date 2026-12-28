@@ -1,0 +1,17 @@
+{
+  "schema": "geo-notebook-mie-independent-v1",
+  "cases": 72,
+  "angleSamples": 432,
+  "scipy": "1.17.0",
+  "numpy": "2.3.5",
+  "maxErrors": {
+    "scaRelative": 9.903189379656396e-14,
+    "extRelative": 9.85878045867139e-14,
+    "gAbsolute": 2.099431739566171e-13,
+    "phaseAbsolute": 2.913225216616411e-13,
+    "phaseRelative": 8.048154680786532e-12,
+    "normalizationAbsolute": 2.1005419625907962e-13
+  },
+  "passed": true,
+  "reference": "SciPy spherical_jn/yn; direct complex coefficients; Legendre derivatives and Gauss-Legendre quadrature"
+}

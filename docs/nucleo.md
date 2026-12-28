@@ -79,6 +79,10 @@ entrada. Resultados maiores podem excedê-lo. Pontos são pares [x,y].
 | vaporCone | objeto de ápice, centro, raio, densidade e ponto | pertinência e densidade racional modelada |
 | imageBasedLighting | objeto de mapa RGB, normal e albedo | quadratura difusa aproximada |
 | crepuscularRay | objeto de segmentos, fundo e fase | integração aproximada de espalhamento único |
+| sedimentTransport | grades de altura, água, sedimento e taxa | transporte inteiro conservativo por passo |
+| hydraulicErosion | grades, rocha, chuva, evaporação e taxas | erosão/deposição discreta com balanço exato |
+| terrainChunk | seed, coordenadas globais, tamanho, oitavas, mesh | alturas inteiras e malha opcional com costuras exatas |
+| mieScatter | raio, índice real, ondas e cossenos, densidade e trajeto | série numérica de Mie para esferas não absorventes |
 | hypothesis | texto não vazio | null, enunciado apenas registrado no retorno |
 
 Uma expressão é uma soma de até 64 pares [coeficiente,nome]. Nome vazio
@@ -234,3 +238,6 @@ O [despachante de NPCs](jogos/npc-dispatch.md) escolhe execução serial ou
 paralela e limita os caches por entradas e bytes serializados. As operações
 de [terreno e luz](render-effects.md) separam cálculos exatos de integradores
 numéricos aproximados.
+
+A expansão de [hidrologia, chunks e Mie](terrain-hydrology.md) acrescenta
+quatro operações ao contrato e fila de cálculos independentes em Node.

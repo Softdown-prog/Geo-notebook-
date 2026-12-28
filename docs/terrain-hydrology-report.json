@@ -1,0 +1,4262 @@
+{
+  "schema": "geo-notebook-terrain-hydrology-v1",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "availableParallelism": 9
+  },
+  "samples": 3,
+  "terrain": {
+    "requests": 16,
+    "verified": 16,
+    "signature": "a2ddce1efa2f652e3e412294e51d710207ec4f07fbbe3a631f3cd0380c5385f9",
+    "times": {
+      "1": {
+        "samplesMs": [
+          149.49,
+          115.23,
+          112.803
+        ],
+        "medianMs": 115.23
+      },
+      "2": {
+        "samplesMs": [
+          248.309,
+          203.502,
+          197.284
+        ],
+        "medianMs": 203.502
+      },
+      "4": {
+        "samplesMs": [
+          164.885,
+          150.825,
+          143.236
+        ],
+        "medianMs": 150.825
+      }
+    },
+    "chunks": 16,
+    "verticesIncludingBorders": 67600,
+    "triangles": 131072,
+    "seams": 24,
+    "sharedSamples": 1560
+  },
+  "hydrology": {
+    "requests": 8,
+    "verified": 8,
+    "signature": "192ffce94e71f793a8707d4c6ae9eb52ffa16ec17cfb9b11d052a1e1f5f3468d",
+    "times": {
+      "1": {
+        "samplesMs": [
+          541.093,
+          439.629,
+          414.185
+        ],
+        "medianMs": 439.629
+      },
+      "2": {
+        "samplesMs": [
+          677.71,
+          440.202,
+          463.752
+        ],
+        "medianMs": 463.752
+      },
+      "4": {
+        "samplesMs": [
+          523.882,
+          413.592,
+          429.617
+        ],
+        "medianMs": 429.617
+      }
+    },
+    "cells": 32768,
+    "iterationsPerRegion": 32,
+    "cellIterations": 1048576,
+    "materialTotals": {
+      "waterBefore": "0",
+      "rain": "12582912",
+      "evaporated": "9769007",
+      "waterAfter": "2813905",
+      "terrainBefore": "33763839",
+      "sedimentBefore": "0",
+      "terrainAfter": "33602169",
+      "sedimentAfter": "161670",
+      "solidBefore": "33763839",
+      "solidAfter": "33763839",
+      "eroded": "208922",
+      "deposited": "47252",
+      "waterMoved": "1837622",
+      "sedimentMoved": "12367"
+    }
+  },
+  "stitchedRegion": {
+    "width": 127,
+    "height": 127,
+    "cells": 16129,
+    "iterations": 24,
+    "ms": 212.594,
+    "postErosionSeams": 4,
+    "balance": {
+      "waterBefore": "0",
+      "rain": "4645152",
+      "evaporated": "3293381",
+      "waterAfter": "1351771",
+      "terrainBefore": "17497221",
+      "sedimentBefore": "0",
+      "terrainAfter": "17416194",
+      "sedimentAfter": "81027",
+      "solidBefore": "17497221",
+      "solidAfter": "17497221",
+      "eroded": "96740",
+      "deposited": "15713",
+      "waterMoved": "697785",
+      "sedimentMoved": "6805"
+    },
+    "signature": "9686e35e666ce9dfa2b7cbe6efba0f68dc42d0c707b6f7bb5cf998afe6f4b453"
+  },
+  "mie": {
+    "requests": 96,
+    "verified": 96,
+    "signature": "d8dc71a4fbcb4dad094ec9b94d336941bb415cbb4d68e0204c1945fcd98b05e7",
+    "times": {
+      "1": {
+        "samplesMs": [
+          7.861,
+          2.685,
+          2.563
+        ],
+        "medianMs": 2.685
+      },
+      "2": {
+        "samplesMs": [
+          56.385,
+          70.068,
+          52.949
+        ],
+        "medianMs": 56.385
+      },
+      "4": {
+        "samplesMs": [
+          84.698,
+          60.874,
+          78.141
+        ],
+        "medianMs": 78.141
+      }
+    },
+    "phaseSamples": 6144,
+    "maxTail": 2.627245999759398e-29,
+    "maxEnergyResidual": 4.440892098500626e-16
+  },
+  "mieReferenceCases": [
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 4.058451048843331,
+        "relativeIndex": 1.01,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.051,
+        "scatteringEfficiency": 7.982871310607465e-10,
+        "extinctionEfficiency": 7.982871310607464e-10,
+        "crossSectionM2": 4.130756786522817e-26,
+        "betaPerMeter": 4.130756786522817e-16,
+        "opticalDepth": 4.130756786522817e-13,
+        "asymmetry": 0.0004177532545179733,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11924170130282526
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07456486230140583
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05968309250995529
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07464288643739873
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10812791822391331
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.11949078003632947
+          }
+        ],
+        "terms": 12,
+        "tailFraction": 3.047601681434712e-73
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 7.957747154594767,
+        "relativeIndex": 1.01,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.1,
+        "scatteringEfficiency": 1.1765971215667256e-8,
+        "extinctionEfficiency": 1.1765971215667256e-8,
+        "crossSectionM2": 2.340765599063001e-24,
+        "betaPerMeter": 2.340765599063001e-14,
+        "opticalDepth": 2.340765599063001e-11,
+        "asymmetry": 0.0016067592098641405,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11888769840909329
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07445375462263246
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05968293873398805
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07475385054202031
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10841703432062715
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.11984570288506477
+          }
+        ],
+        "terms": 12,
+        "tailFraction": 6.960774331133807e-64
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 15.915494309189533,
+        "relativeIndex": 1.01,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.2,
+        "scatteringEfficiency": 1.860727230436872e-7,
+        "extinctionEfficiency": 1.860727230436872e-7,
+        "crossSectionM2": 1.4807196823486021e-22,
+        "betaPerMeter": 1.480719682348602e-12,
+        "opticalDepth": 1.480719682348602e-9,
+        "asymmetry": 0.006437247709382938,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11745505869585397
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07400150229077983
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05968045717345787
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07520378595406607
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10959504738373137
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.12129318835601927
+          }
+        ],
+        "terms": 13,
+        "tailFraction": 3.319228407320857e-62
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 39.78873577297384,
+        "relativeIndex": 1.01,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.5,
+        "scatteringEfficiency": 0.0000067028963694228334,
+        "extinctionEfficiency": 0.000006702896369422835,
+        "crossSectionM2": 3.3337471569573845e-20,
+        "betaPerMeter": 3.3337471569573843e-10,
+        "opticalDepth": 3.3337471569573844e-7,
+        "asymmetry": 0.040659649841461844,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.10755591669729722
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07075911141452647
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05957767607544243
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07835019641318726
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.11810025487462648
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.13180732665200365
+          }
+        ],
+        "terms": 14,
+        "tailFraction": 2.1822623809626924e-54
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 79.57747154594767,
+        "relativeIndex": 1.01,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 1,
+        "scatteringEfficiency": 0.00008118716961248535,
+        "extinctionEfficiency": 0.00008118716961248532,
+        "crossSectionM2": 1.6151674199333953e-18,
+        "betaPerMeter": 1.6151674199333954e-8,
+        "opticalDepth": 0.000016151674199333953,
+        "asymmetry": 0.16730243659592242,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.07453738287757009
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.058252141378396745
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05789539777128335
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.08927965810975147
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.15210594395195434
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.17493048266935418
+          }
+        ],
+        "terms": 15,
+        "tailFraction": 9.80557027572026e-48
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 159.15494309189535,
+        "relativeIndex": 1.01,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 2,
+        "scatteringEfficiency": 0.000552765600955192,
+        "extinctionEfficiency": 0.000552765600955192,
+        "crossSectionM2": 4.398768888159046e-17,
+        "betaPerMeter": 4.3987688881590457e-7,
+        "opticalDepth": 0.00043987688881590457,
+        "asymmetry": 0.6106302518437692,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.0028485582930464857
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.011414171854182005
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.03225213051114339
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.10997708745865505
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.3179465091229207
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.4129906143920613
+          }
+        ],
+        "terms": 18,
+        "tailFraction": 7.590184868297853e-48
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 238.73241463784302,
+        "relativeIndex": 1.01,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 3,
+        "scatteringEfficiency": 0.0014646467323725372,
+        "extinctionEfficiency": 0.0014646467323725374,
+        "crossSectionM2": 2.6224398825804195e-16,
+        "betaPerMeter": 0.0000026224398825804197,
+        "opticalDepth": 0.0026224398825804196,
+        "asymmetry": 0.7949062703211183,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.005772472426918468
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0027079007564321865
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.0005341042593762892
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.05856940655877488
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.4950838410135777
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.7921242201391505
+          }
+        ],
+        "terms": 19,
+        "tailFraction": 6.581721673195467e-42
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 397.88735772973837,
+        "relativeIndex": 1.01,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 5,
+        "scatteringEfficiency": 0.004593307191494611,
+        "extinctionEfficiency": 0.004593307191494611,
+        "crossSectionM2": 2.2845235770809954e-15,
+        "betaPerMeter": 0.000022845235770809955,
+        "opticalDepth": 0.022845235770809956,
+        "asymmetry": 0.9084730886439053,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.0008750511932674321
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0014216524348984222
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.0011363031871499546
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.004382903895795185
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.5943037022011741
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 1.953414454635336
+          }
+        ],
+        "terms": 22,
+        "tailFraction": 9.995719156991004e-39
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 636.6197723675814,
+        "relativeIndex": 1.01,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 8,
+        "scatteringEfficiency": 0.012364957284323796,
+        "extinctionEfficiency": 0.012364957284323793,
+        "crossSectionM2": 1.5743552583362168e-14,
+        "betaPerMeter": 0.0001574355258336217,
+        "opticalDepth": 0.1574355258336217,
+        "asymmetry": 0.9581886671067138,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.0004927082760668806
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.00000457454394628848
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.0003138597092984823
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.0006726865463202723
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.14150537221832513
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 4.759140939468129
+          }
+        ],
+        "terms": 26,
+        "tailFraction": 7.445139334984042e-36
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 954.9296585513721,
+        "relativeIndex": 1.01,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 12,
+        "scatteringEfficiency": 0.028376667313524215,
+        "extinctionEfficiency": 0.028376667313524215,
+        "crossSectionM2": 8.129316368558872e-14,
+        "betaPerMeter": 0.0008129316368558872,
+        "opticalDepth": 0.8129316368558872,
+        "asymmetry": 0.9791126251418537,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.00013334764925943378
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.00011195336735003848
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.000007963935294666188
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.002529750155751051
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.06168405243125304
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 10.487766820221925
+          }
+        ],
+        "terms": 32,
+        "tailFraction": 2.574448466295283e-36
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 1273.2395447351628,
+        "relativeIndex": 1.01,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 16,
+        "scatteringEfficiency": 0.050761718479012584,
+        "extinctionEfficiency": 0.050761718479012584,
+        "crossSectionM2": 2.5852730930476994e-13,
+        "betaPerMeter": 0.0025852730930476992,
+        "opticalDepth": 2.5852730930476993,
+        "asymmetry": 0.9869846793827954,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.00006060429157493077
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.00016370163433193006
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.00013307490432491788
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.001361875587194429
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.014771115871796782
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 18.488077656024554
+          }
+        ],
+        "terms": 37,
+        "tailFraction": 3.694395172716931e-35
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 1591.4698534474076,
+        "relativeIndex": 1.01,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 19.999,
+        "scatteringEfficiency": 0.07939102229812606,
+        "extinctionEfficiency": 0.07939102229812606,
+        "crossSectionM2": 6.317105060045374e-13,
+        "betaPerMeter": 0.006317105060045374,
+        "opticalDepth": 6.317105060045374,
+        "asymmetry": 0.9911403475173747,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.00008661160037685046
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.00008880072308619245
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.00019755998572789613
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.00006195016127288334
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.03381331461776579
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 28.762929062183193
+          }
+        ],
+        "terms": 41,
+        "tailFraction": 1.9037370146342838e-32
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 4.058451048843331,
+        "relativeIndex": 1.1,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.051,
+        "scatteringEfficiency": 7.715148560338695e-8,
+        "extinctionEfficiency": 7.715148560338694e-8,
+        "crossSectionM2": 3.992222977752809e-24,
+        "betaPerMeter": 3.992222977752809e-14,
+        "opticalDepth": 3.992222977752809e-11,
+        "asymmetry": 0.0004323758179073322,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11923850171640485
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07456298979411073
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.059683091833133264
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07464475870529465
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10813092378393199
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.11949398187741227
+          }
+        ],
+        "terms": 12,
+        "tailFraction": 2.901895281274346e-73
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 7.957747154594767,
+        "relativeIndex": 1.1,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.1,
+        "scatteringEfficiency": 0.0000011379251135449682,
+        "extinctionEfficiency": 0.0000011379251135449682,
+        "crossSectionM2": 2.2638300836135993e-22,
+        "betaPerMeter": 2.2638300836135994e-12,
+        "opticalDepth": 2.2638300836135993e-9,
+        "asymmetry": 0.001662612360941848,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11887552262523177
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07444658640966782
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.059682928791382005
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07476101527967809
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10842850819000709
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.11985791160050892
+          }
+        ],
+        "terms": 12,
+        "tailFraction": 6.623439794243434e-64
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 15.915494309189533,
+        "relativeIndex": 1.1,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.2,
+        "scatteringEfficiency": 0.00001804559405001467,
+        "extinctionEfficiency": 0.000018045594050014665,
+        "crossSectionM2": 1.4360227470447648e-20,
+        "betaPerMeter": 1.436022747044765e-10,
+        "opticalDepth": 1.436022747044765e-7,
+        "asymmetry": 0.0066548804962486855,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11740833524078274
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07397331907531608
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05968030201252092
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07523191759464015
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10963965059979827
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.121340413571489
+          }
+        ],
+        "terms": 13,
+        "tailFraction": 3.1470100317995576e-62
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 39.78873577297384,
+        "relativeIndex": 1.1,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.5,
+        "scatteringEfficiency": 0.0006616369953571687,
+        "extinctionEfficiency": 0.0006616369953571689,
+        "crossSectionM2": 3.290712448236338e-18,
+        "betaPerMeter": 3.2907124482363384e-8,
+        "opticalDepth": 0.000032907124482363384,
+        "asymmetry": 0.04180928200959039,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.10733521888001352
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0706008423859328
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05957252637840289
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07850741041919022
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.11833099327334763
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.13204167390751997
+          }
+        ],
+        "terms": 14,
+        "tailFraction": 2.031662072737063e-54
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 79.57747154594767,
+        "relativeIndex": 1.1,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 1,
+        "scatteringEfficiency": 0.008341629704433915,
+        "extinctionEfficiency": 0.008341629704433917,
+        "crossSectionM2": 1.6595145011285548e-16,
+        "betaPerMeter": 0.0000016595145011285548,
+        "opticalDepth": 0.0016595145011285548,
+        "asymmetry": 0.17104564219297605,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.07397946398563615
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.05768127888411859
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.057830189881598264
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.08985748977623621
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.15282702409403004
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.1755676219964746
+          }
+        ],
+        "terms": 15,
+        "tailFraction": 8.7686032126225e-48
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 159.15494309189535,
+        "relativeIndex": 1.1,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 2,
+        "scatteringEfficiency": 0.05756107383674771,
+        "extinctionEfficiency": 0.05756107383674771,
+        "crossSectionM2": 4.580564715397985e-15,
+        "betaPerMeter": 0.000045805647153979845,
+        "opticalDepth": 0.04580564715397985,
+        "asymmetry": 0.6375196516225176,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.0011009466283350385
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.007884041115419547
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.029514767666643286
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.11216765197014313
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.32797997366254406
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.4254298515101923
+          }
+        ],
+        "terms": 18,
+        "tailFraction": 6.694529648131305e-48
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 238.73241463784302,
+        "relativeIndex": 1.1,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 3,
+        "scatteringEfficiency": 0.1583349257011738,
+        "extinctionEfficiency": 0.1583349257011738,
+        "crossSectionM2": 2.834975935060853e-14,
+        "betaPerMeter": 0.00028349759350608533,
+        "opticalDepth": 0.28349759350608533,
+        "asymmetry": 0.7878200139060677,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.006633463585330954
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.004742277232638387
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.0006044678194333451
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.054173012307018126
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.49840247354329303
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.8016492598339289
+          }
+        ],
+        "terms": 19,
+        "tailFraction": 5.5988114355327777e-42
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 397.88735772973837,
+        "relativeIndex": 1.1,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 5,
+        "scatteringEfficiency": 0.4770480478303305,
+        "extinctionEfficiency": 0.4770480478303305,
+        "crossSectionM2": 2.372642340766751e-13,
+        "betaPerMeter": 0.0023726423407667506,
+        "opticalDepth": 2.3726423407667507,
+        "asymmetry": 0.9062881240566132,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.0002752863844057191
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0026127539274507405
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.0005646641194109899
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.01031776573489912
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.5796314271382516
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 2.020364146229215
+          }
+        ],
+        "terms": 22,
+        "tailFraction": 8.874283605130658e-39
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 636.6197723675814,
+        "relativeIndex": 1.1,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 8,
+        "scatteringEfficiency": 1.1756971080656553,
+        "extinctionEfficiency": 1.175697108065655,
+        "crossSectionM2": 1.4969440506199626e-12,
+        "betaPerMeter": 0.014969440506199626,
+        "opticalDepth": 14.969440506199627,
+        "asymmetry": 0.9520516470207405,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.000013919869814399503
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0010541867530650564
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.0020307448595371104
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.004708617802828974
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10920721253714515
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 4.946045279032753
+          }
+        ],
+        "terms": 26,
+        "tailFraction": 7.25956323273748e-36
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 954.9296585513721,
+        "relativeIndex": 1.1,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 12,
+        "scatteringEfficiency": 2.2460672613798622,
+        "extinctionEfficiency": 2.2460672613798627,
+        "crossSectionM2": 6.434508728978664e-12,
+        "betaPerMeter": 0.06434508728978665,
+        "opticalDepth": 64.34508728978665,
+        "asymmetry": 0.969730415680412,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.00013671724891397118
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.00040303633344847625
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.001222832766697575
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.005342235852083796
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.1327420317445718
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 10.813654454998247
+          }
+        ],
+        "terms": 32,
+        "tailFraction": 3.0361352666269365e-36
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 1273.2395447351628,
+        "relativeIndex": 1.1,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 16,
+        "scatteringEfficiency": 3.0978910603377368,
+        "extinctionEfficiency": 3.0978910603377368,
+        "crossSectionM2": 1.5777429613214203e-11,
+        "betaPerMeter": 0.15777429613214203,
+        "opticalDepth": 157.77429613214204,
+        "asymmetry": 0.9752941488864685,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.0005146511321352572
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.000363705999414798
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.0010582209315746355
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.0011970270401690543
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.026323144395481494
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 18.676035152661385
+          }
+        ],
+        "terms": 37,
+        "tailFraction": 5.701098445787418e-35
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 1591.4698534474076,
+        "relativeIndex": 1.1,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 19.999,
+        "scatteringEfficiency": 3.44676841144498,
+        "extinctionEfficiency": 3.44676841144498,
+        "crossSectionM2": 2.742576873614283e-11,
+        "betaPerMeter": 0.2742576873614283,
+        "opticalDepth": 274.2576873614283,
+        "asymmetry": 0.9759321546161313,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.00044941253538816035
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0003624885238265344
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.0010684000900681963
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.00301316410802806
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.1018259086744665
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 27.969105035309532
+          }
+        ],
+        "terms": 41,
+        "tailFraction": 4.181333917192349e-32
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 4.058451048843331,
+        "relativeIndex": 1.33,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.051,
+        "scatteringEfficiency": 7.507175469366842e-7,
+        "extinctionEfficiency": 7.507175469366841e-7,
+        "crossSectionM2": 3.8846067800816055e-23,
+        "betaPerMeter": 3.8846067800816057e-13,
+        "opticalDepth": 3.8846067800816056e-10,
+        "asymmetry": 0.00047664966203182156,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11922859400936381
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0745574165447581
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05968308984802448
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07465033118268878
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10814012794223904
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.11950389651645014
+          }
+        ],
+        "terms": 12,
+        "tailFraction": 2.5969082830920677e-73
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 7.957747154594767,
+        "relativeIndex": 1.33,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.1,
+        "scatteringEfficiency": 0.00001109062536221216,
+        "extinctionEfficiency": 0.000011090625362212158,
+        "crossSectionM2": 2.206409810470509e-21,
+        "betaPerMeter": 2.206409810470509e-11,
+        "opticalDepth": 2.206409810470509e-8,
+        "asymmetry": 0.0018319588208691963,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11883773619388718
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07442523283320022
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05968289961818031
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07478235760222648
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10846370790725442
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.11989579948953813
+          }
+        ],
+        "terms": 12,
+        "tailFraction": 5.917734170449613e-64
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 15.915494309189533,
+        "relativeIndex": 1.33,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.2,
+        "scatteringEfficiency": 0.00017703636589325598,
+        "extinctionEfficiency": 0.00017703636589325603,
+        "crossSectionM2": 1.4088106369468558e-19,
+        "betaPerMeter": 1.4088106369468559e-9,
+        "opticalDepth": 0.0000014088106369468558,
+        "asymmetry": 0.0073185164935440465,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11726200186078019
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0738890666429139
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05967984598358422
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07531599992411349
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10977748689852117
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.12148830632724293
+          }
+        ],
+        "terms": 13,
+        "tailFraction": 2.788252492322147e-62
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 39.78873577297384,
+        "relativeIndex": 1.33,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.5,
+        "scatteringEfficiency": 0.006773139883838102,
+        "extinctionEfficiency": 0.006773139883838102,
+        "crossSectionM2": 3.368683414892812e-17,
+        "betaPerMeter": 3.368683414892812e-7,
+        "opticalDepth": 0.00033686834148928123,
+        "asymmetry": 0.045464781760751055,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.10659302319477672
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07011535439815518
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05955717420215782
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07898860193943513
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.11908431887269115
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.13282982521192782
+          }
+        ],
+        "terms": 14,
+        "tailFraction": 1.722932113972911e-54
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 79.57747154594767,
+        "relativeIndex": 1.33,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 1,
+        "scatteringEfficiency": 0.09392400121407171,
+        "extinctionEfficiency": 0.09392400121407173,
+        "crossSectionM2": 1.868558633523587e-15,
+        "betaPerMeter": 0.00001868558633523587,
+        "opticalDepth": 0.018685586335235867,
+        "asymmetry": 0.18451667398208974,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.07169908129423688
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.05575881218668068
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.057615049149634466
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.09175948933455699
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.1556153200338674
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.17830892164610382
+          }
+        ],
+        "terms": 15,
+        "tailFraction": 6.757997382579922e-48
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 159.15494309189535,
+        "relativeIndex": 1.33,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 2,
+        "scatteringEfficiency": 0.7129483218556684,
+        "extinctionEfficiency": 0.7129483218556683,
+        "crossSectionM2": 5.6734624796200595e-14,
+        "betaPerMeter": 0.000567346247962006,
+        "opticalDepth": 0.5673462479620061,
+        "asymmetry": 0.6697216915102517,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.004865184902491748
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0022643949948769507
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.023835561763656744
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.11591259378043921
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.3411430058218474
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.4395436945170063
+          }
+        ],
+        "terms": 18,
+        "tailFraction": 4.686586051735904e-48
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 238.73241463784302,
+        "relativeIndex": 1.33,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 3,
+        "scatteringEfficiency": 1.7533969840974128,
+        "extinctionEfficiency": 1.7533969840974128,
+        "crossSectionM2": 3.139445218742154e-13,
+        "betaPerMeter": 0.003139445218742154,
+        "opticalDepth": 3.139445218742154,
+        "asymmetry": 0.7832007711510386,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.0041199567255982405
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.007236687041052341
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.007940131584937886
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.042347356670615614
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.5071104509401911
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.8410722282416239
+          }
+        ],
+        "terms": 19,
+        "tailFraction": 4.3962719933225543e-42
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 397.88735772973837,
+        "relativeIndex": 1.33,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 5,
+        "scatteringEfficiency": 3.591032923629563,
+        "extinctionEfficiency": 3.591032923629563,
+        "crossSectionM2": 1.7860332518793302e-12,
+        "betaPerMeter": 0.017860332518793303,
+        "opticalDepth": 17.860332518793303,
+        "asymmetry": 0.8453404410928728,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.007645364751300441
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.002077332538482888
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.006769219810797855
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.03628947034649471
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.48188227119636534
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 2.077364596192733
+          }
+        ],
+        "terms": 22,
+        "tailFraction": 1.0315322945732363e-38
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 636.6197723675814,
+        "relativeIndex": 1.33,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 8,
+        "scatteringEfficiency": 3.315824504184323,
+        "extinctionEfficiency": 3.3158245041843237,
+        "crossSectionM2": 4.221838882129345e-12,
+        "betaPerMeter": 0.042218388821293446,
+        "opticalDepth": 42.218388821293445,
+        "asymmetry": 0.8040247702466475,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.005713731976442117
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.00414096286342404
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.01077890354062379
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.03870210880001333
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.17674869891048334
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 4.41179998644422
+          }
+        ],
+        "terms": 26,
+        "tailFraction": 2.2830887622378645e-35
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 954.9296585513721,
+        "relativeIndex": 1.33,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 12,
+        "scatteringEfficiency": 1.660397341968964,
+        "extinctionEfficiency": 1.660397341968964,
+        "crossSectionM2": 4.756688000478088e-12,
+        "betaPerMeter": 0.047566880004780876,
+        "opticalDepth": 47.56688000478088,
+        "asymmetry": 0.6568643800280192,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.049659811410869975
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.013532806779802831
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.00882614843537792
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.02580692632155324
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.18501458444039948
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 4.7600383055344
+          }
+        ],
+        "terms": 32,
+        "tailFraction": 3.709460707296715e-35
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 1273.2395447351628,
+        "relativeIndex": 1.33,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 16,
+        "scatteringEfficiency": 2.79261717671305,
+        "extinctionEfficiency": 2.79261717671305,
+        "crossSectionM2": 1.4222682490790878e-11,
+        "betaPerMeter": 0.14222682490790878,
+        "opticalDepth": 142.22682490790876,
+        "asymmetry": 0.8324733050064085,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.036535593147563564
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.002024353724027958
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.0031305447328131577
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.03217274136637863
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.15024142198855062
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 14.238199598314953
+          }
+        ],
+        "terms": 37,
+        "tailFraction": 5.8568107284113355e-34
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 1591.4698534474076,
+        "relativeIndex": 1.33,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 19.999,
+        "scatteringEfficiency": 2.140083137288488,
+        "extinctionEfficiency": 2.1400831372884874,
+        "crossSectionM2": 1.7028537514879678e-11,
+        "betaPerMeter": 0.17028537514879677,
+        "opticalDepth": 170.28537514879676,
+        "asymmetry": 0.7690645237634964,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.0895450966187978
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.008510151200337369
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.014119365691355147
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.02225940271219386
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.3333811905010366
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 17.84501904691611
+          }
+        ],
+        "terms": 41,
+        "tailFraction": 6.475714824295946e-31
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 4.058451048843331,
+        "relativeIndex": 1.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.051,
+        "scatteringEfficiency": 0.0000015608854297959576,
+        "extinctionEfficiency": 0.000001560885429795957,
+        "crossSectionM2": 8.07684081484159e-23,
+        "betaPerMeter": 8.07684081484159e-13,
+        "opticalDepth": 8.07684081484159e-10,
+        "asymmetry": 0.0005157586204473745,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11921967016142844
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07455256868582943
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05968308814425454
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07465517832413565
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10814833961733578
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.11951282656505062
+          }
+        ],
+        "terms": 12,
+        "tailFraction": 2.423631113980094e-73
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 7.957747154594767,
+        "relativeIndex": 1.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.1,
+        "scatteringEfficiency": 0.000023084093578520483,
+        "extinctionEfficiency": 0.000023084093578520493,
+        "crossSectionM2": 4.592434499771768e-21,
+        "betaPerMeter": 4.592434499771768e-11,
+        "opticalDepth": 4.592434499771768e-8,
+        "asymmetry": 0.0019817737649785085,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11880362856145522
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07440663923835819
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05968287456495958
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07480094070069464
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10849516892951244
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.11992999805376864
+          }
+        ],
+        "terms": 12,
+        "tailFraction": 5.517053913576748e-64
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 15.915494309189533,
+        "relativeIndex": 1.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.2,
+        "scatteringEfficiency": 0.0003700683947601901,
+        "extinctionEfficiency": 0.0003700683947601901,
+        "crossSectionM2": 2.944910715408356e-19,
+        "betaPerMeter": 2.944910715408356e-9,
+        "opticalDepth": 0.000002944910715408356,
+        "asymmetry": 0.007909214147474428,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11712873934500732
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0738153917763771
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05967945341224958
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07538951376748422
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10990159898512968
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.12162297792744253
+          }
+        ],
+        "terms": 13,
+        "tailFraction": 2.585547430675709e-62
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 39.78873577297384,
+        "relativeIndex": 1.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.5,
+        "scatteringEfficiency": 0.014566628235594552,
+        "extinctionEfficiency": 0.014566628235594554,
+        "crossSectionM2": 7.244846524615148e-17,
+        "betaPerMeter": 7.244846524615148e-7,
+        "opticalDepth": 0.0007244846524615148,
+        "asymmetry": 0.048866044180564845,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.1058709371891792
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.06967744355963963
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.0595436981314208
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07942182954683584
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.11980044293488
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.1335964201208385
+          }
+        ],
+        "terms": 14,
+        "tailFraction": 1.5517432840371653e-54
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 79.57747154594767,
+        "relativeIndex": 1.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 1,
+        "scatteringEfficiency": 0.2150975960428853,
+        "extinctionEfficiency": 0.21509759604288536,
+        "crossSectionM2": 4.279230707176114e-15,
+        "betaPerMeter": 0.00004279230707176114,
+        "opticalDepth": 0.04279230707176114,
+        "asymmetry": 0.19894249463608724,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.06902944092330973
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.053807107554670795
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05740221923390388
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.09365735481605549
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.15874875224915788
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.18158871848393782
+          }
+        ],
+        "terms": 15,
+        "tailFraction": 5.714505511226499e-48
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 159.15494309189535,
+        "relativeIndex": 1.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 2,
+        "scatteringEfficiency": 1.7984181632262635,
+        "extinctionEfficiency": 1.7984181632262632,
+        "crossSectionM2": 1.4311357021185346e-13,
+        "betaPerMeter": 0.0014311357021185346,
+        "opticalDepth": 1.4311357021185347,
+        "asymmetry": 0.6259531461237373,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.013042269355914798
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.006245679037851592
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.026882792255272108
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.11440352444178198
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.3237550877414584
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.4145352932326111
+          }
+        ],
+        "terms": 18,
+        "tailFraction": 3.5962572785295285e-48
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 238.73241463784302,
+        "relativeIndex": 1.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 3,
+        "scatteringEfficiency": 3.418056173204716,
+        "extinctionEfficiency": 3.418056173204716,
+        "crossSectionM2": 6.120006026977107e-13,
+        "betaPerMeter": 0.006120006026977107,
+        "opticalDepth": 6.120006026977107,
+        "asymmetry": 0.7343375215636783,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.01244164134399133
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.011962811087830757
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.011846459958197062
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.04489458335794753
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.4809447162185836
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.8081269138332072
+          }
+        ],
+        "terms": 19,
+        "tailFraction": 4.373092319751921e-42
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 397.88735772973837,
+        "relativeIndex": 1.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 5,
+        "scatteringEfficiency": 3.927826731583357,
+        "extinctionEfficiency": 3.927826731583357,
+        "crossSectionM2": 1.9535407498124204e-12,
+        "betaPerMeter": 0.019535407498124203,
+        "opticalDepth": 19.535407498124204,
+        "asymmetry": 0.7072947840169673,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.04465046372751051
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.008354583332363354
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.012471367656180635
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.0488693719634852
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.3103276916430078
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 1.9776615690403245
+          }
+        ],
+        "terms": 22,
+        "tailFraction": 1.8365206592121872e-38
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 636.6197723675814,
+        "relativeIndex": 1.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 8,
+        "scatteringEfficiency": 1.7777188616079485,
+        "extinctionEfficiency": 1.7777188616079487,
+        "crossSectionM2": 2.2634619540208164e-12,
+        "betaPerMeter": 0.022634619540208165,
+        "opticalDepth": 22.634619540208163,
+        "asymmetry": 0.4529323390432069,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.20729520897193454
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.02935044712298152
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.015260312802352126
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.09675542317155514
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.2505365699586884
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 2.2922256951806776
+          }
+        ],
+        "terms": 26,
+        "tailFraction": 8.376399482948895e-35
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 954.9296585513721,
+        "relativeIndex": 1.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 12,
+        "scatteringEfficiency": 2.4760009597925343,
+        "extinctionEfficiency": 2.4760009597925343,
+        "crossSectionM2": 7.093220253322666e-12,
+        "betaPerMeter": 0.07093220253322666,
+        "opticalDepth": 70.93220253322666,
+        "asymmetry": 0.7881886532162173,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.08125304406387837
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.002800301714153225
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.013432340906348445
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.04741261973670086
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.42769727602767915
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 7.57036599552815
+          }
+        ],
+        "terms": 32,
+        "tailFraction": 4.966892508029842e-35
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 1273.2395447351628,
+        "relativeIndex": 1.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 16,
+        "scatteringEfficiency": 2.419933366791412,
+        "extinctionEfficiency": 2.4199333667914114,
+        "crossSectionM2": 1.2324619432891708e-11,
+        "betaPerMeter": 0.12324619432891708,
+        "opticalDepth": 123.24619432891707,
+        "asymmetry": 0.7442331311737858,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.0003923048685512232
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0021354593752044536
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.02118315517104585
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.031695502811420785
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.2720351438212807
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 12.38575996254686
+          }
+        ],
+        "terms": 37,
+        "tailFraction": 1.3806311648952461e-33
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 1591.4698534474076,
+        "relativeIndex": 1.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 19.999,
+        "scatteringEfficiency": 2.036266317653064,
+        "extinctionEfficiency": 2.036266317653064,
+        "crossSectionM2": 1.620247212656154e-11,
+        "betaPerMeter": 0.1620247212656154,
+        "opticalDepth": 162.0247212656154,
+        "asymmetry": 0.7108830833755365,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11717546750289139
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0038182532527058087
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.011339369157959784
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.049561047325169444
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.33347397281212904
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 16.64371540657956
+          }
+        ],
+        "terms": 41,
+        "tailFraction": 1.4446699982356855e-30
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 4.058451048843331,
+        "relativeIndex": 2,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.051,
+        "scatteringEfficiency": 0.000004514825783735093,
+        "extinctionEfficiency": 0.000004514825783735091,
+        "crossSectionM2": 2.336207928261437e-22,
+        "betaPerMeter": 2.3362079282614373e-12,
+        "opticalDepth": 2.3362079282614374e-9,
+        "asymmetry": 0.0006618983628601188,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11918567927355872
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0745347356460829
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.059683081962451784
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07467300855621875
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10817932915797109
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.11954684088532938
+          }
+        ],
+        "terms": 12,
+        "tailFraction": 2.0871667722196413e-73
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 7.957747154594767,
+        "relativeIndex": 2,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.1,
+        "scatteringEfficiency": 0.00006693320257991963,
+        "extinctionEfficiency": 0.00006693320257991963,
+        "crossSectionM2": 1.3315937559456764e-20,
+        "betaPerMeter": 1.3315937559456764e-10,
+        "opticalDepth": 1.3315937559456765e-7,
+        "asymmetry": 0.002542907307863262,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11867332793731593
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07433811229267027
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.059682783547599094
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07486942641536687
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10861421159214339
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.12006064319230528
+          }
+        ],
+        "terms": 12,
+        "tailFraction": 4.739665164575208e-64
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 15.915494309189533,
+        "relativeIndex": 2,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.2,
+        "scatteringEfficiency": 0.0010836909234642452,
+        "extinctionEfficiency": 0.0010836909234642454,
+        "crossSectionM2": 8.623738362657772e-19,
+        "betaPerMeter": 8.623738362657773e-9,
+        "opticalDepth": 0.000008623738362657772,
+        "asymmetry": 0.010143023222541982,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11661342944395918
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07354174648178921
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05967801968008418
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07566251645085506
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.11037631411700523
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.12214368330449184
+          }
+        ],
+        "terms": 13,
+        "tailFraction": 2.1945148375503186e-62
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 39.78873577297384,
+        "relativeIndex": 2,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.5,
+        "scatteringEfficiency": 0.045663784453538504,
+        "extinctionEfficiency": 0.045663784453538504,
+        "crossSectionM2": 2.271130317519843e-16,
+        "betaPerMeter": 0.000002271130317519843,
+        "opticalDepth": 0.002271130317519843,
+        "asymmetry": 0.06267089924498423,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.10281666600489844
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.06795392378640741
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05949243331835789
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.081124046819408
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.12276539924572306
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.136835952693101
+          }
+        ],
+        "terms": 14,
+        "tailFraction": 1.2284701120431313e-54
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 79.57747154594767,
+        "relativeIndex": 2,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 1,
+        "scatteringEfficiency": 0.7968302615763708,
+        "extinctionEfficiency": 0.796830261576371,
+        "crossSectionM2": 1.5852434366885923e-14,
+        "betaPerMeter": 0.00015852434366885924,
+        "opticalDepth": 0.15852434366885923,
+        "asymmetry": 0.2761985078164408,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.053507776927423416
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.04387568208065162
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05640573732735291
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.10320832904804872
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.1760968230154973
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.200556207685763
+          }
+        ],
+        "terms": 15,
+        "tailFraction": 3.826579688226051e-48
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 159.15494309189535,
+        "relativeIndex": 2,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 2,
+        "scatteringEfficiency": 4.770439836353259,
+        "extinctionEfficiency": 4.770439836353259,
+        "crossSectionM2": 3.796195403390568e-13,
+        "betaPerMeter": 0.0037961954033905684,
+        "opticalDepth": 3.7961954033905685,
+        "asymmetry": 0.5056139611944181,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.02311081818613099
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.03159221238668297
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.03937152788834905
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07225624224626169
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.32349911176129165
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.4606093201170234
+          }
+        ],
+        "terms": 18,
+        "tailFraction": 3.360721261406335e-48
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 238.73241463784302,
+        "relativeIndex": 2,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 3,
+        "scatteringEfficiency": 3.0361706330952036,
+        "extinctionEfficiency": 3.0361706330952045,
+        "crossSectionM2": 5.436242598684951e-13,
+        "betaPerMeter": 0.005436242598684951,
+        "opticalDepth": 5.436242598684951,
+        "asymmetry": 0.3907712159235912,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.14218945166807118
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.04334389970707348
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.03786741167770063
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.06096540430559901
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.30703211720883344
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.6701124140465387
+          }
+        ],
+        "terms": 19,
+        "tailFraction": 1.2257118324628285e-41
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 397.88735772973837,
+        "relativeIndex": 2,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 5,
+        "scatteringEfficiency": 2.8525159192403526,
+        "extinctionEfficiency": 2.8525159192403526,
+        "crossSectionM2": 1.4187250274856997e-12,
+        "betaPerMeter": 0.014187250274856997,
+        "opticalDepth": 14.187250274856996,
+        "asymmetry": 0.606222346634466,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.1770698947556108
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.016425946347498926
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.029421184524304984
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.06133174927089952
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.40234557937817883
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 1.4451642211693656
+          }
+        ],
+        "terms": 22,
+        "tailFraction": 6.373851282475841e-38
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 636.6197723675814,
+        "relativeIndex": 2,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 8,
+        "scatteringEfficiency": 2.307725899833467,
+        "extinctionEfficiency": 2.307725899833467,
+        "crossSectionM2": 2.9382878740775074e-12,
+        "betaPerMeter": 0.029382878740775074,
+        "opticalDepth": 29.382878740775073,
+        "asymmetry": 0.5376850229443251,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.34283876168570854
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.02718937996701311
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.02665515211621432
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.03182047416279994
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.09758297033441984
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 2.967285304621068
+          }
+        ],
+        "terms": 26,
+        "tailFraction": 1.6854074195831672e-34
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 954.9296585513721,
+        "relativeIndex": 2,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 12,
+        "scatteringEfficiency": 2.6694984815493084,
+        "extinctionEfficiency": 2.6694984815493084,
+        "crossSectionM2": 7.647549820467865e-12,
+        "betaPerMeter": 0.07647549820467865,
+        "opticalDepth": 76.47549820467866,
+        "asymmetry": 0.6711422062491924,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.5396454974216419
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.010887675850409687
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.027007032090211786
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.04519937894786393
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.16516824963699217
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 7.81824331453326
+          }
+        ],
+        "terms": 32,
+        "tailFraction": 1.2908803826052154e-34
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 1273.2395447351628,
+        "relativeIndex": 2,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 16,
+        "scatteringEfficiency": 2.2369860675822957,
+        "extinctionEfficiency": 2.2369860675822957,
+        "crossSectionM2": 1.1392876489069539e-11,
+        "betaPerMeter": 0.11392876489069538,
+        "opticalDepth": 113.92876489069538,
+        "asymmetry": 0.6150756138027671,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.8242829202091503
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.012423363911419481
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.02557205607080374
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07735227160283284
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.02439293186758508
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 11.857553183081881
+          }
+        ],
+        "terms": 37,
+        "tailFraction": 4.8454284778553755e-33
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 1591.4698534474076,
+        "relativeIndex": 2,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 19.999,
+        "scatteringEfficiency": 1.9983674549362127,
+        "extinctionEfficiency": 1.9983674549362127,
+        "crossSectionM2": 1.5900912717816858e-11,
+        "betaPerMeter": 0.1590091271781686,
+        "opticalDepth": 159.0091271781686,
+        "asymmetry": 0.621893157948229,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.8369931145541643
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0065829955524111085
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.03737437226960682
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07460293679619984
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.26317150679625745
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 16.051297370852765
+          }
+        ],
+        "terms": 41,
+        "tailFraction": 7.370365644232676e-30
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 4.058451048843331,
+        "relativeIndex": 2.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.051,
+        "scatteringEfficiency": 0.000007317426691857867,
+        "extinctionEfficiency": 0.000007317426691857866,
+        "crossSectionM2": 3.786420799131606e-22,
+        "betaPerMeter": 3.786420799131606e-12,
+        "opticalDepth": 3.786420799131606e-9,
+        "asymmetry": 0.0008536783018244907,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11914046174834635
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07451160060695819
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05968307402391775
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07469613979726776
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10822028563896839
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.11959208938208896
+          }
+        ],
+        "terms": 12,
+        "tailFraction": 1.9013476848838342e-73
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 7.957747154594767,
+        "relativeIndex": 2.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.1,
+        "scatteringEfficiency": 0.00010865836361484887,
+        "extinctionEfficiency": 0.00010865836361484887,
+        "crossSectionM2": 2.161689459697468e-20,
+        "betaPerMeter": 2.1616894596974681e-10,
+        "opticalDepth": 2.161689459697468e-7,
+        "asymmetry": 0.0032817730273106476,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11849933616942346
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07424893887246313
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05968266639548935
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07495854384442407
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.10877210287251125
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.12023509175192465
+          }
+        ],
+        "terms": 12,
+        "tailFraction": 4.310751018442297e-64
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 15.915494309189533,
+        "relativeIndex": 2.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.2,
+        "scatteringEfficiency": 0.0017709984492983875,
+        "extinctionEfficiency": 0.0017709984492983875,
+        "crossSectionM2": 1.4093157870695988e-18,
+        "betaPerMeter": 1.4093157870695989e-8,
+        "opticalDepth": 0.000014093157870695988,
+        "asymmetry": 0.01312535655029389,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.11591460037261464
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.07318114528285925
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05967615673864741
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.07602223103602088
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.11101521466686663
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.12284975908014624
+          }
+        ],
+        "terms": 13,
+        "tailFraction": 1.980111825462249e-62
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 39.78873577297384,
+        "relativeIndex": 2.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 0.5,
+        "scatteringEfficiency": 0.07842660729283046,
+        "extinctionEfficiency": 0.07842660729283045,
+        "crossSectionM2": 3.900619443931518e-16,
+        "betaPerMeter": 0.0000039006194439315184,
+        "opticalDepth": 0.0039006194439315184,
+        "asymmetry": 0.0831396707548615,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.09816273978167386
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.06545229933653794
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.059420864557821355
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.08359254100610797
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.12721794087931962
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.14176401851761752
+          }
+        ],
+        "terms": 14,
+        "tailFraction": 1.053797554528272e-54
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 79.57747154594767,
+        "relativeIndex": 2.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 1,
+        "scatteringEfficiency": 1.8547441254560626,
+        "extinctionEfficiency": 1.8547441254560626,
+        "crossSectionM2": 3.689896196712336e-14,
+        "betaPerMeter": 0.0003689896196712336,
+        "opticalDepth": 0.3689896196712336,
+        "asymmetry": 0.44925927399952365,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.016639115063739596
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.022201925500888234
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05482082034156742
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.12422181802927586
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.21467699445716332
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.24315873646235214
+          }
+        ],
+        "terms": 15,
+        "tailFraction": 2.4215041533000928e-48
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 159.15494309189535,
+        "relativeIndex": 2.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 2,
+        "scatteringEfficiency": 3.601555226292408,
+        "extinctionEfficiency": 3.601555226292408,
+        "crossSectionM2": 2.8660265854144325e-13,
+        "betaPerMeter": 0.0028660265854144325,
+        "opticalDepth": 2.8660265854144327,
+        "asymmetry": 0.15868170259375383,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.16511254622818888
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.045513994885526265
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.059563828600418464
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.05458310156834374
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.205612133793329
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.3053548710789825
+          }
+        ],
+        "terms": 18,
+        "tailFraction": 6.556582161485877e-48
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 238.73241463784302,
+        "relativeIndex": 2.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 3,
+        "scatteringEfficiency": 2.298374820470334,
+        "extinctionEfficiency": 2.298374820470334,
+        "crossSectionM2": 4.115224279752765e-13,
+        "betaPerMeter": 0.004115224279752765,
+        "opticalDepth": 4.115224279752765,
+        "asymmetry": 0.5368533770360066,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.025691445889946533
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.0380421147202646
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.021710298257331694
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.049742202606045276
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.3774528371872062
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 0.7009160122733515
+          }
+        ],
+        "terms": 19,
+        "tailFraction": 2.3947442876486847e-41
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 397.88735772973837,
+        "relativeIndex": 2.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 5,
+        "scatteringEfficiency": 2.3123250646001576,
+        "extinctionEfficiency": 2.3123250646001576,
+        "crossSectionM2": 1.1500561377075042e-12,
+        "betaPerMeter": 0.011500561377075042,
+        "opticalDepth": 11.500561377075043,
+        "asymmetry": 0.3967403884750222,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.04140022364636607
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.050085543458134096
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.05824223842811889
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.02295666919360851
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.2524048161644764
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 1.1688678264747947
+          }
+        ],
+        "terms": 22,
+        "tailFraction": 1.1817890697170388e-37
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 636.6197723675814,
+        "relativeIndex": 2.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 8,
+        "scatteringEfficiency": 2.8529439720953826,
+        "extinctionEfficiency": 2.852943972095383,
+        "crossSectionM2": 3.632481084185652e-12,
+        "betaPerMeter": 0.03632481084185652,
+        "opticalDepth": 36.32481084185652,
+        "asymmetry": 0.6603024955989811,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.12115694220550008
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.022013742482990453
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.020731341780570633
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.024267758676123123
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.06259268493512049
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 3.9155291508737537
+          }
+        ],
+        "terms": 26,
+        "tailFraction": 2.198462079868063e-34
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 954.9296585513721,
+        "relativeIndex": 2.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 12,
+        "scatteringEfficiency": 2.180043840298202,
+        "extinctionEfficiency": 2.180043840298202,
+        "crossSectionM2": 6.2453655601289546e-12,
+        "betaPerMeter": 0.06245365560128954,
+        "opticalDepth": 62.45365560128954,
+        "asymmetry": 0.5549191118251628,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.28711859528493544
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.015135390477767349
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.029129333257858457
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.03561752233944662
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.05244275183250087
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 6.3418340899045775
+          }
+        ],
+        "terms": 32,
+        "tailFraction": 3.3432011023647138e-34
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 1273.2395447351628,
+        "relativeIndex": 2.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 16,
+        "scatteringEfficiency": 2.37754559774277,
+        "extinctionEfficiency": 2.37754559774277,
+        "crossSectionM2": 1.210874029782838e-11,
+        "betaPerMeter": 0.1210874029782838,
+        "opticalDepth": 121.08740297828379,
+        "asymmetry": 0.6028626390092341,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.08360223102895166
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.02118716233125318
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.031860331806004456
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.044585639640472345
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.17427892069362924
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 12.159410967837522
+          }
+        ],
+        "terms": 37,
+        "tailFraction": 1.9349714660908948e-31
+      }
+    },
+    {
+      "input": {
+        "wavelengthsNm": [
+          500
+        ],
+        "radiusNm": 1591.4698534474076,
+        "relativeIndex": 2.5,
+        "cosTheta": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          0.9,
+          1
+        ],
+        "numberDensity": 10000000000,
+        "pathLength": 1000
+      },
+      "result": {
+        "wavelengthNm": 500,
+        "sizeParameter": 19.999,
+        "scatteringEfficiency": 2.629400162599246,
+        "extinctionEfficiency": 2.6294001625992456,
+        "crossSectionM2": 2.0922009304359207e-11,
+        "betaPerMeter": 0.20922009304359207,
+        "opticalDepth": 209.22009304359207,
+        "asymmetry": 0.6105494943541226,
+        "phaseSamples": [
+          {
+            "cosTheta": -1,
+            "phasePerSteradian": 0.29053983565956104
+          },
+          {
+            "cosTheta": -0.5,
+            "phasePerSteradian": 0.028931964595575784
+          },
+          {
+            "cosTheta": 0,
+            "phasePerSteradian": 0.03396136209685514
+          },
+          {
+            "cosTheta": 0.5,
+            "phasePerSteradian": 0.049260697781769766
+          },
+          {
+            "cosTheta": 0.9,
+            "phasePerSteradian": 0.09151425471384035
+          },
+          {
+            "cosTheta": 1,
+            "phasePerSteradian": 21.0824343371562
+          }
+        ],
+        "terms": 41,
+        "tailFraction": 8.912824797076929e-29
+      }
+    }
+  ]
+}

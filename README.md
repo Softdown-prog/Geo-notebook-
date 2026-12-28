@@ -128,3 +128,10 @@ Contato: softloady@gmail.com.
 mistura de texturas, Rayleigh, cone de vapor, iluminação por ambiente e raios
 crepusculares. Execute `node experiments/render-effects-report.mjs` para
 reproduzir os cálculos sintéticos. Não é um renderizador GPU.
+
+## Hidrologia, terreno procedural e dispersão Mie
+
+[Erosão hidráulica, sedimentos, chunks globais e série de Mie](docs/terrain-hydrology.md),
+com balanço de materiais por BigInt e lotes determinísticos em Node.
+Execute `node experiments/terrain-hydrology-report.mjs` para reproduzir
+os ensaios; o núcleo óptico é aproximado e não é um renderizador.

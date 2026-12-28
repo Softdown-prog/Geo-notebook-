@@ -91,3 +91,9 @@ por intervalos.
 Próximo passo: erosão hidráulica separada com balanço, recorte por chunks
 com atributos, receitas/layers por máscaras de terreno, validação independente
 e integração do gerador de texturas e iluminação com pipeline de render.
+
+## Continuação
+
+A expansão seguinte de [hidrologia, chunks e Mie](terrain-hydrology.md)
+implementa erosão hidráulica, transporte de sedimentos, geração procedural
+e série de Mie aproximada, em módulos separados.
