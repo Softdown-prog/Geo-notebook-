@@ -6,6 +6,8 @@ export function compileRigJob(job){
   if(job.rig===undefined)return job
   check(job.poses===undefined&&job.motion===undefined&&job.skeleton===undefined,'rig_contract_conflict')
   check(Array.isArray(job.parts)&&job.parts.length>=1&&job.parts.length<=32,'invalid_job')
+  check(job.rig&&typeof job.rig==='object','invalid_rig')
+  check(job.rig.continuous===undefined||typeof job.rig.continuous==='boolean','invalid_continuous_flag')
   const rig=readRig(job.rig)
   for(const part of job.parts){
     check(part&&part.parent==null,'rig_part_parent_forbidden')
@@ -23,7 +25,7 @@ export function deformRig(compiled,frame){
   const world=bonePose(compiled.rig,frame)
   return compiled.skins.map(skin=>skinMesh(compiled.rig,skin,world))
 }
-export function rigCoverage(job,poses){
+export function rigCoverage(job,poses,deformation=[]){
   const rig=readRig(job.rig)
   const equal=(a,b)=>compare(a,b)===0
   // A single shared rigid transform or a common translation preserves
@@ -34,12 +36,16 @@ export function rigCoverage(job,poses){
     const a=poses[from],key=job.poses[from].segment
     const start=rig.keys[key],end=rig.keys[key+1]??start
     const translation=start.angles.every((x,i)=>equal(x,end.angles[i]))
-    const certified=rigid||translation
-    const rejected=a.decision==='reject'||p.decision==='reject'
-    const clear=certified&&a.decision==='candidate'&&p.decision==='candidate'
+    const proof=deformation[from]
+    const certified=rigid||translation||Boolean(proof?.affine&&proof.pending===0&&proof.unresolved===0)
+    const rejected=a.decision==='reject'||p.decision==='reject'||Boolean(proof?.witnesses.length)
+    const clear=certified&&(!proof||proof.pending===0)&&a.decision==='candidate'&&p.decision==='candidate'
     return {from,to:from+1,decision:rejected?'reject':clear?'candidate':'review',
-      reason:rejected?'sample_rejected':clear?(rigid?'shared_rigid_arc':'common_translation'):
-        certified?'sample_pending_or_review':'continuous_skinning_not_certified'}
+      reason:proof?.witnesses.length?'continuous_zero_area':rejected?'sample_rejected':clear?
+        (rigid?'shared_rigid_arc':translation?'common_translation':'shared_positive_affine'):
+        certified?'sample_pending_or_review':proof&&proof.pending===0&&proof.unresolved===0?
+        'continuous_faces_nonzero_contacts_unresolved':'continuous_skinning_not_certified',
+      ...(proof?{deformation:proof}:{})}
   })
   return {method:'rational_half_angle_lbs',sampleDecision:poses.some(p=>p.decision==='reject')?'reject':
     poses.every(p=>p.decision==='candidate')?'candidate':'review',intervals}

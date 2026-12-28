@@ -1,6 +1,7 @@
 import * as q from './rational.mjs'
-import {vector,format3,add3,sub3,scale3,dot3} from './geometry3d.mjs'
-import {readMesh} from './mesh3d.mjs'
+import {vector,format3,add3,sub3,scale3,dot3,det3} from './geometry3d.mjs'
+import {readMesh,meshVolume} from './mesh3d.mjs'
+import {smoothDirections} from './smooth.mjs'
 
 const zero=q.parse('0'),one=q.parse('1'),two=q.parse('2')
 const check=q.requireInput
@@ -10,6 +11,7 @@ const eq=(a,b)=>q.compare(a,b)===0
 const lerp=(a,b,t)=>q.add(a,q.mul(q.sub(b,a),t))
 const mv=(m,v)=>m.map(row=>dot3(row,v))
 const mm=(a,b)=>a.map(row=>axes.map(i=>dot3(row,b.map(r=>r[i]))))
+const transpose=m=>axes.map(i=>m.map(r=>r[i]))
 const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max
 
 function axis(value){
@@ -37,12 +39,25 @@ function matrix4(r,p){
   return [...r.map((row,i)=>[...row,p[i]].map(q.format)),['0','0','0','1']]
 }
 
+function readRotation(rows){
+  check(Array.isArray(rows)&&rows.length===3,'invalid_bind_rotation')
+  const m=Array.from(rows,vector)
+  check(m.every((row,i)=>m.every((other,j)=>eq(dot3(row,other),i===j?one:zero)))
+    &&eq(det3(...m),one),'invalid_bind_rotation')
+  return m
+}
+
+export function bindingMatrices(rig){
+  return rig.bindings.map(({R,p,inverse},i)=>({name:rig.bones[i].name,
+    bind:matrix4(R,p),inverseBind:matrix4(inverse,scale3(mv(inverse,p),q.parse('-1')))}))
+}
+
 export function readRig(input){
   check(input&&Array.isArray(input.bones)&&integer(input.bones.length,1,64)
     &&Array.isArray(input.keys)&&integer(input.keys.length,1,32)
     &&integer(input.steps,1,32),'invalid_rig')
   check((input.keys.length-1)*input.steps+1<=256,'too_many_rig_frames')
-  const names=new Set(),bind=[]
+  const names=new Set(),bind=[],bindings=[]
   const bones=Array.from(input.bones,(b,i)=>{
     check(b&&typeof b.name==='string'&&b.name.length>0&&b.name.length<=128&&!names.has(b.name),'invalid_bone_name')
     names.add(b.name)
@@ -51,9 +66,12 @@ export function readRig(input){
     const k=b.axis===undefined?null:axis(b.axis)
     const lo=k===null?zero:parameter(b.min),hi=k===null?zero:parameter(b.max)
     check(q.compare(lo,zero)<=0&&q.compare(hi,zero)>=0,'bind_outside_joint_limits')
-    const origin=i===0?offset:add3(bind[b.parent],offset)
-    bind.push(origin)
-    return {name:b.name,parent:b.parent??null,offset,k,lo,hi}
+    const rest=b.bindRotation===undefined?identity():readRotation(b.bindRotation)
+    const parent=i===0?null:bindings[b.parent]
+    const R=parent?mm(parent.R,rest):rest
+    const p=parent?add3(parent.p,mv(parent.R,offset)):offset
+    bind.push(p);bindings.push({R,p,inverse:transpose(R)})
+    return {name:b.name,parent:b.parent??null,offset,k,lo,hi,rest}
   })
   const keys=Array.from(input.keys,key=>{
     check(key&&Array.isArray(key.angles)&&key.angles.length===bones.length,'invalid_rig_key')
@@ -64,7 +82,7 @@ export function readRig(input){
     })
     return {angles,root:vector(key.root)}
   })
-  return {bones,bind,keys,steps:input.steps}
+  return {bones,bind,bindings,keys,steps:input.steps}
 }
 
 export function readSkin(part,boneCount){
@@ -84,7 +102,8 @@ export function readSkin(part,boneCount){
     check(eq(sum,one),'skin_weights_not_one')
     return r
   })
-  return {...mesh,weights}
+  check(part.smooth===undefined||typeof part.smooth==='boolean','invalid_smooth_flag')
+  return {...mesh,weights,smooth:part.smooth===true}
 }
 
 // An endpoint at a key appears only once in the sample list.
@@ -105,7 +124,7 @@ export function bonePose(rig,frame){
   const root=a.root.map((x,i)=>lerp(x,b.root[i],t)),world=[]
   for(const [i,bone] of rig.bones.entries()){
     const u=lerp(a.angles[i],b.angles[i],t)
-    const R=bone.k===null?identity():rotation(bone.k,u)
+    const R=mm(bone.rest,bone.k===null?identity():rotation(bone.k,u))
     if(bone.parent===null)world.push({R,p:add3(root,bone.offset)})
     else{
       const parent=world[bone.parent]
@@ -116,22 +135,31 @@ export function bonePose(rig,frame){
 }
 
 export function skinMesh(rig,skin,world){
-  // G_i B_i^-1: bind matrices contain translations only.
+  // G_i B_i^-1, with an orthogonal (possibly oriented) bind frame.
   const vertices=skin.vertices.map((p,i)=>{
     let v=[zero,zero,zero]
     for(const {bone,w} of skin.weights[i]){
       const g=world[bone]
-      v=add3(v,scale3(add3(g.p,mv(g.R,sub3(p,rig.bind[bone]))),w))
+      v=add3(v,scale3(add3(g.p,mv(g.R,mv(rig.bindings[bone].inverse,sub3(p,rig.bind[bone])))),w))
     }
     const result=format3(v)
     // Keep downstream rational parsing and checkpoint contracts valid.
     result.forEach(q.parse)
     return result
   })
-  return {vertices,faces:skin.faces}
+  const mesh={vertices,faces:skin.faces}
+  if(skin.smooth){
+    const parsed=readMesh(mesh);meshVolume(parsed,[])
+    mesh.smoothNormals=smoothDirections(parsed)
+  }
+  return mesh
 }
 
 export function registerRig(rules){
+  rules.set('boneBindings',['orthogonal_bind_and_inverse',[readRig],(rig,steps)=>{
+    steps.push({bones:rig.bones.length})
+    return bindingMatrices(rig)
+  }])
   rules.set('arcRotation4',['rational_circle_arc',[axis,parameter,parameter,fraction],(k,a,b,t,steps)=>{
     const u=lerp(a,b,t)
     steps.push({parameter:q.format(u),time:q.format(t)})

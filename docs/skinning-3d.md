@@ -3,6 +3,8 @@
 Base 9f1144cee2b6e58fcf2a8a9508292ef2c75c05fa. Rodrigo Lopes, Softdown.
 Incremento de 27/12/2026.
 
+> Atualização posterior: [ligação orientada, normais suaves e certificados intervalares](rig-maps-3d.md). Esta página preserva o registro do incremento anterior.
+
 ## Decisões antes da implementação
 
 Manter ESM, racionais BigInt e o núcleo independente de IA. Parametrizar

@@ -124,3 +124,5 @@ O [motor de decisão de NPC](jogos/decisao-npc.md) usa as operações geométric
 
 Consulte a [extensão de geometria 3D](geometria-3d.md) para operações
 vetoriais, volumes, superfícies triangulares e limites de triagem.
+
+A [extensão de rig e mapas](rig-maps-3d.md) inclui operações de projeção e conversão de coordenadas, tiles/chunks, altitude baricêntrica e deformação contínua.

@@ -180,7 +180,94 @@ function compare(a, b) {
 
 return {requireInput,parse,format,add,sub,mul,div,compare};
 })();
+const __module7=(()=>{
+// Integer square root by descending integer Newton iterations.
+// Start at a power of two above sqrt(n), determined from its bit length.
+function integerRoot(n) {
+  if (n < 0n) throw new RangeError('negative_radicand')
+  if (n < 2n) return n
+  let x = 1n << BigInt(Math.ceil(n.toString(2).length / 2))
+  for (;;) {
+    const y = (x + n / x) / 2n
+    if (y >= x) return x
+    x = y
+  }
+}
+
+return {integerRoot};
+})();
 const __module6=(()=>{
+const {parse, add, sub, mul, compare, format, requireInput}=__module5;
+const {integerRoot}=__module7;
+const square = x => mul(x, x)
+const vector = (a, b) => [sub(b[0], a[0]), sub(b[1], a[1])]
+const dot = (u, v) => add(mul(u[0], v[0]), mul(u[1], v[1]))
+const absolute = x => x.n < 0n ? sub(parse('0'), x) : x
+
+function point(pair) {
+  requireInput(Array.isArray(pair) && pair.length === 2, 'invalid_point')
+  return [parse(pair[0]), parse(pair[1])]
+}
+
+function squaredDistance(a, b) {
+  const delta = vector(a, b)
+  return dot(delta, delta)
+}
+
+function distance(a, b, steps) {
+  const q = squaredDistance(a,b)
+  steps.push({squaredLength: format(q)})
+  const n = integerRoot(q.n), d = integerRoot(q.d)
+  return n*n === q.n && d*d === q.d ? format({n,d}) : {sqrt: format(q)}
+}
+
+// Ax + By + C = 0
+function line(a, b, steps) {
+  const A = sub(a[1], b[1]), B = sub(b[0], a[0])
+  requireInput(A.n !== 0n || B.n !== 0n, 'coincident_points')
+  const C = sub(mul(a[0], b[1]), mul(b[0], a[1]))
+  steps.push({normal: [format(A), format(B)]})
+  return [A,B,C].map(format)
+}
+
+function triangle(a, b, c, steps) {
+  const u = vector(a,b), v = vector(a,c)
+  const det = sub(mul(u[0],v[1]), mul(u[1],v[0]))
+  steps.push({determinant: format(det)})
+  requireInput(det.n !== 0n, 'degenerate_triangle')
+  return format(mul(absolute(det), parse('1/2')))
+}
+
+function angle(a, b, c, steps) {
+  const u = vector(b,a), v = vector(b,c)
+  requireInput(dot(u,u).n > 0n && dot(v,v).n > 0n, 'zero_vector')
+  const product = dot(u,v)
+  steps.push({dot: format(product)})
+  if (product.n === 0n) return 'right'
+  const parallel = compare(mul(u[0],v[1]), mul(u[1],v[0])) === 0
+  if (product.n > 0n) return parallel ? 'zero' : 'acute'
+  return parallel ? 'straight' : 'obtuse'
+}
+
+function circle(center, radius, steps) {
+  requireInput(radius.n > 0n, 'invalid_radius')
+  const factor = format(square(radius))
+  steps.push({center: center.map(format), radiusSquared: factor})
+  return {piTimes: factor}
+}
+
+function pythagoras(a, b, c, steps) {
+  requireInput([a,b,c].every(x => x.n > 0n), 'invalid_length')
+  const sides = [a,b,c].sort(compare)
+  requireInput(compare(add(sides[0],sides[1]), sides[2]) > 0, 'degenerate_triangle')
+  const left = add(square(a), square(b)), right = square(c)
+  steps.push({sumOfSquares: format(left), candidateSquared: format(right)})
+  return compare(left,right) === 0
+}
+
+return {point,squaredDistance,distance,line,triangle,angle,circle,pythagoras};
+})();
+const __module8=(()=>{
 const q=__module5;
 function vector(input){
   q.requireInput(Array.isArray(input)&&input.length===3,'invalid_vector3')
@@ -232,9 +319,68 @@ function register3D(rules){
 
 return {vector,format3,add3,sub3,scale3,dot3,cross3,det3,volumes,register3D};
 })();
-const __module7=(()=>{
+const __module4=(()=>{
 const q=__module5;
-const {vector,format3,sub3,dot3,cross3,volumes}=__module6;
+const {point}=__module6;
+const {vector}=__module8;
+const zero=q.parse('0'),one=q.parse('1'),check=q.requireInput
+const add=(a,b)=>a.map((x,i)=>q.add(x,b[i]))
+const sub=(a,b)=>a.map((x,i)=>q.sub(x,b[i]))
+const scale=(a,s)=>a.map(x=>q.mul(x,s))
+const det=(a,b)=>q.sub(q.mul(a[0],b[1]),q.mul(a[1],b[0]))
+const show=a=>a.map(q.format)
+function basis(raw){
+  check(raw&&typeof raw==='object','invalid_map_basis')
+  const origin=point(raw.origin),x=point(raw.x),y=point(raw.y),z=point(raw.z??['0','0'])
+  const d=det(x,y)
+  check(d.n!==0n,'singular_map_basis')
+  return {origin,x,y,z,d}
+}
+function floor(a){return a.n/a.d-(a.n<0n&&a.n%a.d!==0n?1n:0n)}
+function grid(raw){
+  check(raw&&typeof raw==='object','invalid_map_grid')
+  const origin=point(raw.origin),size=point(raw.tileSize),chunk=point(raw.chunkSize)
+  check(size.every(x=>x.n>0n),'invalid_tile_size')
+  check(chunk.every(x=>x.n>0n&&x.d===1n),'invalid_chunk_size')
+  return {origin,size,chunk}
+}
+function registerMaps(rules){
+  rules.set('mapProject',['affine_map_projection',[basis,vector],(b,p,steps)=>{
+    steps.push({determinant:q.format(b.d)})
+    return show(add(b.origin,add(add(scale(b.x,p[0]),scale(b.y,p[1])),scale(b.z,p[2]))))
+  }])
+  rules.set('mapUnproject',['inverse_map_at_known_height',[basis,point,q.parse],(b,p,z,steps)=>{
+    const v=sub(sub(p,b.origin),scale(b.z,z))
+    steps.push({determinant:q.format(b.d),height:q.format(z)})
+    return show([q.div(det(v,b.y),b.d),q.div(det(b.x,v),b.d),z])
+  }])
+  rules.set('mapCell',['euclidean_tile_chunk_index',[grid,point],(g,p,steps)=>{
+    const local=sub(p,g.origin).map((x,i)=>q.div(x,g.size[i]))
+    const tile=local.map(floor),chunk=tile.map((x,i)=>floor(q.div({n:x,d:1n},g.chunk[i])))
+    const inChunk=tile.map((x,i)=>x-chunk[i]*g.chunk[i].n)
+    const fraction=local.map((x,i)=>q.sub(x,{n:tile[i],d:1n}))
+    const tileOrigin=add(g.origin,tile.map((x,i)=>q.mul({n:x,d:1n},g.size[i])))
+    steps.push({continuousTile:show(local)})
+    return {tile:tile.map(String),chunk:chunk.map(String),inChunk:inChunk.map(String),
+      fraction:show(fraction),tileOrigin:show(tileOrigin)}
+  }])
+  rules.set('mapHeightAt',['barycentric_xy_terrain_height',[vector,vector,vector,point],(a,b,c,p,steps)=>{
+    const x=a.slice(0,2),u=sub(b.slice(0,2),x),v=sub(c.slice(0,2),x),r=sub(p,x)
+    const d=det(u,v)
+    check(d.n!==0n,'degenerate_terrain_projection')
+    const wb=q.div(det(r,v),d),wc=q.div(det(u,r),d),wa=q.sub(one,q.add(wb,wc))
+    const weights=[wa,wb,wc],inside=weights.every(w=>q.compare(w,zero)>=0)
+    steps.push({determinant:q.format(d)})
+    const height=inside?weights.reduce((s,w,i)=>q.add(s,q.mul(w,[a,b,c][i][2])),zero):null
+    return {inside,weights:show(weights),height:height===null?null:q.format(height)}
+  }])
+}
+
+return {registerMaps};
+})();
+const __module10=(()=>{
+const q=__module5;
+const {vector,format3,sub3,dot3,cross3,volumes}=__module8;
 const check=q.requireInput
 function readMesh(input){
   check(input&&typeof input==='object'&&Object.keys(input).length===2
@@ -325,10 +471,55 @@ function meshVolume({vertices,faces},steps){
 
 return {readMesh,meshVolume};
 })();
-const __module4=(()=>{
+const __module9=(()=>{
 const q=__module5;
-const {vector,format3,add3,sub3,scale3,dot3}=__module6;
-const {readMesh}=__module7;
+const {vector,add3,sub3,cross3,dot3,format3}=__module8;
+const {readMesh,meshVolume}=__module10;
+const {integerRoot}=__module7;
+const zero=q.parse('0')
+function smoothDirections(mesh){
+  // Area-weighted sum on the deformed geometry (not a blend of bind normals).
+  const sums=mesh.vertices.map(()=>[zero,zero,zero])
+  const normals=mesh.faces.map(ids=>{
+    const [a,b,c]=ids.map(i=>mesh.vertices[i])
+    const n=cross3(sub3(b,a),sub3(c,a))
+    for(const i of ids)sums[i]=add3(sums[i],n)
+    return n
+  })
+  const zeroVertices=[],misalignedCorners=[]
+  for(const [i,n] of sums.entries())if(n.every(x=>!x.n))zeroVertices.push(i)
+  for(const [i,face] of mesh.faces.entries())for(const [corner,v] of face.entries()){
+    if(dot3(sums[v],normals[i]).n<=0n)misalignedCorners.push([i,corner])
+  }
+  // Preserve exact directions; unit lengths generally require square roots.
+  return {directions:sums.map(format3),zeroVertices,misalignedCorners,
+    decision:zeroVertices.length||misalignedCorners.length?'review':'candidate'}
+}
+
+// Component-wise truncation toward zero, with absolute error < 10^-9.
+function unitNormal9(raw){
+  const n=vector(raw),length2=dot3(n,n),factor=1000000000n
+  q.requireInput(length2.n>0n,'zero_normal')
+  return n.map(x=>{
+    const scaled2=q.div(q.mul(x,x),length2)
+    const k=integerRoot(scaled2.n*factor*factor/scaled2.d)
+    return (x.n<0n&&k?'-':'')+String(k/factor)+'.'+String(k%factor).padStart(9,'0')
+  })
+}
+function registerSmooth(rules){
+  rules.set('smoothNormals3',['area_weighted_vertex_directions',[readMesh],(mesh,steps)=>{
+    meshVolume(mesh,steps)
+    return smoothDirections(mesh)
+  }])
+}
+
+return {smoothDirections,unitNormal9,registerSmooth};
+})();
+const __module11=(()=>{
+const q=__module5;
+const {vector,format3,add3,sub3,scale3,dot3,det3}=__module8;
+const {readMesh,meshVolume}=__module10;
+const {smoothDirections}=__module9;
 const zero=q.parse('0'),one=q.parse('1'),two=q.parse('2')
 const check=q.requireInput
 const axes=[0,1,2]
@@ -337,6 +528,7 @@ const eq=(a,b)=>q.compare(a,b)===0
 const lerp=(a,b,t)=>q.add(a,q.mul(q.sub(b,a),t))
 const mv=(m,v)=>m.map(row=>dot3(row,v))
 const mm=(a,b)=>a.map(row=>axes.map(i=>dot3(row,b.map(r=>r[i]))))
+const transpose=m=>axes.map(i=>m.map(r=>r[i]))
 const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max
 
 function axis(value){
@@ -364,12 +556,25 @@ function matrix4(r,p){
   return [...r.map((row,i)=>[...row,p[i]].map(q.format)),['0','0','0','1']]
 }
 
+function readRotation(rows){
+  check(Array.isArray(rows)&&rows.length===3,'invalid_bind_rotation')
+  const m=Array.from(rows,vector)
+  check(m.every((row,i)=>m.every((other,j)=>eq(dot3(row,other),i===j?one:zero)))
+    &&eq(det3(...m),one),'invalid_bind_rotation')
+  return m
+}
+
+function bindingMatrices(rig){
+  return rig.bindings.map(({R,p,inverse},i)=>({name:rig.bones[i].name,
+    bind:matrix4(R,p),inverseBind:matrix4(inverse,scale3(mv(inverse,p),q.parse('-1')))}))
+}
+
 function readRig(input){
   check(input&&Array.isArray(input.bones)&&integer(input.bones.length,1,64)
     &&Array.isArray(input.keys)&&integer(input.keys.length,1,32)
     &&integer(input.steps,1,32),'invalid_rig')
   check((input.keys.length-1)*input.steps+1<=256,'too_many_rig_frames')
-  const names=new Set(),bind=[]
+  const names=new Set(),bind=[],bindings=[]
   const bones=Array.from(input.bones,(b,i)=>{
     check(b&&typeof b.name==='string'&&b.name.length>0&&b.name.length<=128&&!names.has(b.name),'invalid_bone_name')
     names.add(b.name)
@@ -378,9 +583,12 @@ function readRig(input){
     const k=b.axis===undefined?null:axis(b.axis)
     const lo=k===null?zero:parameter(b.min),hi=k===null?zero:parameter(b.max)
     check(q.compare(lo,zero)<=0&&q.compare(hi,zero)>=0,'bind_outside_joint_limits')
-    const origin=i===0?offset:add3(bind[b.parent],offset)
-    bind.push(origin)
-    return {name:b.name,parent:b.parent??null,offset,k,lo,hi}
+    const rest=b.bindRotation===undefined?identity():readRotation(b.bindRotation)
+    const parent=i===0?null:bindings[b.parent]
+    const R=parent?mm(parent.R,rest):rest
+    const p=parent?add3(parent.p,mv(parent.R,offset)):offset
+    bind.push(p);bindings.push({R,p,inverse:transpose(R)})
+    return {name:b.name,parent:b.parent??null,offset,k,lo,hi,rest}
   })
   const keys=Array.from(input.keys,key=>{
     check(key&&Array.isArray(key.angles)&&key.angles.length===bones.length,'invalid_rig_key')
@@ -391,7 +599,7 @@ function readRig(input){
     })
     return {angles,root:vector(key.root)}
   })
-  return {bones,bind,keys,steps:input.steps}
+  return {bones,bind,bindings,keys,steps:input.steps}
 }
 
 function readSkin(part,boneCount){
@@ -411,7 +619,8 @@ function readSkin(part,boneCount){
     check(eq(sum,one),'skin_weights_not_one')
     return r
   })
-  return {...mesh,weights}
+  check(part.smooth===undefined||typeof part.smooth==='boolean','invalid_smooth_flag')
+  return {...mesh,weights,smooth:part.smooth===true}
 }
 
 // An endpoint at a key appears only once in the sample list.
@@ -432,7 +641,7 @@ function bonePose(rig,frame){
   const root=a.root.map((x,i)=>lerp(x,b.root[i],t)),world=[]
   for(const [i,bone] of rig.bones.entries()){
     const u=lerp(a.angles[i],b.angles[i],t)
-    const R=bone.k===null?identity():rotation(bone.k,u)
+    const R=mm(bone.rest,bone.k===null?identity():rotation(bone.k,u))
     if(bone.parent===null)world.push({R,p:add3(root,bone.offset)})
     else{
       const parent=world[bone.parent]
@@ -443,22 +652,31 @@ function bonePose(rig,frame){
 }
 
 function skinMesh(rig,skin,world){
-  // G_i B_i^-1: bind matrices contain translations only.
+  // G_i B_i^-1, with an orthogonal (possibly oriented) bind frame.
   const vertices=skin.vertices.map((p,i)=>{
     let v=[zero,zero,zero]
     for(const {bone,w} of skin.weights[i]){
       const g=world[bone]
-      v=add3(v,scale3(add3(g.p,mv(g.R,sub3(p,rig.bind[bone]))),w))
+      v=add3(v,scale3(add3(g.p,mv(g.R,mv(rig.bindings[bone].inverse,sub3(p,rig.bind[bone])))),w))
     }
     const result=format3(v)
     // Keep downstream rational parsing and checkpoint contracts valid.
     result.forEach(q.parse)
     return result
   })
-  return {vertices,faces:skin.faces}
+  const mesh={vertices,faces:skin.faces}
+  if(skin.smooth){
+    const parsed=readMesh(mesh);meshVolume(parsed,[])
+    mesh.smoothNormals=smoothDirections(parsed)
+  }
+  return mesh
 }
 
 function registerRig(rules){
+  rules.set('boneBindings',['orthogonal_bind_and_inverse',[readRig],(rig,steps)=>{
+    steps.push({bones:rig.bones.length})
+    return bindingMatrices(rig)
+  }])
   rules.set('arcRotation4',['rational_circle_arc',[axis,parameter,parameter,fraction],(k,a,b,t,steps)=>{
     const u=lerp(a,b,t)
     steps.push({parameter:q.format(u),time:q.format(t)})
@@ -471,11 +689,11 @@ function registerRig(rules){
   }])
 }
 
-return {readRig,readSkin,rigFrames,bonePose,skinMesh,registerRig};
+return {bindingMatrices,readRig,readSkin,rigFrames,bonePose,skinMesh,registerRig};
 })();
-const __module8=(()=>{
+const __module12=(()=>{
 const q=__module5;
-const {vector,format3,det3,cross3,dot3}=__module6;
+const {vector,format3,det3,cross3,dot3}=__module8;
 function readMatrix(rows){
   q.requireInput(Array.isArray(rows)&&rows.length===4,'invalid_matrix4')
   const m=Array.from(rows,row=>{
@@ -542,10 +760,10 @@ function axis(value){
 
 return {registerAffine};
 })();
-const __module9=(()=>{
+const __module13=(()=>{
 const q=__module5;
-const {vector,sub3,cross3,dot3}=__module6;
-const {readMesh,meshVolume}=__module7;
+const {vector,sub3,cross3,dot3}=__module8;
+const {readMesh,meshVolume}=__module10;
 const zero=q.parse('0'),one=q.parse('1')
 const axes=[0,1,2]
 function triangle(vertices,ids,index){
@@ -673,94 +891,7 @@ function renderCheck(mesh,steps){
 
 return {conflict,tree,overlaps,scan,readSurface,prepareSurface,renderCheck};
 })();
-const __module11=(()=>{
-// Integer square root by descending integer Newton iterations.
-// Start at a power of two above sqrt(n), determined from its bit length.
-function integerRoot(n) {
-  if (n < 0n) throw new RangeError('negative_radicand')
-  if (n < 2n) return n
-  let x = 1n << BigInt(Math.ceil(n.toString(2).length / 2))
-  for (;;) {
-    const y = (x + n / x) / 2n
-    if (y >= x) return x
-    x = y
-  }
-}
-
-return {integerRoot};
-})();
-const __module10=(()=>{
-const {parse, add, sub, mul, compare, format, requireInput}=__module5;
-const {integerRoot}=__module11;
-const square = x => mul(x, x)
-const vector = (a, b) => [sub(b[0], a[0]), sub(b[1], a[1])]
-const dot = (u, v) => add(mul(u[0], v[0]), mul(u[1], v[1]))
-const absolute = x => x.n < 0n ? sub(parse('0'), x) : x
-
-function point(pair) {
-  requireInput(Array.isArray(pair) && pair.length === 2, 'invalid_point')
-  return [parse(pair[0]), parse(pair[1])]
-}
-
-function squaredDistance(a, b) {
-  const delta = vector(a, b)
-  return dot(delta, delta)
-}
-
-function distance(a, b, steps) {
-  const q = squaredDistance(a,b)
-  steps.push({squaredLength: format(q)})
-  const n = integerRoot(q.n), d = integerRoot(q.d)
-  return n*n === q.n && d*d === q.d ? format({n,d}) : {sqrt: format(q)}
-}
-
-// Ax + By + C = 0
-function line(a, b, steps) {
-  const A = sub(a[1], b[1]), B = sub(b[0], a[0])
-  requireInput(A.n !== 0n || B.n !== 0n, 'coincident_points')
-  const C = sub(mul(a[0], b[1]), mul(b[0], a[1]))
-  steps.push({normal: [format(A), format(B)]})
-  return [A,B,C].map(format)
-}
-
-function triangle(a, b, c, steps) {
-  const u = vector(a,b), v = vector(a,c)
-  const det = sub(mul(u[0],v[1]), mul(u[1],v[0]))
-  steps.push({determinant: format(det)})
-  requireInput(det.n !== 0n, 'degenerate_triangle')
-  return format(mul(absolute(det), parse('1/2')))
-}
-
-function angle(a, b, c, steps) {
-  const u = vector(b,a), v = vector(b,c)
-  requireInput(dot(u,u).n > 0n && dot(v,v).n > 0n, 'zero_vector')
-  const product = dot(u,v)
-  steps.push({dot: format(product)})
-  if (product.n === 0n) return 'right'
-  const parallel = compare(mul(u[0],v[1]), mul(u[1],v[0])) === 0
-  if (product.n > 0n) return parallel ? 'zero' : 'acute'
-  return parallel ? 'straight' : 'obtuse'
-}
-
-function circle(center, radius, steps) {
-  requireInput(radius.n > 0n, 'invalid_radius')
-  const factor = format(square(radius))
-  steps.push({center: center.map(format), radiusSquared: factor})
-  return {piTimes: factor}
-}
-
-function pythagoras(a, b, c, steps) {
-  requireInput([a,b,c].every(x => x.n > 0n), 'invalid_length')
-  const sides = [a,b,c].sort(compare)
-  requireInput(compare(add(sides[0],sides[1]), sides[2]) > 0, 'degenerate_triangle')
-  const left = add(square(a), square(b)), right = square(c)
-  steps.push({sumOfSquares: format(left), candidateSquared: format(right)})
-  return compare(left,right) === 0
-}
-
-return {point,squaredDistance,distance,line,triangle,angle,circle,pythagoras};
-})();
-const __module12=(()=>{
+const __module14=(()=>{
 const {parse, add, format, requireInput}=__module5;
 // Each term is [coefficient, variable]. The empty name denotes a constant.
 function simplify(expression) {
@@ -779,9 +910,9 @@ function simplify(expression) {
 
 return {simplify};
 })();
-const __module13=(()=>{
+const __module15=(()=>{
 const q=__module5;
-const {integerRoot}=__module11;
+const {integerRoot}=__module7;
 function readRadicands(input) {
   q.requireInput(Array.isArray(input) && input.length <= 64, 'invalid_radical_list')
   return Array.from(input, value => {
@@ -892,7 +1023,7 @@ function compareRadicalSums(left, right, maxBits, steps = []) {
 
 return {readRadicands,readPrecision,compareRadicalSums};
 })();
-const __module14=(()=>{
+const __module16=(()=>{
 const {requireInput}=__module5;
 /** @typedef {{version: 1, op: string, args: unknown[]}} Request */
 /** @typedef {'verified'|'hypothesis'|'invalid'|'unsupported'|'inconclusive'} Status */
@@ -913,7 +1044,7 @@ function report(request, status, rule, steps, result, diagnostic) {
 
 return {validate,report};
 })();
-const __module17=(()=>{
+const __module19=(()=>{
 const q=__module5;
 const moments=(a,p)=>a.reduce((sum,x)=>sum+BigInt(x)**BigInt(p),0n)
 const asQ=n=>({n,d:1n})
@@ -978,9 +1109,9 @@ function tryMomentComparison(left,right) {
 
 return {moments,momentCertificate,tryMomentComparison};
 })();
-const __module16=(()=>{
-const {compareRadicalSums}=__module13;
-const {tryMomentComparison}=__module17;
+const __module18=(()=>{
+const {compareRadicalSums}=__module15;
+const {tryMomentComparison}=__module19;
 const {format,mul}=__module5;
 function costTerms(cost) {
   const terms=cost.radicals.slice()
@@ -1008,10 +1139,10 @@ function compareCosts(a,b,maxBits) {
 
 return {costTerms,compareCosts};
 })();
-const __module15=(()=>{
+const __module17=(()=>{
 const q=__module5;
-const {point,squaredDistance}=__module10;
-const {compareCosts}=__module16;
+const {point,squaredDistance}=__module6;
+const {compareCosts}=__module18;
 const needs=['food','drink','fun']
 const zero=()=>({n:0n,d:1n})
 const one=()=>({n:1n,d:1n})
@@ -1195,20 +1326,24 @@ function decideNpc(world,npc,maxBits,steps=[]) {
 return {readWorld,readNpc,decideNpc};
 })();
 const __module3=(()=>{
-const {registerRig}=__module4;
-const {registerAffine}=__module8;
-const {readSurface,renderCheck}=__module9;
-const {register3D}=__module6;
-const {readMesh,meshVolume}=__module7;
+const {registerMaps}=__module4;
+const {registerSmooth}=__module9;
+const {registerRig}=__module11;
+const {registerAffine}=__module12;
+const {readSurface,renderCheck}=__module13;
+const {register3D}=__module8;
+const {readMesh,meshVolume}=__module10;
 const q=__module5;
-const geo=__module10;
-const {simplify}=__module12;
-const {readRadicands,readPrecision,compareRadicalSums}=__module13;
-const {validate, report}=__module14;
-const {readWorld,readNpc,decideNpc}=__module15;
+const geo=__module6;
+const {simplify}=__module14;
+const {readRadicands,readPrecision,compareRadicalSums}=__module15;
+const {validate, report}=__module16;
+const {readWorld,readNpc,decideNpc}=__module17;
 const rules = new Map()
 register3D(rules)
 registerRig(rules)
+registerMaps(rules)
+registerSmooth(rules)
 registerAffine(rules,readSurface,meshVolume)
 rules.set('renderCheck',['surface_contacts_and_normals',[readSurface],renderCheck])
 rules.set('meshVolume',['oriented_triangle_sum_over_six',[readMesh],meshVolume])
@@ -1575,7 +1710,7 @@ class ParkSimulation {
 
 return {HZ,SPEED,MAX_VISITORS,parkLayout,predictedWait,ParkSimulation};
 })();
-const __module18=(()=>{
+const __module20=(()=>{
 const WIDTH=960
 const HEIGHT=600
 const COLORS={food:'#e78a28',drink:'#247fc4',fun:'#8b5cc7'}
@@ -1789,7 +1924,7 @@ return {WIDTH,HEIGHT,COLORS,ParkRenderer};
 })();
 const __module0=(()=>{
 const {ParkSimulation,HZ,MAX_VISITORS}=__module1;
-const {ParkRenderer}=__module18;
+const {ParkRenderer}=__module20;
 const $=id=>document.getElementById(id)
 const canvas=$('park'),renderer=new ParkRenderer(canvas)
 let sim=new ParkSimulation({count:Number($('population').value),dynamic:$('mode').value!=='single'})
