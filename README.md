@@ -59,6 +59,7 @@ Execute `node examples/procedural/report.mjs` para ensaiar a paridade nativa e o
 - [Problema 33 — comparação exata e separação de somas de raízes](docs/pesquisa/problema-33.md)
 - [Etapa 2 — padrões de momentos, busca em lote e limites algébricos](docs/pesquisa/problema-33-etapa2.md)
 - [Etapa 3 — cancelamento adaptativo de momentos, certificados portáveis e comparação de desempenho](docs/pesquisa/problema-33-etapa3.md)
+- [Etapa 4 — base decimal simbólica até um milhão de dígitos nos ensaios](docs/pesquisa/problema-33-etapa4.md)
 
 O primeiro experimento de pesquisa inclui certificados de sinal, orçamento
 de precisão e busca exaustiva de separação mínima em domínios finitos.

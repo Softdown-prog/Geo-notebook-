@@ -70,6 +70,7 @@ entrada. Resultados maiores podem excedê-lo. Pontos são pares [x,y].
 | polygonArea | lista de 3 a 4096 pontos | área exata: metade do módulo da soma de shoelace; a soma com sinal fica nas etapas |
 | polygonPerimeter | lista de 3 a 4096 pontos | racional quando todos os lados são racionais; senão {"radicalSum":[{"base","coefficient"}],"rational":...,"interval":{"lower","upper","bits":64}}, a soma formal exata Σ coeficiente·√base mais a parte racional, com intervalo certificado |
 | pythagoras | a, b, c positivos formando triângulo | booleano para a²+b²=c² na ordem dada |
+| compareSymbolicRadicalSums | objeto baseExponent,left,right,maxDegree | sinal certificado de radicais 10^E+offset com multiplicidades, magnitude opcional; [contrato](pesquisa/problema-33-etapa4.md) |
 | compareRadicalSums | lista de radicandos, outra lista, bits | -1, 0, 1, ou null se inconclusivo; [contrato e certificados](pesquisa/problema-33.md) |
 | decideNpc | world, npc, maxBits | ação, destino, caminho e custo certificados ou null se inconclusivo; [contrato](jogos/decisao-npc.md) |
 | terrainErosion | objeto de alturas, talus, taxa e iterações | relaxamento térmico inteiro conservativo |

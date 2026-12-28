@@ -203,3 +203,9 @@ adulterações e verificação independente de todos os certificados emitidos
 nessa campanha. `node --test` na cópia de trabalho local com os módulos
 anteriores em texto válido: 230 aprovados, 0 falhas (15,03 s). Não
 equivale a uma execução da main remota em seu estado anterior.
+
+## Continuação
+
+A [etapa 4](problema-33-etapa4.md) acrescenta um contrato compacto separado
+para radicandos 10^E+offset, sinal por primeiro momento sem expandir N e
+certificado que independe da representação dos dígitos de N.

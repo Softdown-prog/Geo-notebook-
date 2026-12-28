@@ -7,6 +7,7 @@ import {registerTerrainEffects} from './terrain-effects.mjs'
 import {registerHydrology} from './hydrology.mjs'
 import {registerProceduralTerrain} from './procedural-terrain.mjs'
 import {registerMie} from './mie-scattering.mjs'
+import {registerSymbolicMoments} from './symbolic-moments.mjs'
 import {registerRenderEffects} from './render-effects.mjs'
 import {registerMaps} from './maps.mjs'
 import {registerSmooth} from './smooth.mjs'
@@ -32,6 +33,7 @@ registerTerrainEffects(rules)
 registerHydrology(rules)
 registerProceduralTerrain(rules)
 registerMie(rules)
+registerSymbolicMoments(rules)
 registerRenderEffects(rules)
 registerProjectile(rules)
 registerPhysics(rules)
@@ -95,6 +97,8 @@ function runVerification(request,npcCompare) {
     const values = readers.map((read,i) => read(args[i]))
     rule = name
     const result = op==='decideNpc'&&npcCompare ? calculate(...values, steps,npcCompare) : calculate(...values, steps)
+    if(op==='compareSymbolicRadicalSums'&&result===null)
+      return report(request,'inconclusive',rule,steps,null,steps.at(-1)?.diagnostic??'symbolic_bound_inconclusive')
     if (['compareRadicalSums','decideNpc'].includes(op) && result === null) {
       return report(request, 'inconclusive', rule, steps, null, 'precision_budget_exhausted')
     }

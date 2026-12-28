@@ -2270,6 +2270,121 @@ function registerMie(rules){
 return {mieScatter,registerMie};
 })();
 const __module21=(()=>{
+// Geo Notebook — Rodrigo Lopes (Softdown / Softload). See LICENSE.md.
+// Compact, certified sign for weighted radicals around the common base 10^E.
+// No expansion of 10^E, no root approximation, no enormous Taylor denominator.
+const {requireInput}=__module5;
+const check=requireInput
+const FORMAT='geo-notebook-symbolic-moment-certificate'
+const offsetPattern=/^(0|[1-9][0-9]{0,127})(?![\s\S])/
+const countPattern=/^[1-9][0-9]{0,31}(?![\s\S])/
+const abs=x=>x<0n?-x:x
+const sign=x=>x>0n?1:x<0n?-1:0
+const bounded=(v,lo,hi)=>Number.isSafeInteger(v)&&v>=lo&&v<=hi
+const fields=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k))
+
+function read(raw){
+  check(fields(raw,['baseExponent','left','right','maxDegree']),'invalid_symbolic_moment_request')
+  check(bounded(raw.baseExponent,0,1000000),'invalid_symbolic_exponent')
+  check(bounded(raw.maxDegree,0,64),'invalid_symbolic_degree')
+  function list(rows){
+    check(Array.isArray(rows)&&rows.length<=128,'invalid_symbolic_terms')
+    return Array.from(rows,r=>{
+      check(fields(r,['offset','count'])&&typeof r.offset==='string'&&offsetPattern.test(r.offset)&&
+        typeof r.count==='string'&&countPattern.test(r.count),'invalid_symbolic_term')
+      return {offset:r.offset,count:r.count}
+    })
+  }
+  return {baseExponent:raw.baseExponent,left:list(raw.left),right:list(raw.right),maxDegree:raw.maxDegree}
+}
+
+// Compare a*10^e with b exactly (a>0,b>=0). Only inspect the existing
+// decimal strings: if lengths tie, compare the prefix then the suffix to 0.
+function shiftedCompare(a,e,b){
+  if(b===0n)return 1
+  const x=String(a),y=String(b),length=x.length+e
+  if(length!==y.length)return length>y.length?1:-1
+  const prefix=y.slice(0,x.length)
+  if(x!==prefix)return x>prefix?1:-1
+  return /[1-9]/.test(y.slice(x.length))?-1:0
+}
+function strictThreshold(a,b){
+  if(b===0n)return 0
+  const e=Math.max(0,String(b).length-String(a).length)
+  return shiftedCompare(a,e,b)>0?e:e+1
+}
+function floorLogRatio(n,d){
+  const k=String(n).length-String(d).length
+  const cmp=k>=0?-shiftedCompare(d,k,n):shiftedCompare(n,-k,d)
+  return cmp<0?k-1:k
+}
+// Optional certified decimal orders of the ABSOLUTE difference,
+// not the location of the first differing printed digit of the two sums.
+function magnitudeBounds(E,k,A,lowerCorrection,upperCorrection){
+  const error=abs(lowerCorrection)>abs(upperCorrection)?abs(lowerCorrection):abs(upperCorrection)
+  if(shiftedCompare(4n*abs(A),E,2n*error)<0)return null
+  const halfPower=E*(1-2*k),power=Math.floor(halfPower/2),odd=halfPower%2!==0
+  // sqrt(10) strictly between 3 and 4 for odd half-powers (including negative ones).
+  const den=2n*4n**BigInt(k),coefficient=abs(A)
+  const lower=coefficient*(odd?3n:1n),upper=3n*coefficient*(odd?4n:1n)
+  return {lowerPower10:power+floorLogRatio(lower,den),
+    upperPower10Exclusive:power+floorLogRatio(upper,den)+1}
+}
+
+function compareSymbolicRadicalSums(raw,steps=[]){
+  const args=read(raw),counts=new Map()
+  for(const [rows,s] of [[args.left,1n],[args.right,-1n]])for(const t of rows)
+    counts.set(t.offset,(counts.get(t.offset)??0n)+s*BigInt(t.count))
+  const terms=[...counts].filter(([,c])=>c!==0n).map(([x,c])=>({x:BigInt(x),c,power:1n}))
+  const header={format:FORMAT,version:1,args}
+  if(!terms.length){
+    steps.push({diagnostic:'identical_weighted_offsets',activeTerms:0})
+    return {sign:0,magnitude:null,certificate:{...header,method:'cancel-identical',sign:0}}
+  }
+  // For j>=1, binom(1/2,j) = k_j/4^j, k_j=2*(-1)^(j-1) Catalan(j-1).
+  // First nonzero moment makes all earlier polynomial terms vanish.
+  let catalan=1n,coefficient=1n
+  for(let k=0;k<=args.maxDegree;k++){
+    const moment=terms.reduce((s,t)=>s+t.c*t.power,0n)
+    if(moment!==0n){
+      const A=coefficient*moment
+      const nextK=(k%2===0?2n:-2n)*catalan
+      let positive=0n,negative=0n
+      for(const t of terms){
+        const weighted=t.c*t.power*t.x
+        if(weighted>0n)positive+=weighted
+        else negative-=weighted
+      }
+      const lowerCorrection=nextK>0n?-nextK*negative:nextK*positive
+      const upperCorrection=nextK>0n?nextK*positive:-nextK*negative
+      const s=sign(A),adverse=s>0?-lowerCorrection:upperCorrection
+      const minimumExponent=strictThreshold(4n*abs(A),adverse)
+      steps.push({diagnostic:args.baseExponent>=minimumExponent?'symbolic_strict_sign':'symbolic_base_too_small',
+        activeTerms:terms.length,firstNonzeroOrder:k,firstNonzeroMoment:String(moment),minimumExponent,
+        baseExpanded:false,rootsEvaluated:0})
+      if(args.baseExponent<minimumExponent)return null
+      const magnitude=magnitudeBounds(args.baseExponent,k,A,lowerCorrection,upperCorrection)
+      return {sign:s,magnitude,certificate:{...header,method:'leading-moment-power-of-ten',sign:s,
+        firstNonzeroOrder:k,firstNonzeroMoment:String(moment),coefficientNumerator:String(coefficient),
+        centerCoefficient:String(4n*A),lowerCorrection:String(lowerCorrection),upperCorrection:String(upperCorrection),
+        minimumExponent,magnitude}}
+    }
+    // Move from k to k+1. catalan at loop start = C_k.
+    coefficient=(k%2===0?2n:-2n)*catalan
+    catalan=catalan*2n*BigInt(2*k+1)/BigInt(k+2)
+    for(const t of terms)t.power*=t.x
+  }
+  steps.push({diagnostic:'symbolic_moment_budget_exhausted',activeTerms:terms.length,maxDegree:args.maxDegree,
+    baseExpanded:false,rootsEvaluated:0})
+  return null
+}
+function registerSymbolicMoments(rules){
+  rules.set('compareSymbolicRadicalSums',['symbolic_power_of_ten_leading_moment_taylor',[x=>x],compareSymbolicRadicalSums])
+}
+
+return {compareSymbolicRadicalSums,registerSymbolicMoments};
+})();
+const __module22=(()=>{
 // Geo Notebook / Softdown. Exact parameter algebra and explicitly numerical
 // reference integrators for graphics. No external renderer or image decoder.
 const q=__module5;
@@ -2407,7 +2522,7 @@ function registerRenderEffects(rules) {
 
 return {blendTextureLayers,rayleighCoefficients,vaporCone,imageBasedLighting,integrateCrepuscularRay,registerRenderEffects};
 })();
-const __module22=(()=>{
+const __module23=(()=>{
 const q=__module5;
 const {point}=__module15;
 const {vector}=__module8;
@@ -2466,7 +2581,7 @@ function registerMaps(rules){
 
 return {registerMaps};
 })();
-const __module24=(()=>{
+const __module25=(()=>{
 const q=__module5;
 const {vector,format3,sub3,dot3,cross3,volumes}=__module8;
 const check=q.requireInput
@@ -2559,10 +2674,10 @@ function meshVolume({vertices,faces},steps){
 
 return {readMesh,meshVolume};
 })();
-const __module23=(()=>{
+const __module24=(()=>{
 const q=__module5;
 const {vector,add3,sub3,cross3,dot3,format3}=__module8;
-const {readMesh,meshVolume}=__module24;
+const {readMesh,meshVolume}=__module25;
 const {integerRoot}=__module11;
 const zero=q.parse('0')
 function smoothDirections(mesh){
@@ -2603,11 +2718,11 @@ function registerSmooth(rules){
 
 return {smoothDirections,unitNormal9,registerSmooth};
 })();
-const __module25=(()=>{
+const __module26=(()=>{
 const q=__module5;
 const {vector,format3,add3,sub3,scale3,dot3,det3}=__module8;
-const {readMesh,meshVolume}=__module24;
-const {smoothDirections}=__module23;
+const {readMesh,meshVolume}=__module25;
+const {smoothDirections}=__module24;
 const zero=q.parse('0'),one=q.parse('1'),two=q.parse('2')
 const check=q.requireInput
 const axes=[0,1,2]
@@ -2779,7 +2894,7 @@ function registerRig(rules){
 
 return {bindingMatrices,readRig,readSkin,rigFrames,bonePose,skinMesh,registerRig};
 })();
-const __module26=(()=>{
+const __module27=(()=>{
 const q=__module5;
 const {vector,format3,det3,cross3,dot3}=__module8;
 function readMatrix(rows){
@@ -2848,10 +2963,10 @@ function axis(value){
 
 return {registerAffine};
 })();
-const __module27=(()=>{
+const __module28=(()=>{
 const q=__module5;
 const {vector,sub3,cross3,dot3}=__module8;
-const {readMesh,meshVolume}=__module24;
+const {readMesh,meshVolume}=__module25;
 const zero=q.parse('0'),one=q.parse('1')
 const axes=[0,1,2]
 function triangle(vertices,ids,index){
@@ -2979,7 +3094,7 @@ function renderCheck(mesh,steps){
 
 return {conflict,tree,overlaps,scan,readSurface,prepareSurface,renderCheck};
 })();
-const __module28=(()=>{
+const __module29=(()=>{
 const {parse, add, format, requireInput}=__module5;
 // Each term is [coefficient, variable]. The empty name denotes a constant.
 function simplify(expression) {
@@ -2998,7 +3113,7 @@ function simplify(expression) {
 
 return {simplify};
 })();
-const __module29=(()=>{
+const __module30=(()=>{
 const q=__module5;
 const {sqrtInterval}=__module16;
 /**
@@ -3169,7 +3284,7 @@ function angleMeasure(a, b, c, bits, steps) {
 
 return {piInterval,atanInterval,angleMeasure};
 })();
-const __module30=(()=>{
+const __module31=(()=>{
 const {requireInput}=__module5;
 /** @typedef {{version: 1, op: string, args: unknown[]}} Request */
 /** @typedef {'verified'|'hypothesis'|'invalid'|'unsupported'|'inconclusive'} Status */
@@ -3190,7 +3305,7 @@ function report(request, status, rule, steps, result, diagnostic) {
 
 return {validate,report};
 })();
-const __module34=(()=>{
+const __module35=(()=>{
 // Geo Notebook — Rodrigo Lopes (Softdown / Softload). See LICENSE.md.
 // Experimental sign comparison via directed Taylor bounds. No external dependencies.
 const MAX_TERMS = 64
@@ -3273,7 +3388,7 @@ function compareMomentSigns(left, right, maxDegree = 12) {
 
 return {compareMomentSigns};
 })();
-const __module35=(()=>{
+const __module36=(()=>{
 const q=__module5;
 const moments=(a,p)=>a.reduce((sum,x)=>sum+BigInt(x)**BigInt(p),0n)
 const asQ=n=>({n,d:1n})
@@ -3338,14 +3453,14 @@ function tryMomentComparison(left,right) {
 
 return {moments,momentCertificate,tryMomentComparison};
 })();
-const __module33=(()=>{
+const __module34=(()=>{
 // Geo Notebook — Rodrigo Lopes (Softdown / Softload). See LICENSE.md.
 // Strategy selection is deterministic; heuristics never establish a sign.
 const {format,compare,mul}=__module5;
 const {integerRoot}=__module11;
 const {compareRadicalSums,readPrecision}=__module16;
-const {compareMomentSigns}=__module34;
-const {tryMomentComparison}=__module35;
+const {compareMomentSigns}=__module35;
+const {tryMomentComparison}=__module36;
 function residual(left,right,args) {
   const map=new Map()
   for(const [values,keys,sign] of [[left,args[0],1n],[right,args[1],-1n]]) {
@@ -3466,8 +3581,8 @@ function selectRadicalComparison(left,right,maxBits) {
 
 return {selectRadicalComparison};
 })();
-const __module32=(()=>{
-const {selectRadicalComparison}=__module33;
+const __module33=(()=>{
+const {selectRadicalComparison}=__module34;
 const {mul}=__module5;
 function costTerms(cost) {
   const terms=cost.radicals.slice()
@@ -3482,10 +3597,10 @@ function compareCosts(a,b,maxBits) {
 
 return {costTerms,compareCosts};
 })();
-const __module31=(()=>{
+const __module32=(()=>{
 const q=__module5;
 const {point,squaredDistance}=__module15;
-const {compareCosts}=__module32;
+const {compareCosts}=__module33;
 const needs=['food','drink','fun']
 const zero=()=>({n:0n,d:1n})
 const one=()=>({n:1n,d:1n})
@@ -3678,21 +3793,22 @@ const {registerTerrainEffects}=__module17;
 const {registerHydrology}=__module18;
 const {registerProceduralTerrain}=__module19;
 const {registerMie}=__module20;
-const {registerRenderEffects}=__module21;
-const {registerMaps}=__module22;
-const {registerSmooth}=__module23;
-const {registerRig}=__module25;
-const {registerAffine}=__module26;
-const {readSurface,renderCheck}=__module27;
+const {registerSymbolicMoments}=__module21;
+const {registerRenderEffects}=__module22;
+const {registerMaps}=__module23;
+const {registerSmooth}=__module24;
+const {registerRig}=__module26;
+const {registerAffine}=__module27;
+const {readSurface,renderCheck}=__module28;
 const {register3D}=__module8;
-const {readMesh,meshVolume}=__module24;
+const {readMesh,meshVolume}=__module25;
 const q=__module5;
 const geo=__module15;
-const {simplify}=__module28;
+const {simplify}=__module29;
 const {readRadicands,readPrecision,compareRadicalSums}=__module16;
-const {angleMeasure}=__module29;
-const {validate, report}=__module30;
-const {readWorld,readNpc,decideNpc}=__module31;
+const {angleMeasure}=__module30;
+const {validate, report}=__module31;
+const {readWorld,readNpc,decideNpc}=__module32;
 const rules = new Map()
 register3D(rules)
 registerRig(rules)
@@ -3702,6 +3818,7 @@ registerTerrainEffects(rules)
 registerHydrology(rules)
 registerProceduralTerrain(rules)
 registerMie(rules)
+registerSymbolicMoments(rules)
 registerRenderEffects(rules)
 registerProjectile(rules)
 registerPhysics(rules)
@@ -3765,6 +3882,8 @@ function runVerification(request,npcCompare) {
     const values = readers.map((read,i) => read(args[i]))
     rule = name
     const result = op==='decideNpc'&&npcCompare ? calculate(...values, steps,npcCompare) : calculate(...values, steps)
+    if(op==='compareSymbolicRadicalSums'&&result===null)
+      return report(request,'inconclusive',rule,steps,null,steps.at(-1)?.diagnostic??'symbolic_bound_inconclusive')
     if (['compareRadicalSums','decideNpc'].includes(op) && result === null) {
       return report(request, 'inconclusive', rule, steps, null, 'precision_budget_exhausted')
     }
@@ -4087,7 +4206,7 @@ class ParkSimulation {
 
 return {HZ,SPEED,MAX_VISITORS,parkLayout,predictedWait,ParkSimulation};
 })();
-const __module36=(()=>{
+const __module37=(()=>{
 const WIDTH=960
 const HEIGHT=600
 const COLORS={food:'#e78a28',drink:'#247fc4',fun:'#8b5cc7'}
@@ -4301,7 +4420,7 @@ return {WIDTH,HEIGHT,COLORS,ParkRenderer};
 })();
 const __module0=(()=>{
 const {ParkSimulation,HZ,MAX_VISITORS}=__module1;
-const {ParkRenderer}=__module36;
+const {ParkRenderer}=__module37;
 const $=id=>document.getElementById(id)
 const canvas=$('park'),renderer=new ParkRenderer(canvas)
 let sim=new ParkSimulation({count:Number($('population').value),dynamic:$('mode').value!=='single'})
