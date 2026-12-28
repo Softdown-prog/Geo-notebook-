@@ -1,0 +1,81 @@
+{
+  "node": "v24.24.0",
+  "singleScene": {
+    "bodies": 2048,
+    "steps": 2,
+    "candidatePairs": 2048,
+    "contactCount": 1024,
+    "maxCells": 2048,
+    "maxPenetration": 0.010000000000019327,
+    "maxNormalResidual": 4.440892098500626e-16,
+    "maxFrictionExcess": 0,
+    "seconds": 0.172
+  },
+  "workers": {
+    "scenes": 16,
+    "bodies": 4096,
+    "bodySteps": 65536,
+    "contactCount": 33792,
+    "candidatePairs": 65536,
+    "maxResidual": 4.440892098500626e-16,
+    "maxFrictionExcess": 6.938893903907228e-18,
+    "workers": 4,
+    "serialSeconds": 1.566,
+    "parallelSeconds": 0.781,
+    "identical": true
+  },
+  "jumps": {
+    "cases": 256,
+    "seconds": 0.003
+  },
+  "flight": {
+    "dragCases": 64,
+    "noAir": {
+      "time": 0.9999999999999909,
+      "position": [
+        2.9999999999999747,
+        0,
+        0
+      ],
+      "velocity": [
+        3,
+        0,
+        -3.99999999999993
+      ],
+      "status": "landed"
+    },
+    "windDragLift": {
+      "time": 0.9793023894984298,
+      "position": [
+        2.661384399955273,
+        0,
+        0
+      ],
+      "velocity": [
+        2.6261836361978115,
+        0,
+        -3.669440291875837
+      ],
+      "status": "landed"
+    }
+  },
+  "coaster": {
+    "ideal": {
+      "distance": 12,
+      "time": 2.2461118561368294,
+      "speed": 5.00701881993203,
+      "segments": 48,
+      "maxApparentLoad": 1.376216701119973,
+      "status": "complete"
+    },
+    "resistant": {
+      "distance": 12,
+      "time": 2.679508452173849,
+      "speed": 2.858147694467142,
+      "segments": 48,
+      "maxApparentLoad": 1.3011340038033878,
+      "status": "complete"
+    }
+  },
+  "model": "virtual_game_dynamics_not_engineering_certification"
+}

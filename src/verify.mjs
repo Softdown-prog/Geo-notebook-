@@ -1,3 +1,5 @@
+import {registerRigid} from './rigid-dynamics.mjs'
+import {registerGameMotion} from './game-motion.mjs'
 import {registerPhysics} from './physics-scene.mjs'
 import {registerProjectile} from './projectile.mjs'
 import {registerTerrain} from './terrain.mjs'
@@ -22,6 +24,8 @@ registerMaps(rules)
 registerTerrain(rules)
 registerProjectile(rules)
 registerPhysics(rules)
+registerRigid(rules)
+registerGameMotion(rules)
 registerSmooth(rules)
 registerAffine(rules,readSurface,meshVolume)
 rules.set('renderCheck',['surface_contacts_and_normals',[readSurface],renderCheck])

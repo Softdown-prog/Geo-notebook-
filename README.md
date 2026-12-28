@@ -71,6 +71,12 @@ impulsos simultâneos e avanço de cenas por eventos](docs/jogos/contatos-fisica
 Cálculos determinísticos com frações e certificados; execute
 `node examples/physics-contacts-report.mjs` para reproduzir os experimentos.
 
+## Dinâmica de corpos rígidos, saltos, voo e montanha-russa virtual
+
+[Dinâmica aproximada, atrito, torque, rotação, saltos exatos, voo e aerodinâmica de vias virtuais](docs/jogos/dinamica-fisica.md).
+Grade espacial para milhares de corpos esféricos e fila de workers determinísticos.
+Execute `node examples/game-dynamics-report.mjs` para reproduzir os ensaios.
+
 ## Motor de decisão de NPC
 
 Protótipo com necessidades, intenções, orçamento e trajetórias verificadas

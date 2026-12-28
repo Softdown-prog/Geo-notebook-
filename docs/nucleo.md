@@ -132,3 +132,7 @@ A [calculadora de física de projéteis virtuais](jogos/projeteis.md) usa cinem�
 O [motor de contatos 3D](jogos/contatos-fisica.md) amplia a física com esferas,
 superfícies triangulares em translação e resposta a múltiplos contatos,
 com estados de revisão explícitos e integração com a fila determinística.
+
+A [dinâmica de jogos](jogos/dinamica-fisica.md) acrescenta corpos rígidos esféricos,
+forças, torque, atrito, saltos racionais, voo e montanha-russa virtual;
+as simulações numéricas são identificadas explicitamente como aproximadas.

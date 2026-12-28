@@ -183,3 +183,9 @@ não se substituiu sua trajetória curva por uma reta. Triângulos
 são superfícies em translação, não corpos rígidos com rotação.
 Não se afirma que o solucionador resolve toda dinâmica de
 corpos rígidos, nem que os benchmarks demonstram um teorema.
+
+## Expansão posterior
+
+A [dinâmica de jogos](dinamica-fisica.md) acrescenta gravidade, inércia,
+rotação, atrito e grade espacial por um modelo discreto aproximado;
+o contrato racional de contatos contínuos permanece disponível.

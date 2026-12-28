@@ -144,6 +144,232 @@ function compare(a, b) {
 return {requireInput,parse,format,add,sub,mul,div,compare};
 })();
 const __module4=(()=>{
+// Bounded floating point arithmetic for explicitly approximate virtual dynamics.
+const q=__module3;
+const check=q.requireInput
+const zero3=()=>[0,0,0]
+function scalar(x){
+  if(typeof x==='string'){const r=q.parse(x);x=Number(r.n)/Number(r.d)}
+  check(typeof x==='number'&&Number.isFinite(x)&&Math.abs(x)<=1e8,'invalid_dynamics_scalar')
+  return x===0?0:x
+}
+function vector3(x){
+  check(Array.isArray(x)&&x.length===3,'invalid_dynamics_vector')
+  return Array.from(x,scalar)
+}
+function positive(x){x=scalar(x);check(x>=1e-6,'invalid_dynamics_positive');return x}
+function nonnegative(x){x=scalar(x);check(x>=0,'invalid_dynamics_nonnegative');return x}
+function fraction(x){x=nonnegative(x);check(x<=1,'invalid_dynamics_fraction');return x}
+function integer(x,min,max){check(Number.isSafeInteger(x)&&x>=min&&x<=max,'invalid_dynamics_count');return x}
+function duration(x){x=positive(x);check(x<=0.25,'invalid_dynamics_dt');return x}
+const add=(a,b)=>a.map((x,i)=>x+b[i])
+const sub=(a,b)=>a.map((x,i)=>x-b[i])
+const scale=(a,k)=>a.map(x=>x*k)
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0)
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+const norm=a=>Math.sqrt(dot(a,a))
+function unit(a){const n=norm(a);check(n>1e-12,'zero_dynamics_direction');return scale(a,1/n)}
+const tangent=(v,n)=>sub(v,scale(n,dot(v,n)))
+function quat(raw){
+  check(Array.isArray(raw)&&raw.length===4,'invalid_quaternion')
+  return unit(Array.from(raw,scalar))
+}
+// q = [w,x,y,z], maps local vectors to world coordinates.
+const conjugate=q=>[q[0],-q[1],-q[2],-q[3]]
+function multiply(a,b){
+  const av=a.slice(1),bv=b.slice(1)
+  return [a[0]*b[0]-dot(av,bv),...add(add(scale(bv,a[0]),scale(av,b[0])),cross(av,bv))]
+}
+function rotate(q,v){
+  const u=q.slice(1),t=scale(cross(u,v),2)
+  return add(v,add(scale(t,q[0]),cross(u,t)))
+}
+function inertiaWorld(q,diag,v,inverse=false){
+  return rotate(q,rotate(conjugate(q),v).map((x,i)=>inverse?x/diag[i]:x*diag[i]))
+}
+// Normalized Cayley increment: unit orientation, second-order local angle.
+function advanceRotation(q,w,dt){
+  const u=scale(w,dt/2),d=dot(u,u)
+  const k=1/Math.sqrt(1+d)
+  return unit(multiply([k,...scale(u,k)],q))
+}
+const stateVector=v=>v.every(x=>Number.isFinite(x)&&Math.abs(x)<=1e8)
+const canonical=v=>v.map(x=>x===0?0:x)
+
+return {zero3,scalar,vector3,positive,nonnegative,fraction,integer,duration,add,sub,scale,dot,cross,norm,unit,tangent,quat,conjugate,multiply,rotate,inertiaWorld,advanceRotation,stateVector,canonical};
+})();
+const __module2=(()=>{
+// Approximate game rigid bodies with spherical collision proxies.
+const {requireInput}=__module3;
+const check=requireInput
+const {zero3,scalar,vector3,positive,nonnegative,fraction,integer,duration,add,sub,scale,dot,cross,norm,unit,tangent,quat,rotate,inertiaWorld,advanceRotation,stateVector,canonical}=__module4;
+const id=x=>{check(typeof x==='string'&&x.length>0&&x.length<=64,'invalid_dynamics_id');return x}
+const order=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0
+const EPS=1e-9
+function readBody(b){
+  check(b&&typeof b==='object','invalid_rigid_body')
+  const mass=positive(b.mass),radius=positive(b.radius)
+  check(radius>=1e-4,'rigid_radius_too_small')
+  const inertia=b.inertia===undefined?Array(3).fill(0.4*mass*radius*radius):vector3(b.inertia)
+  check(inertia.every(x=>x>=1e-12&&x<=1e8)&&inertia.every((x,i)=>x<=inertia[(i+1)%3]+inertia[(i+2)%3]+EPS),'invalid_principal_inertia')
+  const orientation=quat(b.orientation??[1,0,0,0])
+  check(!(Object.hasOwn(b,'angularMomentum')&&Object.hasOwn(b,'angularVelocity')),'ambiguous_angular_state')
+  const L=b.angularMomentum===undefined?inertiaWorld(orientation,inertia,vector3(b.angularVelocity??zero3())):vector3(b.angularMomentum)
+  check(stateVector(L),'invalid_angular_momentum')
+  const loads=b.loads??[]
+  check(Array.isArray(loads)&&loads.length<=8,'invalid_rigid_loads')
+  return {id:id(b.id),mass,im:1/mass,radius,inertia,orientation,L,position:vector3(b.position),
+    velocity:vector3(b.velocity??zero3()),force:vector3(b.force??zero3()),torque:vector3(b.torque??zero3()),
+    loads:Array.from(loads,l=>{check(l&&typeof l==='object','invalid_rigid_load');return {offset:vector3(l.offset),force:vector3(l.force)}}),
+    friction:fraction(b.friction??0.5),restitution:fraction(b.restitution??0)}
+}
+function readPlane(p){
+  check(p&&typeof p==='object','invalid_rigid_plane')
+  return {id:id(p.id),normal:unit(vector3(p.normal)),offset:scalar(p.offset),
+    friction:fraction(p.friction??0.5),restitution:fraction(p.restitution??0)}
+}
+function readRigidScene(s){
+  check(s&&Array.isArray(s.bodies)&&s.bodies.length>=1&&s.bodies.length<=2048,'invalid_rigid_scene')
+  const planes=s.planes??[]
+  check(Array.isArray(planes)&&planes.length<=8,'invalid_rigid_planes')
+  const bodies=Array.from(s.bodies,readBody).sort(order),walls=Array.from(planes,readPlane).sort(order)
+  check(new Set([...bodies,...walls].map(b=>b.id)).size===bodies.length+walls.length,'duplicate_rigid_id')
+  return {bodies,planes:walls,gravity:vector3(s.gravity??[0,0,-9.8]),acceleration:vector3(s.acceleration??zero3())}
+}
+const omega=b=>inertiaWorld(b.orientation,b.inertia,b.L,true)
+const invI=(b,v)=>inertiaWorld(b.orientation,b.inertia,v,true)
+function evolve(b,g,h){
+  let F=b.force,T=b.torque
+  for(const l of b.loads){F=add(F,l.force);T=add(T,cross(rotate(b.orientation,l.offset),l.force))}
+  const a=add(g,scale(F,b.im)),velocity=add(b.velocity,scale(a,h)),L=add(b.L,scale(T,h))
+  const p=add(b.position,add(scale(b.velocity,h),scale(a,h*h/2)))
+  const w=omega({...b,L})
+  if(![velocity,L,p,w].every(stateVector)||norm(w)*h>0.5||
+    norm(sub(p,b.position))>b.radius*0.5+EPS)return null
+  return {...b,velocity,L,position:p,orientation:advanceRotation(b.orientation,w,h)}
+}
+const contactVelocity=(b,r)=>b?add(b.velocity,cross(omega(b),r)):zero3()
+const relative=c=>sub(contactVelocity(c.a,c.ra),contactVelocity(c.b,c.rb))
+function effective(c,n){
+  let k=c.a.im+dot(cross(invI(c.a,cross(c.ra,n)),c.ra),n)
+  if(c.b)k+=c.b.im+dot(cross(invI(c.b,cross(c.rb,n)),c.rb),n)
+  return k
+}
+function impulse(b,r,p){
+  b.velocity=add(b.velocity,scale(p,b.im));b.L=add(b.L,cross(r,p))
+}
+function apply(c,p){impulse(c.a,c.ra,p);if(c.b)impulse(c.b,c.rb,scale(p,-1))}
+function makeContact(a,b,plane,n,depth){
+  const other=b??plane,c={a,b,plane,n,depth,ra:scale(n,-a.radius),rb:b?scale(n,b.radius):zero3(),
+    mu:Math.min(a.friction,other.friction),lambda:0,jt:zero3()}
+  const vn=dot(relative(c),n)
+  c.target=-Math.min(vn,0)*Math.min(a.restitution,other.restitution)
+  return c
+}
+// Any overlapping pair is within adjacent cells of width 2*maxRadius.
+// Build once per substep. Canonical body IDs and neighbor loop order.
+function contacts(bodies,planes){
+  const width=2*Math.max(...bodies.map(b=>b.radius)),grid=new Map(),coords=[],out=[]
+  let candidates=0
+  const key=(i,j,k)=>i+','+j+','+k
+  for(let i=0;i<bodies.length;i++){
+    const v=bodies[i].position.map(x=>Math.floor(x/width));coords.push(v)
+    const k=key(...v),bucket=grid.get(k)??[];bucket.push(i);grid.set(k,bucket)
+  }
+  for(let i=0;i<bodies.length;i++){
+    const a=bodies[i],[x,y,z]=coords[i]
+    for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(let dz=-1;dz<=1;dz++){
+      for(const j of grid.get(key(x+dx,y+dy,z+dz))??[]){
+        if(j<=i)continue
+        if(++candidates>200000)return {diagnostic:'rigid_pair_budget'}
+        const b=bodies[j],delta=sub(a.position,b.position),d=norm(delta),depth=a.radius+b.radius-d
+        if(depth>=0){
+          if(d<1e-12)return {diagnostic:'coincident_rigid_centers'}
+          out.push(makeContact(a,b,null,scale(delta,1/d),depth))
+          if(out.length>8192)return {diagnostic:'rigid_contact_budget'}
+        }
+      }
+    }
+    for(const plane of planes){
+      const depth=a.radius-(dot(a.position,plane.normal)-plane.offset)
+      if(depth>=0)out.push(makeContact(a,null,plane,plane.normal,depth))
+      if(out.length>8192)return {diagnostic:'rigid_contact_budget'}
+    }
+  }
+  return {out,candidates,cells:grid.size}
+}
+function solve(cs,iterations){
+  for(let i=0;i<iterations;i++)for(const c of cs){
+    const vn=dot(relative(c),c.n),old=c.lambda
+    c.lambda=Math.max(0,old+(c.target-vn)/effective(c,c.n))
+    apply(c,scale(c.n,c.lambda-old))
+    const vt=tangent(relative(c),c.n),speed=norm(vt)
+    if(speed>1e-12){
+      const direction=scale(vt,1/speed)
+      let next=add(c.jt,scale(direction,-speed/effective(c,direction)))
+      const size=norm(next),limit=c.mu*c.lambda
+      if(size>limit)next=scale(next,limit/size)
+      apply(c,sub(next,c.jt));c.jt=next
+    }else{
+      const size=norm(c.jt),limit=c.mu*c.lambda
+      if(size>limit){const next=scale(c.jt,limit/size);apply(c,sub(next,c.jt));c.jt=next}
+    }
+  }
+  let normalResidual=0,frictionExcess=0,maxPenetration=0
+  for(const c of cs){
+    const vn=dot(relative(c),c.n)
+    normalResidual=Math.max(normalResidual,Math.max(0,c.target-vn),c.lambda>EPS?Math.abs(vn-c.target):0)
+    frictionExcess=Math.max(frictionExcess,norm(c.jt)-c.mu*c.lambda)
+    maxPenetration=Math.max(maxPenetration,c.depth)
+  }
+  // Position-only stabilization; not a continuous collision certificate.
+  for(const c of cs){
+    const im=c.a.im+(c.b?.im??0),shift=scale(c.n,Math.max(0,c.depth-1e-7)*0.8/im)
+    c.a.position=add(c.a.position,scale(shift,c.a.im))
+    if(c.b)c.b.position=sub(c.b.position,scale(shift,c.b.im))
+  }
+  return {normalResidual,frictionExcess,maxPenetration}
+}
+function show(b){
+  return {id:b.id,mass:b.mass,radius:b.radius,inertia:b.inertia,orientation:canonical(b.orientation),angularMomentum:canonical(b.L),
+    position:canonical(b.position),velocity:canonical(b.velocity),force:b.force,torque:b.torque,loads:b.loads,
+    friction:b.friction,restitution:b.restitution}
+}
+const readRigidSteps=x=>integer(x,1,256)
+const readRigidIterations=x=>integer(x,1,32)
+function rigidScene(scene,h,steps,iterations){
+  check(scene.bodies.length*steps<=131072,'rigid_body_step_budget')
+  let b=scene.bodies,done=0,candidates=0,contactCount=0,maxCells=0,maxPenetration=0,maxResidual=0,maxFrictionExcess=0
+  const g=add(scene.gravity,scene.acceleration)
+  const finish=(status,diagnostic)=>({status,model:'approximate_discrete_sphere_rigid_dynamics',...(diagnostic?{diagnostic}:{}),
+    time:done*h,completedSteps:done,bodies:b.map(show),angularVelocities:b.map(x=>({id:x.id,velocity:canonical(omega(x))})),
+    statistics:{candidatePairs:candidates,contactCount,maxCells,maxPenetration,maxNormalResidual:maxResidual,maxFrictionExcess}})
+  for(let i=0;i<steps;i++){
+    const next=b.map(x=>evolve(x,g,h))
+    if(next.some(x=>!x))return finish('review','rigid_substep_or_numeric_budget')
+    const c=contacts(next,scene.planes)
+    if(c.diagnostic)return finish('review',c.diagnostic)
+    if(candidates+c.candidates>2000000||contactCount+c.out.length>65536)return finish('review','rigid_total_contact_budget')
+    const r=solve(c.out,iterations)
+    if(!Object.values(r).every(Number.isFinite)||r.normalResidual>1e-5||r.frictionExcess>1e-7||
+      !next.every(x=>[x.position,x.velocity,x.L,omega(x),x.orientation].every(stateVector)))
+      return finish('review','rigid_response_residual_or_numeric_budget')
+    candidates+=c.candidates;contactCount+=c.out.length;maxCells=Math.max(maxCells,c.cells)
+    maxPenetration=Math.max(maxPenetration,r.maxPenetration);maxResidual=Math.max(maxResidual,r.normalResidual)
+    maxFrictionExcess=Math.max(maxFrictionExcess,r.frictionExcess)
+    b=next;done++
+  }
+  return finish('complete')
+}
+function registerRigid(rules){
+  rules.set('physicsRigidSceneStep',['approximate_rigid_discrete_impulses',[readRigidScene,duration,readRigidSteps,readRigidIterations],(s,h,n,it,steps)=>{
+    const r=rigidScene(s,h,n,it);steps.push({model:r.model,dt:h,steps:r.completedSteps,iterations:it,statistics:r.statistics});return r
+  }])
+}
+
+return {readRigidScene,readRigidSteps,readRigidIterations,rigidScene,registerRigid};
+})();
+const __module6=(()=>{
 const q=__module3;
 function vector(input){
   q.requireInput(Array.isArray(input)&&input.length===3,'invalid_vector3')
@@ -195,7 +421,152 @@ function register3D(rules){
 
 return {vector,format3,add3,sub3,scale3,dot3,cross3,det3,volumes,register3D};
 })();
-const __module6=(()=>{
+const __module5=(()=>{
+// Virtual jump, simplified flight and constrained track dynamics.
+const q=__module3;
+const {vector,format3,add3,scale3}=__module6;
+const {zero3,scalar,vector3,positive,nonnegative,fraction,integer,duration,add,sub,scale,dot,norm,unit,tangent,stateVector,canonical}=__module4;
+const check=q.requireInput
+// Z-up, uniform downward acceleration, landing at launch height.
+function readJump(s){
+  check(s&&typeof s==='object','invalid_jump')
+  const position=vector(s.position),velocity=vector(s.velocity),gravity=q.parse(s.gravity)
+  check(gravity.n>0n&&velocity[2].n>0n,'invalid_jump_domain')
+  return {position,velocity,gravity}
+}
+function jump(s){
+  const {position:p,velocity:v,gravity:g}=s
+  const half=q.parse('1/2'),two=q.parse('2'),apex=q.div(v[2],g),landing=q.mul(apex,two)
+  const height=q.mul(half,q.mul(v[2],apex))
+  const landingPoint=add3(p,scale3([v[0],v[1],q.parse('0')],landing))
+  const apexPoint=add3(p,[q.mul(v[0],apex),q.mul(v[1],apex),height])
+  return {model:'exact_constant_gravity_equal_height',apexTime:q.format(apex),flightTime:q.format(landing),
+    heightAboveLaunch:q.format(height),apexPosition:format3(apexPoint),landingPosition:format3(landingPoint),
+    landingVelocity:format3([v[0],v[1],q.sub(q.parse('0'),v[2])])}
+}
+function readAero(a={}){
+  check(a&&typeof a==='object','invalid_virtual_aerodynamics')
+  return {wind:vector3(a.wind??zero3()),drag:nonnegative(a.drag??0),
+    lift:nonnegative(a.lift??0),liftAxis:unit(vector3(a.liftAxis??[0,0,1]))}
+}
+// Coefficients combine virtual area, density and magnitude; no fluid solver.
+// Force perpendicular to air-relative velocity; no lift if parallel to axis.
+function aero(v,a){
+  const relative=sub(v,a.wind),speed=norm(relative),drag=scale(relative,-a.drag*speed)
+  if(speed<=1e-12)return {relative,drag,lift:zero3()}
+  const dir=tangent(a.liftAxis,scale(relative,1/speed)),n=norm(dir)
+  return {relative,drag,lift:n<=1e-12?zero3():scale(dir,a.lift*speed*speed/n)}
+}
+function readFlight(s){
+  check(s&&typeof s==='object','invalid_virtual_flight')
+  return {position:vector3(s.position),velocity:vector3(s.velocity),mass:positive(s.mass),
+    gravity:vector3(s.gravity??[0,0,-9.8]),thrust:vector3(s.thrust??zero3()),
+    acceleration:vector3(s.acceleration??zero3()),aero:readAero(s.aero),
+    landingZ:s.landingZ===undefined||s.landingZ===null?null:scalar(s.landingZ)}
+}
+const readFlightSteps=x=>integer(x,1,512)
+function flightForces(v,s){
+  const f=aero(v,s.aero),force=add(add(f.drag,f.lift),s.thrust)
+  return {...f,acceleration:add(add(s.gravity,s.acceleration),scale(force,1/s.mass))}
+}
+function flightTrace(s,h,n){
+  let p=s.position,v=s.velocity,t=0,done=0
+  check(s.landingZ===null||p[2]>=s.landingZ,'flight_below_landing_plane')
+  const samples=[{time:0,position:canonical(p),velocity:canonical(v)}]
+  const finish=(status,diagnostic)=>({status,model:'approximate_midpoint_virtual_flight',...(diagnostic?{diagnostic}:{}),
+    time:t,completedSteps:done,position:canonical(p),velocity:canonical(v),samples})
+  if(s.landingZ!==null&&p[2]===s.landingZ&&v[2]<=0)return finish('landed')
+  for(let i=0;i<n;i++){
+    const f0=flightForces(v,s),mid=add(v,scale(f0.acceleration,h/2)),fm=flightForces(mid,s)
+    // Reject stiff drag steps rather than allow a spurious numerical reversal.
+    if(2*(s.aero.drag+s.aero.lift)*Math.max(norm(f0.relative),norm(fm.relative))*h/s.mass>0.5||
+      ![mid,fm.acceleration].every(stateVector))return finish('review','flight_substep_or_numeric_budget')
+    const np=add(p,scale(mid,h)),nv=add(v,scale(fm.acceleration,h))
+    if(![np,nv].every(stateVector))return finish('review','flight_numeric_budget')
+    if(s.landingZ!==null){
+      // Dense output for the RK2 position polynomial (constant start acceleration).
+      // Clip to its descending interval, including an interior minimum.
+      // The resulting contact is approximate, not a geometric CCD certificate.
+      const az=f0.acceleration[2],vz=v[2],zAt=dt=>p[2]+vz*dt+az*dt*dt/2
+      let lo=0,hi=h
+      if(az<0)lo=Math.max(0,Math.min(h,-vz/az))
+      if(az>0)hi=Math.max(0,Math.min(h,-vz/az))
+      if(az===0&&vz>=0)hi=0
+      if(hi>lo&&zAt(hi)<=s.landingZ){
+        for(let k=0;k<40;k++){
+          const m=(lo+hi)/2
+          if(zAt(m)>s.landingZ)lo=m;else hi=m
+        }
+        const dt=(lo+hi)/2,ratio=dt/h
+        p=add(p,add(scale(v,dt),scale(f0.acceleration,dt*dt/2)));p[2]=s.landingZ
+        v=add(v,scale(sub(nv,v),ratio));t+=dt
+        samples.push({time:t,position:canonical(p),velocity:canonical(v)})
+        return finish('landed')
+      }
+    }
+    p=np;v=nv;t=(i+1)*h;done++
+    samples.push({time:t,position:canonical(p),velocity:canonical(v)})
+  }
+  return finish('complete')
+}
+function readTrack(s){
+  check(s&&Array.isArray(s.segments)&&s.segments.length>=1&&s.segments.length<=256,'invalid_virtual_track')
+  const gravity=vector3(s.gravity??[0,0,-9.8])
+  check(norm(gravity)>1e-9,'zero_track_gravity')
+  const segments=Array.from(s.segments,x=>{
+    check(x&&typeof x==='object','invalid_virtual_track_segment')
+    const direction=unit(vector3(x.tangent)),curvature=vector3(x.curvature??zero3()),length=positive(x.length)
+    check(Math.abs(dot(direction,curvature))<=1e-8*Math.max(1,norm(curvature)),'track_curvature_not_perpendicular')
+    // Tangent and curvature are local samples, not a reconstructed 3D spline.
+    check(length*norm(curvature)<=0.25,'track_segment_too_coarse')
+    return {length,direction,curvature:tangent(curvature,direction)}
+  })
+  return {segments,mass:positive(s.mass),speed:nonnegative(s.speed),gravity,
+    rolling:fraction(s.rolling??0),aero:readAero(s.aero)}
+}
+function trackTrace(s){
+  let speed=s.speed,distance=0,time=0
+  const segments=[]
+  const finish=(status,diagnostic)=>({status,model:'approximate_local_virtual_track_energy',...(diagnostic?{diagnostic}:{}),
+    speed,distance,time,segments})
+  for(const x of s.segments){
+    const v=scale(x.direction,speed),f=aero(v,s.aero),air=scale(add(f.drag,f.lift),1/s.mass)
+    const centripetal=scale(x.curvature,speed*speed),free=add(s.gravity,air)
+    const support=sub(centripetal,tangent(free,x.direction)),load=norm(support)
+    const drive=dot(free,x.direction),rolling=s.rolling*load
+    // Rolling opposes permitted forward motion. No spontaneous reverse.
+    const a=drive-rolling
+    const next2=speed*speed+2*a*x.length
+    if(![speed,distance,time,a,next2,load].every(Number.isFinite)||![centripetal,support].every(stateVector))
+      return finish('review','track_numeric_budget')
+    if(speed===0&&a<=0)return finish('stalled')
+    const stalled=next2<=0,ds=stalled?speed*speed/(-2*a):x.length
+    const next=stalled?0:Math.sqrt(next2),dt=2*ds/(speed+next)
+    if(![ds,next,dt,time+dt,distance+ds].every(x=>Number.isFinite(x)&&Math.abs(x)<=1e8))
+      return finish('review','track_numeric_budget')
+    segments.push({distance:ds,time:dt,speedIn:speed,speedOut:next,tangentialAcceleration:a,
+      centripetalAcceleration:canonical(centripetal),supportAcceleration:canonical(support),
+      apparentLoad:load/norm(s.gravity),drag:canonical(f.drag),lift:canonical(f.lift),rollingAcceleration:rolling})
+    time+=dt;distance+=ds;speed=next
+    if(stalled)return finish('stalled')
+  }
+  return finish('complete')
+}
+function registerGameMotion(rules){
+  rules.set('physicsJump',['exact_uniform_gravity_equal_height',[readJump],(s,steps)=>{
+    const r=jump(s);steps.push({model:r.model,axis:'z'});return r
+  }])
+  rules.set('physicsFlightTrace',['approximate_virtual_aero_midpoint',[readFlight,duration,readFlightSteps],(s,h,n,steps)=>{
+    const r=flightTrace(s,h,n);steps.push({model:r.model,dt:h,completedSteps:r.completedSteps});return r
+  }])
+  rules.set('physicsCoasterTrace',['approximate_local_track_energy',[readTrack],(s,steps)=>{
+    const r=trackTrace(s);steps.push({model:r.model,segments:r.segments.length});return r
+  }])
+}
+
+return {registerGameMotion};
+})();
+const __module9=(()=>{
 // Integer square root by descending integer Newton iterations.
 // Start at a power of two above sqrt(n), determined from its bit length.
 function integerRoot(n) {
@@ -211,11 +582,11 @@ function integerRoot(n) {
 
 return {integerRoot};
 })();
-const __module5=(()=>{
+const __module8=(()=>{
 // Exact rational continuous geometry for translating virtual spheres/triangles.
 const q=__module3;
-const {vector,format3,add3,sub3,scale3,dot3,cross3}=__module4;
-const {integerRoot}=__module6;
+const {vector,format3,add3,sub3,scale3,dot3,cross3}=__module6;
+const {integerRoot}=__module9;
 const check=q.requireInput,zero=q.parse('0'),one=q.parse('1'),half=q.parse('1/2')
 const neg=x=>q.sub(zero,x)
 const min=(a,b)=>q.compare(a,b)<=0?a:b
@@ -375,11 +746,11 @@ function showSweep(r){
 
 return {readNonnegative,readRestitution,readSphere,readTriangle,readShape,readSweepBits,moveShape,sphereContact,sweepSphere,showContact,showSweep};
 })();
-const __module7=(()=>{
+const __module10=(()=>{
 // Frictionless normal impulses for a finite set of simultaneous contacts.
 const q=__module3;
-const {vector,format3,add3,sub3,scale3,dot3}=__module4;
-const {readNonnegative,readRestitution}=__module5;
+const {vector,format3,add3,sub3,scale3,dot3}=__module6;
+const {readNonnegative,readRestitution}=__module8;
 const check=q.requireInput,zero=q.parse('0'),one=q.parse('1')
 const neg=x=>q.sub(zero,x)
 const norm2=v=>dot3(v,v)
@@ -519,12 +890,12 @@ function resolveContacts(input,rawContacts,iterations=64){
 
 return {rationalFits,readPhysicsId,readImpulseBodies,readContacts,readIterations,resolveContacts};
 })();
-const __module2=(()=>{
+const __module7=(()=>{
 // Event-based linear translation of a bounded scene of virtual bodies.
 const q=__module3;
-const {format3,vector}=__module4;
-const {readSphere,readTriangle,readNonnegative,readRestitution,readShape,readSweepBits,moveShape,sweepSphere,sphereContact,showContact,showSweep}=__module5;
-const {readPhysicsId,readImpulseBodies,readContacts,readIterations,resolveContacts,rationalFits}=__module7;
+const {format3,vector}=__module6;
+const {readSphere,readTriangle,readNonnegative,readRestitution,readShape,readSweepBits,moveShape,sweepSphere,sphereContact,showContact,showSweep}=__module8;
+const {readPhysicsId,readImpulseBodies,readContacts,readIterations,resolveContacts,rationalFits}=__module10;
 const check=q.requireInput,zero=q.parse('0')
 const min=(a,b)=>q.compare(a,b)<=0?a:b
 const compareId=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0
@@ -627,10 +998,10 @@ function registerPhysics(rules){
 
 return {stepScene,registerPhysics};
 })();
-const __module8=(()=>{
+const __module11=(()=>{
 const q=__module3;
-const {vector,format3,add3,sub3,scale3,dot3}=__module4;
-const {integerRoot}=__module6;
+const {vector,format3,add3,sub3,scale3,dot3}=__module6;
+const {integerRoot}=__module9;
 const check=q.requireInput,zero=q.parse('0'),one=q.parse('1'),two=q.parse('2'),half=q.parse('1/2')
 const axes=[0,1,2]
 const origin=()=>[zero,zero,zero]
@@ -903,9 +1274,9 @@ function registerProjectile(rules){
 
 return {readProjectileState,readProjectileEnvironment,projectileAt,projectileImpact,projectileTrace,registerProjectile};
 })();
-const __module10=(()=>{
+const __module13=(()=>{
 const {parse, add, sub, mul, compare, format, requireInput}=__module3;
-const {integerRoot}=__module6;
+const {integerRoot}=__module9;
 const square = x => mul(x, x)
 const vector = (a, b) => [sub(b[0], a[0]), sub(b[1], a[1])]
 const dot = (u, v) => add(mul(u[0], v[0]), mul(u[1], v[1]))
@@ -974,10 +1345,10 @@ function pythagoras(a, b, c, steps) {
 
 return {point,squaredDistance,distance,line,triangle,angle,circle,pythagoras};
 })();
-const __module9=(()=>{
+const __module12=(()=>{
 const q=__module3;
-const {point}=__module10;
-const {vector,sub3,add3,scale3,cross3,dot3,format3}=__module4;
+const {point}=__module13;
+const {vector,sub3,add3,scale3,cross3,dot3,format3}=__module6;
 const check=q.requireInput,zero=q.parse('0'),one=q.parse('1'),half=q.parse('1/2'),third=q.parse('1/3')
 const integer=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max
 const abs=x=>x.n<0n?q.sub(zero,x):x
@@ -1196,10 +1567,10 @@ function registerTerrain(rules){
 
 return {readTerrain,countChunkReferences,chunkBlock,mergeChunkBlocks,indexTerrain,terrainAt,routeTerrain,advanceTerrainPath,terrainSummary,registerTerrain};
 })();
-const __module11=(()=>{
+const __module14=(()=>{
 const q=__module3;
-const {point}=__module10;
-const {vector}=__module4;
+const {point}=__module13;
+const {vector}=__module6;
 const zero=q.parse('0'),one=q.parse('1'),check=q.requireInput
 const add=(a,b)=>a.map((x,i)=>q.add(x,b[i]))
 const sub=(a,b)=>a.map((x,i)=>q.sub(x,b[i]))
@@ -1255,9 +1626,9 @@ function registerMaps(rules){
 
 return {registerMaps};
 })();
-const __module13=(()=>{
+const __module16=(()=>{
 const q=__module3;
-const {vector,format3,sub3,dot3,cross3,volumes}=__module4;
+const {vector,format3,sub3,dot3,cross3,volumes}=__module6;
 const check=q.requireInput
 function readMesh(input){
   check(input&&typeof input==='object'&&Object.keys(input).length===2
@@ -1348,11 +1719,11 @@ function meshVolume({vertices,faces},steps){
 
 return {readMesh,meshVolume};
 })();
-const __module12=(()=>{
+const __module15=(()=>{
 const q=__module3;
-const {vector,add3,sub3,cross3,dot3,format3}=__module4;
-const {readMesh,meshVolume}=__module13;
-const {integerRoot}=__module6;
+const {vector,add3,sub3,cross3,dot3,format3}=__module6;
+const {readMesh,meshVolume}=__module16;
+const {integerRoot}=__module9;
 const zero=q.parse('0')
 function smoothDirections(mesh){
   // Area-weighted sum on the deformed geometry (not a blend of bind normals).
@@ -1392,11 +1763,11 @@ function registerSmooth(rules){
 
 return {smoothDirections,unitNormal9,registerSmooth};
 })();
-const __module14=(()=>{
+const __module17=(()=>{
 const q=__module3;
-const {vector,format3,add3,sub3,scale3,dot3,det3}=__module4;
-const {readMesh,meshVolume}=__module13;
-const {smoothDirections}=__module12;
+const {vector,format3,add3,sub3,scale3,dot3,det3}=__module6;
+const {readMesh,meshVolume}=__module16;
+const {smoothDirections}=__module15;
 const zero=q.parse('0'),one=q.parse('1'),two=q.parse('2')
 const check=q.requireInput
 const axes=[0,1,2]
@@ -1568,9 +1939,9 @@ function registerRig(rules){
 
 return {bindingMatrices,readRig,readSkin,rigFrames,bonePose,skinMesh,registerRig};
 })();
-const __module15=(()=>{
+const __module18=(()=>{
 const q=__module3;
-const {vector,format3,det3,cross3,dot3}=__module4;
+const {vector,format3,det3,cross3,dot3}=__module6;
 function readMatrix(rows){
   q.requireInput(Array.isArray(rows)&&rows.length===4,'invalid_matrix4')
   const m=Array.from(rows,row=>{
@@ -1637,10 +2008,10 @@ function axis(value){
 
 return {registerAffine};
 })();
-const __module16=(()=>{
+const __module19=(()=>{
 const q=__module3;
-const {vector,sub3,cross3,dot3}=__module4;
-const {readMesh,meshVolume}=__module13;
+const {vector,sub3,cross3,dot3}=__module6;
+const {readMesh,meshVolume}=__module16;
 const zero=q.parse('0'),one=q.parse('1')
 const axes=[0,1,2]
 function triangle(vertices,ids,index){
@@ -1768,7 +2139,7 @@ function renderCheck(mesh,steps){
 
 return {conflict,tree,overlaps,scan,readSurface,prepareSurface,renderCheck};
 })();
-const __module17=(()=>{
+const __module20=(()=>{
 const {parse, add, format, requireInput}=__module3;
 // Each term is [coefficient, variable]. The empty name denotes a constant.
 function simplify(expression) {
@@ -1787,9 +2158,9 @@ function simplify(expression) {
 
 return {simplify};
 })();
-const __module18=(()=>{
+const __module21=(()=>{
 const q=__module3;
-const {integerRoot}=__module6;
+const {integerRoot}=__module9;
 function readRadicands(input) {
   q.requireInput(Array.isArray(input) && input.length <= 64, 'invalid_radical_list')
   return Array.from(input, value => {
@@ -1900,7 +2271,7 @@ function compareRadicalSums(left, right, maxBits, steps = []) {
 
 return {readRadicands,readPrecision,compareRadicalSums};
 })();
-const __module19=(()=>{
+const __module22=(()=>{
 const {requireInput}=__module3;
 /** @typedef {{version: 1, op: string, args: unknown[]}} Request */
 /** @typedef {'verified'|'hypothesis'|'invalid'|'unsupported'|'inconclusive'} Status */
@@ -1921,7 +2292,7 @@ function report(request, status, rule, steps, result, diagnostic) {
 
 return {validate,report};
 })();
-const __module22=(()=>{
+const __module25=(()=>{
 const q=__module3;
 const moments=(a,p)=>a.reduce((sum,x)=>sum+BigInt(x)**BigInt(p),0n)
 const asQ=n=>({n,d:1n})
@@ -1986,9 +2357,9 @@ function tryMomentComparison(left,right) {
 
 return {moments,momentCertificate,tryMomentComparison};
 })();
-const __module21=(()=>{
-const {compareRadicalSums}=__module18;
-const {tryMomentComparison}=__module22;
+const __module24=(()=>{
+const {compareRadicalSums}=__module21;
+const {tryMomentComparison}=__module25;
 const {format,mul}=__module3;
 function costTerms(cost) {
   const terms=cost.radicals.slice()
@@ -2016,10 +2387,10 @@ function compareCosts(a,b,maxBits) {
 
 return {costTerms,compareCosts};
 })();
-const __module20=(()=>{
+const __module23=(()=>{
 const q=__module3;
-const {point,squaredDistance}=__module10;
-const {compareCosts}=__module21;
+const {point,squaredDistance}=__module13;
+const {compareCosts}=__module24;
 const needs=['food','drink','fun']
 const zero=()=>({n:0n,d:1n})
 const one=()=>({n:1n,d:1n})
@@ -2203,22 +2574,24 @@ function decideNpc(world,npc,maxBits,steps=[]) {
 return {readWorld,readNpc,decideNpc};
 })();
 const __module1=(()=>{
-const {registerPhysics}=__module2;
-const {registerProjectile}=__module8;
-const {registerTerrain}=__module9;
-const {registerMaps}=__module11;
-const {registerSmooth}=__module12;
-const {registerRig}=__module14;
-const {registerAffine}=__module15;
-const {readSurface,renderCheck}=__module16;
-const {register3D}=__module4;
-const {readMesh,meshVolume}=__module13;
+const {registerRigid}=__module2;
+const {registerGameMotion}=__module5;
+const {registerPhysics}=__module7;
+const {registerProjectile}=__module11;
+const {registerTerrain}=__module12;
+const {registerMaps}=__module14;
+const {registerSmooth}=__module15;
+const {registerRig}=__module17;
+const {registerAffine}=__module18;
+const {readSurface,renderCheck}=__module19;
+const {register3D}=__module6;
+const {readMesh,meshVolume}=__module16;
 const q=__module3;
-const geo=__module10;
-const {simplify}=__module17;
-const {readRadicands,readPrecision,compareRadicalSums}=__module18;
-const {validate, report}=__module19;
-const {readWorld,readNpc,decideNpc}=__module20;
+const geo=__module13;
+const {simplify}=__module20;
+const {readRadicands,readPrecision,compareRadicalSums}=__module21;
+const {validate, report}=__module22;
+const {readWorld,readNpc,decideNpc}=__module23;
 const rules = new Map()
 register3D(rules)
 registerRig(rules)
@@ -2226,6 +2599,8 @@ registerMaps(rules)
 registerTerrain(rules)
 registerProjectile(rules)
 registerPhysics(rules)
+registerRigid(rules)
+registerGameMotion(rules)
 registerSmooth(rules)
 registerAffine(rules,readSurface,meshVolume)
 rules.set('renderCheck',['surface_contacts_and_normals',[readSurface],renderCheck])
