@@ -234,3 +234,8 @@ não ficam dentro da janela estreita, limites de custo por dígito de
 offset, e um seletor que use a nova regra apenas se a entrada já vier
 simbolicamente representada. Não alterar o motor NPC ou outras
 operações para presumir essa estrutura sem validação.
+
+## Continuação
+
+A [etapa 5](problema-33-etapa5.md) generaliza a comparação para bases
+decimais distintas, com cancelamento de grupos e avaliação esparsa.
