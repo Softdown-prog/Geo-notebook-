@@ -1,3 +1,4 @@
+import {registerPerformance} from './performance.mjs'
 import {registerRigid} from './rigid-dynamics.mjs'
 import {registerGameMotion} from './game-motion.mjs'
 import {registerPhysics} from './physics-scene.mjs'
@@ -26,6 +27,7 @@ import {validate, report} from './contract.mjs'
 import {readWorld,readNpc,decideNpc} from './npc-decision.mjs'
 
 const rules = new Map()
+registerPerformance(rules)
 register3D(rules)
 registerRig(rules)
 registerMaps(rules)

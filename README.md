@@ -138,3 +138,13 @@ reproduzir os cálculos sintéticos. Não é um renderizador GPU.
 com balanço de materiais por BigInt e lotes determinísticos em Node.
 Execute `node experiments/terrain-hydrology-report.mjs` para reproduzir
 os ensaios; o núcleo óptico é aproximado e não é um renderizador.
+
+
+## CPU, GPU e concorrência de software
+
+[Modelos de desempenho e escalonamento](docs/performance.md) calculam
+ciclos equivalentes, orçamento por frame, throughput GPU, gargalos de banda,
+speedup/eficiência e simulação de tarefas com dependências e recursos
+exclusivos. Execute `node examples/performance-report.mjs`.
+A sonda C++17 opcional mede tempo de execução e tenta ler contadores
+de hardware Linux, distinguindo medições de hipóteses.

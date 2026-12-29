@@ -86,6 +86,10 @@ entrada. Resultados maiores podem excedê-lo. Pontos são pares [x,y].
 | hydraulicErosion | grades, rocha, chuva, evaporação e taxas | erosão/deposição discreta com balanço exato |
 | terrainChunk | seed, coordenadas globais, tamanho, oitavas, mesh | alturas inteiras e malha opcional com costuras exatas |
 | mieScatter | raio, índice real, ondas e cossenos, densidade e trajeto | série numérica de Mie para esferas não absorventes |
+| cpuBudget | objeto de instruções, CPI, frequência, núcleos, paralelismo, banda e prazo | ciclos equivalentes e cenários racionais de tempo |
+| gpuBudget | objeto de operações, lanes, frequência, utilização, bandas, transferência e prazo | throughput, gargalo e cenários racionais de tempo |
+| parallelSpeedup | objeto de tempo serial, fração paralela, workers e overhead | speedup e eficiência por Amdahl |
+| scheduleTasks | objeto de workers e tarefas com dependências e recursos exclusivos | escalonamento determinístico, cotas e ocupação |
 | hypothesis | texto não vazio | null, enunciado apenas registrado no retorno |
 
 Uma expressão é uma soma de até 64 pares [coeficiente,nome]. Nome vazio
@@ -244,3 +248,9 @@ numéricos aproximados.
 
 A expansão de [hidrologia, chunks e Mie](terrain-hydrology.md) acrescenta
 quatro operações ao contrato e fila de cálculos independentes em Node.
+
+
+Os [modelos de CPU/GPU e concorrência](performance.md) usam a aritmética
+racional e o contrato v1; verified confirma as operações matemáticas,
+não o comportamento do hardware. A sonda C++ separa cronômetro e contadores
+reais e informa indisponibilidade explicitamente.

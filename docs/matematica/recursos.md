@@ -15,6 +15,7 @@ Os módulos são independentes de modelos de IA e do renderizador.
 | Geometria 3D | Volumes, malhas, triagem, rig e animação | [Geometria 3D](../geometria-3d.md), [skinning](../skinning-3d.md) |
 | Terrenos e iluminação | Geração por chunks, erosão, sedimentos, mistura de cores e parâmetros ópticos | [Terrenos e efeitos](../render-effects.md), [hidrologia](../terrain-hydrology.md) |
 | Decisão de NPC | Rotas, custos, workers determinísticos e cache | [Motor de decisão](../jogos/decisao-npc.md), [despachante](../jogos/npc-dispatch.md) |
+| CPU, GPU e concorrência | Ciclos equivalentes, gargalos, speedup, DAG e orçamento temporal | [Modelos de desempenho](../performance.md) |
 | Assets procedurais | Geração determinística e exportação de malhas | [Receitas de geometria](../procedural-assets.md) |
 
 Cada módulo documenta entradas, saídas, domínios válidos e limites. Resultados
