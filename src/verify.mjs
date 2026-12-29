@@ -1,3 +1,4 @@
+import {registerConcurrencyLab} from './concurrency-lab.mjs'
 import {registerCalibration} from './performance-calibration.mjs'
 import {registerPerformance} from './performance.mjs'
 import {registerRigid} from './rigid-dynamics.mjs'
@@ -30,6 +31,7 @@ import {readWorld,readNpc,decideNpc} from './npc-decision.mjs'
 const rules = new Map()
 registerPerformance(rules)
 registerCalibration(rules)
+registerConcurrencyLab(rules)
 register3D(rules)
 registerRig(rules)
 registerMaps(rules)

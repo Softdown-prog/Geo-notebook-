@@ -155,3 +155,10 @@ de hardware Linux, distinguindo medições de hipóteses.
 `node examples/hardware-calibration.mjs` para medir cargas de computação,
 cópia e mutex, tentar PMU Linux e TSC x86, detectar GPU OpenCL opcional,
 ajustar taxas e validar previsões em amostras separadas.
+
+### Laboratório de concorrência C++17 × C++20
+
+[Experimentos comparativos e medições](docs/concurrency-lab.md):
+`node examples/concurrency-lab.mjs` compila o mesmo código em C++17
+e C++20, compara thread/jthread, latch, barrier, semáforos e atomic wait
+com controles equivalentes e valida os checksums e tempos pelo núcleo.

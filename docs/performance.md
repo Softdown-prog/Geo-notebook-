@@ -193,3 +193,6 @@ projeto Softdown, sem modificar ainda outros repositórios.
 Continuação: [calibração automática com dados reais](hardware-calibration.md)
 inclui perfil empírico por carga e concorrência, validação independente do
 ajuste, PMU agrupada por thread e GPU OpenCL opcional.
+
+Para comparar mecanismos nativos de sincronização, consulte também o
+[laboratório C++17 × C++20](concurrency-lab.md).
