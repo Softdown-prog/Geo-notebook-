@@ -148,3 +148,10 @@ speedup/eficiência e simulação de tarefas com dependências e recursos
 exclusivos. Execute `node examples/performance-report.mjs`.
 A sonda C++17 opcional mede tempo de execução e tenta ler contadores
 de hardware Linux, distinguindo medições de hipóteses.
+
+### Calibração automática com hardware real
+
+[Coleta C++17 e perfis empíricos](docs/hardware-calibration.md): execute
+`node examples/hardware-calibration.mjs` para medir cargas de computação,
+cópia e mutex, tentar PMU Linux e TSC x86, detectar GPU OpenCL opcional,
+ajustar taxas e validar previsões em amostras separadas.

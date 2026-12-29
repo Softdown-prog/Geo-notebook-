@@ -189,3 +189,7 @@ consomem estas operações. Não houve teste em navegador real nem em GPU.
 Próximo passo: calibrar perfis por hardware real (CPU/GPU), importar
 resultados de perf em JSON e comparar estimativas com medições em um
 projeto Softdown, sem modificar ainda outros repositórios.
+
+Continuação: [calibração automática com dados reais](hardware-calibration.md)
+inclui perfil empírico por carga e concorrência, validação independente do
+ajuste, PMU agrupada por thread e GPU OpenCL opcional.

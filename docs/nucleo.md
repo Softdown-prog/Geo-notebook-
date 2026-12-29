@@ -86,6 +86,8 @@ entrada. Resultados maiores podem excedê-lo. Pontos são pares [x,y].
 | hydraulicErosion | grades, rocha, chuva, evaporação e taxas | erosão/deposição discreta com balanço exato |
 | terrainChunk | seed, coordenadas globais, tamanho, oitavas, mesh | alturas inteiras e malha opcional com costuras exatas |
 | mieScatter | raio, índice real, ondas e cossenos, densidade e trajeto | série numérica de Mie para esferas não absorventes |
+| calibratePerformance | amostras de treino/validação de hardware por workload e workers | perfil empírico racional, erros e candidatos validados |
+| predictCalibrated | quantidade, taxa empírica e prazo em ns | tempo previsto e margem racional |
 | cpuBudget | objeto de instruções, CPI, frequência, núcleos, paralelismo, banda e prazo | ciclos equivalentes e cenários racionais de tempo |
 | gpuBudget | objeto de operações, lanes, frequência, utilização, bandas, transferência e prazo | throughput, gargalo e cenários racionais de tempo |
 | parallelSpeedup | objeto de tempo serial, fração paralela, workers e overhead | speedup e eficiência por Amdahl |
