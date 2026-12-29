@@ -1,0 +1,1006 @@
+{
+  "kind": "synthetic_game_economy_experiment",
+  "runtime": {
+    "node": "v24.24.0",
+    "elapsedMs": 586.11627
+  },
+  "currency": "fictional minor units",
+  "request": {
+    "version": 1,
+    "op": "economySweep",
+    "args": [
+      {
+        "scenario": {
+          "initialCash": "50000",
+          "fixedDailyCost": "25000",
+          "days": 30,
+          "demandFactors": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "6/5",
+            "6/5"
+          ],
+          "services": [
+            {
+              "id": "hour",
+              "price": "350",
+              "unitCost": "45",
+              "capacity": "96",
+              "demand": {
+                "referencePrice": "350",
+                "unitsAtReference": "100",
+                "sensitivity": "1/5"
+              }
+            }
+          ],
+          "goods": [
+            {
+              "id": "snack",
+              "price": "250",
+              "unitCost": "125",
+              "initialStock": "0",
+              "restockTarget": "35",
+              "demand": {
+                "referencePrice": "250",
+                "unitsAtReference": "34",
+                "sensitivity": "1/25"
+              }
+            },
+            {
+              "id": "drink",
+              "price": "160",
+              "unitCost": "80",
+              "initialStock": "0",
+              "restockTarget": "30",
+              "demand": {
+                "referencePrice": "160",
+                "unitsAtReference": "28",
+                "sensitivity": "1/20"
+              }
+            }
+          ]
+        },
+        "axes": [
+          {
+            "id": "hour",
+            "field": "price",
+            "values": [
+              "200",
+              "210",
+              "220",
+              "230",
+              "240",
+              "250",
+              "260",
+              "270",
+              "280",
+              "290",
+              "300",
+              "310",
+              "320",
+              "330",
+              "340",
+              "350",
+              "360",
+              "370",
+              "380",
+              "390",
+              "400",
+              "410",
+              "420",
+              "430",
+              "440",
+              "450",
+              "460",
+              "470",
+              "480",
+              "490",
+              "500",
+              "510",
+              "520",
+              "530",
+              "540",
+              "550",
+              "560",
+              "570",
+              "580",
+              "590"
+            ]
+          },
+          {
+            "id": "snack",
+            "field": "price",
+            "values": [
+              "150",
+              "160",
+              "170",
+              "180",
+              "190",
+              "200",
+              "210",
+              "220",
+              "230",
+              "240",
+              "250",
+              "260",
+              "270",
+              "280",
+              "290",
+              "300",
+              "310",
+              "320",
+              "330",
+              "340",
+              "350",
+              "360",
+              "370",
+              "380",
+              "390"
+            ]
+          },
+          {
+            "id": "drink",
+            "field": "price",
+            "values": [
+              "120",
+              "130",
+              "140",
+              "150",
+              "160",
+              "170",
+              "180",
+              "190",
+              "200",
+              "210"
+            ]
+          }
+        ],
+        "stressFactors": [
+          "7/10",
+          "1",
+          "13/10"
+        ],
+        "constraints": {
+          "minCash": "0",
+          "minProfit": "0",
+          "minSoldUnits": "1",
+          "minFulfillment": "3/4"
+        },
+        "topLimit": 10,
+        "includeCases": false
+      }
+    ]
+  },
+  "result": {
+    "caseCount": 10000,
+    "simulationCount": 30000,
+    "feasibleCount": 5415,
+    "allProfitableCount": 7246,
+    "needsFundingCount": 2423,
+    "failedConstraintCounts": {
+      "cash": 2423,
+      "profit": 2753,
+      "soldUnits": 0,
+      "fulfillment": 4274
+    },
+    "objective": "maximize_worst_case_profit",
+    "best": {
+      "caseId": 6490,
+      "changes": [
+        {
+          "id": "hour",
+          "field": "price",
+          "value": "450"
+        },
+        {
+          "id": "snack",
+          "field": "price",
+          "value": "380"
+        },
+        {
+          "id": "drink",
+          "field": "price",
+          "value": "210"
+        }
+      ],
+      "worstProfit": "197660",
+      "meanProfit": "533930",
+      "worstCash": "13905",
+      "fundingRequired": "0",
+      "minimumSoldUnits": "2942",
+      "minimumFulfillment": "805/914",
+      "feasible": true,
+      "failedConstraints": [],
+      "stressResults": [
+        {
+          "factor": "7/10",
+          "profit": "197660",
+          "cash": "244745",
+          "minimumCash": "15705",
+          "totalSold": "2942",
+          "fulfillment": "1"
+        },
+        {
+          "factor": "1",
+          "profit": "602980",
+          "cash": "651705",
+          "minimumCash": "14625",
+          "totalSold": "4206",
+          "fulfillment": "1"
+        },
+        {
+          "factor": "13/10",
+          "profit": "801150",
+          "cash": "851150",
+          "minimumCash": "13905",
+          "totalSold": "4830",
+          "fulfillment": "805/914"
+        }
+      ]
+    },
+    "top": [
+      {
+        "caseId": 6490,
+        "changes": [
+          {
+            "id": "hour",
+            "field": "price",
+            "value": "450"
+          },
+          {
+            "id": "snack",
+            "field": "price",
+            "value": "380"
+          },
+          {
+            "id": "drink",
+            "field": "price",
+            "value": "210"
+          }
+        ],
+        "worstProfit": "197660",
+        "meanProfit": "533930",
+        "worstCash": "13905",
+        "fundingRequired": "0",
+        "minimumSoldUnits": "2942",
+        "minimumFulfillment": "805/914",
+        "feasible": true,
+        "failedConstraints": [],
+        "stressResults": [
+          {
+            "factor": "7/10",
+            "profit": "197660",
+            "cash": "244745",
+            "minimumCash": "15705",
+            "totalSold": "2942",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "1",
+            "profit": "602980",
+            "cash": "651705",
+            "minimumCash": "14625",
+            "totalSold": "4206",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "13/10",
+            "profit": "801150",
+            "cash": "851150",
+            "minimumCash": "13905",
+            "totalSold": "4830",
+            "fulfillment": "805/914"
+          }
+        ]
+      },
+      {
+        "caseId": 6500,
+        "changes": [
+          {
+            "id": "hour",
+            "field": "price",
+            "value": "450"
+          },
+          {
+            "id": "snack",
+            "field": "price",
+            "value": "390"
+          },
+          {
+            "id": "drink",
+            "field": "price",
+            "value": "210"
+          }
+        ],
+        "worstProfit": "196030",
+        "meanProfit": "1619540/3",
+        "worstCash": "13905",
+        "fundingRequired": "0",
+        "minimumSoldUnits": "2912",
+        "minimumFulfillment": "2415/2731",
+        "feasible": true,
+        "failedConstraints": [],
+        "stressResults": [
+          {
+            "factor": "7/10",
+            "profit": "196030",
+            "cash": "242990",
+            "minimumCash": "15705",
+            "totalSold": "2912",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "1",
+            "profit": "611860",
+            "cash": "660585",
+            "minimumCash": "14625",
+            "totalSold": "4206",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "13/10",
+            "profit": "811650",
+            "cash": "861650",
+            "minimumCash": "13905",
+            "totalSold": "4830",
+            "fulfillment": "2415/2731"
+          }
+        ]
+      },
+      {
+        "caseId": 6489,
+        "changes": [
+          {
+            "id": "hour",
+            "field": "price",
+            "value": "450"
+          },
+          {
+            "id": "snack",
+            "field": "price",
+            "value": "380"
+          },
+          {
+            "id": "drink",
+            "field": "price",
+            "value": "200"
+          }
+        ],
+        "worstProfit": "194880",
+        "meanProfit": "528250",
+        "worstCash": "13905",
+        "fundingRequired": "0",
+        "minimumSoldUnits": "2964",
+        "minimumFulfillment": "2415/2746",
+        "feasible": true,
+        "failedConstraints": [],
+        "stressResults": [
+          {
+            "factor": "7/10",
+            "profit": "194880",
+            "cash": "242045",
+            "minimumCash": "15705",
+            "totalSold": "2964",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "1",
+            "profit": "597720",
+            "cash": "646525",
+            "minimumCash": "14625",
+            "totalSold": "4228",
+            "fulfillment": "1057/1059"
+          },
+          {
+            "factor": "13/10",
+            "profit": "792150",
+            "cash": "842150",
+            "minimumCash": "13905",
+            "totalSold": "4830",
+            "fulfillment": "2415/2746"
+          }
+        ]
+      },
+      {
+        "caseId": 6499,
+        "changes": [
+          {
+            "id": "hour",
+            "field": "price",
+            "value": "450"
+          },
+          {
+            "id": "snack",
+            "field": "price",
+            "value": "390"
+          },
+          {
+            "id": "drink",
+            "field": "price",
+            "value": "200"
+          }
+        ],
+        "worstProfit": "193250",
+        "meanProfit": "1602500/3",
+        "worstCash": "13905",
+        "fundingRequired": "0",
+        "minimumSoldUnits": "2934",
+        "minimumFulfillment": "483/547",
+        "feasible": true,
+        "failedConstraints": [],
+        "stressResults": [
+          {
+            "factor": "7/10",
+            "profit": "193250",
+            "cash": "240290",
+            "minimumCash": "15705",
+            "totalSold": "2934",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "1",
+            "profit": "606600",
+            "cash": "655405",
+            "minimumCash": "14625",
+            "totalSold": "4228",
+            "fulfillment": "1057/1059"
+          },
+          {
+            "factor": "13/10",
+            "profit": "802650",
+            "cash": "852650",
+            "minimumCash": "13905",
+            "totalSold": "4830",
+            "fulfillment": "483/547"
+          }
+        ]
+      },
+      {
+        "caseId": 5740,
+        "changes": [
+          {
+            "id": "hour",
+            "field": "price",
+            "value": "420"
+          },
+          {
+            "id": "snack",
+            "field": "price",
+            "value": "380"
+          },
+          {
+            "id": "drink",
+            "field": "price",
+            "value": "210"
+          }
+        ],
+        "worstProfit": "192620",
+        "meanProfit": "494670",
+        "worstCash": "13905",
+        "fundingRequired": "0",
+        "minimumSoldUnits": "3070",
+        "minimumFulfillment": "805/953",
+        "feasible": true,
+        "failedConstraints": [],
+        "stressResults": [
+          {
+            "factor": "7/10",
+            "profit": "192620",
+            "cash": "239705",
+            "minimumCash": "15525",
+            "totalSold": "3070",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "1",
+            "profit": "576640",
+            "cash": "625365",
+            "minimumCash": "14355",
+            "totalSold": "4338",
+            "fulfillment": "2169/2197"
+          },
+          {
+            "factor": "13/10",
+            "profit": "714750",
+            "cash": "764750",
+            "minimumCash": "13905",
+            "totalSold": "4830",
+            "fulfillment": "805/953"
+          }
+        ]
+      },
+      {
+        "caseId": 6240,
+        "changes": [
+          {
+            "id": "hour",
+            "field": "price",
+            "value": "440"
+          },
+          {
+            "id": "snack",
+            "field": "price",
+            "value": "380"
+          },
+          {
+            "id": "drink",
+            "field": "price",
+            "value": "210"
+          }
+        ],
+        "worstProfit": "191830",
+        "meanProfit": "1559260/3",
+        "worstCash": "13905",
+        "fundingRequired": "0",
+        "minimumSoldUnits": "2972",
+        "minimumFulfillment": "2415/2776",
+        "feasible": true,
+        "failedConstraints": [],
+        "stressResults": [
+          {
+            "factor": "7/10",
+            "profit": "191830",
+            "cash": "238915",
+            "minimumCash": "15660",
+            "totalSold": "2972",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "1",
+            "profit": "595080",
+            "cash": "643805",
+            "minimumCash": "14535",
+            "totalSold": "4250",
+            "fulfillment": "2125/2133"
+          },
+          {
+            "factor": "13/10",
+            "profit": "772350",
+            "cash": "822350",
+            "minimumCash": "13905",
+            "totalSold": "4830",
+            "fulfillment": "2415/2776"
+          }
+        ]
+      },
+      {
+        "caseId": 6990,
+        "changes": [
+          {
+            "id": "hour",
+            "field": "price",
+            "value": "470"
+          },
+          {
+            "id": "snack",
+            "field": "price",
+            "value": "380"
+          },
+          {
+            "id": "drink",
+            "field": "price",
+            "value": "210"
+          }
+        ],
+        "worstProfit": "191370",
+        "meanProfit": "1649260/3",
+        "worstCash": "13905",
+        "fundingRequired": "0",
+        "minimumSoldUnits": "2844",
+        "minimumFulfillment": "805/884",
+        "feasible": true,
+        "failedConstraints": [],
+        "stressResults": [
+          {
+            "factor": "7/10",
+            "profit": "191370",
+            "cash": "238455",
+            "minimumCash": "15840",
+            "totalSold": "2844",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "1",
+            "profit": "599140",
+            "cash": "647865",
+            "minimumCash": "14805",
+            "totalSold": "4078",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "13/10",
+            "profit": "858750",
+            "cash": "908750",
+            "minimumCash": "13905",
+            "totalSold": "4830",
+            "fulfillment": "805/884"
+          }
+        ]
+      },
+      {
+        "caseId": 6480,
+        "changes": [
+          {
+            "id": "hour",
+            "field": "price",
+            "value": "450"
+          },
+          {
+            "id": "snack",
+            "field": "price",
+            "value": "370"
+          },
+          {
+            "id": "drink",
+            "field": "price",
+            "value": "210"
+          }
+        ],
+        "worstProfit": "191340",
+        "meanProfit": "1583440/3",
+        "worstCash": "13905",
+        "fundingRequired": "0",
+        "minimumSoldUnits": "2942",
+        "minimumFulfillment": "2415/2746",
+        "feasible": true,
+        "failedConstraints": [],
+        "stressResults": [
+          {
+            "factor": "7/10",
+            "profit": "191340",
+            "cash": "238425",
+            "minimumCash": "15705",
+            "totalSold": "2942",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "1",
+            "profit": "601450",
+            "cash": "650300",
+            "minimumCash": "14625",
+            "totalSold": "4236",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "13/10",
+            "profit": "790650",
+            "cash": "840650",
+            "minimumCash": "13905",
+            "totalSold": "4830",
+            "fulfillment": "2415/2746"
+          }
+        ]
+      },
+      {
+        "caseId": 5750,
+        "changes": [
+          {
+            "id": "hour",
+            "field": "price",
+            "value": "420"
+          },
+          {
+            "id": "snack",
+            "field": "price",
+            "value": "390"
+          },
+          {
+            "id": "drink",
+            "field": "price",
+            "value": "210"
+          }
+        ],
+        "worstProfit": "190990",
+        "meanProfit": "1501760/3",
+        "worstCash": "13905",
+        "fundingRequired": "0",
+        "minimumSoldUnits": "3040",
+        "minimumFulfillment": "2415/2848",
+        "feasible": true,
+        "failedConstraints": [],
+        "stressResults": [
+          {
+            "factor": "7/10",
+            "profit": "190990",
+            "cash": "237950",
+            "minimumCash": "15525",
+            "totalSold": "3040",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "1",
+            "profit": "585520",
+            "cash": "634245",
+            "minimumCash": "14355",
+            "totalSold": "4338",
+            "fulfillment": "2169/2197"
+          },
+          {
+            "factor": "13/10",
+            "profit": "725250",
+            "cash": "775250",
+            "minimumCash": "13905",
+            "totalSold": "4830",
+            "fulfillment": "2415/2848"
+          }
+        ]
+      },
+      {
+        "caseId": 6740,
+        "changes": [
+          {
+            "id": "hour",
+            "field": "price",
+            "value": "460"
+          },
+          {
+            "id": "snack",
+            "field": "price",
+            "value": "380"
+          },
+          {
+            "id": "drink",
+            "field": "price",
+            "value": "210"
+          }
+        ],
+        "worstProfit": "190440",
+        "meanProfit": "1620430/3",
+        "worstCash": "13905",
+        "fundingRequired": "0",
+        "minimumSoldUnits": "2882",
+        "minimumFulfillment": "805/899",
+        "feasible": true,
+        "failedConstraints": [],
+        "stressResults": [
+          {
+            "factor": "7/10",
+            "profit": "190440",
+            "cash": "237525",
+            "minimumCash": "15795",
+            "totalSold": "2882",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "1",
+            "profit": "600040",
+            "cash": "648765",
+            "minimumCash": "14715",
+            "totalSold": "4138",
+            "fulfillment": "1"
+          },
+          {
+            "factor": "13/10",
+            "profit": "829950",
+            "cash": "879950",
+            "minimumCash": "13905",
+            "totalSold": "4830",
+            "fulfillment": "805/899"
+          }
+        ]
+      }
+    ],
+    "cases": null
+  },
+  "baseline": [
+    {
+      "stressFactor": "7/10",
+      "result": {
+        "cash": "111690",
+        "inventoryValue": "2380",
+        "revenue": "1053020",
+        "costOfSales": "238950",
+        "expenses": "750000",
+        "purchases": "141790",
+        "grossProfit": "814070",
+        "profit": "64070",
+        "minimumCash": "15075",
+        "fundingRequired": "0",
+        "assets": "114070",
+        "initialAssets": "50000",
+        "identity": "0",
+        "netCashFlow": "61690",
+        "totalDemand": "3544",
+        "totalSold": "3544",
+        "lostDemand": "0",
+        "firstNegativeDay": null,
+        "items": [
+          {
+            "id": "hour",
+            "type": "service",
+            "price": "350",
+            "unitCost": "45",
+            "demanded": "2212",
+            "sold": "2212",
+            "lostDemand": "0",
+            "fulfillment": "1",
+            "revenue": "774200",
+            "costOfSales": "99540",
+            "grossProfit": "674660",
+            "closingStock": null,
+            "purchasedUnits": null
+          },
+          {
+            "id": "snack",
+            "type": "good",
+            "price": "250",
+            "unitCost": "125",
+            "demanded": "730",
+            "sold": "730",
+            "lostDemand": "0",
+            "fulfillment": "1",
+            "revenue": "182500",
+            "costOfSales": "91250",
+            "grossProfit": "91250",
+            "closingStock": "12",
+            "purchasedUnits": "742"
+          },
+          {
+            "id": "drink",
+            "type": "good",
+            "price": "160",
+            "unitCost": "80",
+            "demanded": "602",
+            "sold": "602",
+            "lostDemand": "0",
+            "fulfillment": "1",
+            "revenue": "96320",
+            "costOfSales": "48160",
+            "grossProfit": "48160",
+            "closingStock": "11",
+            "purchasedUnits": "613"
+          }
+        ],
+        "daily": null,
+        "fulfillment": "1"
+      }
+    },
+    {
+      "stressFactor": "1",
+      "result": {
+        "cash": "375095",
+        "inventoryValue": "285",
+        "revenue": "1401960",
+        "costOfSales": "326580",
+        "expenses": "750000",
+        "purchases": "197265",
+        "grossProfit": "1075380",
+        "profit": "325380",
+        "minimumCash": "13905",
+        "fundingRequired": "0",
+        "assets": "375380",
+        "initialAssets": "50000",
+        "identity": "0",
+        "netCashFlow": "325095",
+        "totalDemand": "5108",
+        "totalSold": "4764",
+        "lostDemand": "344",
+        "firstNegativeDay": null,
+        "items": [
+          {
+            "id": "hour",
+            "type": "service",
+            "price": "350",
+            "unitCost": "45",
+            "demanded": "3160",
+            "sold": "2880",
+            "lostDemand": "280",
+            "fulfillment": "72/79",
+            "revenue": "1008000",
+            "costOfSales": "129600",
+            "grossProfit": "878400",
+            "closingStock": null,
+            "purchasedUnits": null
+          },
+          {
+            "id": "snack",
+            "type": "good",
+            "price": "250",
+            "unitCost": "125",
+            "demanded": "1068",
+            "sold": "1028",
+            "lostDemand": "40",
+            "fulfillment": "257/267",
+            "revenue": "257000",
+            "costOfSales": "128500",
+            "grossProfit": "128500",
+            "closingStock": "1",
+            "purchasedUnits": "1029"
+          },
+          {
+            "id": "drink",
+            "type": "good",
+            "price": "160",
+            "unitCost": "80",
+            "demanded": "880",
+            "sold": "856",
+            "lostDemand": "24",
+            "fulfillment": "107/110",
+            "revenue": "136960",
+            "costOfSales": "68480",
+            "grossProfit": "68480",
+            "closingStock": "2",
+            "purchasedUnits": "858"
+          }
+        ],
+        "daily": null,
+        "fulfillment": "1191/1277"
+      }
+    },
+    {
+      "stressFactor": "13/10",
+      "result": {
+        "cash": "381650",
+        "inventoryValue": "0",
+        "revenue": "1414500",
+        "costOfSales": "332850",
+        "expenses": "750000",
+        "purchases": "203250",
+        "grossProfit": "1081650",
+        "profit": "331650",
+        "minimumCash": "13905",
+        "fundingRequired": "0",
+        "assets": "381650",
+        "initialAssets": "50000",
+        "identity": "0",
+        "netCashFlow": "331650",
+        "totalDemand": "6636",
+        "totalSold": "4830",
+        "lostDemand": "1806",
+        "firstNegativeDay": null,
+        "items": [
+          {
+            "id": "hour",
+            "type": "service",
+            "price": "350",
+            "unitCost": "45",
+            "demanded": "4108",
+            "sold": "2880",
+            "lostDemand": "1228",
+            "fulfillment": "720/1027",
+            "revenue": "1008000",
+            "costOfSales": "129600",
+            "grossProfit": "878400",
+            "closingStock": null,
+            "purchasedUnits": null
+          },
+          {
+            "id": "snack",
+            "type": "good",
+            "price": "250",
+            "unitCost": "125",
+            "demanded": "1392",
+            "sold": "1050",
+            "lostDemand": "342",
+            "fulfillment": "175/232",
+            "revenue": "262500",
+            "costOfSales": "131250",
+            "grossProfit": "131250",
+            "closingStock": "0",
+            "purchasedUnits": "1050"
+          },
+          {
+            "id": "drink",
+            "type": "good",
+            "price": "160",
+            "unitCost": "80",
+            "demanded": "1136",
+            "sold": "900",
+            "lostDemand": "236",
+            "fulfillment": "225/284",
+            "revenue": "144000",
+            "costOfSales": "72000",
+            "grossProfit": "72000",
+            "closingStock": "0",
+            "purchasedUnits": "900"
+          }
+        ],
+        "daily": null,
+        "fulfillment": "115/158"
+      }
+    }
+  ]
+}

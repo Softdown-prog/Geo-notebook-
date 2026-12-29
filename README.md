@@ -162,3 +162,13 @@ ajustar taxas e validar previsões em amostras separadas.
 `node examples/concurrency-lab.mjs` compila o mesmo código em C++17
 e C++20, compara thread/jthread, latch, barrier, semáforos e atomic wait
 com controles equivalentes e valida os checksums e tempos pelo núcleo.
+
+## Economia de jogos
+
+[Livro-caixa, estoque, ponto de equilíbrio e simulação de preços](docs/economy.md):
+`node examples/economy-report.mjs` testa 10.000 combinações de preços
+em três níveis de demanda (30.000 simulações); use `--all` para gerar
+todos os resumos JSON. Moeda inteira, FIFO, lucro separado de caixa,
+capacidade, reposição, estresse e busca exata na grade, sem GPU.
+A exportação completa pode ser conferida por implementação independente
+em Python: `python3 examples/verify-economy-report.py economy-cases.json`.

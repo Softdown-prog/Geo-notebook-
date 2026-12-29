@@ -86,6 +86,10 @@ entrada. Resultados maiores podem excedê-lo. Pontos são pares [x,y].
 | hydraulicErosion | grades, rocha, chuva, evaporação e taxas | erosão/deposição discreta com balanço exato |
 | terrainChunk | seed, coordenadas globais, tamanho, oitavas, mesh | alturas inteiras e malha opcional com costuras exatas |
 | mieScatter | raio, índice real, ondas e cossenos, densidade e trajeto | série numérica de Mie para esferas não absorventes |
+| economyLedger | caixa inicial, estoque FIFO e transações | caixa, lucro, estoque, identidade contábil |
+| economyBreakEven | custo fixo, preço, custo unitário e capacidade | margem, volume de equilíbrio e viabilidade |
+| economySimulate | cenário diário, fator de demanda e histórico | lucro, caixa, estoque, vendas e atendimento |
+| economySweep | cenário, eixos, stress e restrições | combinações, grade robusta, ranking e restrições |
 | compareConcurrency | amostras pareadas C++17, controle C++20 e primitiva C++20 por workload | medianas, speedup, vitórias e faixas observadas |
 | calibratePerformance | amostras de treino/validação de hardware por workload e workers | perfil empírico racional, erros e candidatos validados |
 | predictCalibrated | quantidade, taxa empírica e prazo em ns | tempo previsto e margem racional |

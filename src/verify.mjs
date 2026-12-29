@@ -1,3 +1,4 @@
+import {registerEconomy} from './economy.mjs'
 import {registerConcurrencyLab} from './concurrency-lab.mjs'
 import {registerCalibration} from './performance-calibration.mjs'
 import {registerPerformance} from './performance.mjs'
@@ -32,6 +33,7 @@ const rules = new Map()
 registerPerformance(rules)
 registerCalibration(rules)
 registerConcurrencyLab(rules)
+registerEconomy(rules)
 register3D(rules)
 registerRig(rules)
 registerMaps(rules)
