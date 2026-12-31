@@ -23,6 +23,7 @@ function runWorker(workerData){
 async function dispatchInternal(spec,inputs,{size,groupSize=64,workers=1,memoryLimitBytes=MEMORY_LIMIT}={},pool=null,maxWorkers=maxWorkerCount()){
   const startTime=performance.now(),kernel=compileKernel(spec)
   check(integer(size,1,10_000_000)&&integer(groupSize,1,1024)&&(pool&&workers==='auto'||integer(workers,1,maxWorkers)),'invalid_vgpu_dispatch')
+  check(kernel.version!==2||kernel.groupSize===groupSize,'vgpu_group_size_mismatch')
   const requestedWorkers=workers
   if(workers==='auto')workers=selectVirtualGPUWorkers({size,groupSize,instructions:kernel.code.length,maxWorkers})
   check(integer(memoryLimitBytes,1,MEMORY_LIMIT),'invalid_vgpu_memory_limit')
@@ -31,8 +32,10 @@ async function dispatchInternal(spec,inputs,{size,groupSize=64,workers=1,memoryL
   check(inputs.every(v=>!(v.buffer instanceof SharedArrayBuffer)),'vgpu_external_shared_input')
   const groups=Math.ceil(size/groupSize),usedWorkers=Math.min(workers,groups)
   const logicalBytes=size*4*(kernel.inputCount+kernel.outputCount)
-  const registerBytes=usedWorkers*kernel.registers*4
-  check(logicalBytes+registerBytes<=memoryLimitBytes,'vgpu_memory_budget_exceeded')
+  const collective=kernel.version===2
+  const registerBytes=usedWorkers*kernel.registers*4*(collective?groupSize:1)
+  const localMemoryBytes=collective?usedWorkers*kernel.localBanks*groupSize*4:0
+  check(logicalBytes+registerBytes+localMemoryBytes<=memoryLimitBytes,'vgpu_memory_budget_exceeded')
   const snapshot=inputs.map(input=>{
     const copy=new Float32Array(new SharedArrayBuffer(size*4))
     copy.set(input)
@@ -59,9 +62,12 @@ async function dispatchInternal(spec,inputs,{size,groupSize=64,workers=1,memoryL
     }
   }
   const finished=performance.now()
-  return {outputs,report:{version:1,kind:'cpu_virtual_compute_execution',status:'executed',precision:'float32_per_instruction',
+  return {outputs,report:{version:kernel.version,kind:'cpu_virtual_compute_execution',status:'executed',precision:'float32_per_instruction',
     activeLanes:size,groupSize,workgroups:groups,paddedLanes:groups*groupSize-size,requestedWorkers,usedWorkers,
     scheduler:requestedWorkers==='auto'?'instruction_threshold_v1':'explicit',workerLifecycle:pool?'persistent':'per_dispatch',
+    ...(collective?{localBanks:kernel.localBanks,localMemoryBytes,localMemoryBytesPerGroup:kernel.localBanks*groupSize*4,
+      groupBarriers:groups*kernel.barriers,barrierLaneArrivals:size*kernel.barriers,localReadBytes:size*kernel.localLoads*4,localWriteBytes:size*kernel.localStores*4,
+      schedulingSemantics:'uniform_instruction_order_per_group'}:{}),
     instructionCount:size*kernel.code.length,arithmeticOperations:size*kernel.arithmetic,logicalReadBytes:size*kernel.loads*4,
     logicalWriteBytes:size*kernel.stores*4,logicalBufferBytes:logicalBytes,registerBytes,
     memoryBudgetBytes:memoryLimitBytes,setupMs:computeStarted-startTime,executionMs:finished-computeStarted,totalMs:finished-startTime}}

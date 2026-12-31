@@ -189,3 +189,11 @@ reutilizável, escalonamento automático por carga e backend opcional C++17
 escalar/SSE2 (quatro lanes Float32 físicas), sem AVX/GPU. O contrato v1
 continua disponível. Execute `node examples/virtual-gpu-v2-report.mjs 500000 3`
 para reproduzir a comparação completa, incluindo o custo de transporte.
+
+### GPU virtual — memória local e barreiras
+
+[Etapa 3](docs/virtual-gpu-v3.md): kernel declarativo v2, bancos locais
+Float32 por grupo, barreiras uniformes, leituras de vizinhos e broadcast.
+Prefixo inclusivo e soma por grupo, referência racional amostral e execução
+serial/paralela em CPU. Preserva kernel v1 e backend C++ v1.
+Reproduza com `node examples/virtual-gpu-v3-report.mjs 500003 3 64`.

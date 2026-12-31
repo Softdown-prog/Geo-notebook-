@@ -1,0 +1,354 @@
+{
+  "version": 3,
+  "date": "2026-12-31T16:06:19.739Z",
+  "node": "v24.24.0",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "availableParallelism": 9,
+  "hostMemoryBytes": 10451402752,
+  "size": 500003,
+  "repeats": 3,
+  "groupSize": 64,
+  "groups": 7813,
+  "notes": "Wall clock incl validation, buffers, and dispatch; pool warmup separately timed; direct reference is a specialized serial integer loop, not equivalent operation count. Group barriers are logical, not physical thread waits.",
+  "cases": [
+    {
+      "name": "group_prefix",
+      "sha256": "4436b842ff8ea6a3427b2e193b6e999b433842e0d873cc46b102f5c3fa816ef3",
+      "exactReference": {
+        "kind": "sampled_exact_integer_collective_reference",
+        "status": "equal_on_samples",
+        "checkedGroups": 3,
+        "checkedLanes": 163,
+        "mismatches": 0,
+        "firstMismatches": []
+      },
+      "directTimesMs": [
+        1.1704730000000154,
+        1.249510999999984,
+        2.141220999999973
+      ],
+      "directMedianMs": 1.249510999999984,
+      "configurations": [
+        {
+          "mode": "fresh4",
+          "totalMs": [
+            95.78539399999994,
+            96.07125699999995,
+            93.43512299999986
+          ],
+          "medianMs": 95.78539399999994,
+          "speedupVsPersistent1": 0.517178412399703,
+          "workers": 4,
+          "arithmeticOperations": 3000018,
+          "groupBarriers": 54691,
+          "barrierLaneArrivals": 3500021,
+          "localMemoryBytes": 1024,
+          "registerBytes": 2048,
+          "localReadBytes": 12000072,
+          "localWriteBytes": 14000084,
+          "lanesPerSecond": 5220033.860277281
+        },
+        {
+          "mode": "persistent1",
+          "totalMs": [
+            47.15425800000003,
+            49.538138000000004,
+            53.25124699999992
+          ],
+          "medianMs": 49.538138000000004,
+          "speedupVsPersistent1": 1,
+          "workers": 1,
+          "arithmeticOperations": 3000018,
+          "groupBarriers": 54691,
+          "barrierLaneArrivals": 3500021,
+          "localMemoryBytes": 256,
+          "registerBytes": 512,
+          "localReadBytes": 12000072,
+          "localWriteBytes": 14000084,
+          "lanesPerSecond": 10093294.18073808
+        },
+        {
+          "mode": "persistent2",
+          "totalMs": [
+            34.872540999999956,
+            36.26922000000002,
+            33.63357600000006
+          ],
+          "medianMs": 34.872540999999956,
+          "speedupVsPersistent1": 1.4205485628363035,
+          "workers": 2,
+          "arithmeticOperations": 3000018,
+          "groupBarriers": 54691,
+          "barrierLaneArrivals": 3500021,
+          "localMemoryBytes": 512,
+          "registerBytes": 1024,
+          "localReadBytes": 12000072,
+          "localWriteBytes": 14000084,
+          "lanesPerSecond": 14338014.542731503
+        },
+        {
+          "mode": "persistent4",
+          "totalMs": [
+            22.456454000000008,
+            19.87561299999993,
+            20.20860499999992
+          ],
+          "medianMs": 20.20860499999992,
+          "speedupVsPersistent1": 2.451338823238922,
+          "workers": 4,
+          "arithmeticOperations": 3000018,
+          "groupBarriers": 54691,
+          "barrierLaneArrivals": 3500021,
+          "localMemoryBytes": 1024,
+          "registerBytes": 2048,
+          "localReadBytes": 12000072,
+          "localWriteBytes": 14000084,
+          "lanesPerSecond": 24742083.879614744
+        },
+        {
+          "mode": "auto",
+          "totalMs": [
+            20.425928,
+            20.34686099999999,
+            20.142908999999918
+          ],
+          "medianMs": 20.34686099999999,
+          "speedupVsPersistent1": 2.434682086833936,
+          "workers": 4,
+          "arithmeticOperations": 3000018,
+          "groupBarriers": 54691,
+          "barrierLaneArrivals": 3500021,
+          "localMemoryBytes": 1024,
+          "registerBytes": 2048,
+          "localReadBytes": 12000072,
+          "localWriteBytes": 14000084,
+          "lanesPerSecond": 24573962.538988214
+        }
+      ]
+    },
+    {
+      "name": "group_sum_broadcast",
+      "sha256": "eb463fdc055a81609b87d182b24e223590961d9497cf6f3f185f128b30b24b92",
+      "exactReference": {
+        "kind": "sampled_exact_integer_collective_reference",
+        "status": "equal_on_samples",
+        "checkedGroups": 3,
+        "checkedLanes": 163,
+        "mismatches": 0,
+        "firstMismatches": []
+      },
+      "directTimesMs": [
+        2.8299910000000637,
+        1.035724000000073,
+        1.1723360000000866
+      ],
+      "directMedianMs": 1.1723360000000866,
+      "configurations": [
+        {
+          "mode": "fresh4",
+          "totalMs": [
+            79.08496300000002,
+            85.9193929999999,
+            80.74302799999987
+          ],
+          "medianMs": 80.74302799999987,
+          "speedupVsPersistent1": 0.5889571171395758,
+          "workers": 4,
+          "arithmeticOperations": 3000018,
+          "groupBarriers": 54691,
+          "barrierLaneArrivals": 3500021,
+          "localMemoryBytes": 1024,
+          "registerBytes": 2048,
+          "localReadBytes": 14000084,
+          "localWriteBytes": 14000084,
+          "lanesPerSecond": 6192522.281923844
+        },
+        {
+          "mode": "persistent1",
+          "totalMs": [
+            51.26747399999999,
+            47.55418099999997,
+            46.37261099999978
+          ],
+          "medianMs": 47.55418099999997,
+          "speedupVsPersistent1": 1,
+          "workers": 1,
+          "arithmeticOperations": 3000018,
+          "groupBarriers": 54691,
+          "barrierLaneArrivals": 3500021,
+          "localMemoryBytes": 256,
+          "registerBytes": 512,
+          "localReadBytes": 14000084,
+          "localWriteBytes": 14000084,
+          "lanesPerSecond": 10514385.685666636
+        },
+        {
+          "mode": "persistent2",
+          "totalMs": [
+            40.30095900000015,
+            44.05605999999989,
+            35.76588400000014
+          ],
+          "medianMs": 40.30095900000015,
+          "speedupVsPersistent1": 1.1799764119757001,
+          "workers": 2,
+          "arithmeticOperations": 3000018,
+          "groupBarriers": 54691,
+          "barrierLaneArrivals": 3500021,
+          "localMemoryBytes": 512,
+          "registerBytes": 1024,
+          "localReadBytes": 14000084,
+          "localWriteBytes": 14000084,
+          "lanesPerSecond": 12406727.095501577
+        },
+        {
+          "mode": "persistent4",
+          "totalMs": [
+            26.618717999999944,
+            22.577204000000165,
+            33.20985900000005
+          ],
+          "medianMs": 26.618717999999944,
+          "speedupVsPersistent1": 1.7864940377669605,
+          "workers": 4,
+          "arithmeticOperations": 3000018,
+          "groupBarriers": 54691,
+          "barrierLaneArrivals": 3500021,
+          "localMemoryBytes": 1024,
+          "registerBytes": 2048,
+          "localReadBytes": 14000084,
+          "localWriteBytes": 14000084,
+          "lanesPerSecond": 18783887.33822572
+        },
+        {
+          "mode": "auto",
+          "totalMs": [
+            24.9748340000001,
+            23.005026999999927,
+            26.02399700000001
+          ],
+          "medianMs": 24.9748340000001,
+          "speedupVsPersistent1": 1.9040839670846172,
+          "workers": 4,
+          "arithmeticOperations": 3000018,
+          "groupBarriers": 54691,
+          "barrierLaneArrivals": 3500021,
+          "localMemoryBytes": 1024,
+          "registerBytes": 2048,
+          "localReadBytes": 14000084,
+          "localWriteBytes": 14000084,
+          "lanesPerSecond": 20020273.20782184
+        }
+      ]
+    },
+    {
+      "name": "group_stencil_3",
+      "sha256": "56a4ead9953673e8180da8c5f6acb00a20d72b1cff24e72147985eee025db557",
+      "exactReference": null,
+      "directTimesMs": [
+        0.9134830000002694,
+        1.1010310000001482,
+        1.2879769999999553
+      ],
+      "directMedianMs": 1.1010310000001482,
+      "configurations": [
+        {
+          "mode": "fresh4",
+          "totalMs": [
+            62.25279200000023,
+            63.22124000000031,
+            63.29155499999979
+          ],
+          "medianMs": 63.22124000000031,
+          "speedupVsPersistent1": 0.3197185313037179,
+          "workers": 4,
+          "arithmeticOperations": 1000006,
+          "groupBarriers": 7813,
+          "barrierLaneArrivals": 500003,
+          "localMemoryBytes": 1024,
+          "registerBytes": 3072,
+          "localReadBytes": 4000024,
+          "localWriteBytes": 2000012,
+          "lanesPerSecond": 7908781.922024902
+        },
+        {
+          "mode": "persistent1",
+          "totalMs": [
+            22.11762299999964,
+            20.21300199999996,
+            19.579705000000104
+          ],
+          "medianMs": 20.21300199999996,
+          "speedupVsPersistent1": 1,
+          "workers": 1,
+          "arithmeticOperations": 1000006,
+          "groupBarriers": 7813,
+          "barrierLaneArrivals": 500003,
+          "localMemoryBytes": 256,
+          "registerBytes": 768,
+          "localReadBytes": 4000024,
+          "localWriteBytes": 2000012,
+          "lanesPerSecond": 24736701.65371779
+        },
+        {
+          "mode": "persistent2",
+          "totalMs": [
+            15.68807199999992,
+            14.641151999999693,
+            14.293857000000116
+          ],
+          "medianMs": 14.641151999999693,
+          "speedupVsPersistent1": 1.380560901218728,
+          "workers": 2,
+          "arithmeticOperations": 1000006,
+          "groupBarriers": 7813,
+          "barrierLaneArrivals": 500003,
+          "localMemoryBytes": 512,
+          "registerBytes": 1536,
+          "localReadBytes": 4000024,
+          "localWriteBytes": 2000012,
+          "lanesPerSecond": 34150523.12823544
+        },
+        {
+          "mode": "persistent4",
+          "totalMs": [
+            14.087391000000025,
+            13.426632000000154,
+            14.502415999999812
+          ],
+          "medianMs": 14.087391000000025,
+          "speedupVsPersistent1": 1.434829344908502,
+          "workers": 4,
+          "arithmeticOperations": 1000006,
+          "groupBarriers": 7813,
+          "barrierLaneArrivals": 500003,
+          "localMemoryBytes": 1024,
+          "registerBytes": 3072,
+          "localReadBytes": 4000024,
+          "localWriteBytes": 2000012,
+          "lanesPerSecond": 35492945.42900095
+        },
+        {
+          "mode": "auto",
+          "totalMs": [
+            16.29872499999965,
+            14.422217000000273,
+            14.746235999999953
+          ],
+          "medianMs": 14.746235999999953,
+          "speedupVsPersistent1": 1.3707228068233837,
+          "workers": 2,
+          "arithmeticOperations": 1000006,
+          "groupBarriers": 7813,
+          "barrierLaneArrivals": 500003,
+          "localMemoryBytes": 512,
+          "registerBytes": 1536,
+          "localReadBytes": 4000024,
+          "localWriteBytes": 2000012,
+          "lanesPerSecond": 33907161.12233668
+        }
+      ]
+    }
+  ],
+  "poolWarmupMs": 56.64397000000001
+}

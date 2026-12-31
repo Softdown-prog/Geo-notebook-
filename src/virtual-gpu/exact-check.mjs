@@ -12,6 +12,7 @@ function exactF32(n){
 }
 export function verifyExactLanes(spec,inputs,outputs,indices){
   const k=compileKernel(spec),size=outputs?.[0]?.length
+  q.requireInput(k.version===1,'unsupported_vgpu_exact_collective')
   q.requireInput(integer(size,1,10_000_000)&&Array.isArray(inputs)&&inputs.length===k.inputCount&&
     Array.isArray(outputs)&&outputs.length===k.outputCount&&[...inputs,...outputs].every(v=>v instanceof Float32Array&&v.length===size),'invalid_vgpu_verification_buffers')
   q.requireInput(Array.isArray(indices)&&integer(indices.length,1,4096)&&new Set(indices).size===indices.length&&Array.from(indices).every(i=>integer(i,0,size-1)),'invalid_vgpu_samples')

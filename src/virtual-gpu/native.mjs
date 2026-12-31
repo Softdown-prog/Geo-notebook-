@@ -33,7 +33,7 @@ export async function dispatchNativeVirtualGPU(executable,spec,inputs,{size,grou
   const started=performance.now(),kernel=compileKernel(spec)
   check(typeof executable==='string'&&executable.length>0&&endianness()==='LE','invalid_native_vgpu_executable_or_endian')
   check(integer(size,1,10_000_000)&&integer(groupSize,1,1024)&&integer(memoryLimitBytes,1,MEMORY_LIMIT)&&integer(timeoutMs,1,600000),'invalid_native_vgpu_dispatch')
-  check(kernel.code.every(s=>OPS.has(s.op)),'native_vgpu_unsupported_instruction')
+  check(kernel.version===1&&kernel.code.every(s=>OPS.has(s.op)),'native_vgpu_unsupported_instruction')
   check(Array.isArray(inputs)&&inputs.length===kernel.inputCount&&Array.from(inputs).every(v=>v instanceof Float32Array&&v.length===size&&!(v.buffer instanceof SharedArrayBuffer)),'invalid_vgpu_input_buffers')
   const logicalBufferBytes=size*4*(kernel.inputCount+kernel.outputCount),registerBytes=kernel.registers*16
   check(logicalBufferBytes+registerBytes<=memoryLimitBytes,'vgpu_memory_budget_exceeded')
