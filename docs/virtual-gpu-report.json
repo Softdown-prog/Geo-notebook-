@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "date": "2026-12-31T15:42:39.911Z",
+  "node": "v24.24.0",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "availableParallelism": 9,
+  "hostMemoryBytes": 10451402752,
+  "size": 500000,
+  "repeats": 3,
+  "groupSize": 64,
+  "notes": "Wall clock, fresh workers per dispatch, setup included; direct control includes output allocation. No hardware GPU.",
+  "cases": [
+    {
+      "name": "vector_add",
+      "sha256": "7aa041c740becd975feab2faecef64fd9109162ee1ba15df171d5eb5b7097a38",
+      "exactStatus": "equal_on_samples",
+      "directTimesMs": [
+        7.377344999999991,
+        5.503329000000008,
+        6.809694000000036
+      ],
+      "directMedianMs": 6.809694000000036,
+      "virtual": [
+        {
+          "workers": 1,
+          "actualWorkers": 1,
+          "totalMs": [
+            43.07875299999995,
+            44.49269700000002,
+            47.66985100000011
+          ],
+          "medianMs": 44.49269700000002,
+          "medianExecutionMs": 21.36566899999997,
+          "speedupVsVirtualSerial": 1,
+          "arithmeticOperations": 500000,
+          "arithmeticOpsPerSecond": 11237799.317941993,
+          "logicalBufferBytes": 6000000
+        },
+        {
+          "workers": 2,
+          "actualWorkers": 2,
+          "totalMs": [
+            78.66173600000002,
+            89.22602999999992,
+            88.67208099999993
+          ],
+          "medianMs": 88.67208099999993,
+          "medianExecutionMs": 65.40926099999979,
+          "speedupVsVirtualSerial": 0.5017666947502907,
+          "arithmeticOperations": 500000,
+          "arithmeticOpsPerSecond": 5638753.420030826,
+          "logicalBufferBytes": 6000000
+        },
+        {
+          "workers": 4,
+          "actualWorkers": 4,
+          "totalMs": [
+            87.04028400000004,
+            91.28538000000003,
+            87.71912899999995
+          ],
+          "medianMs": 87.71912899999995,
+          "medianExecutionMs": 65.77114700000004,
+          "speedupVsVirtualSerial": 0.507217724425878,
+          "arithmeticOperations": 500000,
+          "arithmeticOpsPerSecond": 5700010.997601222,
+          "logicalBufferBytes": 6000000
+        }
+      ]
+    },
+    {
+      "name": "affine_3d",
+      "sha256": "60e7789d391d3bff13fb660834aaed5ef625bf8decb88bb871483f7d1984db49",
+      "exactStatus": "equal_on_samples",
+      "directTimesMs": [
+        23.61780500000009,
+        25.2055849999997,
+        12.076003000000128
+      ],
+      "directMedianMs": 23.61780500000009,
+      "virtual": [
+        {
+          "workers": 1,
+          "actualWorkers": 1,
+          "totalMs": [
+            189.57921800000008,
+            151.44153099999994,
+            148.57477700000027
+          ],
+          "medianMs": 151.44153099999994,
+          "medianExecutionMs": 135.06250699999964,
+          "speedupVsVirtualSerial": 1,
+          "arithmeticOperations": 9000000,
+          "arithmeticOpsPerSecond": 59428876.21758132,
+          "logicalBufferBytes": 12000000
+        },
+        {
+          "workers": 2,
+          "actualWorkers": 2,
+          "totalMs": [
+            239.89687099999992,
+            234.50877200000014,
+            204.33738200000016
+          ],
+          "medianMs": 234.50877200000014,
+          "medianExecutionMs": 201.5136110000003,
+          "speedupVsVirtualSerial": 0.6457819454190816,
+          "arithmeticOperations": 9000000,
+          "arithmeticOpsPerSecond": 38378095.29785945,
+          "logicalBufferBytes": 12000000
+        },
+        {
+          "workers": 4,
+          "actualWorkers": 4,
+          "totalMs": [
+            219.99069700000018,
+            145.68412200000012,
+            185.8211980000001
+          ],
+          "medianMs": 185.8211980000001,
+          "medianExecutionMs": 169.61975600000005,
+          "speedupVsVirtualSerial": 0.8149852257437273,
+          "arithmeticOperations": 9000000,
+          "arithmeticOpsPerSecond": 48433656.09988154,
+          "logicalBufferBytes": 12000000
+        }
+      ]
+    },
+    {
+      "name": "arithmetic_96",
+      "sha256": "a159f52484195bc8afc71c7dea87ab53899ab10915612a8e70791adec4382658",
+      "exactStatus": "not_sampled",
+      "directTimesMs": [
+        103.34542899999997,
+        101.52099699999962,
+        102.50444599999992
+      ],
+      "directMedianMs": 102.50444599999992,
+      "virtual": [
+        {
+          "workers": 1,
+          "actualWorkers": 1,
+          "totalMs": [
+            483.55309000000034,
+            473.79627600000003,
+            468.446054
+          ],
+          "medianMs": 473.79627600000003,
+          "medianExecutionMs": 468.1298059999999,
+          "speedupVsVirtualSerial": 1,
+          "arithmeticOperations": 48000000,
+          "arithmeticOpsPerSecond": 101309365.29353388,
+          "logicalBufferBytes": 4000000
+        },
+        {
+          "workers": 2,
+          "actualWorkers": 2,
+          "totalMs": [
+            519.4660510000003,
+            546.6342800000002,
+            534.5650960000003
+          ],
+          "medianMs": 534.5650960000003,
+          "medianExecutionMs": 529.1221270000005,
+          "speedupVsVirtualSerial": 0.886321010378874,
+          "arithmeticOperations": 48000000,
+          "arithmeticOpsPerSecond": 89792619.00780739,
+          "logicalBufferBytes": 4000000
+        },
+        {
+          "workers": 4,
+          "actualWorkers": 4,
+          "totalMs": [
+            334.2334490000003,
+            331.1919310000003,
+            388.33382900000015
+          ],
+          "medianMs": 334.2334490000003,
+          "medianExecutionMs": 328.1218490000001,
+          "speedupVsVirtualSerial": 1.4175609216179905,
+          "arithmeticOperations": 48000000,
+          "arithmeticOpsPerSecond": 143612197.23403555,
+          "logicalBufferBytes": 4000000
+        }
+      ]
+    }
+  ]
+}

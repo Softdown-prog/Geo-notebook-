@@ -172,3 +172,12 @@ todos os resumos JSON. Moeda inteira, FIFO, lucro separado de caixa,
 capacidade, reposição, estresse e busca exata na grade, sem GPU.
 A exportação completa pode ser conferida por implementação independente
 em Python: `python3 examples/verify-economy-report.py economy-cases.json`.
+
+## GPU computacional virtual (somente CPU)
+
+[Dispositivo de computação programável original](docs/virtual-gpu.md): lanes
+lógicos em grupos, registradores Float32, buffers isolados, instruções matemáticas,
+despacho serial/paralelo em workers de CPU e referência racional por amostragem.
+Execute `node examples/virtual-gpu-report.mjs 500000 3` e
+`node --test test/virtual-gpu.test.mjs` para reproduzir os ensaios.
+Não emula uma GPU física, não cria novos recursos de hardware e não é um renderizador.
