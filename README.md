@@ -181,3 +181,11 @@ despacho serial/paralelo em workers de CPU e referência racional por amostragem
 Execute `node examples/virtual-gpu-report.mjs 500000 3` e
 `node --test test/virtual-gpu.test.mjs` para reproduzir os ensaios.
 Não emula uma GPU física, não cria novos recursos de hardware e não é um renderizador.
+
+### GPU virtual — workers persistentes e C++ SIMD
+
+[Etapa 2](docs/virtual-gpu-v2.md): cria dispositivo de CPU com pool de workers
+reutilizável, escalonamento automático por carga e backend opcional C++17
+escalar/SSE2 (quatro lanes Float32 físicas), sem AVX/GPU. O contrato v1
+continua disponível. Execute `node examples/virtual-gpu-v2-report.mjs 500000 3`
+para reproduzir a comparação completa, incluindo o custo de transporte.
